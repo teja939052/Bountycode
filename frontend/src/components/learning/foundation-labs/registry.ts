@@ -3,6 +3,7 @@ import {goldenLabs,goldenBindings} from "./goldenLabs";
 import {programmingLabs,programmingBindings} from "./programmingLabs";
 import {dsaStoryLabs,dsaStoryBindings} from "./dsaStoryLabs";
 import {placementStoryLabs,placementStoryBindings} from "./placementStoryLabs";
+import {coreCsStoryLabs,coreCsStoryBindings} from "./coreCsStoryLabs";
 import {variables} from "./variables";
 import {branching} from "./branching";
 import {loops} from "./loops";
@@ -26,7 +27,7 @@ import {cMemoryLabs} from "./cMemoryLabs";
 import {pythonObjectLabs} from "./pythonObjectLabs";
 import {patternClosureLabs,patternClosureBindings} from "./patternClosureLabs";
 import {morePatternLabs,morePatternBindings} from "./patternClosureLabsMore";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs,...morePatternLabs,...goldenLabs,...programmingLabs,...dsaStoryLabs,...placementStoryLabs].map(d=>[d.id,d]));
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs,...morePatternLabs,...goldenLabs,...programmingLabs,...dsaStoryLabs,...placementStoryLabs,...coreCsStoryLabs].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  ...patternClosureBindings,
@@ -80,5 +81,6 @@ const bySlug:Readonly<Record<string,string>>={
  ...programmingBindings,
  ...dsaStoryBindings,
  ...placementStoryBindings,
+ ...coreCsStoryBindings,
 };
 export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;
