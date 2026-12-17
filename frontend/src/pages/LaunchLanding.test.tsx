@@ -22,6 +22,7 @@ describe("Fieldbook public landing",()=>{
   for(const result of ["0 plus 0 equals 0","0 plus 1 equals 1","1 plus 2 equals 3","3 plus 3 equals 6"])expect(screen.getByLabelText(result)).toBeTruthy();
   fireEvent.click(screen.getByRole("button",{name:"Compare middle"}));
   expect(screen.getByLabelText("Comparison history").textContent).toContain("28");
+  expect(screen.getByLabelText("Remaining search space: 6 of 12 values")).toBeTruthy();
  });
  it("changes programming languages, evaluates a prediction and retains company selection",()=>{
   open();fireEvent.click(screen.getByRole("button",{name:"Java"}));
