@@ -6,6 +6,7 @@ import {cpSync,existsSync,lstatSync,mkdirSync,readFileSync,readdirSync,realpathS
 import {dirname,join,resolve,sep} from "node:path";
 import assert from "node:assert/strict";
 import {patchBrowserCc} from "./browsercc-patch.mjs";
+import {splitSysrootTransfer} from "./sysroot-pack.mjs";
 const [sourceArg,outArg]=process.argv.slice(2);
 if(!sourceArg||!outArg)throw Error("Usage: node repack-native-optimization.mjs VERIFIED_COMPRESSED_PACKAGE NEW_OUTPUT");
 const root=import.meta.dirname,source=realpathSync(sourceArg),out=resolve(outArg);
@@ -33,13 +34,24 @@ const allowed=new Set(["bountyforge/frame.mjs","bountyforge/worker.mjs","bountyf
  "bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs",
  "bountyforge/vendor/browsercc/dist/bountyforge-sysroot.mjs",javaBridgeAsset.path,
  "bountyforge/config.mjs","host-policy.json","_headers"]);
+const sourceCc=join(source,"bountyforge/vendor/browsercc/dist/index.js");
+const sysrootMatch=readFileSync(sourceCc,"utf8").match(/^const BOUNTYFORGE_SYSROOT = (.+);$/m);
+assert.ok(sysrootMatch,"Certified BrowserCC package is missing its sysroot descriptor");
+const existingSysroot=JSON.parse(sysrootMatch[1]);
+for (const file of [existingSysroot.file,...(existingSysroot.chunks||[]).map(chunk=>chunk.file)])
+  if (file) allowed.add("bountyforge/vendor/browsercc/dist/"+file);
 mkdirSync(out);
 for(const entry of original){
  const path=join(out,entry.path);mkdirSync(dirname(path),{recursive:true});
  cpSync(join(source,entry.path),path,{errorOnExist:true,force:false});
 }
 const cc=join(out,"bountyforge/vendor/browsercc/dist/index.js");
-patchBrowserCc(cc,{refreshModuleHashes:hashes,enablePch:process.env.BOUNTYFORGE_BROWSERCC_PCH==="true",lldLibOnly:process.env.BOUNTYFORGE_BROWSERCC_LLD_LIB_ONLY==="true"});
+const sysrootDescriptor=existingSysroot.chunks?.length
+  ? existingSysroot
+  : splitSysrootTransfer(dirname(cc),existingSysroot);
+for (const file of (sysrootDescriptor.chunks||[]).map(chunk=>chunk.file))
+  if (file) allowed.add("bountyforge/vendor/browsercc/dist/"+file);
+patchBrowserCc(cc,{refreshModuleHashes:hashes,sysrootDescriptor,enablePch:process.env.BOUNTYFORGE_BROWSERCC_PCH==="true",lldLibOnly:process.env.BOUNTYFORGE_BROWSERCC_LLD_LIB_ONLY==="true"});
 // The Ristretto bridge used to broadcast its initial `ready` message to every
 // historical staging origin. That is incorrect when an iframe is embedded by
 // only one parent and produces cross-origin postMessage errors for the others.
@@ -115,7 +127,8 @@ function scan(dir){
 scan(out);
 const after=new Map(inventory.map(x=>[x.path,x]));
 for(const entry of original){
- const next=after.get(entry.path);assert.ok(next,"Missing previous asset");
+ const next=after.get(entry.path);
+ if(!next){assert.ok(allowed.has(entry.path),"Missing previous asset: "+entry.path);continue;}
  if(!allowed.has(entry.path))assert.deepEqual(next,entry,"Unexpected runtime change: "+entry.path);
 }
 const originalPaths=new Set(original.map(x=>x.path));

@@ -20,7 +20,7 @@ export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = nu
     const sysroot=source.match(/^const BOUNTYFORGE_SYSROOT = (.+);$/m);
     if(!serial||!sysroot)throw Error("Missing previous build configuration");
     serialInit=serial[1]==="true";
-    sysrootDescriptor=JSON.parse(sysroot[1]);
+    if (sysrootDescriptor == null) sysrootDescriptor=JSON.parse(sysroot[1]);
   }
   const moduleHashes=refresh?refreshModuleHashes:Object.fromEntries(["clang.wasm","lld.wasm"].map(name=>[name,createHash("sha256").update(readFileSync(join(dirname(path),name))).digest("hex")]));
   for(const name of ["clang.wasm","lld.wasm"])if(!/^[a-f0-9]{64}$/.test(moduleHashes[name]||""))throw Error("Invalid verified module hash");
@@ -42,12 +42,13 @@ const bountyForgeHexToBase64 = hex => {
         binary += String.fromCharCode(parseInt(hex.slice(offset, offset + 2), 16));
     return btoa(binary);
 };
+const bountyForgeDigest = bytes => crypto.subtle.digest("SHA-256", bytes).then(value => Array.from(new Uint8Array(value), byte => byte.toString(16).padStart(2, "0")).join(""));
 const bountyForgeFetchSysroot = async url => {
     const integrity = BOUNTYFORGE_SYSROOT?.transferSha256
         ? "sha256-" + bountyForgeHexToBase64(BOUNTYFORGE_SYSROOT.transferSha256)
         : undefined;
     const cacheKey = BOUNTYFORGE_SYSROOT?.rawSha256
-        ? new Request(url + "?bountyforge-sysroot=" + BOUNTYFORGE_SYSROOT.rawSha256)
+        ? new Request(new URL("sysroot-cache-" + BOUNTYFORGE_SYSROOT.rawSha256 + ".gzip.bin", url).href)
         : null;
     if (cacheKey && typeof caches !== "undefined") {
         try {
@@ -63,7 +64,29 @@ const bountyForgeFetchSysroot = async url => {
                 return {response:cached, transferVerified:true, cached:true};
         } catch {}
     }
-    const response = await fetch(url, integrity ? {integrity} : undefined);
+    let response;
+    if (Array.isArray(BOUNTYFORGE_SYSROOT?.chunks) && BOUNTYFORGE_SYSROOT.chunks.length) {
+        stage("sysroot:chunks-fetch");
+        const chunks = await Promise.all(BOUNTYFORGE_SYSROOT.chunks.map(async (chunk, index) => {
+            if (!chunk || typeof chunk.file !== "string" || !Number.isSafeInteger(chunk.bytes) || chunk.bytes <= 0 || !/^[a-f0-9]{64}$/.test(chunk.sha256))
+                throw new Error("Invalid sysroot chunk descriptor");
+            const chunkResponse = await fetch(new URL(chunk.file, url).href, {integrity: "sha256-" + bountyForgeHexToBase64(chunk.sha256)});
+            if (!chunkResponse.ok) throw new Error("Sysroot chunk " + (index + 1) + " unavailable: " + chunkResponse.status);
+            const bytes = new Uint8Array(await chunkResponse.arrayBuffer());
+            if (bytes.byteLength !== chunk.bytes || await bountyForgeDigest(bytes) !== chunk.sha256)
+                throw new Error("Sysroot chunk " + (index + 1) + " failed integrity verification");
+            return bytes;
+        }));
+        const compressed = new Uint8Array(chunks.reduce((total, bytes) => total + bytes.byteLength, 0));
+        let offset = 0;
+        for (const bytes of chunks) { compressed.set(bytes, offset); offset += bytes.byteLength; }
+        if (offset !== BOUNTYFORGE_SYSROOT.transferBytes || await bountyForgeDigest(compressed) !== BOUNTYFORGE_SYSROOT.transferSha256)
+            throw new Error("Reconstructed sysroot transfer failed integrity verification");
+        stage("sysroot:chunks-ready");
+        response = new Response(compressed, {status: 200, headers: {"Content-Type": "application/octet-stream"}});
+    } else {
+        response = await fetch(url, integrity ? {integrity} : undefined);
+    }
     // Clone before the decoder receives the original body. Cloning later is
     // invalid once readSysroot starts consuming response.body and silently
     // defeated persistent sysroot caching with "body is already used".
@@ -176,7 +199,9 @@ const bountyForgeRuntime = async (stage, serial) => {
     const started = performance.now();
     bountyForgeMemoize("sysroot", async () => {
         stage("sysroot:fetch");
-        const sysroot = BOUNTYFORGE_SYSROOT ? await bountyForgeFetchSysroot(new URL(BOUNTYFORGE_SYSROOT.file, import.meta.url).href) : null;
+        const sysroot = BOUNTYFORGE_SYSROOT
+            ? await bountyForgeFetchSysroot(new URL(BOUNTYFORGE_SYSROOT.file || BOUNTYFORGE_SYSROOT.chunks?.[0]?.file, import.meta.url).href)
+            : null;
         if (sysroot?.cached) stage("sysroot:cache-hit");
         const bytes = BOUNTYFORGE_SYSROOT ? await bountyForgeReadSysroot(sysroot.response,{...BOUNTYFORGE_SYSROOT,transferVerified:sysroot.transferVerified},stage) : await bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
         if (sysroot?.cacheWrite) {
