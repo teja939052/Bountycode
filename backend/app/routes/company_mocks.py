@@ -31,13 +31,13 @@ PREFIX="company-mock-practice:"
 class StartPractice(BaseModel):
     role: str=Field(default="",max_length=100)
     language: str=Field(default="python",max_length=20)
-    count: int=5
+    count: int=Field(default=5,strict=True)
     skill_id: str=Field(default="",max_length=200)
 
 class Choice(BaseModel):
     question_id: str=Field(min_length=1,max_length=255)
     version: str=Field(min_length=1,max_length=100)
-    option_id: int=Field(ge=0,le=20)
+    option_id: int=Field(ge=0,le=5,strict=True)
 
 def uid(user):
     return UUID(str(user["id"]))
