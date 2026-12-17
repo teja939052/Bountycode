@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
+import { canBackgroundCompile } from "@/services/browserCompiler";
 import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
 import { buildFunctionProgram, parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
@@ -288,7 +289,7 @@ function CodingWorkspaceSession({
     setRuntimeReadyLanguage(null);
     const javaPrewarmEnabled = currentLanguage === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
     const supported = (currentLanguage === "c" || currentLanguage === "cpp" || javaPrewarmEnabled) && browserCompilerEnabled(currentLanguage);
-    if (!supported) return;
+    if (!supported || !canBackgroundCompile()) return;
     const controller = new AbortController();
     runtimePrepareAbortRef.current = controller;
     setRuntimeProgress(null);
@@ -344,6 +345,11 @@ function CodingWorkspaceSession({
     setRuntimeStatus(`Preparing this ${label} draft locally while you edit…`);
     const timer = window.setTimeout(() => {
       precompileTimerRef.current = undefined;
+      if (abortRef.current || !canBackgroundCompile()) {
+        precompileAbortRef.current = null;
+        setRuntimeStatus("");
+        return;
+      }
       void precompileBrowserCode(currentLanguage, source, controller.signal, (progress) => {
         if (precompileAbortRef.current !== controller || controller.signal.aborted) return;
         if (progress.loaded === progress.total) {

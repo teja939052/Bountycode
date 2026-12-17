@@ -1,4 +1,31 @@
-# Release candidate after d0fc3551
+# Browser release evidence, 2026-12-17
+
+Production remains blocked. The baseline frontend is c28d1fdb on the authorized
+release-bountyforge-integrat.bountycode.pages.dev alias. Keep that deployment
+and c4855715.bountyforge-runtime.pages.dev together for rollback. Restore the
+previous preview branch deployment and rerun staging-handshake.mjs and
+public-run.mjs before accepting rollback. Rollback has not been exercised.
+
+| Gate | Evidence |
+| --- | --- |
+| VERIFIED package | 106 inventory entries matched length and SHA-256, all <=25 MiB. Inventory SHA-256 9faf107059c2b4cfcd2bf1d6cd983aca28f193065a85e4513d33435a76339c7c |
+| VERIFIED baseline Chromium smoke | bountyforge-v2-final-chromium.json (local), 22/22 including EOF, diagnostics, loops, Java filesystem/static isolation, cache and function contracts. TLS verification enabled. |
+| PARTIALLY VERIFIED performance | First standard-input samples in ms C 32751, C++ 31499, Python 17743, Java 53681. One sample each. Fresh frames shared browser caches. No percentile claim. |
+| FAILED stretch targets | C streaming start to Clang ready 26807 ms overlapped sysroot loading. C++ hit sysroot cache but PCH construction took 21457 ms. Java function cache hit took 8064 ms including JVM execution. |
+| NOT TESTED for new frontend | Firefox, WebKit, Edge, eviction/offline recovery, stress, strict CSP suite, authenticated assessment journey, rollback and judge capacity |
+| BLOCKED | Physical Android and iPhone evidence requires connected devices |
+
+Native packaged bytes for Clang chunks 15,155,674 and LLD 8,773,297 plus
+5,829,680 for gzip sysroot total 29,758,651. A full download of these files
+by 10,000 empty caches implies 297.59 GB before HTTP overhead and other
+assets. The ideal transfer floor at 20 Mbps is 11.9 seconds. This model
+excludes secondary headers, retries and edge/browser caching. It does not
+establish concurrency, cost or backend capacity. Python WASM and stdlib
+occupy 10,105,545 and 2,360,737 bytes. Java JDK zip and core WASM occupy
+14,766,514 and 16,378,759 bytes in addition to TeaVM. File sizes are not
+observed network traffic.
+
+## Previous split-worker candidate after d0fc3551
 
 Keep the reported split-worker gzip parallel runtime as the baseline. The changes in 723f1ea9 and bff96350 are frontend-only; do not rebuild Clang, Java or Python to test them. A new frontend staging deployment is required for workspace verification.
 

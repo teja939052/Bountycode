@@ -1,5 +1,20 @@
 import { describe, expect, it, vi } from "vitest";
-import { precompileBrowserCode } from "./browserCompiler";
+import { canBackgroundCompile, precompileBrowserCode, runBrowserCode } from "./browserCompiler";
+
+it("defers speculative work on constrained devices and hidden tabs", () => {
+  try {
+    vi.stubGlobal("document", {visibilityState:"visible"});
+    for (const overrides of [{connection:{saveData:true}}, {connection:{effectiveType:"3g"}},
+      {deviceMemory:2}, {hardwareConcurrency:2}, {onLine:false}]) {
+      vi.stubGlobal("navigator", overrides);
+      expect(canBackgroundCompile()).toBe(false);
+    }
+    vi.stubGlobal("navigator", {});
+    expect(canBackgroundCompile()).toBe(true);
+    vi.stubGlobal("document", {visibilityState:"hidden"});
+    expect(canBackgroundCompile()).toBe(false);
+  } finally { vi.unstubAllGlobals(); }
+});
 
 it("cancels superseded draft compilation instead of blocking the next run", async () => {
   const origin = "https://draft.example.net";
@@ -40,8 +55,22 @@ it("cancels superseded draft compilation instead of blocking the next run", asyn
     const next = nextRequest.id;
     expect(next).not.toBe(id);
     expect(nextRequest.code).toBe("int main(){return 2;}");
+    const queued = precompileBrowserCode("cpp", "int main(){return 3;}");
+    const explicit = runBrowserCode("c", "int main(){}");
     receiveNext("precompiled", {id:next});
     await second;
+    await Promise.resolve();
+    receiveNext("ready");
+    const run = nextPost.mock.calls.at(-1)![0];
+    expect(run.type).toBe("run");
+    receiveNext("result", {id:run.id, result:{success:true, stdout:"42", stderr:"", execution_time:1, exit_code:0}});
+    expect((await explicit).stdout).toBe("42");
+    await Promise.resolve();
+    receiveNext("ready");
+    const resumed = nextPost.mock.calls.at(-1)![0];
+    expect(resumed.code).toBe("int main(){return 3;}");
+    receiveNext("precompiled", {id:resumed.id});
+    await queued;
     const third = precompileBrowserCode("c", "int main(){}");
     await Promise.resolve();
     receiveNext("ready");

@@ -22,6 +22,17 @@ export function compilerOrigin(raw: string | undefined, appOrigin: string): stri
   }
   return url.origin;
 }
+// Only speculative work uses this policy. Run and manual preparation always work.
+export function canBackgroundCompile() {
+  const device = navigator as Navigator & {
+    deviceMemory?: number;
+    connection?: { saveData?: boolean; effectiveType?: string };
+  };
+  return document.visibilityState !== "hidden" && navigator.onLine !== false &&
+    !device.connection?.saveData &&
+    !["slow-2g","2g","3g"].includes(device.connection?.effectiveType ?? "") &&
+    (device.deviceMemory ?? Infinity) > 2 && (device.hardwareConcurrency || Infinity) > 2;
+}
 export function browserCompilerEnabled(language: string) {
   return supportsBrowserLanguage(language) && import.meta.env.VITE_BROWSER_COMPILER_ENABLED === "true";
 }
@@ -41,7 +52,7 @@ const FRAME_QUEUE_DEADLINE_MS = 240_000;
 // while still bounding retained iframe memory when a page is abandoned.
 const FRAME_IDLE_EVICTION_MS = 10 * 60_000;
 type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discard?: boolean) => void };
-type FrameWaiter = { grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
+type FrameWaiter = { background: boolean; grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
 type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: FrameWaiter[]; idleTimer?: number };
 const framePool = new Map<string, FramePoolEntry>();
 let preconnectedOrigin = "";
@@ -71,7 +82,7 @@ function newFrame(origin: string, language: BrowserLanguage) {
 function disposeFrame(frame: HTMLIFrameElement, origin: string) {
   frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "dispose", id: crypto.randomUUID() }, origin);
 }
-function acquireFrame(origin: string, language: BrowserLanguage, reusable: boolean, signal?: AbortSignal): Promise<FrameLease> {
+function acquireFrame(origin: string, language: BrowserLanguage, reusable: boolean, signal?: AbortSignal, background = true): Promise<FrameLease> {
   if (!reusable) {
     const frame = newFrame(origin, language);
     return Promise.resolve({frame, created: true, release: () => { disposeFrame(frame, origin); frame.remove(); }});
@@ -122,7 +133,7 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
     };
     if (!entry!.busy) { grant(); return; }
     if (entry!.waiters.length >= 3) { reject(new Error("Compiler is busy; try again shortly.")); return; }
-    const waiter: FrameWaiter = {grant, reject, signal, timer: window.setTimeout(() => {
+    const waiter: FrameWaiter = {background, grant, reject, signal, timer: window.setTimeout(() => {
       const index = entry!.waiters.indexOf(waiter);
       if (index >= 0) entry!.waiters.splice(index, 1);
       if (waiter.abort) signal?.removeEventListener("abort", waiter.abort);
@@ -135,7 +146,9 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
       reject(new Error("Run cancelled."));
     };
     signal?.addEventListener("abort", waiter.abort, {once:true});
-    entry!.waiters.push(waiter);
+    const before = background ? -1 : entry!.waiters.findIndex(item => item.background);
+    if (before < 0) entry!.waiters.push(waiter);
+    else entry!.waiters.splice(before, 0, waiter);
   });
 }
 export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
@@ -285,7 +298,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
-  const lease = await acquireFrame(origin, language, language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true"), signal);
+  const lease = await acquireFrame(origin, language, language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true"), signal, false);
   const {frame} = lease;
   return new Promise((resolve, reject) => {
     let sent = false;
