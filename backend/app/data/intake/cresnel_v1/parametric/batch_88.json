@@ -10,17 +10,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+      "question": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 2; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
-        "2",
+        "3",
         "0",
         "1",
-        "3"
+        "2"
       ],
       "correct_index": 0,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "3",
+      "explanation": "Retain groups with count at least 2; the qualifying group count is 3.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -51,7 +51,7 @@
             },
             {
               "label": "Threshold",
-              "value": "4"
+              "value": "2"
             }
           ]
         },
@@ -66,7 +66,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "4"
+                "value": "2"
               },
               {
                 "label": "Next reasoning step",
@@ -78,11 +78,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 2; the qualifying group count is 3.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+              "setup": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 2; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -92,22 +92,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "4"
+                      "value": "2"
                     }
                   ],
-                  "prompt": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+                  "prompt": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 2; How many groups are returned?",
                   "options": [
-                    "2",
+                    "3",
                     "0",
                     "1",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 2; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -136,7 +136,7 @@
                     "2"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 5; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -166,7 +166,7 @@
       ],
       "correct_index": 3,
       "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "explanation": "Retain groups with count at least 5; the qualifying group count is 2.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -224,7 +224,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 5; the qualifying group count is 2.",
           "scenarios": [
             {
               "label": "Original case",
@@ -249,7 +249,7 @@
                     "2"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 5; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -261,7 +261,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+              "setup": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -271,22 +271,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "6"
+                      "value": "8"
                     }
                   ],
-                  "prompt": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+                  "prompt": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
                   "options": [
-                    "1",
-                    "3",
                     "2",
+                    "3",
+                    "1",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 8; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -302,17 +302,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+      "question": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
-        "1",
-        "3",
         "2",
+        "3",
+        "1",
         "0"
       ],
       "correct_index": 2,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "1",
+      "explanation": "Retain groups with count at least 8; the qualifying group count is 1.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -343,7 +343,7 @@
             },
             {
               "label": "Threshold",
-              "value": "6"
+              "value": "8"
             }
           ]
         },
@@ -358,7 +358,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "6"
+                "value": "8"
               },
               {
                 "label": "Next reasoning step",
@@ -370,11 +370,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 8; the qualifying group count is 1.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+              "setup": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -384,22 +384,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "6"
+                      "value": "8"
                     }
                   ],
-                  "prompt": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+                  "prompt": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
                   "options": [
-                    "1",
-                    "3",
                     "2",
+                    "3",
+                    "1",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 8; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -407,7 +407,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+              "setup": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -417,22 +417,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "7"
+                      "value": "5"
                     }
                   ],
-                  "prompt": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+                  "prompt": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
                   "options": [
-                    "3",
                     "2",
+                    "3",
                     "0",
                     "1"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 5; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -448,17 +448,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+      "question": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
-        "3",
         "2",
+        "3",
         "0",
         "1"
       ],
       "correct_index": 1,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "3",
+      "explanation": "Retain groups with count at least 5; the qualifying group count is 3.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -489,7 +489,7 @@
             },
             {
               "label": "Threshold",
-              "value": "7"
+              "value": "5"
             }
           ]
         },
@@ -504,7 +504,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "7"
+                "value": "5"
               },
               {
                 "label": "Next reasoning step",
@@ -516,11 +516,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 5; the qualifying group count is 3.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+              "setup": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -530,22 +530,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "7"
+                      "value": "5"
                     }
                   ],
-                  "prompt": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+                  "prompt": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
                   "options": [
-                    "3",
                     "2",
+                    "3",
                     "0",
                     "1"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 5; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -574,7 +574,7 @@
                     "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 8; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -604,7 +604,7 @@
       ],
       "correct_index": 0,
       "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "explanation": "Retain groups with count at least 8; the qualifying group count is 2.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -662,7 +662,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 8; the qualifying group count is 2.",
           "scenarios": [
             {
               "label": "Original case",
@@ -687,7 +687,7 @@
                     "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 8; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -699,7 +699,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+              "setup": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -709,22 +709,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "9"
+                      "value": "11"
                     }
                   ],
-                  "prompt": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+                  "prompt": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
                   "options": [
                     "0",
-                    "1",
+                    "2",
                     "3",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 11; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -740,17 +740,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+      "question": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
         "0",
-        "1",
+        "2",
         "3",
-        "2"
+        "1"
       ],
       "correct_index": 3,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "1",
+      "explanation": "Retain groups with count at least 11; the qualifying group count is 1.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -781,7 +781,7 @@
             },
             {
               "label": "Threshold",
-              "value": "9"
+              "value": "11"
             }
           ]
         },
@@ -796,7 +796,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "9"
+                "value": "11"
               },
               {
                 "label": "Next reasoning step",
@@ -808,11 +808,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 11; the qualifying group count is 1.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+              "setup": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -822,22 +822,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "9"
+                      "value": "11"
                     }
                   ],
-                  "prompt": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+                  "prompt": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
                   "options": [
                     "0",
-                    "1",
+                    "2",
                     "3",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 11; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -845,7 +845,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+              "setup": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -855,22 +855,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "10"
+                      "value": "8"
                     }
                   ],
-                  "prompt": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+                  "prompt": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
                   "options": [
                     "1",
-                    "3",
                     "2",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 8; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -886,17 +886,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+      "question": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
         "1",
-        "3",
         "2",
+        "3",
         "0"
       ],
       "correct_index": 2,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "3",
+      "explanation": "Retain groups with count at least 8; the qualifying group count is 3.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -927,7 +927,7 @@
             },
             {
               "label": "Threshold",
-              "value": "10"
+              "value": "8"
             }
           ]
         },
@@ -942,7 +942,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "10"
+                "value": "8"
               },
               {
                 "label": "Next reasoning step",
@@ -954,11 +954,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 8; the qualifying group count is 3.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+              "setup": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -968,22 +968,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "10"
+                      "value": "8"
                     }
                   ],
-                  "prompt": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+                  "prompt": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
                   "options": [
                     "1",
-                    "3",
                     "2",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 8; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1012,7 +1012,7 @@
                     "1"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 11; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -1042,7 +1042,7 @@
       ],
       "correct_index": 1,
       "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "explanation": "Retain groups with count at least 11; the qualifying group count is 2.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -1100,7 +1100,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 11; the qualifying group count is 2.",
           "scenarios": [
             {
               "label": "Original case",
@@ -1125,7 +1125,7 @@
                     "1"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 11; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -1137,7 +1137,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+              "setup": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -1147,22 +1147,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "12"
+                      "value": "14"
                     }
                   ],
-                  "prompt": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+                  "prompt": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
                   "options": [
-                    "2",
-                    "0",
                     "1",
+                    "0",
+                    "2",
                     "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 14; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -1178,17 +1178,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+      "question": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
-        "2",
-        "0",
         "1",
+        "0",
+        "2",
         "3"
       ],
       "correct_index": 0,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "1",
+      "explanation": "Retain groups with count at least 14; the qualifying group count is 1.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -1219,7 +1219,7 @@
             },
             {
               "label": "Threshold",
-              "value": "12"
+              "value": "14"
             }
           ]
         },
@@ -1234,7 +1234,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "12"
+                "value": "14"
               },
               {
                 "label": "Next reasoning step",
@@ -1246,11 +1246,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 14; the qualifying group count is 1.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+              "setup": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -1260,22 +1260,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "12"
+                      "value": "14"
                     }
                   ],
-                  "prompt": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+                  "prompt": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
                   "options": [
-                    "2",
-                    "0",
                     "1",
+                    "0",
+                    "2",
                     "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 14; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -1283,7 +1283,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+              "setup": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -1293,22 +1293,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "13"
+                      "value": "11"
                     }
                   ],
-                  "prompt": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+                  "prompt": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
                   "options": [
                     "0",
                     "1",
-                    "3",
-                    "2"
+                    "2",
+                    "3"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 11; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1324,17 +1324,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+      "question": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
         "0",
         "1",
-        "3",
-        "2"
+        "2",
+        "3"
       ],
       "correct_index": 3,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "3",
+      "explanation": "Retain groups with count at least 11; the qualifying group count is 3.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -1365,7 +1365,7 @@
             },
             {
               "label": "Threshold",
-              "value": "13"
+              "value": "11"
             }
           ]
         },
@@ -1380,7 +1380,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "13"
+                "value": "11"
               },
               {
                 "label": "Next reasoning step",
@@ -1392,11 +1392,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 11; the qualifying group count is 3.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+              "setup": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -1406,22 +1406,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "13"
+                      "value": "11"
                     }
                   ],
-                  "prompt": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+                  "prompt": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
                   "options": [
                     "0",
                     "1",
-                    "3",
-                    "2"
+                    "2",
+                    "3"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 11; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1450,7 +1450,7 @@
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 14; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -1480,7 +1480,7 @@
       ],
       "correct_index": 2,
       "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "explanation": "Retain groups with count at least 14; the qualifying group count is 2.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -1538,7 +1538,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 14; the qualifying group count is 2.",
           "scenarios": [
             {
               "label": "Original case",
@@ -1563,7 +1563,7 @@
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 14; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -1575,7 +1575,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+              "setup": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -1585,22 +1585,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "15"
+                      "value": "17"
                     }
                   ],
-                  "prompt": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+                  "prompt": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
                   "options": [
                     "3",
-                    "2",
+                    "1",
                     "0",
-                    "1"
+                    "2"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 17; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -1616,17 +1616,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+      "question": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
         "3",
-        "2",
+        "1",
         "0",
-        "1"
+        "2"
       ],
       "correct_index": 1,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "1",
+      "explanation": "Retain groups with count at least 17; the qualifying group count is 1.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -1657,7 +1657,7 @@
             },
             {
               "label": "Threshold",
-              "value": "15"
+              "value": "17"
             }
           ]
         },
@@ -1672,7 +1672,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "15"
+                "value": "17"
               },
               {
                 "label": "Next reasoning step",
@@ -1684,11 +1684,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 17; the qualifying group count is 1.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+              "setup": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -1698,22 +1698,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "15"
+                      "value": "17"
                     }
                   ],
-                  "prompt": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+                  "prompt": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
                   "options": [
                     "3",
-                    "2",
+                    "1",
                     "0",
-                    "1"
+                    "2"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 17; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -1721,7 +1721,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+              "setup": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -1731,22 +1731,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "16"
+                      "value": "14"
                     }
                   ],
-                  "prompt": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+                  "prompt": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
                   "options": [
-                    "2",
+                    "3",
                     "0",
                     "1",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 14; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1762,17 +1762,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+      "question": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
-        "2",
+        "3",
         "0",
         "1",
-        "3"
+        "2"
       ],
       "correct_index": 0,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "3",
+      "explanation": "Retain groups with count at least 14; the qualifying group count is 3.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -1803,7 +1803,7 @@
             },
             {
               "label": "Threshold",
-              "value": "16"
+              "value": "14"
             }
           ]
         },
@@ -1818,7 +1818,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "16"
+                "value": "14"
               },
               {
                 "label": "Next reasoning step",
@@ -1830,11 +1830,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 14; the qualifying group count is 3.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+              "setup": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -1844,22 +1844,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "16"
+                      "value": "14"
                     }
                   ],
-                  "prompt": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+                  "prompt": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
                   "options": [
-                    "2",
+                    "3",
                     "0",
                     "1",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 14; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1888,7 +1888,7 @@
                     "2"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 17; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -1918,7 +1918,7 @@
       ],
       "correct_index": 3,
       "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "explanation": "Retain groups with count at least 17; the qualifying group count is 2.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -1976,7 +1976,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 17; the qualifying group count is 2.",
           "scenarios": [
             {
               "label": "Original case",
@@ -2001,7 +2001,7 @@
                     "2"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 17; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -2013,7 +2013,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+              "setup": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -2023,22 +2023,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "18"
+                      "value": "20"
                     }
                   ],
-                  "prompt": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+                  "prompt": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
                   "options": [
-                    "1",
-                    "3",
                     "2",
+                    "3",
+                    "1",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 20; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -2054,17 +2054,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+      "question": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
-        "1",
-        "3",
         "2",
+        "3",
+        "1",
         "0"
       ],
       "correct_index": 2,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "1",
+      "explanation": "Retain groups with count at least 20; the qualifying group count is 1.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -2095,7 +2095,7 @@
             },
             {
               "label": "Threshold",
-              "value": "18"
+              "value": "20"
             }
           ]
         },
@@ -2110,7 +2110,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "18"
+                "value": "20"
               },
               {
                 "label": "Next reasoning step",
@@ -2122,11 +2122,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 20; the qualifying group count is 1.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+              "setup": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -2136,22 +2136,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "18"
+                      "value": "20"
                     }
                   ],
-                  "prompt": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+                  "prompt": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
                   "options": [
-                    "1",
-                    "3",
                     "2",
+                    "3",
+                    "1",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 20; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -2159,7 +2159,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+              "setup": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -2169,22 +2169,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "19"
+                      "value": "17"
                     }
                   ],
-                  "prompt": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+                  "prompt": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
                   "options": [
-                    "3",
                     "2",
+                    "3",
                     "0",
                     "1"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 17; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2200,17 +2200,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+      "question": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
-        "3",
         "2",
+        "3",
         "0",
         "1"
       ],
       "correct_index": 1,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "3",
+      "explanation": "Retain groups with count at least 17; the qualifying group count is 3.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -2241,7 +2241,7 @@
             },
             {
               "label": "Threshold",
-              "value": "19"
+              "value": "17"
             }
           ]
         },
@@ -2256,7 +2256,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "19"
+                "value": "17"
               },
               {
                 "label": "Next reasoning step",
@@ -2268,11 +2268,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 17; the qualifying group count is 3.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+              "setup": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -2282,22 +2282,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "19"
+                      "value": "17"
                     }
                   ],
-                  "prompt": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+                  "prompt": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
                   "options": [
-                    "3",
                     "2",
+                    "3",
                     "0",
                     "1"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 17; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2326,7 +2326,7 @@
                     "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 20; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -2356,7 +2356,7 @@
       ],
       "correct_index": 0,
       "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "explanation": "Retain groups with count at least 20; the qualifying group count is 2.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -2414,7 +2414,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 20; the qualifying group count is 2.",
           "scenarios": [
             {
               "label": "Original case",
@@ -2439,7 +2439,7 @@
                     "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 20; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -2451,7 +2451,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+              "setup": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -2461,22 +2461,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "21"
+                      "value": "23"
                     }
                   ],
-                  "prompt": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+                  "prompt": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
                   "options": [
                     "0",
-                    "1",
+                    "2",
                     "3",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 23; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -2492,17 +2492,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+      "question": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
         "0",
-        "1",
+        "2",
         "3",
-        "2"
+        "1"
       ],
       "correct_index": 3,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "1",
+      "explanation": "Retain groups with count at least 23; the qualifying group count is 1.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -2533,7 +2533,7 @@
             },
             {
               "label": "Threshold",
-              "value": "21"
+              "value": "23"
             }
           ]
         },
@@ -2548,7 +2548,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "21"
+                "value": "23"
               },
               {
                 "label": "Next reasoning step",
@@ -2560,11 +2560,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 23; the qualifying group count is 1.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+              "setup": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -2574,22 +2574,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "21"
+                      "value": "23"
                     }
                   ],
-                  "prompt": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+                  "prompt": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
                   "options": [
                     "0",
-                    "1",
+                    "2",
                     "3",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 23; the qualifying group count is 1.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -2597,7 +2597,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+              "setup": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -2607,22 +2607,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "22"
+                      "value": "20"
                     }
                   ],
-                  "prompt": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+                  "prompt": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
                   "options": [
                     "1",
-                    "3",
                     "2",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 20; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2638,17 +2638,17 @@
       "topic": "sql",
       "sub_topic": "having_filter",
       "difficulty": "medium",
-      "question": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+      "question": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
       "title": "sql having threshold",
       "options": [
         "1",
-        "3",
         "2",
+        "3",
         "0"
       ],
       "correct_index": 2,
-      "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "correct_answer": "3",
+      "explanation": "Retain groups with count at least 20; the qualifying group count is 3.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -2679,7 +2679,7 @@
             },
             {
               "label": "Threshold",
-              "value": "22"
+              "value": "20"
             }
           ]
         },
@@ -2694,7 +2694,7 @@
               },
               {
                 "label": "Threshold",
-                "value": "22"
+                "value": "20"
               },
               {
                 "label": "Next reasoning step",
@@ -2706,11 +2706,11 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 20; the qualifying group count is 3.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+              "setup": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -2720,22 +2720,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "22"
+                      "value": "20"
                     }
                   ],
-                  "prompt": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+                  "prompt": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
                   "options": [
                     "1",
-                    "3",
                     "2",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 20; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2764,7 +2764,7 @@
                     "1"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 23; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -2794,7 +2794,7 @@
       ],
       "correct_index": 1,
       "correct_answer": "2",
-      "explanation": "B and C meet the inclusive threshold.",
+      "explanation": "Retain groups with count at least 23; the qualifying group count is 2.",
       "hints": [
         "HAVING filters grouped results, not input rows."
       ],
@@ -2852,7 +2852,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore sql having threshold",
-          "goal": "B and C meet the inclusive threshold.",
+          "goal": "Retain groups with count at least 23; the qualifying group count is 2.",
           "scenarios": [
             {
               "label": "Original case",
@@ -2877,7 +2877,7 @@
                     "1"
                   ],
                   "correct_index": 1,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 23; the qualifying group count is 2.",
                   "next_state": [
                     {
                       "label": "Groups returned",
@@ -2889,7 +2889,7 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+              "setup": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 2; How many groups are returned?",
               "steps": [
                 {
                   "state": [
@@ -2899,22 +2899,22 @@
                     },
                     {
                       "label": "Threshold",
-                      "value": "4"
+                      "value": "2"
                     }
                   ],
-                  "prompt": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+                  "prompt": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 2; How many groups are returned?",
                   "options": [
-                    "2",
+                    "3",
                     "0",
                     "1",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 0,
-                  "explanation": "B and C meet the inclusive threshold.",
+                  "explanation": "Retain groups with count at least 2; the qualifying group count is 3.",
                   "next_state": [
                     {
                       "label": "Groups returned",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }

@@ -20,7 +20,7 @@
       ],
       "correct_index": 0,
       "correct_answer": "3",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -70,7 +70,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
@@ -91,7 +91,7 @@
                     "10"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -107,24 +107,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [9, 4, 7, 4, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [9, 4, 7, 5, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "9, 4, 7, 4, 11"
+                      "value": "9, 4, 7, 5, 11"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [9, 4, 7, 4, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [9, 4, 7, 5, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "4",
                     "7",
                     "9",
-                    "11",
-                    "4"
+                    "5"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -132,7 +132,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "4"
+                      "value": "5"
                     }
                   ]
                 }
@@ -148,17 +148,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [9, 4, 7, 4, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [9, 4, 7, 5, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "4",
         "7",
         "9",
-        "11",
-        "4"
+        "5"
       ],
       "correct_index": 3,
-      "correct_answer": "4",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "5",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -185,7 +185,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "9, 4, 7, 4, 11"
+              "value": "9, 4, 7, 5, 11"
             }
           ]
         },
@@ -196,7 +196,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "9, 4, 7, 4, 11"
+                "value": "9, 4, 7, 5, 11"
               },
               {
                 "label": "Next reasoning step",
@@ -208,28 +208,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [9, 4, 7, 4, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [9, 4, 7, 5, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "9, 4, 7, 4, 11"
+                      "value": "9, 4, 7, 5, 11"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [9, 4, 7, 4, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [9, 4, 7, 5, 11], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "4",
                     "7",
                     "9",
-                    "11",
-                    "4"
+                    "5"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -237,7 +237,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "4"
+                      "value": "5"
                     }
                   ]
                 }
@@ -245,24 +245,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [10, 5, 8, 5, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [10, 5, 8, 7, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "10, 5, 8, 5, 12"
+                      "value": "10, 5, 8, 7, 12"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [10, 5, 8, 5, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [10, 5, 8, 7, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "8",
                     "10",
-                    "12",
-                    "5",
-                    "8"
+                    "7",
+                    "5"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -270,7 +270,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "5"
+                      "value": "7"
                     }
                   ]
                 }
@@ -286,17 +286,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [10, 5, 8, 5, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [10, 5, 8, 7, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "8",
         "10",
-        "12",
-        "5",
-        "8"
+        "7",
+        "5"
       ],
       "correct_index": 2,
-      "correct_answer": "5",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "7",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -323,7 +323,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "10, 5, 8, 5, 12"
+              "value": "10, 5, 8, 7, 12"
             }
           ]
         },
@@ -334,7 +334,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "10, 5, 8, 5, 12"
+                "value": "10, 5, 8, 7, 12"
               },
               {
                 "label": "Next reasoning step",
@@ -346,28 +346,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [10, 5, 8, 5, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [10, 5, 8, 7, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "10, 5, 8, 5, 12"
+                      "value": "10, 5, 8, 7, 12"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [10, 5, 8, 5, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [10, 5, 8, 7, 12], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "8",
                     "10",
-                    "12",
-                    "5",
-                    "8"
+                    "7",
+                    "5"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -375,7 +375,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "5"
+                      "value": "7"
                     }
                   ]
                 }
@@ -400,7 +400,7 @@
                     "11"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -434,7 +434,7 @@
       ],
       "correct_index": 1,
       "correct_answer": "6",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -484,7 +484,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
@@ -505,7 +505,7 @@
                     "11"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -521,24 +521,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [12, 7, 10, 7, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [12, 7, 10, 8, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "12, 7, 10, 7, 14"
+                      "value": "12, 7, 10, 8, 14"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [12, 7, 10, 7, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [12, 7, 10, 8, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "8",
                     "7",
                     "10",
-                    "12",
-                    "14"
+                    "12"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -546,7 +546,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "7"
+                      "value": "8"
                     }
                   ]
                 }
@@ -562,17 +562,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [12, 7, 10, 7, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [12, 7, 10, 8, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "8",
         "7",
         "10",
-        "12",
-        "14"
+        "12"
       ],
       "correct_index": 0,
-      "correct_answer": "7",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "8",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -599,7 +599,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "12, 7, 10, 7, 14"
+              "value": "12, 7, 10, 8, 14"
             }
           ]
         },
@@ -610,7 +610,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "12, 7, 10, 7, 14"
+                "value": "12, 7, 10, 8, 14"
               },
               {
                 "label": "Next reasoning step",
@@ -622,28 +622,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [12, 7, 10, 7, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [12, 7, 10, 8, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "12, 7, 10, 7, 14"
+                      "value": "12, 7, 10, 8, 14"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [12, 7, 10, 7, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [12, 7, 10, 8, 14], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "8",
                     "7",
                     "10",
-                    "12",
-                    "14"
+                    "12"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -651,7 +651,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "7"
+                      "value": "8"
                     }
                   ]
                 }
@@ -659,24 +659,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [13, 8, 11, 8, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [13, 8, 11, 10, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "13, 8, 11, 8, 15"
+                      "value": "13, 8, 11, 10, 15"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [13, 8, 11, 8, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [13, 8, 11, 10, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "8",
                     "11",
                     "13",
-                    "15",
-                    "8"
+                    "10"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -684,7 +684,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "8"
+                      "value": "10"
                     }
                   ]
                 }
@@ -700,17 +700,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [13, 8, 11, 8, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [13, 8, 11, 10, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "8",
         "11",
         "13",
-        "15",
-        "8"
+        "10"
       ],
       "correct_index": 3,
-      "correct_answer": "8",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "10",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -737,7 +737,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "13, 8, 11, 8, 15"
+              "value": "13, 8, 11, 10, 15"
             }
           ]
         },
@@ -748,7 +748,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "13, 8, 11, 8, 15"
+                "value": "13, 8, 11, 10, 15"
               },
               {
                 "label": "Next reasoning step",
@@ -760,28 +760,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [13, 8, 11, 8, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [13, 8, 11, 10, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "13, 8, 11, 8, 15"
+                      "value": "13, 8, 11, 10, 15"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [13, 8, 11, 8, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [13, 8, 11, 10, 15], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "8",
                     "11",
                     "13",
-                    "15",
-                    "8"
+                    "10"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -789,7 +789,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "8"
+                      "value": "10"
                     }
                   ]
                 }
@@ -814,7 +814,7 @@
                     "12"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -848,7 +848,7 @@
       ],
       "correct_index": 2,
       "correct_answer": "9",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -898,7 +898,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
@@ -919,7 +919,7 @@
                     "12"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -935,24 +935,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [15, 10, 13, 10, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [15, 10, 13, 11, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "15, 10, 13, 10, 17"
+                      "value": "15, 10, 13, 11, 17"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [15, 10, 13, 10, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [15, 10, 13, 11, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
-                    "17",
+                    "15",
+                    "11",
                     "10",
-                    "13",
-                    "15"
+                    "13"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -960,7 +960,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "10"
+                      "value": "11"
                     }
                   ]
                 }
@@ -976,17 +976,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [15, 10, 13, 10, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [15, 10, 13, 11, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
-        "17",
+        "15",
+        "11",
         "10",
-        "13",
-        "15"
+        "13"
       ],
       "correct_index": 1,
-      "correct_answer": "10",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "11",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -1013,7 +1013,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "15, 10, 13, 10, 17"
+              "value": "15, 10, 13, 11, 17"
             }
           ]
         },
@@ -1024,7 +1024,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "15, 10, 13, 10, 17"
+                "value": "15, 10, 13, 11, 17"
               },
               {
                 "label": "Next reasoning step",
@@ -1036,28 +1036,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [15, 10, 13, 10, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [15, 10, 13, 11, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "15, 10, 13, 10, 17"
+                      "value": "15, 10, 13, 11, 17"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [15, 10, 13, 10, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [15, 10, 13, 11, 17], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
-                    "17",
+                    "15",
+                    "11",
                     "10",
-                    "13",
-                    "15"
+                    "13"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1065,7 +1065,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "10"
+                      "value": "11"
                     }
                   ]
                 }
@@ -1073,24 +1073,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [16, 11, 14, 11, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [16, 11, 14, 13, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "16, 11, 14, 11, 18"
+                      "value": "16, 11, 14, 13, 18"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [16, 11, 14, 11, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [16, 11, 14, 13, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "13",
                     "11",
                     "14",
-                    "16",
-                    "18"
+                    "16"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1098,7 +1098,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "11"
+                      "value": "13"
                     }
                   ]
                 }
@@ -1114,17 +1114,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [16, 11, 14, 11, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [16, 11, 14, 13, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "13",
         "11",
         "14",
-        "16",
-        "18"
+        "16"
       ],
       "correct_index": 0,
-      "correct_answer": "11",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "13",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -1151,7 +1151,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "16, 11, 14, 11, 18"
+              "value": "16, 11, 14, 13, 18"
             }
           ]
         },
@@ -1162,7 +1162,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "16, 11, 14, 11, 18"
+                "value": "16, 11, 14, 13, 18"
               },
               {
                 "label": "Next reasoning step",
@@ -1174,28 +1174,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [16, 11, 14, 11, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [16, 11, 14, 13, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "16, 11, 14, 11, 18"
+                      "value": "16, 11, 14, 13, 18"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [16, 11, 14, 11, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [16, 11, 14, 13, 18], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "13",
                     "11",
                     "14",
-                    "16",
-                    "18"
+                    "16"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1203,7 +1203,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "11"
+                      "value": "13"
                     }
                   ]
                 }
@@ -1228,7 +1228,7 @@
                     "12"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1262,7 +1262,7 @@
       ],
       "correct_index": 3,
       "correct_answer": "12",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -1312,7 +1312,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
@@ -1333,7 +1333,7 @@
                     "12"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1349,24 +1349,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [18, 13, 16, 13, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [18, 13, 16, 14, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "18, 13, 16, 13, 20"
+                      "value": "18, 13, 16, 14, 20"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [18, 13, 16, 13, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [18, 13, 16, 14, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "16",
                     "18",
-                    "20",
-                    "13",
-                    "16"
+                    "14",
+                    "13"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1374,7 +1374,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "13"
+                      "value": "14"
                     }
                   ]
                 }
@@ -1390,17 +1390,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [18, 13, 16, 13, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [18, 13, 16, 14, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "16",
         "18",
-        "20",
-        "13",
-        "16"
+        "14",
+        "13"
       ],
       "correct_index": 2,
-      "correct_answer": "13",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "14",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -1427,7 +1427,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "18, 13, 16, 13, 20"
+              "value": "18, 13, 16, 14, 20"
             }
           ]
         },
@@ -1438,7 +1438,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "18, 13, 16, 13, 20"
+                "value": "18, 13, 16, 14, 20"
               },
               {
                 "label": "Next reasoning step",
@@ -1450,28 +1450,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [18, 13, 16, 13, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [18, 13, 16, 14, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "18, 13, 16, 13, 20"
+                      "value": "18, 13, 16, 14, 20"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [18, 13, 16, 13, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [18, 13, 16, 14, 20], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "16",
                     "18",
-                    "20",
-                    "13",
-                    "16"
+                    "14",
+                    "13"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1479,7 +1479,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "13"
+                      "value": "14"
                     }
                   ]
                 }
@@ -1487,24 +1487,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [19, 14, 17, 14, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [19, 14, 17, 16, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "19, 14, 17, 14, 21"
+                      "value": "19, 14, 17, 16, 21"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [19, 14, 17, 14, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [19, 14, 17, 16, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
-                    "21",
+                    "19",
+                    "16",
                     "14",
-                    "17",
-                    "19"
+                    "17"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1512,7 +1512,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "14"
+                      "value": "16"
                     }
                   ]
                 }
@@ -1528,17 +1528,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [19, 14, 17, 14, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [19, 14, 17, 16, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
-        "21",
+        "19",
+        "16",
         "14",
-        "17",
-        "19"
+        "17"
       ],
       "correct_index": 1,
-      "correct_answer": "14",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "16",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -1565,7 +1565,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "19, 14, 17, 14, 21"
+              "value": "19, 14, 17, 16, 21"
             }
           ]
         },
@@ -1576,7 +1576,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "19, 14, 17, 14, 21"
+                "value": "19, 14, 17, 16, 21"
               },
               {
                 "label": "Next reasoning step",
@@ -1588,28 +1588,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [19, 14, 17, 14, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [19, 14, 17, 16, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "19, 14, 17, 14, 21"
+                      "value": "19, 14, 17, 16, 21"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [19, 14, 17, 14, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [19, 14, 17, 16, 21], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
-                    "21",
+                    "19",
+                    "16",
                     "14",
-                    "17",
-                    "19"
+                    "17"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1617,7 +1617,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "14"
+                      "value": "16"
                     }
                   ]
                 }
@@ -1642,7 +1642,7 @@
                     "22"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1676,7 +1676,7 @@
       ],
       "correct_index": 0,
       "correct_answer": "15",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -1726,7 +1726,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
@@ -1747,7 +1747,7 @@
                     "22"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1763,24 +1763,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [21, 16, 19, 16, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [21, 16, 19, 17, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "21, 16, 19, 16, 23"
+                      "value": "21, 16, 19, 17, 23"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [21, 16, 19, 16, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [21, 16, 19, 17, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "16",
                     "19",
                     "21",
-                    "23",
-                    "16"
+                    "17"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1788,7 +1788,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "16"
+                      "value": "17"
                     }
                   ]
                 }
@@ -1804,17 +1804,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [21, 16, 19, 16, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [21, 16, 19, 17, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "16",
         "19",
         "21",
-        "23",
-        "16"
+        "17"
       ],
       "correct_index": 3,
-      "correct_answer": "16",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "17",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -1841,7 +1841,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "21, 16, 19, 16, 23"
+              "value": "21, 16, 19, 17, 23"
             }
           ]
         },
@@ -1852,7 +1852,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "21, 16, 19, 16, 23"
+                "value": "21, 16, 19, 17, 23"
               },
               {
                 "label": "Next reasoning step",
@@ -1864,28 +1864,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [21, 16, 19, 16, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [21, 16, 19, 17, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "21, 16, 19, 16, 23"
+                      "value": "21, 16, 19, 17, 23"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [21, 16, 19, 16, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [21, 16, 19, 17, 23], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "16",
                     "19",
                     "21",
-                    "23",
-                    "16"
+                    "17"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1893,7 +1893,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "16"
+                      "value": "17"
                     }
                   ]
                 }
@@ -1901,24 +1901,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [22, 17, 20, 17, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [22, 17, 20, 19, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "22, 17, 20, 17, 24"
+                      "value": "22, 17, 20, 19, 24"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [22, 17, 20, 17, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [22, 17, 20, 19, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "20",
                     "22",
-                    "24",
-                    "17",
-                    "20"
+                    "19",
+                    "17"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -1926,7 +1926,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "17"
+                      "value": "19"
                     }
                   ]
                 }
@@ -1942,17 +1942,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [22, 17, 20, 17, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [22, 17, 20, 19, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "20",
         "22",
-        "24",
-        "17",
-        "20"
+        "19",
+        "17"
       ],
       "correct_index": 2,
-      "correct_answer": "17",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "19",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -1979,7 +1979,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "22, 17, 20, 17, 24"
+              "value": "22, 17, 20, 19, 24"
             }
           ]
         },
@@ -1990,7 +1990,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "22, 17, 20, 17, 24"
+                "value": "22, 17, 20, 19, 24"
               },
               {
                 "label": "Next reasoning step",
@@ -2002,28 +2002,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [22, 17, 20, 17, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [22, 17, 20, 19, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "22, 17, 20, 17, 24"
+                      "value": "22, 17, 20, 19, 24"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [22, 17, 20, 17, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [22, 17, 20, 19, 24], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "20",
                     "22",
-                    "24",
-                    "17",
-                    "20"
+                    "19",
+                    "17"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2031,7 +2031,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "17"
+                      "value": "19"
                     }
                   ]
                 }
@@ -2056,7 +2056,7 @@
                     "23"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2090,7 +2090,7 @@
       ],
       "correct_index": 1,
       "correct_answer": "18",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -2140,7 +2140,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
@@ -2161,7 +2161,7 @@
                     "23"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2177,24 +2177,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [24, 19, 22, 19, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [24, 19, 22, 20, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "24, 19, 22, 19, 26"
+                      "value": "24, 19, 22, 20, 26"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [24, 19, 22, 19, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [24, 19, 22, 20, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "20",
                     "19",
                     "22",
-                    "24",
-                    "26"
+                    "24"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2202,7 +2202,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "19"
+                      "value": "20"
                     }
                   ]
                 }
@@ -2218,17 +2218,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [24, 19, 22, 19, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [24, 19, 22, 20, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "20",
         "19",
         "22",
-        "24",
-        "26"
+        "24"
       ],
       "correct_index": 0,
-      "correct_answer": "19",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "20",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -2255,7 +2255,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "24, 19, 22, 19, 26"
+              "value": "24, 19, 22, 20, 26"
             }
           ]
         },
@@ -2266,7 +2266,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "24, 19, 22, 19, 26"
+                "value": "24, 19, 22, 20, 26"
               },
               {
                 "label": "Next reasoning step",
@@ -2278,28 +2278,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [24, 19, 22, 19, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [24, 19, 22, 20, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "24, 19, 22, 19, 26"
+                      "value": "24, 19, 22, 20, 26"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [24, 19, 22, 19, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [24, 19, 22, 20, 26], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "20",
                     "19",
                     "22",
-                    "24",
-                    "26"
+                    "24"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2307,7 +2307,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "19"
+                      "value": "20"
                     }
                   ]
                 }
@@ -2315,24 +2315,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [25, 20, 23, 20, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [25, 20, 23, 22, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "25, 20, 23, 20, 27"
+                      "value": "25, 20, 23, 22, 27"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [25, 20, 23, 20, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [25, 20, 23, 22, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "20",
                     "23",
                     "25",
-                    "27",
-                    "20"
+                    "22"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2340,7 +2340,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "20"
+                      "value": "22"
                     }
                   ]
                 }
@@ -2356,17 +2356,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [25, 20, 23, 20, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [25, 20, 23, 22, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
+        "20",
         "23",
         "25",
-        "27",
-        "20"
+        "22"
       ],
       "correct_index": 3,
-      "correct_answer": "20",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "22",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -2393,7 +2393,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "25, 20, 23, 20, 27"
+              "value": "25, 20, 23, 22, 27"
             }
           ]
         },
@@ -2404,7 +2404,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "25, 20, 23, 20, 27"
+                "value": "25, 20, 23, 22, 27"
               },
               {
                 "label": "Next reasoning step",
@@ -2416,28 +2416,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [25, 20, 23, 20, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [25, 20, 23, 22, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "25, 20, 23, 20, 27"
+                      "value": "25, 20, 23, 22, 27"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [25, 20, 23, 20, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [25, 20, 23, 22, 27], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
+                    "20",
                     "23",
                     "25",
-                    "27",
-                    "20"
+                    "22"
                   ],
                   "correct_index": 3,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2445,7 +2445,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "20"
+                      "value": "22"
                     }
                   ]
                 }
@@ -2470,7 +2470,7 @@
                     "24"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2504,7 +2504,7 @@
       ],
       "correct_index": 2,
       "correct_answer": "21",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -2554,7 +2554,7 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
@@ -2575,7 +2575,7 @@
                     "24"
                   ],
                   "correct_index": 2,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2591,24 +2591,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "A min-priority queue receives [27, 22, 25, 22, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [27, 22, 25, 23, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "27, 22, 25, 22, 29"
+                      "value": "27, 22, 25, 23, 29"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [27, 22, 25, 22, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [27, 22, 25, 23, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
-                    "29",
+                    "27",
+                    "23",
                     "22",
-                    "25",
-                    "27"
+                    "25"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2616,7 +2616,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "22"
+                      "value": "23"
                     }
                   ]
                 }
@@ -2632,17 +2632,17 @@
       "topic": "dsa",
       "sub_topic": "heap",
       "difficulty": "medium",
-      "question": "A min-priority queue receives [27, 22, 25, 22, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+      "question": "A min-priority queue receives [27, 22, 25, 23, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
       "title": "heap second minimum",
       "options": [
-        "29",
+        "27",
+        "23",
         "22",
-        "25",
-        "27"
+        "25"
       ],
       "correct_index": 1,
-      "correct_answer": "22",
-      "explanation": "The repeated minimum remains after the first removal.",
+      "correct_answer": "23",
+      "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
       "hints": [
         "The minimum is removed, not all equal values."
       ],
@@ -2669,7 +2669,7 @@
           "cells": [
             {
               "label": "Inserted",
-              "value": "27, 22, 25, 22, 29"
+              "value": "27, 22, 25, 23, 29"
             }
           ]
         },
@@ -2680,7 +2680,7 @@
             "cells": [
               {
                 "label": "Inserted",
-                "value": "27, 22, 25, 22, 29"
+                "value": "27, 22, 25, 23, 29"
               },
               {
                 "label": "Next reasoning step",
@@ -2692,28 +2692,28 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore heap second minimum",
-          "goal": "The repeated minimum remains after the first removal.",
+          "goal": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "A min-priority queue receives [27, 22, 25, 22, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+              "setup": "A min-priority queue receives [27, 22, 25, 23, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Inserted",
-                      "value": "27, 22, 25, 22, 29"
+                      "value": "27, 22, 25, 23, 29"
                     }
                   ],
-                  "prompt": "A min-priority queue receives [27, 22, 25, 22, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
+                  "prompt": "A min-priority queue receives [27, 22, 25, 23, 29], preserving duplicates. Remove its minimum twice. What is the second removed value?",
                   "options": [
-                    "29",
+                    "27",
+                    "23",
                     "22",
-                    "25",
-                    "27"
+                    "25"
                   ],
                   "correct_index": 1,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",
@@ -2721,7 +2721,7 @@
                     },
                     {
                       "label": "Second removal",
-                      "value": "22"
+                      "value": "23"
                     }
                   ]
                 }
@@ -2746,7 +2746,7 @@
                     "10"
                   ],
                   "correct_index": 0,
-                  "explanation": "The repeated minimum remains after the first removal.",
+                  "explanation": "The next smallest item is removed; if the minimum was duplicated, the next value may be equal.",
                   "next_state": [
                     {
                       "label": "First removal",

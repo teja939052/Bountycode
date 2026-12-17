@@ -10,17 +10,16 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 2 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 2 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
         "1",
         "0",
-        "2",
-        "3"
+        "2"
       ],
       "correct_index": 0,
       "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -47,12 +46,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "2"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "1"
             }
           ]
         },
@@ -62,12 +61,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "2"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "1"
               },
               {
                 "label": "Next reasoning step",
@@ -79,32 +78,31 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 2 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 2 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "2"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 2 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 2 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
                     "1",
                     "0",
-                    "2",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -116,32 +114,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 3 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 3 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "3"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 3 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 3 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
+                    "6",
                     "3",
-                    "4",
-                    "1"
+                    "2"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -157,17 +155,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 3 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 3 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
         "0",
+        "6",
         "3",
-        "4",
-        "1"
+        "2"
       ],
       "correct_index": 3,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "2",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -194,12 +192,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "3"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "2"
             }
           ]
         },
@@ -209,12 +207,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "3"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "2"
               },
               {
                 "label": "Next reasoning step",
@@ -226,36 +224,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 3 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 3 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "3"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 3 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 3 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
+                    "6",
                     "3",
-                    "4",
-                    "1"
+                    "2"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -263,32 +261,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 4 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 4 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "4"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 4 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 4 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
+                    "12",
                     "4",
-                    "5",
-                    "1",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -304,17 +302,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 4 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 4 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
+        "12",
         "4",
-        "5",
-        "1",
+        "3",
         "0"
       ],
       "correct_index": 2,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "3",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -341,12 +339,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "4"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "3"
             }
           ]
         },
@@ -356,12 +354,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "4"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "3"
               },
               {
                 "label": "Next reasoning step",
@@ -373,36 +371,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 4 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 4 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "4"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 4 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 4 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
+                    "12",
                     "4",
-                    "5",
-                    "1",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -410,28 +408,28 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 5 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 5 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "5"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 5 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 5 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "6",
+                    "2",
                     "1",
                     "0",
                     "5"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -451,17 +449,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 5 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 5 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "6",
+        "2",
         "1",
         "0",
         "5"
       ],
       "correct_index": 1,
       "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -488,12 +486,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "5"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "1"
             }
           ]
         },
@@ -503,12 +501,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "5"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "1"
               },
               {
                 "label": "Next reasoning step",
@@ -520,32 +518,32 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 5 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 5 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "5"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 5 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 5 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "6",
+                    "2",
                     "1",
                     "0",
                     "5"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -557,32 +555,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 6 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 6 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "6"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 6 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 6 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "1",
+                    "2",
                     "0",
-                    "6",
-                    "7"
+                    "12",
+                    "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -598,17 +596,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 6 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 6 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "1",
+        "2",
         "0",
-        "6",
-        "7"
+        "12",
+        "3"
       ],
       "correct_index": 0,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "2",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -635,12 +633,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "6"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "2"
             }
           ]
         },
@@ -650,12 +648,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "6"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "2"
               },
               {
                 "label": "Next reasoning step",
@@ -667,36 +665,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 6 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 6 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "6"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 6 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 6 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "1",
+                    "2",
                     "0",
-                    "6",
-                    "7"
+                    "12",
+                    "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -704,32 +702,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 7 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 7 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "7"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 7 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 7 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
-                    "7",
-                    "8",
-                    "1"
+                    "21",
+                    "4",
+                    "3"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -745,17 +743,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 7 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 7 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
         "0",
-        "7",
-        "8",
-        "1"
+        "21",
+        "4",
+        "3"
       ],
       "correct_index": 3,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "3",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -782,12 +780,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "7"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "3"
             }
           ]
         },
@@ -797,12 +795,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "7"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "3"
               },
               {
                 "label": "Next reasoning step",
@@ -814,36 +812,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 7 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 7 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "7"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 7 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 7 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
-                    "7",
-                    "8",
-                    "1"
+                    "21",
+                    "4",
+                    "3"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -851,28 +849,28 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 8 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 8 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "8"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 8 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 8 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
                     "8",
-                    "9",
+                    "2",
                     "1",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -892,17 +890,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 8 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 8 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
         "8",
-        "9",
+        "2",
         "1",
         "0"
       ],
       "correct_index": 2,
       "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -929,12 +927,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "8"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "1"
             }
           ]
         },
@@ -944,12 +942,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "8"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "1"
               },
               {
                 "label": "Next reasoning step",
@@ -961,32 +959,32 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 8 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 8 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "8"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 8 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 8 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
                     "8",
-                    "9",
+                    "2",
                     "1",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -998,32 +996,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 9 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 9 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "9"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 9 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 9 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "10",
-                    "1",
+                    "3",
+                    "2",
                     "0",
-                    "9"
+                    "18"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -1039,17 +1037,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 9 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 9 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "10",
-        "1",
+        "3",
+        "2",
         "0",
-        "9"
+        "18"
       ],
       "correct_index": 1,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "2",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -1076,12 +1074,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "9"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "2"
             }
           ]
         },
@@ -1091,12 +1089,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "9"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "2"
               },
               {
                 "label": "Next reasoning step",
@@ -1108,36 +1106,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 9 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 9 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "9"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 9 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 9 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "10",
-                    "1",
+                    "3",
+                    "2",
                     "0",
-                    "9"
+                    "18"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -1145,32 +1143,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 10 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 10 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "10"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 10 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 10 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "1",
+                    "3",
                     "0",
-                    "10",
-                    "11"
+                    "30",
+                    "4"
                   ],
                   "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1186,17 +1184,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 10 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 10 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "1",
+        "3",
         "0",
-        "10",
-        "11"
+        "30",
+        "4"
       ],
       "correct_index": 0,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "3",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -1223,12 +1221,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "10"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "3"
             }
           ]
         },
@@ -1238,12 +1236,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "10"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "3"
               },
               {
                 "label": "Next reasoning step",
@@ -1255,36 +1253,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 10 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 10 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "10"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 10 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 10 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "1",
+                    "3",
                     "0",
-                    "10",
-                    "11"
+                    "30",
+                    "4"
                   ],
                   "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1292,28 +1290,28 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 11 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 11 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "11"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 11 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 11 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
                     "11",
-                    "12",
+                    "2",
                     "1"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -1333,17 +1331,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 11 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 11 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
         "0",
         "11",
-        "12",
+        "2",
         "1"
       ],
       "correct_index": 3,
       "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -1370,12 +1368,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "11"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "1"
             }
           ]
         },
@@ -1385,12 +1383,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "11"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "1"
               },
               {
                 "label": "Next reasoning step",
@@ -1402,32 +1400,32 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 11 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 11 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "11"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 11 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 11 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
                     "11",
-                    "12",
+                    "2",
                     "1"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -1439,32 +1437,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 12 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 12 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "12"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 12 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 12 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "12",
-                    "13",
-                    "1",
+                    "24",
+                    "3",
+                    "2",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -1480,17 +1478,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 12 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 12 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "12",
-        "13",
-        "1",
+        "24",
+        "3",
+        "2",
         "0"
       ],
       "correct_index": 2,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "2",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -1517,12 +1515,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "12"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "2"
             }
           ]
         },
@@ -1532,12 +1530,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "12"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "2"
               },
               {
                 "label": "Next reasoning step",
@@ -1549,36 +1547,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 12 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 12 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "12"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 12 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 12 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "12",
-                    "13",
-                    "1",
+                    "24",
+                    "3",
+                    "2",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -1586,32 +1584,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 13 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 13 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "13"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 13 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 13 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "14",
-                    "1",
+                    "4",
+                    "3",
                     "0",
-                    "13"
+                    "39"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1627,17 +1625,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 13 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 13 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "14",
-        "1",
+        "4",
+        "3",
         "0",
-        "13"
+        "39"
       ],
       "correct_index": 1,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "3",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -1664,12 +1662,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "13"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "3"
             }
           ]
         },
@@ -1679,12 +1677,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "13"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "3"
               },
               {
                 "label": "Next reasoning step",
@@ -1696,36 +1694,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 13 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 13 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "13"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 13 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 13 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "14",
-                    "1",
+                    "4",
+                    "3",
                     "0",
-                    "13"
+                    "39"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1733,28 +1731,28 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 14 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 14 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "14"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 14 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 14 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
                     "1",
                     "0",
                     "14",
-                    "15"
+                    "2"
                   ],
                   "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -1774,17 +1772,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 14 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 14 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
         "1",
         "0",
         "14",
-        "15"
+        "2"
       ],
       "correct_index": 0,
       "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -1811,12 +1809,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "14"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "1"
             }
           ]
         },
@@ -1826,12 +1824,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "14"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "1"
               },
               {
                 "label": "Next reasoning step",
@@ -1843,32 +1841,32 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 14 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 14 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "14"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 14 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 14 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
                     "1",
                     "0",
                     "14",
-                    "15"
+                    "2"
                   ],
                   "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -1880,32 +1878,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 15 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 15 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "15"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 15 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 15 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
-                    "15",
-                    "16",
-                    "1"
+                    "30",
+                    "3",
+                    "2"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -1921,17 +1919,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 15 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 15 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
         "0",
-        "15",
-        "16",
-        "1"
+        "30",
+        "3",
+        "2"
       ],
       "correct_index": 3,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "2",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -1958,12 +1956,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "15"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "2"
             }
           ]
         },
@@ -1973,12 +1971,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "15"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "2"
               },
               {
                 "label": "Next reasoning step",
@@ -1990,36 +1988,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 15 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 15 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "15"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 15 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 15 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
-                    "15",
-                    "16",
-                    "1"
+                    "30",
+                    "3",
+                    "2"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -2027,32 +2025,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 16 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 16 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "16"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 16 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 16 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "16",
-                    "17",
-                    "1",
+                    "48",
+                    "4",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2068,17 +2066,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 16 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 16 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "16",
-        "17",
-        "1",
+        "48",
+        "4",
+        "3",
         "0"
       ],
       "correct_index": 2,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "3",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -2105,12 +2103,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "16"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "3"
             }
           ]
         },
@@ -2120,12 +2118,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "16"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "3"
               },
               {
                 "label": "Next reasoning step",
@@ -2137,36 +2135,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 16 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 16 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "16"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 16 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 16 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "16",
-                    "17",
-                    "1",
+                    "48",
+                    "4",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2174,28 +2172,28 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 17 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 17 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "17"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 17 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 17 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "18",
+                    "2",
                     "1",
                     "0",
                     "17"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -2215,17 +2213,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 17 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 17 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "18",
+        "2",
         "1",
         "0",
         "17"
       ],
       "correct_index": 1,
       "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -2252,12 +2250,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "17"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "1"
             }
           ]
         },
@@ -2267,12 +2265,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "17"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "1"
               },
               {
                 "label": "Next reasoning step",
@@ -2284,32 +2282,32 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 17 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 17 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "17"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 17 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 17 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "18",
+                    "2",
                     "1",
                     "0",
                     "17"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -2321,32 +2319,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 18 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 18 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "18"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 18 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 18 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "1",
+                    "2",
                     "0",
-                    "18",
-                    "19"
+                    "36",
+                    "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -2362,17 +2360,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 18 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 18 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "1",
+        "2",
         "0",
-        "18",
-        "19"
+        "36",
+        "3"
       ],
       "correct_index": 0,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "2",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -2399,12 +2397,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "18"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "2"
             }
           ]
         },
@@ -2414,12 +2412,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "18"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "2"
               },
               {
                 "label": "Next reasoning step",
@@ -2431,36 +2429,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 18 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 18 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "18"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 18 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 18 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "1",
+                    "2",
                     "0",
-                    "18",
-                    "19"
+                    "36",
+                    "3"
                   ],
                   "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -2468,32 +2466,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 19 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 19 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "19"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 19 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 19 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
-                    "19",
-                    "20",
-                    "1"
+                    "57",
+                    "4",
+                    "3"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2509,17 +2507,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 19 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 19 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
         "0",
-        "19",
-        "20",
-        "1"
+        "57",
+        "4",
+        "3"
       ],
       "correct_index": 3,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "3",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -2546,12 +2544,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "19"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "3"
             }
           ]
         },
@@ -2561,12 +2559,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "19"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "3"
               },
               {
                 "label": "Next reasoning step",
@@ -2578,36 +2576,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 19 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 19 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "19"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "3"
                     }
                   ],
-                  "prompt": "There are 19 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 19 orders for each of 3 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 3 customers change names. How many customer rows must be updated?",
                   "options": [
                     "0",
-                    "19",
-                    "20",
-                    "1"
+                    "57",
+                    "4",
+                    "3"
                   ],
                   "correct_index": 3,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2615,28 +2613,28 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 20 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 20 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "20"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 20 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 20 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
                     "20",
-                    "21",
+                    "2",
                     "1",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -2656,17 +2654,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 20 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 20 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
         "20",
-        "21",
+        "2",
         "1",
         "0"
       ],
       "correct_index": 2,
       "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -2693,12 +2691,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "20"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "1"
             }
           ]
         },
@@ -2708,12 +2706,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "20"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "1"
               },
               {
                 "label": "Next reasoning step",
@@ -2725,32 +2723,32 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 20 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 20 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "20"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 20 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 20 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
                     "20",
-                    "21",
+                    "2",
                     "1",
                     "0"
                   ],
                   "correct_index": 2,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
@@ -2762,32 +2760,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 21 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 21 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "21"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 21 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 21 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "22",
-                    "1",
+                    "3",
+                    "2",
                     "0",
-                    "21"
+                    "42"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -2803,17 +2801,17 @@
       "topic": "sql",
       "sub_topic": "normalization",
       "difficulty": "easy",
-      "question": "There are 21 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+      "question": "There are 21 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
       "title": "normalization update count",
       "options": [
-        "22",
-        "1",
+        "3",
+        "2",
         "0",
-        "21"
+        "42"
       ],
       "correct_index": 1,
-      "correct_answer": "1",
-      "explanation": "One customer key identifies one row.",
+      "correct_answer": "2",
+      "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
       "hints": [
         "The name belongs in the Customers table."
       ],
@@ -2840,12 +2838,12 @@
           "caption": "Initial information",
           "cells": [
             {
-              "label": "Orders",
+              "label": "Orders per customer",
               "value": "21"
             },
             {
-              "label": "Customer",
-              "value": "one"
+              "label": "Customers",
+              "value": "2"
             }
           ]
         },
@@ -2855,12 +2853,12 @@
             "caption": "The name belongs in the Customers table.",
             "cells": [
               {
-                "label": "Orders",
+                "label": "Orders per customer",
                 "value": "21"
               },
               {
-                "label": "Customer",
-                "value": "one"
+                "label": "Customers",
+                "value": "2"
               },
               {
                 "label": "Next reasoning step",
@@ -2872,36 +2870,36 @@
         "solution": {
           "version": "guided-trace-v1",
           "title": "Explore normalization update count",
-          "goal": "One customer key identifies one row.",
+          "goal": "Each distinct customer key identifies one row; update one row per changed customer.",
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "There are 21 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 21 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "21"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "2"
                     }
                   ],
-                  "prompt": "There are 21 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 21 orders for each of 2 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 2 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "22",
-                    "1",
+                    "3",
+                    "2",
                     "0",
-                    "21"
+                    "42"
                   ],
                   "correct_index": 1,
-                  "explanation": "One customer key identifies one row.",
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",
-                      "value": "1"
+                      "value": "2"
                     }
                   ]
                 }
@@ -2909,28 +2907,27 @@
             },
             {
               "label": "Compare another case",
-              "setup": "There are 2 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+              "setup": "There are 2 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
               "steps": [
                 {
                   "state": [
                     {
-                      "label": "Orders",
+                      "label": "Orders per customer",
                       "value": "2"
                     },
                     {
-                      "label": "Customer",
-                      "value": "one"
+                      "label": "Customers",
+                      "value": "1"
                     }
                   ],
-                  "prompt": "There are 2 orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",
+                  "prompt": "There are 2 orders for each of 1 distinct customers, each repeating the customer name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). All 1 customers change names. How many customer rows must be updated?",
                   "options": [
-                    "1",
-                    "0",
                     "2",
-                    "3"
+                    "1",
+                    "0"
                   ],
-                  "correct_index": 0,
-                  "explanation": "One customer key identifies one row.",
+                  "correct_index": 1,
+                  "explanation": "Each distinct customer key identifies one row; update one row per changed customer.",
                   "next_state": [
                     {
                       "label": "Rows updated",

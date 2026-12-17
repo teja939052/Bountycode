@@ -10,16 +10,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [3, 4, NULL, 5, 3]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
+      "question": "SQL column k contains [3, 4, NULL, 5, 6]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
-        "2",
-        "0",
         "3",
-        "5"
+        "0",
+        "1",
+        "2"
       ],
       "correct_index": 0,
-      "correct_answer": "2",
+      "correct_answer": "3",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -47,7 +47,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "3, 4, NULL, 5, 3"
+              "value": "3, 4, NULL, 5, 6"
             },
             {
               "label": "Target",
@@ -62,7 +62,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "3, 4, NULL, 5, 3"
+                "value": "3, 4, NULL, 5, 6"
               },
               {
                 "label": "Target",
@@ -82,32 +82,32 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [3, 4, NULL, 5, 3]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
+              "setup": "SQL column k contains [3, 4, NULL, 5, 6]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "3, 4, NULL, 5, 3"
+                      "value": "3, 4, NULL, 5, 6"
                     },
                     {
                       "label": "Target",
                       "value": "3"
                     }
                   ],
-                  "prompt": "SQL column k contains [3, 4, NULL, 5, 3]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
+                  "prompt": "SQL column k contains [3, 4, NULL, 5, 6]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
                   "options": [
-                    "2",
-                    "0",
                     "3",
-                    "5"
+                    "0",
+                    "1",
+                    "2"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -115,32 +115,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [4, 5, NULL, 6, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
+              "setup": "SQL column k contains [4, 5, NULL, NULL, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "4, 5, NULL, 6, 4"
+                      "value": "4, 5, NULL, NULL, 4"
                     },
                     {
                       "label": "Target",
                       "value": "4"
                     }
                   ],
-                  "prompt": "SQL column k contains [4, 5, NULL, 6, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
+                  "prompt": "SQL column k contains [4, 5, NULL, NULL, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
                   "options": [
                     "0",
+                    "2",
                     "3",
-                    "5",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -156,16 +156,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [4, 5, NULL, 6, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
+      "question": "SQL column k contains [4, 5, NULL, NULL, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
         "0",
+        "2",
         "3",
-        "5",
-        "2"
+        "1"
       ],
       "correct_index": 3,
-      "correct_answer": "2",
+      "correct_answer": "1",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -193,7 +193,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "4, 5, NULL, 6, 4"
+              "value": "4, 5, NULL, NULL, 4"
             },
             {
               "label": "Target",
@@ -208,7 +208,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "4, 5, NULL, 6, 4"
+                "value": "4, 5, NULL, NULL, 4"
               },
               {
                 "label": "Target",
@@ -228,32 +228,32 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [4, 5, NULL, 6, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
+              "setup": "SQL column k contains [4, 5, NULL, NULL, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "4, 5, NULL, 6, 4"
+                      "value": "4, 5, NULL, NULL, 4"
                     },
                     {
                       "label": "Target",
                       "value": "4"
                     }
                   ],
-                  "prompt": "SQL column k contains [4, 5, NULL, 6, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
+                  "prompt": "SQL column k contains [4, 5, NULL, NULL, 4]. SELECT k FROM T WHERE k <> 4; How many rows qualify?",
                   "options": [
                     "0",
+                    "2",
                     "3",
-                    "5",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -276,8 +276,8 @@
                   ],
                   "prompt": "SQL column k contains [5, 6, NULL, 7, 5]. SELECT k FROM T WHERE k <> 5; How many rows qualify?",
                   "options": [
+                    "1",
                     "3",
-                    "5",
                     "2",
                     "0"
                   ],
@@ -305,8 +305,8 @@
       "question": "SQL column k contains [5, 6, NULL, 7, 5]. SELECT k FROM T WHERE k <> 5; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
+        "1",
         "3",
-        "5",
         "2",
         "0"
       ],
@@ -389,8 +389,8 @@
                   ],
                   "prompt": "SQL column k contains [5, 6, NULL, 7, 5]. SELECT k FROM T WHERE k <> 5; How many rows qualify?",
                   "options": [
+                    "1",
                     "3",
-                    "5",
                     "2",
                     "0"
                   ],
@@ -407,25 +407,25 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [6, 7, NULL, 8, 6]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
+              "setup": "SQL column k contains [6, 7, NULL, NULL, 9]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "6, 7, NULL, 8, 6"
+                      "value": "6, 7, NULL, NULL, 9"
                     },
                     {
                       "label": "Target",
                       "value": "6"
                     }
                   ],
-                  "prompt": "SQL column k contains [6, 7, NULL, 8, 6]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
+                  "prompt": "SQL column k contains [6, 7, NULL, NULL, 9]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
                   "options": [
-                    "5",
+                    "3",
                     "2",
                     "0",
-                    "3"
+                    "1"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -448,13 +448,13 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [6, 7, NULL, 8, 6]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
+      "question": "SQL column k contains [6, 7, NULL, NULL, 9]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
-        "5",
+        "3",
         "2",
         "0",
-        "3"
+        "1"
       ],
       "correct_index": 1,
       "correct_answer": "2",
@@ -485,7 +485,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "6, 7, NULL, 8, 6"
+              "value": "6, 7, NULL, NULL, 9"
             },
             {
               "label": "Target",
@@ -500,7 +500,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "6, 7, NULL, 8, 6"
+                "value": "6, 7, NULL, NULL, 9"
               },
               {
                 "label": "Target",
@@ -520,25 +520,25 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [6, 7, NULL, 8, 6]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
+              "setup": "SQL column k contains [6, 7, NULL, NULL, 9]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "6, 7, NULL, 8, 6"
+                      "value": "6, 7, NULL, NULL, 9"
                     },
                     {
                       "label": "Target",
                       "value": "6"
                     }
                   ],
-                  "prompt": "SQL column k contains [6, 7, NULL, 8, 6]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
+                  "prompt": "SQL column k contains [6, 7, NULL, NULL, 9]. SELECT k FROM T WHERE k <> 6; How many rows qualify?",
                   "options": [
-                    "5",
+                    "3",
                     "2",
                     "0",
-                    "3"
+                    "1"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -570,8 +570,8 @@
                   "options": [
                     "2",
                     "0",
-                    "3",
-                    "5"
+                    "1",
+                    "3"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -599,8 +599,8 @@
       "options": [
         "2",
         "0",
-        "3",
-        "5"
+        "1",
+        "3"
       ],
       "correct_index": 0,
       "correct_answer": "2",
@@ -683,8 +683,8 @@
                   "options": [
                     "2",
                     "0",
-                    "3",
-                    "5"
+                    "1",
+                    "3"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -699,32 +699,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [8, 9, NULL, 10, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
+              "setup": "SQL column k contains [8, 9, NULL, NULL, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "8, 9, NULL, 10, 8"
+                      "value": "8, 9, NULL, NULL, 8"
                     },
                     {
                       "label": "Target",
                       "value": "8"
                     }
                   ],
-                  "prompt": "SQL column k contains [8, 9, NULL, 10, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
+                  "prompt": "SQL column k contains [8, 9, NULL, NULL, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
                   "options": [
                     "0",
+                    "2",
                     "3",
-                    "5",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -740,16 +740,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [8, 9, NULL, 10, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
+      "question": "SQL column k contains [8, 9, NULL, NULL, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
         "0",
+        "2",
         "3",
-        "5",
-        "2"
+        "1"
       ],
       "correct_index": 3,
-      "correct_answer": "2",
+      "correct_answer": "1",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -777,7 +777,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "8, 9, NULL, 10, 8"
+              "value": "8, 9, NULL, NULL, 8"
             },
             {
               "label": "Target",
@@ -792,7 +792,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "8, 9, NULL, 10, 8"
+                "value": "8, 9, NULL, NULL, 8"
               },
               {
                 "label": "Target",
@@ -812,32 +812,32 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [8, 9, NULL, 10, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
+              "setup": "SQL column k contains [8, 9, NULL, NULL, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "8, 9, NULL, 10, 8"
+                      "value": "8, 9, NULL, NULL, 8"
                     },
                     {
                       "label": "Target",
                       "value": "8"
                     }
                   ],
-                  "prompt": "SQL column k contains [8, 9, NULL, 10, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
+                  "prompt": "SQL column k contains [8, 9, NULL, NULL, 8]. SELECT k FROM T WHERE k <> 8; How many rows qualify?",
                   "options": [
                     "0",
+                    "2",
                     "3",
-                    "5",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -845,24 +845,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [9, 10, NULL, 11, 9]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
+              "setup": "SQL column k contains [9, 10, NULL, 11, 12]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "9, 10, NULL, 11, 9"
+                      "value": "9, 10, NULL, 11, 12"
                     },
                     {
                       "label": "Target",
                       "value": "9"
                     }
                   ],
-                  "prompt": "SQL column k contains [9, 10, NULL, 11, 9]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
+                  "prompt": "SQL column k contains [9, 10, NULL, 11, 12]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
                   "options": [
-                    "3",
-                    "5",
+                    "1",
                     "2",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
@@ -870,7 +870,7 @@
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -886,16 +886,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [9, 10, NULL, 11, 9]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
+      "question": "SQL column k contains [9, 10, NULL, 11, 12]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
-        "3",
-        "5",
+        "1",
         "2",
+        "3",
         "0"
       ],
       "correct_index": 2,
-      "correct_answer": "2",
+      "correct_answer": "3",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -923,7 +923,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "9, 10, NULL, 11, 9"
+              "value": "9, 10, NULL, 11, 12"
             },
             {
               "label": "Target",
@@ -938,7 +938,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "9, 10, NULL, 11, 9"
+                "value": "9, 10, NULL, 11, 12"
               },
               {
                 "label": "Target",
@@ -958,24 +958,24 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [9, 10, NULL, 11, 9]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
+              "setup": "SQL column k contains [9, 10, NULL, 11, 12]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "9, 10, NULL, 11, 9"
+                      "value": "9, 10, NULL, 11, 12"
                     },
                     {
                       "label": "Target",
                       "value": "9"
                     }
                   ],
-                  "prompt": "SQL column k contains [9, 10, NULL, 11, 9]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
+                  "prompt": "SQL column k contains [9, 10, NULL, 11, 12]. SELECT k FROM T WHERE k <> 9; How many rows qualify?",
                   "options": [
-                    "3",
-                    "5",
+                    "1",
                     "2",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
@@ -983,7 +983,7 @@
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -991,32 +991,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [10, 11, NULL, 12, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
+              "setup": "SQL column k contains [10, 11, NULL, NULL, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "10, 11, NULL, 12, 10"
+                      "value": "10, 11, NULL, NULL, 10"
                     },
                     {
                       "label": "Target",
                       "value": "10"
                     }
                   ],
-                  "prompt": "SQL column k contains [10, 11, NULL, 12, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
+                  "prompt": "SQL column k contains [10, 11, NULL, NULL, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
                   "options": [
-                    "5",
-                    "2",
+                    "3",
+                    "1",
                     "0",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -1032,16 +1032,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [10, 11, NULL, 12, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
+      "question": "SQL column k contains [10, 11, NULL, NULL, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
-        "5",
-        "2",
+        "3",
+        "1",
         "0",
-        "3"
+        "2"
       ],
       "correct_index": 1,
-      "correct_answer": "2",
+      "correct_answer": "1",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -1069,7 +1069,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "10, 11, NULL, 12, 10"
+              "value": "10, 11, NULL, NULL, 10"
             },
             {
               "label": "Target",
@@ -1084,7 +1084,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "10, 11, NULL, 12, 10"
+                "value": "10, 11, NULL, NULL, 10"
               },
               {
                 "label": "Target",
@@ -1104,32 +1104,32 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [10, 11, NULL, 12, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
+              "setup": "SQL column k contains [10, 11, NULL, NULL, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "10, 11, NULL, 12, 10"
+                      "value": "10, 11, NULL, NULL, 10"
                     },
                     {
                       "label": "Target",
                       "value": "10"
                     }
                   ],
-                  "prompt": "SQL column k contains [10, 11, NULL, 12, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
+                  "prompt": "SQL column k contains [10, 11, NULL, NULL, 10]. SELECT k FROM T WHERE k <> 10; How many rows qualify?",
                   "options": [
-                    "5",
-                    "2",
+                    "3",
+                    "1",
                     "0",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -1154,8 +1154,8 @@
                   "options": [
                     "2",
                     "0",
-                    "3",
-                    "5"
+                    "1",
+                    "3"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -1183,8 +1183,8 @@
       "options": [
         "2",
         "0",
-        "3",
-        "5"
+        "1",
+        "3"
       ],
       "correct_index": 0,
       "correct_answer": "2",
@@ -1267,8 +1267,8 @@
                   "options": [
                     "2",
                     "0",
-                    "3",
-                    "5"
+                    "1",
+                    "3"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -1283,24 +1283,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [12, 13, NULL, 14, 12]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
+              "setup": "SQL column k contains [12, 13, NULL, NULL, 15]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "12, 13, NULL, 14, 12"
+                      "value": "12, 13, NULL, NULL, 15"
                     },
                     {
                       "label": "Target",
                       "value": "12"
                     }
                   ],
-                  "prompt": "SQL column k contains [12, 13, NULL, 14, 12]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
+                  "prompt": "SQL column k contains [12, 13, NULL, NULL, 15]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
                   "options": [
                     "0",
+                    "1",
                     "3",
-                    "5",
                     "2"
                   ],
                   "correct_index": 3,
@@ -1324,12 +1324,12 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [12, 13, NULL, 14, 12]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
+      "question": "SQL column k contains [12, 13, NULL, NULL, 15]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
         "0",
+        "1",
         "3",
-        "5",
         "2"
       ],
       "correct_index": 3,
@@ -1361,7 +1361,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "12, 13, NULL, 14, 12"
+              "value": "12, 13, NULL, NULL, 15"
             },
             {
               "label": "Target",
@@ -1376,7 +1376,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "12, 13, NULL, 14, 12"
+                "value": "12, 13, NULL, NULL, 15"
               },
               {
                 "label": "Target",
@@ -1396,24 +1396,24 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [12, 13, NULL, 14, 12]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
+              "setup": "SQL column k contains [12, 13, NULL, NULL, 15]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "12, 13, NULL, 14, 12"
+                      "value": "12, 13, NULL, NULL, 15"
                     },
                     {
                       "label": "Target",
                       "value": "12"
                     }
                   ],
-                  "prompt": "SQL column k contains [12, 13, NULL, 14, 12]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
+                  "prompt": "SQL column k contains [12, 13, NULL, NULL, 15]. SELECT k FROM T WHERE k <> 12; How many rows qualify?",
                   "options": [
                     "0",
+                    "1",
                     "3",
-                    "5",
                     "2"
                   ],
                   "correct_index": 3,
@@ -1444,8 +1444,8 @@
                   ],
                   "prompt": "SQL column k contains [13, 14, NULL, 15, 13]. SELECT k FROM T WHERE k <> 13; How many rows qualify?",
                   "options": [
+                    "1",
                     "3",
-                    "5",
                     "2",
                     "0"
                   ],
@@ -1473,8 +1473,8 @@
       "question": "SQL column k contains [13, 14, NULL, 15, 13]. SELECT k FROM T WHERE k <> 13; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
+        "1",
         "3",
-        "5",
         "2",
         "0"
       ],
@@ -1557,8 +1557,8 @@
                   ],
                   "prompt": "SQL column k contains [13, 14, NULL, 15, 13]. SELECT k FROM T WHERE k <> 13; How many rows qualify?",
                   "options": [
+                    "1",
                     "3",
-                    "5",
                     "2",
                     "0"
                   ],
@@ -1575,32 +1575,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [14, 15, NULL, 16, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
+              "setup": "SQL column k contains [14, 15, NULL, NULL, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "14, 15, NULL, 16, 14"
+                      "value": "14, 15, NULL, NULL, 14"
                     },
                     {
                       "label": "Target",
                       "value": "14"
                     }
                   ],
-                  "prompt": "SQL column k contains [14, 15, NULL, 16, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
+                  "prompt": "SQL column k contains [14, 15, NULL, NULL, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
                   "options": [
-                    "5",
-                    "2",
+                    "3",
+                    "1",
                     "0",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -1616,16 +1616,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [14, 15, NULL, 16, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
+      "question": "SQL column k contains [14, 15, NULL, NULL, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
-        "5",
-        "2",
+        "3",
+        "1",
         "0",
-        "3"
+        "2"
       ],
       "correct_index": 1,
-      "correct_answer": "2",
+      "correct_answer": "1",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -1653,7 +1653,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "14, 15, NULL, 16, 14"
+              "value": "14, 15, NULL, NULL, 14"
             },
             {
               "label": "Target",
@@ -1668,7 +1668,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "14, 15, NULL, 16, 14"
+                "value": "14, 15, NULL, NULL, 14"
               },
               {
                 "label": "Target",
@@ -1688,32 +1688,32 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [14, 15, NULL, 16, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
+              "setup": "SQL column k contains [14, 15, NULL, NULL, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "14, 15, NULL, 16, 14"
+                      "value": "14, 15, NULL, NULL, 14"
                     },
                     {
                       "label": "Target",
                       "value": "14"
                     }
                   ],
-                  "prompt": "SQL column k contains [14, 15, NULL, 16, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
+                  "prompt": "SQL column k contains [14, 15, NULL, NULL, 14]. SELECT k FROM T WHERE k <> 14; How many rows qualify?",
                   "options": [
-                    "5",
-                    "2",
+                    "3",
+                    "1",
                     "0",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -1721,32 +1721,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [15, 16, NULL, 17, 15]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
+              "setup": "SQL column k contains [15, 16, NULL, 17, 18]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "15, 16, NULL, 17, 15"
+                      "value": "15, 16, NULL, 17, 18"
                     },
                     {
                       "label": "Target",
                       "value": "15"
                     }
                   ],
-                  "prompt": "SQL column k contains [15, 16, NULL, 17, 15]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
+                  "prompt": "SQL column k contains [15, 16, NULL, 17, 18]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
                   "options": [
-                    "2",
-                    "0",
                     "3",
-                    "5"
+                    "0",
+                    "1",
+                    "2"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1762,16 +1762,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [15, 16, NULL, 17, 15]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
+      "question": "SQL column k contains [15, 16, NULL, 17, 18]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
-        "2",
-        "0",
         "3",
-        "5"
+        "0",
+        "1",
+        "2"
       ],
       "correct_index": 0,
-      "correct_answer": "2",
+      "correct_answer": "3",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -1799,7 +1799,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "15, 16, NULL, 17, 15"
+              "value": "15, 16, NULL, 17, 18"
             },
             {
               "label": "Target",
@@ -1814,7 +1814,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "15, 16, NULL, 17, 15"
+                "value": "15, 16, NULL, 17, 18"
               },
               {
                 "label": "Target",
@@ -1834,32 +1834,32 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [15, 16, NULL, 17, 15]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
+              "setup": "SQL column k contains [15, 16, NULL, 17, 18]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "15, 16, NULL, 17, 15"
+                      "value": "15, 16, NULL, 17, 18"
                     },
                     {
                       "label": "Target",
                       "value": "15"
                     }
                   ],
-                  "prompt": "SQL column k contains [15, 16, NULL, 17, 15]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
+                  "prompt": "SQL column k contains [15, 16, NULL, 17, 18]. SELECT k FROM T WHERE k <> 15; How many rows qualify?",
                   "options": [
-                    "2",
-                    "0",
                     "3",
-                    "5"
+                    "0",
+                    "1",
+                    "2"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -1867,32 +1867,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [16, 17, NULL, 18, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
+              "setup": "SQL column k contains [16, 17, NULL, NULL, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "16, 17, NULL, 18, 16"
+                      "value": "16, 17, NULL, NULL, 16"
                     },
                     {
                       "label": "Target",
                       "value": "16"
                     }
                   ],
-                  "prompt": "SQL column k contains [16, 17, NULL, 18, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
+                  "prompt": "SQL column k contains [16, 17, NULL, NULL, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
                   "options": [
                     "0",
+                    "2",
                     "3",
-                    "5",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -1908,16 +1908,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [16, 17, NULL, 18, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
+      "question": "SQL column k contains [16, 17, NULL, NULL, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
         "0",
+        "2",
         "3",
-        "5",
-        "2"
+        "1"
       ],
       "correct_index": 3,
-      "correct_answer": "2",
+      "correct_answer": "1",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -1945,7 +1945,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "16, 17, NULL, 18, 16"
+              "value": "16, 17, NULL, NULL, 16"
             },
             {
               "label": "Target",
@@ -1960,7 +1960,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "16, 17, NULL, 18, 16"
+                "value": "16, 17, NULL, NULL, 16"
               },
               {
                 "label": "Target",
@@ -1980,32 +1980,32 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [16, 17, NULL, 18, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
+              "setup": "SQL column k contains [16, 17, NULL, NULL, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "16, 17, NULL, 18, 16"
+                      "value": "16, 17, NULL, NULL, 16"
                     },
                     {
                       "label": "Target",
                       "value": "16"
                     }
                   ],
-                  "prompt": "SQL column k contains [16, 17, NULL, 18, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
+                  "prompt": "SQL column k contains [16, 17, NULL, NULL, 16]. SELECT k FROM T WHERE k <> 16; How many rows qualify?",
                   "options": [
                     "0",
+                    "2",
                     "3",
-                    "5",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -2028,8 +2028,8 @@
                   ],
                   "prompt": "SQL column k contains [17, 18, NULL, 19, 17]. SELECT k FROM T WHERE k <> 17; How many rows qualify?",
                   "options": [
+                    "1",
                     "3",
-                    "5",
                     "2",
                     "0"
                   ],
@@ -2057,8 +2057,8 @@
       "question": "SQL column k contains [17, 18, NULL, 19, 17]. SELECT k FROM T WHERE k <> 17; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
+        "1",
         "3",
-        "5",
         "2",
         "0"
       ],
@@ -2141,8 +2141,8 @@
                   ],
                   "prompt": "SQL column k contains [17, 18, NULL, 19, 17]. SELECT k FROM T WHERE k <> 17; How many rows qualify?",
                   "options": [
+                    "1",
                     "3",
-                    "5",
                     "2",
                     "0"
                   ],
@@ -2159,25 +2159,25 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [18, 19, NULL, 20, 18]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
+              "setup": "SQL column k contains [18, 19, NULL, NULL, 21]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "18, 19, NULL, 20, 18"
+                      "value": "18, 19, NULL, NULL, 21"
                     },
                     {
                       "label": "Target",
                       "value": "18"
                     }
                   ],
-                  "prompt": "SQL column k contains [18, 19, NULL, 20, 18]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
+                  "prompt": "SQL column k contains [18, 19, NULL, NULL, 21]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
                   "options": [
-                    "5",
+                    "3",
                     "2",
                     "0",
-                    "3"
+                    "1"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -2200,13 +2200,13 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [18, 19, NULL, 20, 18]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
+      "question": "SQL column k contains [18, 19, NULL, NULL, 21]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
-        "5",
+        "3",
         "2",
         "0",
-        "3"
+        "1"
       ],
       "correct_index": 1,
       "correct_answer": "2",
@@ -2237,7 +2237,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "18, 19, NULL, 20, 18"
+              "value": "18, 19, NULL, NULL, 21"
             },
             {
               "label": "Target",
@@ -2252,7 +2252,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "18, 19, NULL, 20, 18"
+                "value": "18, 19, NULL, NULL, 21"
               },
               {
                 "label": "Target",
@@ -2272,25 +2272,25 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [18, 19, NULL, 20, 18]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
+              "setup": "SQL column k contains [18, 19, NULL, NULL, 21]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "18, 19, NULL, 20, 18"
+                      "value": "18, 19, NULL, NULL, 21"
                     },
                     {
                       "label": "Target",
                       "value": "18"
                     }
                   ],
-                  "prompt": "SQL column k contains [18, 19, NULL, 20, 18]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
+                  "prompt": "SQL column k contains [18, 19, NULL, NULL, 21]. SELECT k FROM T WHERE k <> 18; How many rows qualify?",
                   "options": [
-                    "5",
+                    "3",
                     "2",
                     "0",
-                    "3"
+                    "1"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -2322,8 +2322,8 @@
                   "options": [
                     "2",
                     "0",
-                    "3",
-                    "5"
+                    "1",
+                    "3"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -2351,8 +2351,8 @@
       "options": [
         "2",
         "0",
-        "3",
-        "5"
+        "1",
+        "3"
       ],
       "correct_index": 0,
       "correct_answer": "2",
@@ -2435,8 +2435,8 @@
                   "options": [
                     "2",
                     "0",
-                    "3",
-                    "5"
+                    "1",
+                    "3"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
@@ -2451,32 +2451,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [20, 21, NULL, 22, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
+              "setup": "SQL column k contains [20, 21, NULL, NULL, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "20, 21, NULL, 22, 20"
+                      "value": "20, 21, NULL, NULL, 20"
                     },
                     {
                       "label": "Target",
                       "value": "20"
                     }
                   ],
-                  "prompt": "SQL column k contains [20, 21, NULL, 22, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
+                  "prompt": "SQL column k contains [20, 21, NULL, NULL, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
                   "options": [
                     "0",
+                    "2",
                     "3",
-                    "5",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -2492,16 +2492,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [20, 21, NULL, 22, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
+      "question": "SQL column k contains [20, 21, NULL, NULL, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
         "0",
+        "2",
         "3",
-        "5",
-        "2"
+        "1"
       ],
       "correct_index": 3,
-      "correct_answer": "2",
+      "correct_answer": "1",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -2529,7 +2529,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "20, 21, NULL, 22, 20"
+              "value": "20, 21, NULL, NULL, 20"
             },
             {
               "label": "Target",
@@ -2544,7 +2544,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "20, 21, NULL, 22, 20"
+                "value": "20, 21, NULL, NULL, 20"
               },
               {
                 "label": "Target",
@@ -2564,32 +2564,32 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [20, 21, NULL, 22, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
+              "setup": "SQL column k contains [20, 21, NULL, NULL, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "20, 21, NULL, 22, 20"
+                      "value": "20, 21, NULL, NULL, 20"
                     },
                     {
                       "label": "Target",
                       "value": "20"
                     }
                   ],
-                  "prompt": "SQL column k contains [20, 21, NULL, 22, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
+                  "prompt": "SQL column k contains [20, 21, NULL, NULL, 20]. SELECT k FROM T WHERE k <> 20; How many rows qualify?",
                   "options": [
                     "0",
+                    "2",
                     "3",
-                    "5",
-                    "2"
+                    "1"
                   ],
                   "correct_index": 3,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -2597,24 +2597,24 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [21, 22, NULL, 23, 21]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
+              "setup": "SQL column k contains [21, 22, NULL, 23, 24]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "21, 22, NULL, 23, 21"
+                      "value": "21, 22, NULL, 23, 24"
                     },
                     {
                       "label": "Target",
                       "value": "21"
                     }
                   ],
-                  "prompt": "SQL column k contains [21, 22, NULL, 23, 21]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
+                  "prompt": "SQL column k contains [21, 22, NULL, 23, 24]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
                   "options": [
-                    "3",
-                    "5",
+                    "1",
                     "2",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
@@ -2622,7 +2622,7 @@
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2638,16 +2638,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [21, 22, NULL, 23, 21]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
+      "question": "SQL column k contains [21, 22, NULL, 23, 24]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
-        "3",
-        "5",
+        "1",
         "2",
+        "3",
         "0"
       ],
       "correct_index": 2,
-      "correct_answer": "2",
+      "correct_answer": "3",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -2675,7 +2675,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "21, 22, NULL, 23, 21"
+              "value": "21, 22, NULL, 23, 24"
             },
             {
               "label": "Target",
@@ -2690,7 +2690,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "21, 22, NULL, 23, 21"
+                "value": "21, 22, NULL, 23, 24"
               },
               {
                 "label": "Target",
@@ -2710,24 +2710,24 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [21, 22, NULL, 23, 21]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
+              "setup": "SQL column k contains [21, 22, NULL, 23, 24]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "21, 22, NULL, 23, 21"
+                      "value": "21, 22, NULL, 23, 24"
                     },
                     {
                       "label": "Target",
                       "value": "21"
                     }
                   ],
-                  "prompt": "SQL column k contains [21, 22, NULL, 23, 21]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
+                  "prompt": "SQL column k contains [21, 22, NULL, 23, 24]. SELECT k FROM T WHERE k <> 21; How many rows qualify?",
                   "options": [
-                    "3",
-                    "5",
+                    "1",
                     "2",
+                    "3",
                     "0"
                   ],
                   "correct_index": 2,
@@ -2735,7 +2735,7 @@
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
@@ -2743,32 +2743,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [22, 23, NULL, 24, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
+              "setup": "SQL column k contains [22, 23, NULL, NULL, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "22, 23, NULL, 24, 22"
+                      "value": "22, 23, NULL, NULL, 22"
                     },
                     {
                       "label": "Target",
                       "value": "22"
                     }
                   ],
-                  "prompt": "SQL column k contains [22, 23, NULL, 24, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
+                  "prompt": "SQL column k contains [22, 23, NULL, NULL, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
                   "options": [
-                    "5",
-                    "2",
+                    "3",
+                    "1",
                     "0",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -2784,16 +2784,16 @@
       "topic": "sql",
       "sub_topic": "where_filtering",
       "difficulty": "medium",
-      "question": "SQL column k contains [22, 23, NULL, 24, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
+      "question": "SQL column k contains [22, 23, NULL, NULL, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
       "title": "sql null three valued",
       "options": [
-        "5",
-        "2",
+        "3",
+        "1",
         "0",
-        "3"
+        "2"
       ],
       "correct_index": 1,
-      "correct_answer": "2",
+      "correct_answer": "1",
       "explanation": "Only non-NULL values unequal to the target qualify.",
       "hints": [
         "A comparison with NULL yields UNKNOWN, which WHERE rejects."
@@ -2821,7 +2821,7 @@
           "cells": [
             {
               "label": "Values",
-              "value": "22, 23, NULL, 24, 22"
+              "value": "22, 23, NULL, NULL, 22"
             },
             {
               "label": "Target",
@@ -2836,7 +2836,7 @@
             "cells": [
               {
                 "label": "Values",
-                "value": "22, 23, NULL, 24, 22"
+                "value": "22, 23, NULL, NULL, 22"
               },
               {
                 "label": "Target",
@@ -2856,32 +2856,32 @@
           "scenarios": [
             {
               "label": "Original case",
-              "setup": "SQL column k contains [22, 23, NULL, 24, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
+              "setup": "SQL column k contains [22, 23, NULL, NULL, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "22, 23, NULL, 24, 22"
+                      "value": "22, 23, NULL, NULL, 22"
                     },
                     {
                       "label": "Target",
                       "value": "22"
                     }
                   ],
-                  "prompt": "SQL column k contains [22, 23, NULL, 24, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
+                  "prompt": "SQL column k contains [22, 23, NULL, NULL, 22]. SELECT k FROM T WHERE k <> 22; How many rows qualify?",
                   "options": [
-                    "5",
-                    "2",
+                    "3",
+                    "1",
                     "0",
-                    "3"
+                    "2"
                   ],
                   "correct_index": 1,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "1"
                     }
                   ]
                 }
@@ -2889,32 +2889,32 @@
             },
             {
               "label": "Compare another case",
-              "setup": "SQL column k contains [3, 4, NULL, 5, 3]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
+              "setup": "SQL column k contains [3, 4, NULL, 5, 6]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
               "steps": [
                 {
                   "state": [
                     {
                       "label": "Values",
-                      "value": "3, 4, NULL, 5, 3"
+                      "value": "3, 4, NULL, 5, 6"
                     },
                     {
                       "label": "Target",
                       "value": "3"
                     }
                   ],
-                  "prompt": "SQL column k contains [3, 4, NULL, 5, 3]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
+                  "prompt": "SQL column k contains [3, 4, NULL, 5, 6]. SELECT k FROM T WHERE k <> 3; How many rows qualify?",
                   "options": [
-                    "2",
-                    "0",
                     "3",
-                    "5"
+                    "0",
+                    "1",
+                    "2"
                   ],
                   "correct_index": 0,
                   "explanation": "Only non-NULL values unequal to the target qualify.",
                   "next_state": [
                     {
                       "label": "Qualifying rows",
-                      "value": "2"
+                      "value": "3"
                     }
                   ]
                 }
