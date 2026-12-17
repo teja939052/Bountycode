@@ -8,9 +8,10 @@ export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnl
  const [open,setOpen]=useState(false),[question,setQuestion]=useState(""),[result,setResult]=useState<ReturnType<typeof answerDoubt>|null>(null);
  const [context,setContext]=useState<LessonLearningContext|null>(null),[status,setStatus]=useState("idle");
  const uid=useId();
+ useEffect(()=>{setResult(null)},[feedback]);
  useEffect(()=>{
   if(!open||reviewOnly)return;
-  let active=true;setStatus("loading");
+  let active=true;setContext(null);setStatus("loading");
   lessonsApi.learningContext(lessonSlug).then(data=>{if(active){setContext(data);setStatus("ready")}}).catch(()=>{if(active)setStatus("unavailable")});
   return()=>{active=false};
  },[open,lessonSlug,reviewOnly]);

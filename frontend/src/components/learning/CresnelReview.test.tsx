@@ -30,3 +30,19 @@ describe("Cresnel review story",()=>{
   expect(screen.getByText("Scene feel")).toBeTruthy();
  });
 });
+
+
+describe("Cresnel route and contextual help",()=>{
+ it("does not advance on a doubt lookup or reveal the prediction key",()=>{
+  render(<CresnelStory story={story} preferredLanguage="python"/>);
+  const next=()=>screen.getByRole("button",{name:"Continue"}) as HTMLButtonElement;
+  fireEvent.click(next());fireEvent.click(next());
+  expect(next().disabled).toBe(true);
+  fireEvent.click(screen.getByRole("button",{name:/Ask Cresnel/}));
+  fireEvent.click(screen.getByRole("button",{name:"Revisit idea"}));
+  expect(screen.getByText("Current explanation")).toBeTruthy();
+  expect(screen.queryByText("Two is correct")).toBeNull();
+  expect(next().disabled).toBe(true);
+  expect(screen.getByText("Step 3 of 7")).toBeTruthy();
+ });
+});
