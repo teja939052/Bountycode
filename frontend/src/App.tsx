@@ -165,6 +165,8 @@ import {
    ComponentGallery,
  } from "./pages/lazy";
 
+const ANALYTICS_ENABLED = import.meta.env.VITE_ANALYTICS_ENABLED !== "false";
+
 function AnimatedRoutes() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -177,6 +179,7 @@ function AnimatedRoutes() {
 
   // Track page views for analytics (throttled: once per path, StrictMode-safe)
   useEffect(() => {
+    if (!ANALYTICS_ENABLED) return;
     if (lastTrackedPath.current === location.pathname) return;
     lastTrackedPath.current = location.pathname;
 

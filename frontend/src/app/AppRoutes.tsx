@@ -90,10 +90,12 @@ import FeatureErrorBoundary from "../components/FeatureErrorBoundary";
 import TwoPointersMission from "../pages/TwoPointersMission";
 
 const AuthLayout = lazy(() => import("../components/AuthLayout"));
+const ANALYTICS_ENABLED = import.meta.env.VITE_ANALYTICS_ENABLED !== "false";
 
 function usePageTracking() {
   const lastTrackedPath = useRef<string | null>(null);
   useEffect(() => {
+    if (!ANALYTICS_ENABLED) return;
     const location = window.location;
     if (lastTrackedPath.current === location.pathname) return;
     lastTrackedPath.current = location.pathname;
