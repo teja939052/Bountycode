@@ -30,7 +30,7 @@ function advanceSession(){sessionEpoch++;refreshPending=null;}
 if(typeof window!=="undefined")window.addEventListener("storage",event=>{
   if(!isSupabaseGoogle||(event.key!==storageKey&&event.key!==null))return;
   cached=null;advanceSession();
-  window.dispatchEvent(new CustomEvent("bounty-auth-session",{detail:{identityChanged:true}}));
+  window.dispatchEvent(new CustomEvent("bounty-auth-session",{detail:{identityChanged:true,signedOut:!event.newValue}}));
 });
 
 function assertConfigured() {
@@ -64,7 +64,7 @@ function saveSession(value: Record<string, unknown> | null, notify = true, rotat
     if (cached) localStorage.setItem(storageKey, JSON.stringify(cached));
     else localStorage.removeItem(storageKey);
   } catch { /* private browsing may disallow persistence */ }
-  if (notify) window.dispatchEvent(new CustomEvent("bounty-auth-session",{detail:{identityChanged:!rotation}}));
+  if (notify) window.dispatchEvent(new CustomEvent("bounty-auth-session",{detail:{identityChanged:!rotation,signedOut:!cached}}));
 }
 
 export function clearSupabaseSession() { saveSession(null); }
@@ -82,22 +82,25 @@ function headers(accessToken?: string) {
 
 async function authRequest(path: string, init: RequestInit = {}, token?: string) {
   assertConfigured();
-  let response: Response;
-  try {
-    response = await fetch(`${authBase}${path}`, {
-      ...init,
-      headers: { ...headers(token), ...(init.headers as Record<string, string> || {}) },
-      cache: "no-store",
-    });
-  } catch {
-    throw new Error("Authentication service unavailable. Please retry.");
-  }
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const error=new Error(body.msg || body.error_description || body.message || body.error || "Authentication failed") as Error & {status?:number};
-    error.status=response.status;throw error;
-  }
-  return body;
+  const controller=new AbortController(),caller=init.signal;
+  const cancel=()=>controller.abort();
+  if(caller?.aborted)cancel();else caller?.addEventListener("abort",cancel,{once:true});
+  const timer=setTimeout(cancel,20000);
+  try{
+    let response:Response;
+    try{
+      response=await fetch(`${authBase}${path}`,{...init,signal:controller.signal,
+        headers:{...headers(token),...(init.headers as Record<string,string>||{})},cache:"no-store"});
+    }catch{
+      throw Error(caller?.aborted?"Authentication was cancelled":"Authentication service unavailable. Please retry.");
+    }
+    const body=await response.json().catch(()=>({}));
+    if(!response.ok){
+      const error=new Error(body.msg||body.error_description||body.message||body.error||"Authentication failed") as Error&{status?:number};
+      error.status=response.status;throw error;
+    }
+    return body;
+  }finally{clearTimeout(timer);caller?.removeEventListener("abort",cancel);}
 }
 
 export async function getSupabaseAccessToken(forceRefresh = false): Promise<string | null> {
@@ -155,11 +158,13 @@ export async function signInWithPassword(email: string, password: string): Promi
 }
 
 export async function signUpWithPassword(email: string, password: string, name: string) {
+  const epoch=sessionEpoch;
   const redirectTo = encodeURIComponent(`${window.location.origin}/auth/callback`);
   const data = await authRequest(`/signup?redirect_to=${redirectTo}`, {
     method: "POST",
     body: JSON.stringify({ email, password, data: { full_name: name } }),
   });
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
   // Email confirmation: GoTrue returns a user without a session.
   if (data.access_token && data.refresh_token) {
     saveSession(data);
@@ -221,6 +226,7 @@ export function buildGoogleAuthorizeUrl(challenge: string, origin = window.locat
 }
 
 export async function finishAuthRedirect(search: string, hash: string): Promise<{ recovery: boolean }> {
+  const epoch=sessionEpoch;
   assertConfigured();
   const query = new URLSearchParams(search);
   const fragment = new URLSearchParams(hash.replace(/^#/, ""));
@@ -235,6 +241,7 @@ export async function finishAuthRedirect(search: string, hash: string): Promise<
       method: "POST",
       body: JSON.stringify({ auth_code: code, code_verifier: verifier }),
     });
+    if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
     sessionStorage.removeItem(verifierKey);
     saveSession(data);
     return { recovery: query.get("next") === "reset-password" || query.get("type") === "invite" };
@@ -253,6 +260,7 @@ export async function finishAuthRedirect(search: string, hash: string): Promise<
     const data = await authRequest("/verify", {
       method: "POST", body: JSON.stringify({ token_hash: tokenHash, type }),
     });
+    if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
     saveSession(data);
     return { recovery: type === "recovery" || type === "invite" };
   }
@@ -291,8 +299,7 @@ type SyncedProfile = { user: import("../api/types").AuthUser; token: string };
 let profilePending: { token: string; promise: Promise<SyncedProfile> } | undefined;
 const transientProfileStatuses = new Set([408, 425, 502, 503, 504]);
 
-async function requestAppProfile(token: string, restore=false): Promise<SyncedProfile> {
-  const deadline = Date.now() + 75000;
+async function requestAppProfile(token: string, restore=false, deadline=Date.now()+75000): Promise<SyncedProfile> {
   let attempt = 0;
   while (Date.now() < deadline) {
     const controller = new AbortController();
@@ -309,7 +316,7 @@ async function requestAppProfile(token: string, restore=false): Promise<SyncedPr
           // Older backend or a genuinely unlinked/unconfirmed account requires the existing setup flow.
           if(restore&&(response.status===404||response.status===405||(response.status===409&&body.detail==="ACCOUNT_SETUP_REQUIRED"))){
             if(readSession()?.access_token!==token)throw Error("Session changed. Please sign in again.");
-            return requestAppProfile(token,false);
+            return requestAppProfile(token,false,deadline);
           }
           const message = typeof body.detail === "string" ? body.detail
             : typeof body.error?.message === "string" ? body.error.message
@@ -445,6 +452,7 @@ export async function enrollTotpFactor(): Promise<{ id: string; qrCode: string; 
 }
 
 export async function verifyTotpFactor(factorId: string, code: string): Promise<void> {
+  const epoch=sessionEpoch;
   validateFactorId(factorId);
   if (!/^\d{6}$/.test(code.trim())) throw new Error("Enter the six-digit authenticator code.");
   const token = await mfaToken();
@@ -473,6 +481,7 @@ export async function verifyTotpFactor(factorId: string, code: string): Promise<
   if (typeof verified.access_token !== "string" ||
       typeof verified.refresh_token !== "string")
     throw new Error("MFA succeeded but did not return a complete new session");
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
   saveSession(verified);
 }
 

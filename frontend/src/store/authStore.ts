@@ -25,10 +25,8 @@ const useAuthStore = create<AuthState>((set) => ({
 
   setAuth: (user, token) => {
     authEpoch++;pendingLoad=null;invalidateApiSession();queryClient.clear();
-    set({ user, loading: false });
-    if (token) {
-      setAuthToken(token);
-    }
+    if(token)setAuthToken(token);
+    set({user,loading:false});
   },
 
   logout: async () => {

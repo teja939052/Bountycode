@@ -943,7 +943,9 @@ export default function App() {
     if (!isSupabaseGoogle) return;
     const handleSession = (event:Event) => {
       if (window.location.pathname === "/auth/callback") return;
-      if((event as CustomEvent).detail?.identityChanged)useAuthStore.getState().invalidateSession();
+      const detail=(event as CustomEvent).detail;
+      if(detail?.identityChanged)useAuthStore.getState().invalidateSession();
+      if(detail?.signedOut){useAuthStore.setState({user:null,loading:false});return;}
       void loadUser();
     };
     window.addEventListener("bounty-auth-session", handleSession);
