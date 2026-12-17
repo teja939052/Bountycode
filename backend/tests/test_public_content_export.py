@@ -14,7 +14,7 @@ def test_reserved_question_never_exports():
             project_question(raw,{"format":"single"},{})
 
 def test_hash_addressed_pack_and_no_overwrite(tmp_path):
-    item={"kind":"lesson","id":"sample.01","version":"1","title":"Sample","skill_id":"coding.variables","mode":"public_formative_read_only","scenes":[]}
+    item=question(1)
     output=tmp_path/"content"
     manifest=pack([item],output)
     assert manifest["count"]==1
@@ -22,3 +22,47 @@ def test_hash_addressed_pack_and_no_overwrite(tmp_path):
         assert hashlib.sha256(file.read_bytes()).hexdigest()==file.stem
     with pytest.raises(ValueError):
         pack([item],output)
+
+
+def question(i):
+    return {"kind":"question","id":"sample."+str(i),"version":"1","title":"Sample "+str(i),
+            "skill_id":"coding.variables","mode":"public_formative_read_only",
+            "prompt":"Which value is "+str(i)+"?", "options":[str(i),str(i+1)],"difficulty":"easy"}
+
+
+def test_pack_rejects_private_keys_and_nested_payloads(tmp_path):
+    from scripts.export_public_content import validate_projection
+    base = question(1)
+    for extra in ({"correct_index":0},{"hidden_tests":[]},{"solution":"secret"},
+                  {"options":[{"text":"answer","correct":True},"other"]}):
+        with pytest.raises(ValueError):
+            validate_projection({**base,**extra})
+    phases = ("feel","discover","predict","build","break","transfer","return")
+    lesson = {"kind":"lesson","id":"sample.lesson","version":"1","title":"Sample",
+              "skill_id":"coding.variables","mode":"public_formative_read_only","objective":"Learn",
+              "theme":"iris","scenes":[{"phase":p,"title":p,"narration":"Example"} for p in phases]}
+    lesson["scenes"][2].update(prompt="Predict", options=["1","2"])
+    validate_projection(lesson)
+    lesson["scenes"][2]["correct_index"] = 0
+    with pytest.raises(ValueError):
+        pack([lesson],tmp_path/"invalid")
+    assert not (tmp_path/"invalid").exists()
+
+
+def test_pack_ten_thousand_distinct_questions(tmp_path):
+    from scripts.export_public_content import MAX_BYTES
+    items=[question(i) for i in range(10000)]
+    output=tmp_path/"content"
+    manifest=pack(items,output)
+    assert manifest["count"]==10000
+    ids=set()
+    for shard in manifest["shards"].values():
+        f=output/"objects"/(shard+".json")
+        assert f.stat().st_size<=MAX_BYTES
+        for row in json.loads(f.read_bytes())["entries"]:
+            assert row["id"] not in ids
+            ids.add(row["id"])
+            raw=(output/"objects"/(row["hash"]+".json")).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==row["hash"]
+            assert json.loads(raw)["id"]==row["id"]
+    assert len(ids)==10000
