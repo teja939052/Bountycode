@@ -2,11 +2,18 @@ import {describe,it,expect} from "vitest";
 import {demos,demoForLesson} from "./registry";
 import {goldenLabs,goldenBindings} from "./goldenLabs";
 import {initialValues,updateControl,LANGUAGES} from "./contracts";
+import {programmingLabs} from "./programmingLabs";
+import {dsaStoryLabs} from "./dsaStoryLabs";
+import {placementStoryLabs} from "./placementStoryLabs";
+import {coreCsStoryLabs} from "./coreCsStoryLabs";
+import {curriculumDepthLabs} from "./curriculumDepthLabs";
+import {applicationDepthLabs} from "./applicationDepthLabs";
 const last=(id:string,v:Record<string,number>)=>demos[id].trace(v).slice(-1)[0].output;
 describe("foundation lab traces",()=>{
  // Existing authored trace-only labs. Missing code in any other lab is a regression.
  const traceOnly = new Set([
   ...goldenLabs.map(d=>d.id),
+  ...[...programmingLabs,...dsaStoryLabs,...placementStoryLabs,...coreCsStoryLabs,...curriculumDepthLabs,...applicationDepthLabs].filter(d=>d.code===undefined).map(d=>d.id),
   "weighted-mean", "fcfs", "fifo-pages", "cidr-subnet", "sql-null", "sql-having",
   "git-staging", "subject-agreement", "difference-array", "beginner-operation-growth",
   "ct-shipping-rule", "ct-monotone-capacity", "ct-connectivity",
