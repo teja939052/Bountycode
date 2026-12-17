@@ -1,0 +1,1289 @@
+{
+  "schema": 1,
+  "source_blob": "adfbab5f685eefd91ba395269adc3db3e1071f7e",
+  "source_batch": 96,
+  "family": "parametric:direct-mapped-cache-index",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "5"
+              },
+              {
+                "label": "Lines",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "5"
+              },
+              {
+                "label": "lines",
+                "value": "4"
+              },
+              {
+                "label": "quotient",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "12"
+              },
+              {
+                "label": "Lines",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "12"
+              },
+              {
+                "label": "lines",
+                "value": "8"
+              },
+              {
+                "label": "quotient",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "23"
+              },
+              {
+                "label": "Lines",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "23"
+              },
+              {
+                "label": "lines",
+                "value": "16"
+              },
+              {
+                "label": "quotient",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "14"
+              },
+              {
+                "label": "Lines",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "14"
+              },
+              {
+                "label": "lines",
+                "value": "4"
+              },
+              {
+                "label": "quotient",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "21"
+              },
+              {
+                "label": "Lines",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "21"
+              },
+              {
+                "label": "lines",
+                "value": "8"
+              },
+              {
+                "label": "quotient",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "32"
+              },
+              {
+                "label": "Lines",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "32"
+              },
+              {
+                "label": "lines",
+                "value": "16"
+              },
+              {
+                "label": "quotient",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "23"
+              },
+              {
+                "label": "Lines",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "23"
+              },
+              {
+                "label": "lines",
+                "value": "4"
+              },
+              {
+                "label": "quotient",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "30"
+              },
+              {
+                "label": "Lines",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "30"
+              },
+              {
+                "label": "lines",
+                "value": "8"
+              },
+              {
+                "label": "quotient",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "41"
+              },
+              {
+                "label": "Lines",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "41"
+              },
+              {
+                "label": "lines",
+                "value": "16"
+              },
+              {
+                "label": "quotient",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "32"
+              },
+              {
+                "label": "Lines",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "32"
+              },
+              {
+                "label": "lines",
+                "value": "4"
+              },
+              {
+                "label": "quotient",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "39"
+              },
+              {
+                "label": "Lines",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "39"
+              },
+              {
+                "label": "lines",
+                "value": "8"
+              },
+              {
+                "label": "quotient",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "50"
+              },
+              {
+                "label": "Lines",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "50"
+              },
+              {
+                "label": "lines",
+                "value": "16"
+              },
+              {
+                "label": "quotient",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "41"
+              },
+              {
+                "label": "Lines",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "41"
+              },
+              {
+                "label": "lines",
+                "value": "4"
+              },
+              {
+                "label": "quotient",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "0",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "48"
+              },
+              {
+                "label": "Lines",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "48"
+              },
+              {
+                "label": "lines",
+                "value": "8"
+              },
+              {
+                "label": "quotient",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "59"
+              },
+              {
+                "label": "Lines",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "59"
+              },
+              {
+                "label": "lines",
+                "value": "16"
+              },
+              {
+                "label": "quotient",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "50"
+              },
+              {
+                "label": "Lines",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "50"
+              },
+              {
+                "label": "lines",
+                "value": "4"
+              },
+              {
+                "label": "quotient",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "57"
+              },
+              {
+                "label": "Lines",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "57"
+              },
+              {
+                "label": "lines",
+                "value": "8"
+              },
+              {
+                "label": "quotient",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "68"
+              },
+              {
+                "label": "Lines",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "68"
+              },
+              {
+                "label": "lines",
+                "value": "16"
+              },
+              {
+                "label": "quotient",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "59"
+              },
+              {
+                "label": "Lines",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "59"
+              },
+              {
+                "label": "lines",
+                "value": "4"
+              },
+              {
+                "label": "quotient",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-direct-mapped-cache-index-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through direct mapped cache index",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Block",
+                "value": "66"
+              },
+              {
+                "label": "Lines",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Divide the block number by the number of cache lines.",
+            "cells": [
+              {
+                "label": "block",
+                "value": "66"
+              },
+              {
+                "label": "lines",
+                "value": "8"
+              },
+              {
+                "label": "quotient",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "The remainder is the zero-based cache index.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Different blocks may map to the same line.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}
