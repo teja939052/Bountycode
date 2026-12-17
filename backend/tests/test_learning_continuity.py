@@ -48,13 +48,15 @@ def test_adaptive_difficulty_uses_evidence_not_self_report_alone():
 
 def test_actionable_repair_displaces_only_competing_generic_check():
     from app.services.learning_continuity import without_competing_checks
-    def row(kind, skill, *, available=True, urgency=0):
-        return SimpleNamespace(kind=kind, skill_id=skill, available=available, retention_urgency=urgency)
+    def row(kind, skill, *, available=True, urgency=0, minutes=5):
+        return SimpleNamespace(kind=kind, skill_id=skill, available=available, retention_urgency=urgency, minutes=minutes)
     generic = row("assessment", "coding.variables")
     due = row("assessment", "coding.variables", urgency=.8)
     other = row("assessment", "dsa.binary_search")
     repair = row("repair", "coding.variables")
-    assert without_competing_checks([generic, due, other, repair]) == [due, other, repair]
+    assert without_competing_checks([generic, due, other, repair], remaining=5) == [due, other, repair]
     unavailable = row("repair", "coding.variables", available=False)
-    assert without_competing_checks([generic, unavailable]) == [generic, unavailable]
-    assert without_competing_checks([generic, other]) == [generic, other]
+    assert without_competing_checks([generic, unavailable], remaining=5) == [generic, unavailable]
+    assert without_competing_checks([generic, other], remaining=5) == [generic, other]
+    expensive = row("repair", "coding.variables", minutes=15)
+    assert without_competing_checks([generic, expensive], remaining=5) == [generic, expensive]

@@ -327,7 +327,8 @@ class DailyPlanner:
                     available=True,quality=1.,difficulty_fit=1.,repair_urgency=1.,obligation_id=step["mission_id"]))
         # Prefer actionable owned repairs over generic independent checks for that skill.
         # Retention with an explicit due priority is kept; it is a distinct obligation.
-        records = without_competing_checks(records)
+        remaining = max(0, budget - reference_minutes - sum(m.accounted_minutes for m in existing))
+        records = without_competing_checks(records, remaining=remaining)
         # Due retrieval uses fresh reserved checks, not a repeated known answer.
         # An open repair raises its skill priority; this does not certify repair closure.
         prioritized = []

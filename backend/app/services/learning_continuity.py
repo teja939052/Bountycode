@@ -78,11 +78,11 @@ def adaptive_difficulty(base_fit, difficulty, evidence):
     return max(0., min(1., (1-weight)*base_fit + weight*fit))
 
 
-def without_competing_checks(records):
+def without_competing_checks(records, *, remaining):
     """Suppress generic checks only when an actionable repair is in this plan.
 
     Keep actual retention checks and other skills. Forecast days without live
     repair records retain ordinary assessments; no evidence is written here.
     """
-    repairing = {r.skill_id for r in records if r.kind == "repair" and r.available}
+    repairing = {r.skill_id for r in records if r.kind == "repair" and r.available and r.minutes <= remaining}
     return [r for r in records if not (r.kind == "assessment" and r.skill_id in repairing and r.retention_urgency <= 0)]

@@ -48,9 +48,17 @@ def _dto(row,mission,skill,q=None):
             "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]}
     return result
 
+def valid_repair_history(history):
+    # Persisted sessions from older versions may not have a complete evidence shape.
+    try:
+        return isinstance(history, list) and validate_history(history)
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError):
+        return False
+
+
 def current_stage_matches(history, mapping):
     """Use the same stage contract for a resumed repair and planner visibility."""
-    if not isinstance(mapping, dict) or not validate_history(history):
+    if not isinstance(mapping, dict) or not valid_repair_history(history):
         return False
     role, target = next_stage(history)
     return role in {"diagnostic", "intervention", "retest"} and mapping.get("role") == role and (target is None or mapping.get("discriminator") == target)
@@ -93,7 +101,7 @@ async def advance(session,uid,mission_id):
     if row and (row.simulation_states or {}).get("current"):
         return _dto(row,mission,skill,await _question(session,row,skill))
     history=_history(row)
-    if not validate_history(history):
+    if not valid_repair_history(history):
         raise HTTPException(409,"Repair evidence history requires reconciliation.")
     stage,_=next_stage(history)
     if stage in {"uncertain","complete"}:
@@ -203,7 +211,7 @@ async def available_repair_steps(session,uid):
         if row and row.completed:
             continue
         history=_history(row)
-        if not validate_history(history):
+        if not valid_repair_history(history):
             continue
         stage,_=next_stage(history)
         if stage not in {"diagnostic","intervention","retest"} or len(history)>=32:
