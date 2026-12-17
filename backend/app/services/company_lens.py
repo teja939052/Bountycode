@@ -90,7 +90,7 @@ def preparation_weights(company, role="", language="python"):
             raise ValueError("Select a configured role")
         weights = role_weights(bp, role, key)
     else:
-        if role:
+        if role and not (key in PLANNED and role == "general"):
             raise ValueError("Role blueprint is not configured")
         weights = {s:1.0 for s in all_canonical_ids() if s.split(".",1)[0] in GENERAL}
     return {s:w for s,w in weights.items()
