@@ -1,0 +1,31 @@
+// Never infer execution provenance from a response that merely contains steps.
+const clean=(x,max=500)=>typeof x==="string"?x.slice(0,max):"";
+function valueText(value){
+ if(typeof value==="string")return value.slice(0,180);
+ if(typeof value==="number"||typeof value==="boolean"||value===null)return String(value);
+ if(Array.isArray(value)&&value.length<=20&&value.every(v=>v===null||["string","number","boolean"].includes(typeof v)))return JSON.stringify(value).slice(0,180);
+ return "[unsupported value]";
+}
+export function normalizeTrace(raw,lineCount){
+ const empty=(message,kind="unavailable")=>({kind,steps:[],output:null,message,source:"unavailable"});
+ if(!raw||typeof raw!=="object")return empty("Trace response unavailable.");
+ if(raw.status==="queued")return empty("Trace queued. No execution result has been returned yet.","queued");
+ if(raw.success!==true)return empty(clean(raw.error)||"Trace unavailable.");
+ const recorded=(raw.source==="ast_trace"||raw.source==="runtime_trace")&&raw.execution_verified===true;
+ const illustrative=raw.source==="ai_trace"&&raw.execution_verified!==true;
+ if(!recorded&&!illustrative)return empty("Trace provenance is missing or unsupported.");
+ if(!Array.isArray(raw.steps)||!raw.steps.length)return empty("No trace events were captured.");
+ const steps=[];
+ for(const s of raw.steps.slice(0,200)){
+  if(!s||typeof s!=="object"||Array.isArray(s))return empty("Invalid trace event.");
+  const line=Number.isInteger(s.line)&&s.line>=1&&s.line<=lineCount?s.line:null;
+  const vars=s.variables??s.vars;
+  const cells=vars&&typeof vars==="object"&&!Array.isArray(vars)?Object.entries(vars).slice(0,12).map(([label,v])=>({label:label.slice(0,80),value:valueText(v)})):[];
+  steps.push({line,action:clean(s.action)||clean(s.explanation)||"Trace event",explanation:clean(s.explanation),cells});
+ }
+ const complete=recorded&&raw.complete===true&&raw.steps.length<=200;
+ return {kind:recorded?"recorded":"illustrative",source:raw.source,steps,
+  output:recorded?clean(raw.stdout??raw.output,12000):null,
+  message:recorded?(complete?"Recorded execution events.":"Recorded events; completeness has not been established."):"Illustrative AI analysis — not measured execution, output or proof of correctness.",
+  truncated:raw.steps.length>200};
+}
