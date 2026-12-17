@@ -32,6 +32,13 @@ LAB_IDS = {
     "aptitude.ratios.01",
     "reasoning.syllogisms.01",
     "verbal.vocabulary_context.01",
+    "c.structs.definition.01",
+    "cpp.stl.map.01",
+    "python.variables.types.01",
+    "python.collections.lists.01",
+    "python.collections.dicts.01",
+    "java.interfaces.01",
+    "pseudocode.tracing.01",
 }
 
 
