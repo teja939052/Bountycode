@@ -72,12 +72,12 @@ def project_history(rows, records, *, day):
                 or not isinstance(row.step_results, dict)):
             continue
         if row.state == STATE and row.lesson_id.startswith(PREFIX):
-            if (row.step_results or {}).get("formative_pass") is not True:
+            if row.step_results.get("formative_pass") is not True:
                 continue
             kind, content_id = "lesson", row.lesson_id.removeprefix(PREFIX)
         elif row.state == "formative_practice" and row.lesson_id.startswith("released-practice:"):
-            verdict = (row.step_results or {}).get("verdict") or {}
-            if verdict.get("status") != "accepted" or type(verdict.get("correct")) is not bool:
+            verdict = row.step_results.get("verdict")
+            if not isinstance(verdict, dict) or verdict.get("status") != "accepted" or type(verdict.get("correct")) is not bool:
                 continue
             kind, content_id = "practice", row.lesson_id.removeprefix("released-practice:")
         else:
@@ -86,7 +86,7 @@ def project_history(rows, records, *, day):
         if record is None:
             continue
         if kind == "lesson":
-            if (row.simulation_states or {}).get("skill_id") != record.skill_id:
+            if not isinstance(row.simulation_states, dict) or row.simulation_states.get("skill_id") != record.skill_id:
                 continue
             taught.add(record.skill_id)
         else:
