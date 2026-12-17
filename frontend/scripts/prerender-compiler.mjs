@@ -1,0 +1,46 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const dist = new URL("../dist/", import.meta.url);
+const canonicalOrigin = process.env.PUBLIC_CANONICAL_ORIGIN || "https://bountycode.pages.dev";
+const languages = {
+  c: { name: "C", title: "Online C Compiler", description: "Write, compile and run C online in your browser with BountyCode.", example: "Read a number, transform it, and print the result." },
+  cpp: { name: "C++", title: "Online C++ Compiler", description: "Write, compile and run C++ online in your browser with BountyCode.", example: "Use vectors, algorithms and standard input in a fast browser workspace." },
+  python: { name: "Python", title: "Online Python Compiler", description: "Write, compile and run Python online in your browser with BountyCode.", example: "Read input, transform a list, and inspect the output immediately." },
+  java: { name: "Java", title: "Online Java Compiler", description: "Write, compile and run Java online in your browser with BountyCode.", example: "Practice Scanner input, classes and the Java standard library without installing a JDK." },
+};
+
+const base = await readFile(new URL("index.html", dist), "utf8");
+const scriptTags = base.match(/<script[^>]+src="[^"]+"[^>]*><\/script>/g)?.join("\n") || "";
+const stylesheetTags = base.match(/<link[^>]+rel="stylesheet"[^>]*>/g)?.join("\n") || "";
+
+function staticBody(language, examples = false) {
+  const name = language ? languages[language].name : "C, C++, Python and Java";
+  const heading = language ? `${name} ${examples ? "programming examples" : "online compiler"}` : "Free online compiler";
+  const copy = language ? languages[language].description : "Write, compile and execute C, C++, Python and Java directly in your browser. No installation or signup required.";
+  const links = Object.entries(languages).map(([id, item]) => `<a href="/compiler/${id}">${item.name}</a>`).join(" · ");
+  const extra = language ? `<h2>${name} programming examples</h2><p>${languages[language].example}</p><p><a href="/compiler/${language}/examples">Explore ${name} examples</a></p>` : `<h2>Choose a language</h2><p>${links}</p>`;
+  return `<main id="root"><article><p>POWERED BY BOUNTYFORGE</p><h1>${heading}</h1><p>${copy}</p><nav aria-label="Compiler languages">${links}</nav>${examples ? `<section><h2>${name} examples</h2><p>${languages[language].example}</p><p><a href="/compiler/${language}">Open the ${name} compiler</a></p></section>` : extra}<p><a href="/">Learn with BountyCode</a> · <a href="/register">Create a free account</a></p></article></main>`;
+}
+
+function page(route, language, examples = false) {
+  const item = language ? languages[language] : null;
+  const title = item ? `${item.title}${examples ? " Examples" : ""} | BountyCode` : "Free Online Compiler | BountyCode";
+  const description = item ? `${item.description} ${examples ? "Browse runnable programming examples." : "No signup required."}` : "Write, compile and run C, C++, Python and Java online in your browser with BountyCode.";
+  const canonical = `${canonicalOrigin}${route}`;
+  const schema = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: title.replace(" | BountyCode", ""), applicationCategory: "DeveloperApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, url: canonical });
+  const head = `<title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><script type="application/ld+json">${schema}</script>${stylesheetTags}`;
+  return `<!doctype html><html lang="en"><head>${head}</head><body>${staticBody(language, examples)}${scriptTags}</body></html>`;
+}
+
+const routes = [
+  ["/compiler", null, false],
+  ...Object.keys(languages).flatMap((language) => [[`/compiler/${language}`, language, false], [`/compiler/${language}/examples`, language, true]]),
+];
+for (const [route, language, examples] of routes) {
+  const target = fileURLToPath(new URL(`.${route}/index.html`, dist));
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, page(route, language, examples), "utf8");
+}
+console.log(`Prerendered ${routes.length} public compiler routes.`);
