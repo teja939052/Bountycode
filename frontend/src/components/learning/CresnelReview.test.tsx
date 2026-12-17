@@ -46,3 +46,18 @@ describe("Cresnel route and contextual help",()=>{
   expect(screen.getByText("Step 3 of 7")).toBeTruthy();
  });
 });
+
+
+describe("Cresnel revealed hints",()=>{
+ it("keeps hidden hints out of doubts, then makes a disclosed hint available",()=>{
+  render(<CresnelStory story={story} preferredLanguage="python"/>);
+  fireEvent.click(screen.getByRole("button",{name:"Continue"}));fireEvent.click(screen.getByRole("button",{name:"Continue"}));
+  fireEvent.click(screen.getByRole("button",{name:/Ask Cresnel/}));
+  expect(screen.queryByRole("button",{name:"Revisit revealed hint"})).toBeNull();
+  fireEvent.click(screen.getByRole("radio",{name:"1"}));fireEvent.click(screen.getByRole("button",{name:"Check prediction"}));
+  fireEvent.click(screen.getByRole("button",{name:"Reveal next hint"}));
+  fireEvent.click(screen.getByRole("button",{name:"Revisit revealed hint"}));
+  expect(screen.getByText("Revealed hint 1")).toBeTruthy();
+  expect((screen.getByRole("button",{name:"Continue"}) as HTMLButtonElement).disabled).toBe(true);
+ });
+});

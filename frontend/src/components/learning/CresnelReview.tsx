@@ -22,7 +22,7 @@ export function CresnelStory({story,preferredLanguage}:{story:Story;preferredLan
  const uid=useId();
  const [step,setStep]=useState(0),[choice,setChoice]=useState<number|null>(null);
  const [attempted,setAttempted]=useState(false),[hint,setHint]=useState(0),[reveal,setReveal]=useState(false);
- const [transfer,setTransfer]=useState(false),[showLab,setShowLab]=useState(false);
+ const [transfer,setTransfer]=useState(false),[showLab,setShowLab]=useState(false),[speaking,setSpeaking]=useState(false);
  const scene=story.scenes[step],prediction=story.prediction;
  const correct=choice===prediction.correct_index;
  const ready=step!==2||reveal||(attempted&&correct);
@@ -30,8 +30,8 @@ export function CresnelStory({story,preferredLanguage}:{story:Story;preferredLan
  return <section className="cresnel-review" data-blossom={story.theme} aria-label="Cresnel draft review">
   <header><p className="cr-kicker">CRESNEL · AUTHOR REVIEW · FORMATIVE ONLY</p><h2>{story.title}</h2><p>{story.objective}</p></header>
   <CresnelRoute titles={names} current={step}/>
-  <div className="cr-narration">{step===3&&story.visual_lab_available&&showLab?<span aria-hidden="true"/>:<GuideCreature state={step===2&&!attempted?"thinking":attempted&&correct&&step===2?"success":"speaking"}/>}<div><h3>{names[step]}</h3><p aria-live="polite">{scene.narration}</p>{scene.prompt&&step!==2&&<p className="cr-prompt">{scene.prompt}</p>}</div></div>
-  <CresnelSceneVoice key={story.lesson_id+":"+step} text={scene.narration}/>
+  <div className="cr-narration">{step===3&&story.visual_lab_available&&showLab?<span aria-hidden="true"/>:<GuideCreature state={step===2&&!attempted?"thinking":attempted&&correct&&step===2?"success":speaking?"speaking":"idle"}/>}<div><h3>{names[step]}</h3><p aria-live="polite">{scene.narration}</p>{scene.prompt&&step!==2&&<p className="cr-prompt">{scene.prompt}</p>}</div></div>
+  <CresnelSceneVoice key={story.lesson_id+":"+step} text={scene.narration} onSpeakingChange={setSpeaking}/>
   {story.example.code&&step>=1&&<pre className="cr-code" aria-label="Authored example"><code>{story.example.code}</code></pre>}
   {step===2&&<fieldset className="cr-prediction"><legend>{prediction.prompt}</legend>{prediction.options.map((option,i)=><label key={i}><input type="radio" name={uid} checked={choice===i} disabled={reveal||(attempted&&correct)} onChange={()=>{setChoice(i);setAttempted(false)}}/>{option}</label>)}<button type="button" disabled={choice===null||reveal||(attempted&&correct)} onClick={()=>setAttempted(true)}>Check prediction</button>
    {attempted&&<p role="status">{correct?prediction.explanation:"Not quite. Revisit the example, or ask for a hint."}</p>}
