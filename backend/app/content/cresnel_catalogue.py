@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 import json
 
-from app.content.cresnel_review import BATCHES, PHASES, project_draft, git_blob_hash
+from app.content.cresnel_review import BATCHES, PHASES, project_draft, git_blob_hash, distinct_options, normalized_text, nonblank
 from app.content.lesson_release import lesson_digest
 from app.services.skill_taxonomy import graph_skill_id
 
@@ -33,13 +33,11 @@ def make_candidate(draft, package, blob_sha, check):
         return None
     options = check.get("options")
     key = check.get("correct_index")
-    if (not isinstance(options, list) or not 2 <= len(options) <= 6
-            or any(not isinstance(x, str) or not x.strip() for x in options)
-            or len(set(options)) != len(options)
+    if (not distinct_options(options)
             or type(key) is not int or not 0 <= key < len(options)
-            or any(not isinstance(check.get(k), str) or not check[k].strip() for k in ("prompt", "explanation"))):
+            or any(not nonblank(check.get(k)) for k in ("prompt", "explanation"))):
         return None
-    if check["prompt"] == story["prediction"]["prompt"]:
+    if normalized_text(check["prompt"]) == normalized_text(story["prediction"]["prompt"]):
         return None
     minutes = package.get("estimated_minutes")
     prereqs = package.get("prerequisites", [])
