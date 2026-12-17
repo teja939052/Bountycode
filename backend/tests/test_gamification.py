@@ -2,7 +2,11 @@
 
 import pytest
 from unittest.mock import patch, AsyncMock
-from app.services.gamification import (
+from contextlib import asynccontextmanager
+from types import SimpleNamespace
+from uuid import uuid4
+from app.services.gamification import record_practice
+from app.services.gamification_core import (
     _calculate_level,
     _calculate_xp,
     calculate_streak_multiplier,
@@ -12,7 +16,6 @@ from app.services.gamification import (
     STREAK_MULTIPLIERS,
     FOREST_ZONES,
     SEASONAL_STORMS,
-    record_practice,
 )
 from app.services.gamification_core import (
     BADGES,
@@ -223,16 +226,23 @@ class TestRecordPractice:
 
     @pytest.mark.asyncio
     async def test_record_practice_calls_database(self):
-        mock_user_id = "507f1f77bcf86cd799439011"
-        mock_find = AsyncMock(return_value={"user_id": mock_user_id})
-        mock_update = AsyncMock()
+        user_id = uuid4()
+        session = object()
+        writer = AsyncMock(return_value={"xp_gained": 15})
+        @asynccontextmanager
+        async def begin():
+            yield session
 
-        with patch("app.services.gamification.gamification_collection") as mock_collection:
-            mock_collection.find_one = mock_find
-            mock_collection.update_one = mock_update
-            await record_practice(mock_user_id, "interview", 100)
+        with patch("app.services.gamification.get_session_factory", return_value=SimpleNamespace(begin=begin)), \
+             patch("app.services.postgres_gamification.PostgresGamificationService") as service:
+            service.return_value.record_practice = writer
+            result = await record_practice(str(user_id), "interview", 10, idempotency_key="retry-safe")
 
-        mock_find.assert_called()
+        service.assert_called_once_with(session)
+        writer.assert_awaited_once_with(user_id=user_id, activity_type="interview",
+                                        score=10, metadata=None, role="student",
+                                        idempotency_key="retry-safe")
+        assert result == {"xp_gained": 15}
 
 
 class TestBadgeConditionParity:

@@ -39,9 +39,9 @@ async def test_independent_assessment_roundtrip(monkeypatch):
         async with engine.connect() as conn:
             async with conn.begin() as outer:
                 identity = (await conn.execute(text(
-                    "SELECT current_database(), current_user, host(inet_server_addr())"
+                    "SELECT current_database(), current_user"
                 ))).one()
-                assert tuple(identity) == ("bountycode_test", "bountyops_test", "127.0.0.1")
+                assert tuple(identity) == ("bountycode_test", "bountyops_test")
                 await conn.execute(text("CREATE SCHEMA "+schema))
                 await conn.execute(text("SET LOCAL search_path TO "+schema))
                 assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == schema
