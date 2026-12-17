@@ -4,7 +4,7 @@ from app.services.static_code_analysis import analyze_python_structure, MAX_SOUR
 
 LANGUAGES = {"c", "cpp", "java", "python"}
 # Lexical hints only, not an AST, control-flow graph or syntax validator.
-TOKEN = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\[^\n]|[^"\\\n])*"|\'(?:\\[^\n]|[^\'\\\n])*\'|[A-Za-z_][A-Za-z_0-9]*|\n|[^\s]', re.ASCII)
+TOKEN = re.compile(r'^[ \t]*#[^\n]*|//[^\n]*|/\*[\s\S]*?\*/|"(?:\\[^\n]|[^"\\\n])*"|\'(?:\\[^\n]|[^\'\\\n])*\'|[A-Za-z_$][A-Za-z_0-9$]*|\n|[^\s]', re.ASCII | re.MULTILINE)
 KEYWORDS = {
     "if": "Conditional keyword; the actual branch depends on execution.",
     "else": "Alternative branch keyword.",
@@ -39,15 +39,16 @@ def inspect_source(code, language):
     # cannot be represented by the lightweight scanner.
     if "\\u" in code or "\\U" in code or "\\\n" in code or "\\\r" in code or 'R"' in code or '"""' in code:
         return unavailable(language, "This source uses lexical constructs outside the supported inspection subset.")
+    if not code.isascii() or "\r" in code.replace("\r\n", ""):
+        return unavailable(language, "Non-ASCII or nonstandard line endings are outside this lexical inspection subset.")
     steps, line, count, truncated = [], 1, 0, False
-    # Skip preprocessor directives as entire lines, without macro expansion.
-    if language in {"c", "cpp"}:
-        code = re.sub(r"(?m)^[ \t]*#[^\n]*", "", code)
     for match in TOKEN.finditer(code):
         token = match.group()
         count += 1
         if count > 12000:
             return unavailable(language, "Source exceeds the lexical token limit.")
+        if token.lstrip().startswith("#") and language == "java":
+            return unavailable(language, "Unexpected directive syntax in Java source.")
         if token in ('"', "'", "\\") or (token == "/" and code[match.start():match.start()+2] == "/*"):
             return unavailable(language, "A string, comment or escape could not be inspected safely.")
         if token in KEYWORDS or token in ("{", "}"):
