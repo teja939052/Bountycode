@@ -9,6 +9,21 @@ const TTL=60_000;
 const MAX=128;
 const MAX_SHARDS=512;
 const MAX_PENDING=8;
+const PAGE_SIZE=48;
+const plain=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const exact=(x,keys)=>plain(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+const text=(x,max=MAX_BYTES)=>typeof x==='string'&&x.trim().length>0&&x.length<=max;
+const validMap=m=>plain(m)&&Object.keys(m).length<=MAX_SHARDS&&Object.entries(m).every(([k,v])=>/^(lesson|question)-[a-f0-9]{2}$/.test(k)&&typeof v==='string'&&HASH.test(v));
+export function validNeutral(v){
+ return exact(v,['layout','cells','caption'])&&['array','flow','relation','timeline','passage'].includes(v.layout)&&text(v.caption,500)&&Array.isArray(v.cells)&&v.cells.length>=1&&v.cells.length<=12&&v.cells.every(c=>exact(c,['label','value'])&&text(c.label,80)&&text(c.value,180))&&new Set(v.cells.map(c=>c.label)).size===v.cells.length;
+}
+function validQuestion(q){
+ const keys=['kind','id','version','title','skill_id','mode','prompt','options','difficulty'];
+ if(Object.hasOwn(q,'neutral'))keys.push('neutral');
+ return exact(q,keys)&&text(q.prompt)&&text(q.title)&&text(q.version,200)&&typeof q.skill_id==='string'&&ID.test(q.skill_id)&&['easy','medium','hard','beginner','intermediate','advanced','expert'].includes(q.difficulty)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&q.options.every(x=>text(x))&&(!Object.hasOwn(q,'neutral')||validNeutral(q.neutral));
+}
+function validEntry(e){return exact(e,['id','version','title','hash'])&&typeof e.id==='string'&&ID.test(e.id)&&text(e.version,200)&&text(e.title,200)&&typeof e.hash==='string'&&HASH.test(e.hash);}
+
 function bounded(promise,ms){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Cache unavailable")),ms)})]).finally(()=>clearTimeout(timer));}
 export async function sha256(text){
  const bytes=new TextEncoder().encode(text);
@@ -16,7 +31,7 @@ export async function sha256(text){
  return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
 }
 export function validManifest(m){
- return !!m&&m.schema===1&&Number.isInteger(m.count)&&m.count>=0&&m.count<=14000&&m.shards&&typeof m.shards==="object"&&!Array.isArray(m.shards)&&Object.keys(m.shards).length<=MAX_SHARDS&&Object.entries(m.shards).every(([k,v])=>/^(lesson|question)-[a-f0-9]{2}$/.test(k)&&typeof v==="string"&&HASH.test(v));
+ return plain(m)&&m.schema===1&&Number.isInteger(m.count)&&m.count>=0&&m.count<=14000&&validMap(m.shards)&&(!Object.hasOwn(m,'catalog')||validMap(m.catalog))&&(m.count!==0||Object.keys(m.shards).length===0&&Object.keys(m.catalog??{}).length===0);
 }
 export function createContentLoader({fetcher=(...args)=>fetch(...args),persistent=null,hash=sha256,now=()=>Date.now()}={}){
  const memory=new Map(),pending=new Map();
@@ -78,8 +93,29 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
    const entry=matches[0],payload=await object(entry.hash);
    // A manifest may have expired or been replaced while object reads were in flight.
    if(m!==manifest||now()>=expires)return null;
-   if(payload.kind!==kind||payload.id!==id||payload.version!==entry.version||payload.mode!=="public_formative_read_only")return null;
+   if(!plain(payload)||payload.kind!==kind||payload.id!==id||payload.version!==entry.version||payload.mode!=="public_formative_read_only"||(kind==="question"&&!validQuestion(payload)))return null;
    return structuredClone(payload);
+  }catch{return null;}
+ }
+ // Public catalog discovery is informational only, never a launch entitlement.
+ async function listSkill(kind,skill,page=1){
+  if(!["lesson","question"].includes(kind)||typeof skill!=="string"||!ID.test(skill)||!Number.isSafeInteger(page)||page<1)return null;
+  try{
+   const m=await index();if(!m||!m.catalog)return null;
+   const current=()=>m===manifest&&now()<expires;
+   const bucket=m.catalog[kind+"-"+(await hash(skill)).slice(0,2)];
+   if(!bucket)return current()?{skill_id:skill,kind,page,pages:0,total:0,entries:[]}:null;
+   const directory=await object(bucket);
+   if(!exact(directory,["schema","groups"])||directory.schema!==1||!Array.isArray(directory.groups)||directory.groups.length>m.count)return null;
+   const matches=directory.groups.filter(g=>g?.skill_id===skill);
+   if(!matches.length)return current()?{skill_id:skill,kind,page,pages:0,total:0,entries:[]}:null;
+   if(matches.length!==1)return null;
+   const g=matches[0];
+   if(!exact(g,["skill_id","count","pages"])||!Number.isSafeInteger(g.count)||g.count<1||g.count>m.count||!Array.isArray(g.pages)||g.pages.length!==Math.ceil(g.count/PAGE_SIZE)||!g.pages.every(x=>typeof x==="string"&&HASH.test(x))||new Set(g.pages).size!==g.pages.length)return null;
+   if(page>g.pages.length)return current()?{skill_id:skill,kind,page,pages:g.pages.length,total:g.count,entries:[]}:null;
+   const data=await object(g.pages[page-1]),size=Math.min(PAGE_SIZE,g.count-(page-1)*PAGE_SIZE);
+   if(!exact(data,["schema","kind","skill_id","page","entries"])||data.schema!==1||data.kind!==kind||data.skill_id!==skill||data.page!==page||!Array.isArray(data.entries)||data.entries.length!==size||!data.entries.every(validEntry)||new Set(data.entries.map(e=>e.id)).size!==size||!current())return null;
+   return {skill_id:skill,kind,page,pages:g.pages.length,total:g.count,entries:structuredClone(data.entries)};
   }catch{return null;}
  }
  let prefetching=0;
@@ -88,7 +124,7 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
   if(conn?.saveData||["slow-2g","2g"].includes(conn?.effectiveType)||prefetching>=2||typeof document!=="undefined"&&document.hidden)return;
   prefetching++;try{await get(kind,id);}finally{prefetching--;}
  }
- return {get,prefetch};
+ return {get,prefetch,listSkill};
 }
 
 // Dedicated public cache. Do not migrate legacy account-scoped data into it.
@@ -112,3 +148,15 @@ function publicVault(){
  };
 }
 export const publicContent=createContentLoader({persistent:publicVault()});
+// Only plain internal lesson/practice destinations are eligible for speculative public reads.
+// Assessment, reference-answer, repair and arbitrary URLs must never be prefetched here.
+export function publicDestination(path){
+ if(typeof path!=="string")return null;
+ const m=/^\/(lessons|prepare\/practice)\/([^/?#]+)$/.exec(path);
+ if(!m)return null;
+ try{const id=decodeURIComponent(m[2]);return ID.test(id)?{kind:m[1]==="lessons"?"lesson":"question",id}:null;}catch{return null;}
+}
+export function prefetchDestination(path){
+ const target=publicDestination(path);
+ if(target)void publicContent.prefetch(target.kind,target.id);
+}
