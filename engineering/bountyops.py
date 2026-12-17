@@ -50,7 +50,8 @@ BACKEND = ('tests/test_preparation_schedule.py', 'tests/test_planner_progression
            'tests/test_cresnel_review.py', 'tests/test_formative_progress.py',
            'tests/test_learner_briefing.py', 'tests/test_learning_continuity.py',
            'tests/test_practice_visuals.py', 'tests/test_practice_walkthrough.py',
-           'tests/test_public_content_export.py', 'tests/test_released_assessment.py',
+           'tests/test_public_content_export.py', 'tests/test_verify_public_content_release.py',
+           'tests/test_released_assessment.py',
            'tests/test_released_practice.py', 'tests/test_company_mocks_runtime.py',
            'tests/test_source_analysis.py')
 POSTGRES = ('tests/test_independent_assessment_postgres.py',
