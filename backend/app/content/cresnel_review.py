@@ -75,6 +75,20 @@ def git_blob_hash(raw: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
 
 
+def nonblank(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def normalized_text(value):
+    return " ".join(value.split()).casefold()
+
+
+def distinct_options(options):
+    return (isinstance(options, list) and 2 <= len(options) <= 6
+            and all(nonblank(x) for x in options)
+            and len({normalized_text(x) for x in options}) == len(options))
+
+
 def project_draft(draft, package, blob_sha):
     if not isinstance(draft, dict) or not isinstance(package, dict):
         return None
@@ -96,19 +110,22 @@ def project_draft(draft, package, blob_sha):
     options = prediction.get("options")
     correct = prediction.get("correct_index")
     hints = prediction.get("hints")
-    if (not isinstance(options, list) or len(options) < 2 or len(options) > 6
-            or any(not isinstance(x, str) or not x.strip() for x in options)
+    if (not distinct_options(options)
             or type(correct) is not int or not 0 <= correct < len(options)
-            or not isinstance(hints, list) or any(not isinstance(h, str) for h in hints)):
+            or not isinstance(hints, list) or any(not nonblank(h) for h in hints)):
         return None
     if any(not isinstance(s.get("narration"), str) or not s["narration"].strip() for s in scenes):
         return None
-    if any(not isinstance(draft.get(k), str) for k in ("title", "objective")):
+    if any(not nonblank(draft.get(k)) for k in ("title", "objective")):
         return None
-    if any(not isinstance(prediction.get(k), str) for k in ("prompt", "explanation")):
+    if any(not nonblank(prediction.get(k)) for k in ("prompt", "explanation")):
         return None
-    example = draft.get("example") or {}
-    transfer = draft.get("formative_transfer") or {}
+    example = draft.get("example", {})
+    transfer = draft.get("formative_transfer", {})
+    if example is None:
+        example = {}
+    if transfer is None:
+        transfer = {}
     if not isinstance(example, dict) or not isinstance(transfer, dict):
         return None
     def string(value):
