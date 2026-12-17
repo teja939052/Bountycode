@@ -141,6 +141,12 @@ def project_draft(draft, package, blob_sha):
         transfer = {}
     if not isinstance(example, dict) or not isinstance(transfer, dict):
         return None
+    # Only explicitly authored, unscored Java transfer programs are surfaced.
+    transfer_code = transfer.get("code")
+    if transfer_code is not None and (example.get("language") != "java"
+            or transfer.get("scored") is not False or not nonblank(transfer_code)
+            or len(transfer_code) > 20000):
+        return None
     def string(value):
         return value if isinstance(value, str) else None
     return {
@@ -154,7 +160,8 @@ def project_draft(draft, package, blob_sha):
                        "explanation": prediction["explanation"]},
         "example": {"language": string(example.get("language")), "code": string(example.get("code")),
                     "expected": string(example.get("expected") or example.get("expected_stdout"))},
-        "transfer": {"prompt": string(transfer.get("prompt")), "expected": string(transfer.get("expected") or transfer.get("stdout"))},
+        "transfer": {"prompt": string(transfer.get("prompt")), "expected": string(transfer.get("expected") or transfer.get("stdout")),
+                     "code": string(transfer_code)},
         "visual_lab_available": package["lesson_id"] in LAB_IDS,
         "review_only": True,
     }
