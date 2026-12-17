@@ -35,3 +35,24 @@ def test_stale_or_scored_or_invalid_draft_rejected():
 
 def test_git_blob_hash():
     assert git_blob_hash(b"hello\n")=="ce013625030ba8dba906f756967f9e9ca394464a"
+
+
+def test_blank_and_ambiguous_formative_material_fails_closed():
+    d, p = fixture()
+    for key in ("title", "objective"):
+        assert project_draft({**d, key: "  "}, p, "sha") is None
+    for key in ("prompt", "explanation"):
+        assert project_draft({**d, "formative_prediction": {
+            **d["formative_prediction"], key: "\t"
+        }}, p, "sha") is None
+    for options in (["Same choice", " SAME  choice "], ["a", " "], ["Straße", "STRASSE"]):
+        assert project_draft({**d, "formative_prediction": {
+            **d["formative_prediction"], "options": options
+        }}, p, "sha") is None
+    assert project_draft({**d, "formative_prediction": {
+        **d["formative_prediction"], "hints": [" "]
+    }}, p, "sha") is None
+    for field in ("example", "formative_transfer"):
+        for bad in ([], "", False, 0):
+            assert project_draft({**d, field: bad}, p, "sha") is None
+    assert project_draft(d, p, "sha") is not None
