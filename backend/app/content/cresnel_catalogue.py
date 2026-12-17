@@ -19,6 +19,10 @@ CHECKS = "golden_formative_checks.json"
 # vector package names a noncanonical umbrella skill. Keep the source hash
 # binding and require human approval of this mapping with the candidate.
 SKILL_CORRECTIONS = {
+    ("dsa.backtracking.01", "f0d09f8377f7eb7e4447effae00904efb6949b97", "dsa.foundations"): "dsa.backtracking",
+    ("sql.normalization.01", "cb1104b7dd7f99d94370ad7cced83aaeb3c0cf1a", "sql.foundations"): "sql.normalization",
+    ("sql.indexes.01", "899e73bd5d58801c1e2b729526339cad450032c4", "sql.foundations"): "sql.indexes",
+    ("aptitude.averages.01", "9e1b8d5b1c7b0b97bea958dd165ddd91c7a7c159", "aptitude.foundations"): "aptitude.quantitative",
     ("cpp.stl.vector.01", "ee69289309c27d757989107c2ce80b13f2d90c3d", "cpp.fundamentals"): "cpp.stl_containers",
 }
 
