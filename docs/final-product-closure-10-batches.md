@@ -15,6 +15,14 @@ This is a product acceptance tracker, not a claim that ten chat turns will certi
 | 9 | Complete delivery and UI/UX | At least 2,000 reviewed lessons against the agreed curriculum inventory; approved public subset CDN reproducibility, mobile and desktop accessibility, cinematic navigation and measured cold/warm performance | NOT_VERIFIED |
 | 10 | Production certification | Full exact-commit pipeline, approved content, authenticated student/admin journeys, four-language runtime, capacity/security, staging and guarded release with rollback | NOT_VERIFIED |
 
+## Content throughput target (founder update)
+
+Aim for at least 500 substantive content units per content-heavy implementation batch, subject to remaining distinct curriculum needs. Track new lessons, new question records and newly enriched existing questions separately. A unit is a distinct canonical lesson, question or complete worked-problem explanation; do not count scenes, frames, generated files, tests, duplicates or multiple small edits to the same record. Numeric variants must retain family identities and are not distinct concepts. Report authored, mechanically validated, human-reviewed, published and runtime-verified totals separately; never equate draft volume with production readiness. Engineering-only and release batches are judged by their acceptance gates, not artificial content quotas.
+
+For the next DSA content batch, prioritize 500 distinct problem walkthroughs not already covered by the existing 500-draft walkthrough inventory; allocate across uncovered patterns based on a fresh source audit. Each includes the actual question identity/version, intuition, algorithm, step-by-step trace, expected answer, relevant complexity assumptions and at least one edge case. Reuse the shared player and exact-source review boundary. Do not promote the existing drafts or count them again.
+
+The 10 product milestones remain independent of implementation throughput. The final 10,000 trusted questions and 2,000 reviewed lessons are separate targets; 500 units in one content batch does not imply either target is met.
+
 ## Definition of done for a lesson
 
 - Source-bound canonical identity, prerequisite and skill mapping; no duplicate parallel content.
