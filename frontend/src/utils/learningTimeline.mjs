@@ -30,8 +30,20 @@ export function snapshotDelta(before,after){
  for(const [label,q] of queues)for(const old of q)changes.push({label,kind:"removed",before:old,after:null});
  return changes;
 }
+const nonblank=(s,max)=>typeof s==="string"&&s.length<=max&&s.trim().length>0;
+const distinctChoices=options=>new Set(options.map(s=>s.trim().replace(/\s+/g," ").toLowerCase())).size===options.length;
+const validCells=cells=>Array.isArray(cells)&&cells.length<=100&&cells.every(c=>c&&nonblank(c.label,80)&&typeof c.value==="string"&&c.value.length<=180);
 export function validGuidedLab(lab){
- return !!lab&&lab.version==="guided-trace-v1"&&typeof lab.title==="string"&&typeof lab.goal==="string"&&Array.isArray(lab.scenarios)&&lab.scenarios.length>0&&lab.scenarios.length<=12&&lab.scenarios.every(s=>s&&typeof s.label==="string"&&typeof s.setup==="string"&&Array.isArray(s.steps)&&s.steps.length>0&&s.steps.length<=100&&s.steps.every(st=>st&&typeof st.prompt==="string"&&typeof st.explanation==="string"&&Array.isArray(st.options)&&st.options.length>=2&&st.options.length<=6&&st.options.every(o=>typeof o==="string")&&Number.isInteger(st.correct_index)&&st.correct_index>=0&&st.correct_index<st.options.length&&[st.state,st.next_state].every(cells=>Array.isArray(cells)&&cells.length<=100&&cells.every(c=>c&&typeof c.label==="string"&&typeof c.value==="string"))));
+ if(!lab||lab.version!=="guided-trace-v1"||!nonblank(lab.title,120)||!nonblank(lab.goal,500)||!Array.isArray(lab.scenarios)||lab.scenarios.length<1||lab.scenarios.length>12)return false;
+ const labels=new Set();
+ for(const s of lab.scenarios){
+  if(!s||!nonblank(s.label,80)||!nonblank(s.setup,500)||labels.has(s.label)||!Array.isArray(s.steps)||s.steps.length<1||s.steps.length>100)return false;
+  labels.add(s.label);
+  for(const st of s.steps){
+   if(!st||!nonblank(st.prompt,500)||!nonblank(st.explanation,600)||!Array.isArray(st.options)||st.options.length<2||st.options.length>6||!st.options.every(o=>nonblank(o,180))||!distinctChoices(st.options)||!Number.isInteger(st.correct_index)||st.correct_index<0||st.correct_index>=st.options.length||!validCells(st.state)||!validCells(st.next_state))return false;
+  }
+ }
+ return true;
 }
 
  // Suggestions are keyed by an explicit reported category, not guessed from source or stderr.
