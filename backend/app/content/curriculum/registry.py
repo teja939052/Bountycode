@@ -159,6 +159,13 @@ def _world2_for_slug(slug: str) -> Optional[Dict[str, Any]]:
 
 def get_lesson_dict(slug: str) -> Optional[Dict[str, Any]]:
     """Return the lesson content dict for a slug, or None if unknown."""
+    from app.content.cresnel_catalogue import candidates
+    from app.content.lesson_release import approved_projection, load_approvals
+    candidate = candidates().get(slug)
+    if candidate is not None:
+        approved = approved_projection(candidate, slug, load_approvals().get(slug))
+        if approved is not candidate:
+            return approved
     lesson = LESSON_REGISTRY.get(slug)
     if lesson is not None:
         if slug.startswith("kinetic."):
@@ -168,9 +175,11 @@ def get_lesson_dict(slug: str) -> Optional[Dict[str, Any]]:
     lesson = _world1_for_slug(slug)
     if lesson is not None:
         return lesson
-    return _world2_for_slug(slug)
+    return candidate
 
 
-LESSON_SLUGS: List[str] = list(LESSON_REGISTRY.keys()) + sorted(
+from app.content.cresnel_catalogue import candidates as _cresnel_candidates
+
+LESSON_SLUGS: List[str] = list(dict.fromkeys(list(LESSON_REGISTRY.keys()) + list(_cresnel_candidates()) + sorted(
     lvl.id for w in WORLD_REGISTRY.values() for t in w.towns for lvl in t.levels
-)
+)))

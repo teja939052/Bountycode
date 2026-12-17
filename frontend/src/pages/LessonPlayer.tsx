@@ -1,3 +1,6 @@
+import GuideCreature from "../components/learning/GuideCreature";
+import {publicContent} from "../utils/publicContent.mjs";
+import "../components/learning/cresnelReview.css";
 import LessonMilestone from '../components/learning/LessonMilestone';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
@@ -39,10 +42,14 @@ import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBui
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
+const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
+const CresnelReview = lazy(() => import("../components/learning/CresnelReview"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
 
 type Step = {
   step_id?: string;
+  cresnel_phase?: string;
+  cresnel_lab?: boolean;
   step_number: number;
   step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario" | "ct_interactive";
   title: string;
@@ -75,6 +82,7 @@ type Step = {
 
 
 type LessonContent = {
+  cresnel_theme?: string;
   language?: string;
   teaching_mode?: "concise_explanation" | "worked_example" | "interactive_lab" | null;
   id: string;
@@ -147,6 +155,7 @@ export default function LessonPlayer() {
 
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [lesson, setLesson] = useState<LessonContent | null>(null);
+  const [publicPreview, setPublicPreview] = useState<{slug:string;title:string;objective:string}|null>(null);
   const [loading, setLoading] = useState(true);
   const [currentStep, setCurrentStep] = useState(0);
   const [phase, setPhase] = useState<"learn" | "assessment">("learn");
@@ -195,6 +204,7 @@ export default function LessonPlayer() {
     progressLoaded.current = false;
     setLoading(true);
     setLesson(null);
+    setPublicPreview(null);
     lessonStartedAt.current = Date.now();
     setCurrentStep(0);
     setResumedFromStep(false);
@@ -214,6 +224,13 @@ export default function LessonPlayer() {
     setCodeDraft("");
     setCodeLabResult(null);
     setHintsRevealed(0);
+
+    // The approved public projection is read-only and never becomes a gradable lesson.
+    void publicContent.get("lesson", lessonSlug).then(payload => {
+      if (!cancelled && typeof payload?.title === "string" && payload.title.trim() && typeof payload?.objective === "string" && payload.objective.trim()) {
+        setPublicPreview({slug:lessonSlug,title:payload.title,objective:payload.objective});
+      }
+    }).catch(() => {});
 
     api.lessons.get(lessonSlug)
       .then((lessonResponse: any) => {
@@ -486,9 +503,15 @@ export default function LessonPlayer() {
     }, [lesson]);
 
   if (loading) {
+    const preview = publicPreview?.slug === lessonSlug ? publicPreview : null;
     return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-sky" />
+      <div className="mx-auto max-w-2xl space-y-4 px-4 py-10">
+        <p role="status" className="flex items-center gap-2 text-sm text-text-secondary"><Loader2 aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none text-brand-sky" /> Opening lesson…</p>
+        {preview && <section aria-label="Public lesson preview" className="space-y-3 rounded-2xl border border-slate-200 p-5">
+          <p className="text-xs text-text-secondary">Read-only public preview · awaiting server confirmation</p>
+          <h1 className="text-2xl font-semibold break-words">{preview.title}</h1>
+          <p className="whitespace-pre-wrap break-words">{preview.objective}</p>
+        </section>}
       </div>
     );
   }
@@ -542,6 +565,8 @@ export default function LessonPlayer() {
             {completionData?.passed && lesson.next_lesson_slug && !trackId ? (
               <Link
                 to={`/learn/lesson/${lesson.next_lesson_slug}`}
+                onFocus={() => void publicContent.prefetch("lesson", lesson.next_lesson_slug)}
+                onPointerEnter={event => {if(event.pointerType === "mouse") void publicContent.prefetch("lesson", lesson.next_lesson_slug)}}
                 className="inline-flex items-center gap-2 rounded-xl bg-brand-sky px-4 py-2 text-sm font-semibold text-white hover:bg-brand-sky/90"
               >
                 {lesson.next_lesson_title || "Next lesson"} <ChevronRight size={15} />
@@ -863,12 +888,12 @@ export default function LessonPlayer() {
             )}
           </div>
 
-          {step.content && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
+          {step.content && (step.cresnel_phase ? <section className="cresnel-review" data-blossom={lesson.cresnel_theme}><div className="cr-narration">{step.cresnel_lab?<span aria-hidden="true"/>:<GuideCreature state={step.cresnel_phase==="predict"?"thinking":"speaking"}/>}<div><p className="cr-kicker">CRESNEL · {step.cresnel_phase.toUpperCase()}</p><p className="whitespace-pre-wrap">{step.content}</p></div></div></section> : ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
 
-          {currentStep===0&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
+          {currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
@@ -890,6 +915,8 @@ export default function LessonPlayer() {
             </div>
           )}
 
+          {currentStep===0 && searchParams.get("cresnel_review")==="1" && <Suspense fallback={<p role="status">Loading Cresnel review…</p>}><CresnelReview key={lessonSlug} lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          {step.cresnel_lab && <Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (

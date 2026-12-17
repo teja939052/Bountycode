@@ -1,0 +1,2452 @@
+{
+  "schema": "cresnel_story_sidecar_draft/2",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Extends draft/1 with explicit visual binding, non-code models, visual hints and solution data; adapter and migration not implemented. No authoritative grading.",
+  "lessons": [
+    {
+      "story_id": "cresnel.c.pointers.dereference.01.v1",
+      "base_lesson_id": "c.pointers.dereference.01",
+      "base_content_version": 1,
+      "base_blob_sha": "7464eaba6da6df6bb0a8fee78bf246907080416f",
+      "skill_id": "c.pointers",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "The address is not the value",
+      "objective": "A pointer holds an address; dereferencing accesses the pointed-to object.",
+      "example": {
+        "kind": "executable_fixture",
+        "language": "c",
+        "code": "#include <stdio.h>\nint main(void){int x=7; int *p=&x; printf(\"%d\\n\",*p); *p=12; printf(\"%d\\n\",x); return 0;}",
+        "expected": "7\n12\n",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "ReferenceGraph",
+        "params": {
+          "cells": [
+            {
+              "id": "x",
+              "value": 7
+            },
+            {
+              "id": "p",
+              "ref": "x"
+            }
+          ],
+          "actions": [
+            "read",
+            "assign_pointed_value"
+          ],
+          "safe_values": [
+            4,
+            7,
+            9,
+            12
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A locker number tells you where to find a book. It is not the book itself.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Create x = 7 and p = &x. The address of x is held by p.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What will *p produce?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Follow p to x and read its value. Then assign *p = 12 and watch x change.",
+          "visual_direction": "Use ReferenceGraph to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A null pointer points to no object; check it before dereferencing. Never run an invalid dereference.",
+          "visual_direction": "Show the pointer and object as separate cells; ask what *p reads.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Set x to 4 and write 9 through p. Predict x.",
+          "visual_direction": "Change x to 4 and *p to 9; what are the two output lines?",
+          "prompt": "Change x to 4 and *p to 9; what are the two output lines?"
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain the difference between p, &x and *p.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What will *p produce?",
+        "options": [
+          "Address of x",
+          "7",
+          "An unrelated value"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Follow the arrow from p.",
+          "The * operator accesses the object at the stored address."
+        ],
+        "explanation": "The pointed-to int contains 7.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "Follow the arrow from p.",
+          "primitive": "ReferenceGraph"
+        },
+        {
+          "stage": "observation",
+          "narration": "The * operator accesses the object at the stored address.",
+          "primitive": "ReferenceGraph"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Show the pointer and object as separate cells; ask what *p reads.",
+          "primitive": "ReferenceGraph"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "ReferenceGraph",
+        "narration": [
+          "Create x = 7 and p = &x. The address of x is held by p.",
+          "Follow p to x and read its value. Then assign *p = 12 and watch x change.",
+          "A null pointer points to no object; check it before dereferencing. Never run an invalid dereference."
+        ],
+        "expected": "7\n12\n",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "pointer_value_confusion",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Show the pointer and object as separate cells; ask what *p reads.",
+          "probe": "Change x to 4 and *p to 9; what are the two output lines?",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change x to 4 and *p to 9; what are the two output lines?",
+        "expected": "4\n9\n",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "c.pointers.dereference.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.c.loops.for.01.v1",
+      "base_lesson_id": "c.loops.for.01",
+      "base_content_version": 2,
+      "base_blob_sha": "7c4bd32cbff83560a20aedff1f4ecc6f096e1dbb",
+      "skill_id": "coding.for_loops",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Count before you repeat",
+      "objective": "Trace initialization, condition, body and update.",
+      "example": {
+        "kind": "executable_fixture",
+        "language": "c",
+        "code": "#include <stdio.h>\nint main(void){for(int i=0;i<3;i++) printf(\"%d\\n\",i);return 0;}",
+        "expected": "0\n1\n2\n",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "LoopLifecycle",
+        "params": {
+          "start": 0,
+          "stop": 3,
+          "step": 1,
+          "comparison": "lt",
+          "actions": [
+            "step",
+            "change_bound",
+            "reset"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine handing out three tickets, one at a time.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Start i at 0; check i < 3 before printing, then increment.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which values will the loop print?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Step through condition → body → update until i is 3.",
+          "visual_direction": "Use LoopLifecycle to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Change < to <=. Notice the extra iteration; it is not the same boundary.",
+          "visual_direction": "Show the false condition at 3 before the body executes.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "For i = 2; i < 5; i++, predict the sequence.",
+          "visual_direction": "Change the initialization to 2 and upper bound to 5.",
+          "prompt": "Change the initialization to 2 and upper bound to 5."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "State when the condition is tested and why the loop ends.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which values will the loop print?",
+        "options": [
+          "0 1 2",
+          "1 2 3",
+          "0 1 2 3"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The first value is 0.",
+          "The condition is false at i = 3."
+        ],
+        "explanation": "Only 0, 1 and 2 satisfy i < 3.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "The first value is 0.",
+          "primitive": "LoopLifecycle"
+        },
+        {
+          "stage": "observation",
+          "narration": "The condition is false at i = 3.",
+          "primitive": "LoopLifecycle"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Show the false condition at 3 before the body executes.",
+          "primitive": "LoopLifecycle"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "LoopLifecycle",
+        "narration": [
+          "Start i at 0; check i < 3 before printing, then increment.",
+          "Step through condition → body → update until i is 3.",
+          "Change < to <=. Notice the extra iteration; it is not the same boundary."
+        ],
+        "expected": "0\n1\n2\n",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "inclusive_upper_bound",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Show the false condition at 3 before the body executes.",
+          "probe": "Change the initialization to 2 and upper bound to 5.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the initialization to 2 and upper bound to 5.",
+        "expected": "2\n3\n4\n",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "c.loops.for.01.construct.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.cpp.references.intro.01.v1",
+      "base_lesson_id": "cpp.references.intro.01",
+      "base_content_version": 1,
+      "base_blob_sha": "92770d1c7832d895a8f51f809222222fd83eb9b4",
+      "skill_id": "cpp.classes_objects",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Two names, one object",
+      "objective": "Distinguish an initialized reference from a copied integer.",
+      "example": {
+        "kind": "executable_fixture",
+        "language": "cpp",
+        "code": "#include <iostream>\nint main(){int x=10; int& r=x; r=15; std::cout<<x<<'\\n';}",
+        "expected": "15\n",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "ReferenceGraph",
+        "params": {
+          "cells": [
+            {
+              "id": "x",
+              "value": 10
+            }
+          ],
+          "aliases": [
+            {
+              "name": "r",
+              "target": "x"
+            }
+          ],
+          "actions": [
+            "assign",
+            "compare_copy"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Your friend may know you by two names, but there is still only one person.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "int& r = x gives the existing int x another name.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "If r becomes 15, what does x contain?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Update through r; both labels point to the same int.",
+          "visual_direction": "Use ReferenceGraph to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Compare int r = x: now there are two independent ints.",
+          "visual_direction": "Contrast the one-cell alias with two independent integer cells.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Start x at 3 and assign r = 11. Predict x.",
+          "visual_direction": "Change x to 3 and r = 11.",
+          "prompt": "Change x to 3 and r = 11."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain why a reference assignment changes the referred-to object.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "If r becomes 15, what does x contain?",
+        "options": [
+          "10",
+          "15",
+          "A new address"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The & in the declaration introduces a reference.",
+          "r names the same object as x."
+        ],
+        "explanation": "Assigning r = 15 changes x.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "The & in the declaration introduces a reference.",
+          "primitive": "ReferenceGraph"
+        },
+        {
+          "stage": "observation",
+          "narration": "r names the same object as x.",
+          "primitive": "ReferenceGraph"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Contrast the one-cell alias with two independent integer cells.",
+          "primitive": "ReferenceGraph"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "ReferenceGraph",
+        "narration": [
+          "int& r = x gives the existing int x another name.",
+          "Update through r; both labels point to the same int.",
+          "Compare int r = x: now there are two independent ints."
+        ],
+        "expected": "15\n",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "reference_is_copy",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Contrast the one-cell alias with two independent integer cells.",
+          "probe": "Change x to 3 and r = 11.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change x to 3 and r = 11.",
+        "expected": "11\n",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "cpp.references.intro.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.cpp.stl.vector.01.v1",
+      "base_lesson_id": "cpp.stl.vector.01",
+      "base_content_version": 1,
+      "base_blob_sha": "ee69289309c27d757989107c2ce80b13f2d90c3d",
+      "skill_id": "cpp.fundamentals",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "A row that can grow",
+      "objective": "Understand vector size, indexing and push_back.",
+      "example": {
+        "kind": "executable_fixture",
+        "language": "cpp",
+        "code": "#include <iostream>\n#include <vector>\nint main(){std::vector<int> v{4,8};v.push_back(12);std::cout<<v.size()<<'\\n'<<v.back()<<'\\n';}",
+        "expected": "3\n12\n",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "ArrayStrip",
+        "params": {
+          "values": [
+            4,
+            8
+          ],
+          "append": 12,
+          "actions": [
+            "append",
+            "select_index",
+            "reset"
+          ],
+          "max_size": 8
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a row of seats that can gain another seat.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "A vector starts with 4 and 8; its size is two.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What is the size after push_back(12)?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Append 12; label valid indices 0, 1, 2.",
+          "visual_direction": "Use ArrayStrip to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Index 3 is outside the vector. Use at() for bounds-checked access; do not execute unchecked invalid indexing.",
+          "visual_direction": "Count three cells and show that the final valid index is two.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Append 20 instead and predict size and last value.",
+          "visual_direction": "Append 20 instead of 12.",
+          "prompt": "Append 20 instead of 12."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Distinguish size from the last valid index.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is the size after push_back(12)?",
+        "options": [
+          "2",
+          "3",
+          "12"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "push_back adds one element.",
+          "Size counts elements, not their values."
+        ],
+        "explanation": "The vector has three elements.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "push_back adds one element.",
+          "primitive": "ArrayStrip"
+        },
+        {
+          "stage": "observation",
+          "narration": "Size counts elements, not their values.",
+          "primitive": "ArrayStrip"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Count three cells and show that the final valid index is two.",
+          "primitive": "ArrayStrip"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "ArrayStrip",
+        "narration": [
+          "A vector starts with 4 and 8; its size is two.",
+          "Append 12; label valid indices 0, 1, 2.",
+          "Index 3 is outside the vector. Use at() for bounds-checked access; do not execute unchecked invalid indexing."
+        ],
+        "expected": "3\n12\n",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "size_is_last_index",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Count three cells and show that the final valid index is two.",
+          "probe": "Append 20 instead of 12.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Append 20 instead of 12.",
+        "expected": "3\n20\n",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "cpp.stl.vector.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.python.aliasing.mutation.01.v1",
+      "base_lesson_id": "python.aliasing.mutation.01",
+      "base_content_version": 2,
+      "base_blob_sha": "5722d4c16576344ba65ec19b987bb618d2047508",
+      "skill_id": "python.object_references",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Two labels on one list",
+      "objective": "Distinguish aliasing, mutation and shallow copying for a flat list.",
+      "example": {
+        "kind": "executable_fixture",
+        "language": "python",
+        "code": "a=[1,2,3]\nb=a\nb[0]=99\nprint(a[0])",
+        "expected": "99\n",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "ReferenceGraph",
+        "params": {
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "aliases": [
+            "a",
+            "b"
+          ],
+          "actions": [
+            "mutate",
+            "copy",
+            "rebind"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine two people sharing the same shopping list.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "b = a creates another name for the same list.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "If b[0] = 99, what is a[0]?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Move the first value to 99 on the shared list; both arrows still end there.",
+          "visual_direction": "Use ReferenceGraph to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Replace b = a with b = a.copy(). For this flat list, changing b[0] leaves a[0] alone.",
+          "visual_direction": "Show one shared list versus two flat lists after copy().",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Start with [5,6], copy it, and change b[0] to 8. Predict a[0].",
+          "visual_direction": "Use a=[5,6]; b=a.copy(); b[0]=8; print(a[0]).",
+          "prompt": "Use a=[5,6]; b=a.copy(); b[0]=8; print(a[0])."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain why assignment is not copying and why a shallow copy suffices here.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "If b[0] = 99, what is a[0]?",
+        "options": [
+          "1",
+          "99",
+          "An error"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count objects, not names.",
+          "Both names refer to the same list."
+        ],
+        "explanation": "Mutating through b changes the shared list.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "Count objects, not names.",
+          "primitive": "ReferenceGraph"
+        },
+        {
+          "stage": "observation",
+          "narration": "Both names refer to the same list.",
+          "primitive": "ReferenceGraph"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Show one shared list versus two flat lists after copy().",
+          "primitive": "ReferenceGraph"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "ReferenceGraph",
+        "narration": [
+          "b = a creates another name for the same list.",
+          "Move the first value to 99 on the shared list; both arrows still end there.",
+          "Replace b = a with b = a.copy(). For this flat list, changing b[0] leaves a[0] alone."
+        ],
+        "expected": "99\n",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "assignment_copies_list",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Show one shared list versus two flat lists after copy().",
+          "probe": "Use a=[5,6]; b=a.copy(); b[0]=8; print(a[0]).",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Use a=[5,6]; b=a.copy(); b[0]=8; print(a[0]).",
+        "expected": "5\n",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "python.aliasing.mutation.01.construct.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.python.loops.for_range.01.v1",
+      "base_lesson_id": "python.loops.for_range.01",
+      "base_content_version": 1,
+      "base_blob_sha": "07ec63aa4c8fe16aab5619e8060738ede9e0cca3",
+      "skill_id": "python.for_loops",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "The stop sign is excluded",
+      "objective": "Trace range(start, stop, step).",
+      "example": {
+        "kind": "executable_fixture",
+        "language": "python",
+        "code": "for i in range(2,7,2):\n    print(i)",
+        "expected": "2\n4\n6\n",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "LoopLifecycle",
+        "params": {
+          "start": 2,
+          "stop": 7,
+          "step": 2,
+          "comparison": "lt",
+          "actions": [
+            "step",
+            "change_stop",
+            "change_step"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A walk can visit every second tile without visiting the stop tile.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "range(2,7,2) starts at 2 and adds 2 while below 7.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which sequence is produced?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Advance the pointer through 2, 4 and 6; the next candidate 8 is outside.",
+          "visual_direction": "Use LoopLifecycle to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Change stop to 6. The value 6 is not included.",
+          "visual_direction": "Show the stop boundary and reject candidates at or beyond it.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Predict range(1,8,3).",
+          "visual_direction": "Use range(1,8,3).",
+          "prompt": "Use range(1,8,3)."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "State the start, exclusive stop and step.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which sequence is produced?",
+        "options": [
+          "2 4 6",
+          "2 4 6 7",
+          "2 3 4 5 6"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The step is two.",
+          "Stop is exclusive."
+        ],
+        "explanation": "The values are 2, 4 and 6.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "The step is two.",
+          "primitive": "LoopLifecycle"
+        },
+        {
+          "stage": "observation",
+          "narration": "Stop is exclusive.",
+          "primitive": "LoopLifecycle"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Show the stop boundary and reject candidates at or beyond it.",
+          "primitive": "LoopLifecycle"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "LoopLifecycle",
+        "narration": [
+          "range(2,7,2) starts at 2 and adds 2 while below 7.",
+          "Advance the pointer through 2, 4 and 6; the next candidate 8 is outside.",
+          "Change stop to 6. The value 6 is not included."
+        ],
+        "expected": "2\n4\n6\n",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "range_inclusive_stop",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Show the stop boundary and reject candidates at or beyond it.",
+          "probe": "Use range(1,8,3).",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Use range(1,8,3).",
+        "expected": "1\n4\n7\n",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "python.loops.for_range.01.construct.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.binary_search.01.v1",
+      "base_lesson_id": "dsa.binary_search.01",
+      "base_content_version": 1,
+      "base_blob_sha": "774df1b353f8107148da1ba4d429e17dd7d049fb",
+      "skill_id": "dsa.binary_search",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Half the search, each time",
+      "objective": "Maintain a valid inclusive search interval in a sorted array.",
+      "example": {
+        "kind": "executable_fixture",
+        "language": "python",
+        "code": "a=[3,8,12,19,24,31,42]\nt=31\nlo,hi=0,len(a)-1\nwhile lo<=hi:\n    m=(lo+hi)//2\n    if a[m]==t:\n        print(m);break\n    if a[m]<t:lo=m+1\n    else:hi=m-1\nelse:print(-1)",
+        "expected": "5\n",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "ArrayStrip",
+        "params": {
+          "values": [
+            3,
+            8,
+            12,
+            19,
+            24,
+            31,
+            42
+          ],
+          "target": 31,
+          "lo": 0,
+          "hi": 6,
+          "actions": [
+            "compare",
+            "narrow",
+            "reset"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A sorted dictionary lets you skip pages instead of reading every word.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "In [3,8,12,19,24,31,42], start with lo=0 and hi=6.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "After comparing target 31 with middle value 19, which interval remains?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Move lo to mid+1; the next middle is index 5, containing 31.",
+          "visual_direction": "Use ArrayStrip to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "An unsorted array invalidates the elimination rule. An absent target must terminate when lo > hi.",
+          "visual_direction": "Show why retaining a known-wrong middle can stall a shrinking interval.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Search for 8 in the same sorted array and count comparisons.",
+          "visual_direction": "Change target to 8; report index and comparisons.",
+          "prompt": "Change target to 8; report index and comparisons."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain why the eliminated side cannot contain the target.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "After comparing target 31 with middle value 19, which interval remains?",
+        "options": [
+          "0..2",
+          "4..6",
+          "3..6"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "31 is greater than 19.",
+          "Exclude mid as well as the smaller elements."
+        ],
+        "explanation": "Only indices 4 through 6 remain.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "31 is greater than 19.",
+          "primitive": "ArrayStrip"
+        },
+        {
+          "stage": "observation",
+          "narration": "Exclude mid as well as the smaller elements.",
+          "primitive": "ArrayStrip"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Show why retaining a known-wrong middle can stall a shrinking interval.",
+          "primitive": "ArrayStrip"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "ArrayStrip",
+        "narration": [
+          "In [3,8,12,19,24,31,42], start with lo=0 and hi=6.",
+          "Move lo to mid+1; the next middle is index 5, containing 31.",
+          "An unsorted array invalidates the elimination rule. An absent target must terminate when lo > hi."
+        ],
+        "expected": "5\n",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "boundary_keeps_mid",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Show why retaining a known-wrong middle can stall a shrinking interval.",
+          "probe": "Change target to 8; report index and comparisons.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change target to 8; report index and comparisons.",
+        "expected": "1; 2 comparisons",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "apply",
+        "assessment_ref": "dsa.binary_search.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.sliding_window.max_sum.01.v1",
+      "base_lesson_id": "dsa.sliding_window.max_sum.01",
+      "base_content_version": 2,
+      "base_blob_sha": "b3e3ee17fddb3750966b5954e01a52ffce4b79bf",
+      "skill_id": "dsa.fixed_sliding_window",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Carry the sum forward",
+      "objective": "Reuse the previous sum for a fixed-length window.",
+      "example": {
+        "kind": "executable_fixture",
+        "language": "python",
+        "code": "a=[2,5,1,7]\nk=2\ns=sum(a[:k]);best=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    best=max(best,s)\nprint(best)",
+        "expected": "8\n",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "ArrayStrip",
+        "params": {
+          "values": [
+            2,
+            5,
+            1,
+            7
+          ],
+          "window": 2,
+          "actions": [
+            "slide",
+            "compare_sum",
+            "reset"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine moving a two-seat frame along a row of scores.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "For [2,5,1,7] and k=2, the first sum is 7.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "When the window moves one step, what is the next sum?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Remove 2, add 1, get 6; then remove 5, add 7, get 8.",
+          "visual_direction": "Use ArrayStrip to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "If k exceeds n there is no valid window. Negative values also require initializing best from a real window.",
+          "visual_direction": "Animate outgoing and incoming cells separately.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "For [-4,-2,-7] and k=2, find the maximum sum.",
+          "visual_direction": "Use [-4,-2,-7] with k=2.",
+          "prompt": "Use [-4,-2,-7] with k=2."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain why each slide requires only one subtraction and addition.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "When the window moves one step, what is the next sum?",
+        "options": [
+          "6",
+          "8",
+          "13"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Remove the element that leaves.",
+          "7 - 2 + 1 = 6."
+        ],
+        "explanation": "The next window [5,1] sums to 6.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "Remove the element that leaves.",
+          "primitive": "ArrayStrip"
+        },
+        {
+          "stage": "observation",
+          "narration": "7 - 2 + 1 = 6.",
+          "primitive": "ArrayStrip"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Animate outgoing and incoming cells separately.",
+          "primitive": "ArrayStrip"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "ArrayStrip",
+        "narration": [
+          "For [2,5,1,7] and k=2, the first sum is 7.",
+          "Remove 2, add 1, get 6; then remove 5, add 7, get 8.",
+          "If k exceeds n there is no valid window. Negative values also require initializing best from a real window."
+        ],
+        "expected": "8\n",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "window_double_count",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Animate outgoing and incoming cells separately.",
+          "probe": "Use [-4,-2,-7] with k=2.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Use [-4,-2,-7] with k=2.",
+        "expected": "-6\n",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "dsa.sliding_window.max_sum.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.sql.join.inner.01.v1",
+      "base_lesson_id": "sql.join.inner.01",
+      "base_content_version": 2,
+      "base_blob_sha": "28795af4d56460b1b6bb5ecdb7be6f10f117dac2",
+      "skill_id": "sql.inner_join",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Find the matching records",
+      "objective": "Predict inner-join results including duplicate matches.",
+      "example": {
+        "kind": "executable_fixture",
+        "language": "sql",
+        "code": "CREATE TABLE student(id INTEGER); CREATE TABLE enrollment(sid INTEGER, course TEXT); INSERT INTO student VALUES(1),(2); INSERT INTO enrollment VALUES(1,'A'),(1,'B'),(3,'C'); SELECT count(*) FROM student JOIN enrollment ON student.id=enrollment.sid;",
+        "expected": "2",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "RelationTable",
+        "params": {
+          "left": [
+            {
+              "id": 1
+            },
+            {
+              "id": 2
+            }
+          ],
+          "right": [
+            {
+              "sid": 1,
+              "course": "A"
+            },
+            {
+              "sid": 1,
+              "course": "B"
+            },
+            {
+              "sid": 3,
+              "course": "C"
+            }
+          ],
+          "left_key": "id",
+          "right_key": "sid",
+          "actions": [
+            "match",
+            "insert_row",
+            "reset"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A student list and enrollment list can be connected by student ID.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Students 1 and 2 exist; enrollments are (1,A), (1,B), (3,C).",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "How many rows does an inner join on student ID return?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Draw two matching links for ID 1; no matching enrollment exists for student 2.",
+          "visual_direction": "Use RelationTable to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A matching key can produce multiple rows. INNER JOIN does not keep unmatched rows.",
+          "visual_direction": "Draw both matching edges and materialize each output row.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Add enrollment (2,D); how many rows now?",
+          "visual_direction": "Add enrollment (2,'D') before the SELECT.",
+          "prompt": "Add enrollment (2,'D') before the SELECT."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain how each matching pair produces one result row.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "How many rows does an inner join on student ID return?",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count matching pairs, not unique students.",
+          "Student 1 has two matching enrollments."
+        ],
+        "explanation": "The two matches for student 1 produce two rows.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "Count matching pairs, not unique students.",
+          "primitive": "RelationTable"
+        },
+        {
+          "stage": "observation",
+          "narration": "Student 1 has two matching enrollments.",
+          "primitive": "RelationTable"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Draw both matching edges and materialize each output row.",
+          "primitive": "RelationTable"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "RelationTable",
+        "narration": [
+          "Students 1 and 2 exist; enrollments are (1,A), (1,B), (3,C).",
+          "Draw two matching links for ID 1; no matching enrollment exists for student 2.",
+          "A matching key can produce multiple rows. INNER JOIN does not keep unmatched rows."
+        ],
+        "expected": "2",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "join_one_row_per_key",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Draw both matching edges and materialize each output row.",
+          "probe": "Add enrollment (2,'D') before the SELECT.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Add enrollment (2,'D') before the SELECT.",
+        "expected": "3",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "sql.join.inner.01.construct.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.os.cpu_scheduling_round_robin.01.v1",
+      "base_lesson_id": "os.cpu_scheduling_round_robin.01",
+      "base_content_version": 1,
+      "base_blob_sha": "2193856f48b781b2582fcd44cc3ef1b953f5a8ad",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Everyone gets a turn",
+      "objective": "Trace round-robin scheduling with all arrivals at zero.",
+      "example": {
+        "kind": "conceptual_model",
+        "language": "model",
+        "code": null,
+        "expected": "A,B,C,A,B,A",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "ProcessTimeline",
+        "params": {
+          "jobs": [
+            {
+              "id": "A",
+              "burst": 5
+            },
+            {
+              "id": "B",
+              "burst": 3
+            },
+            {
+              "id": "C",
+              "burst": 1
+            }
+          ],
+          "quantum": 2,
+          "arrivals": "all_zero",
+          "overhead": 0,
+          "actions": [
+            "dispatch",
+            "tick",
+            "change_quantum"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Three people share one machine and rotate after a short turn.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "visual",
+          "narration": "A needs 5 units, B needs 3, C needs 1. Quantum = 2; initial queue A,B,C.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Who runs immediately after A's first turn?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Trace A 0–2, B 2–4, C 4–5, A 5–7, B 7–8, A 8–9.",
+          "visual_direction": "Use ProcessTimeline to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A finished process leaves the queue; an unfinished process goes to the tail. Ignore context-switch overhead here.",
+          "visual_direction": "Animate the ready queue and move unfinished A to the tail.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Change quantum to 3. Which process completes first?",
+          "visual_direction": "Use quantum=3 with the same jobs.",
+          "prompt": "Use quantum=3 with the same jobs."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain the queue rule and the effect of quantum.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Who runs immediately after A's first turn?",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A has work left after two units.",
+          "A goes to the tail, not the front."
+        ],
+        "explanation": "B is next in the ready queue.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "A has work left after two units.",
+          "primitive": "ProcessTimeline"
+        },
+        {
+          "stage": "observation",
+          "narration": "A goes to the tail, not the front.",
+          "primitive": "ProcessTimeline"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Animate the ready queue and move unfinished A to the tail.",
+          "primitive": "ProcessTimeline"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "ProcessTimeline",
+        "narration": [
+          "A needs 5 units, B needs 3, C needs 1. Quantum = 2; initial queue A,B,C.",
+          "Trace A 0–2, B 2–4, C 4–5, A 5–7, B 7–8, A 8–9.",
+          "A finished process leaves the queue; an unfinished process goes to the tail. Ignore context-switch overhead here."
+        ],
+        "expected": "A,B,C,A,B,A",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "rr_restarts_front",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Animate the ready queue and move unfinished A to the tail.",
+          "probe": "Use quantum=3 with the same jobs.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Use quantum=3 with the same jobs.",
+        "expected": "B",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "assess",
+        "assessment_ref": "os.cpu_scheduling_round_robin.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.networking.dns.01.v1",
+      "base_lesson_id": "networking.dns.01",
+      "base_content_version": 1,
+      "base_blob_sha": "72f5a9189744f76217b81a1f21be1057f2deb49a",
+      "skill_id": "networking.dns",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Find the address before connecting",
+      "objective": "Explain a simplified recursive DNS lookup and cache hit.",
+      "example": {
+        "kind": "conceptual_model",
+        "language": "model",
+        "code": null,
+        "expected": "resolver → root → TLD → authoritative (illustrative cache miss)",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "PacketFlow",
+        "params": {
+          "hostname": "example.test",
+          "cache_hit": false,
+          "stages": [
+            "resolver",
+            "root",
+            "tld",
+            "authoritative"
+          ],
+          "actions": [
+            "toggle_cache",
+            "step",
+            "reset"
+          ],
+          "model": "simplified"
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "You know a person's name, but need their address to deliver a letter.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "visual",
+          "narration": "A DNS resolver helps translate a hostname to an IP address.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What can happen if the resolver has a valid cached answer?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "On a cache miss, illustrate root referral, TLD referral and authoritative answer, then return the result.",
+          "visual_direction": "Use PacketFlow to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "DNS is not HTTP; resolution may fail or return multiple records. Actual paths depend on caches and configuration.",
+          "visual_direction": "Separate DNS lookup from a later HTTP connection.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Try a cached and an uncached lookup; compare upstream queries.",
+          "visual_direction": "Toggle a valid cache hit.",
+          "prompt": "Toggle a valid cache hit."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain the resolver's role without assuming every lookup contacts every server.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What can happen if the resolver has a valid cached answer?",
+        "options": [
+          "It may answer without upstream queries",
+          "It downloads the webpage",
+          "It must query root first"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A valid cached record can be reused.",
+          "DNS resolves names, not page content."
+        ],
+        "explanation": "A valid cached answer can avoid upstream lookups.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "A valid cached record can be reused.",
+          "primitive": "PacketFlow"
+        },
+        {
+          "stage": "observation",
+          "narration": "DNS resolves names, not page content.",
+          "primitive": "PacketFlow"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Separate DNS lookup from a later HTTP connection.",
+          "primitive": "PacketFlow"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "PacketFlow",
+        "narration": [
+          "A DNS resolver helps translate a hostname to an IP address.",
+          "On a cache miss, illustrate root referral, TLD referral and authoritative answer, then return the result.",
+          "DNS is not HTTP; resolution may fail or return multiple records. Actual paths depend on caches and configuration."
+        ],
+        "expected": "resolver → root → TLD → authoritative (illustrative cache miss)",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "dns_fetches_page",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Separate DNS lookup from a later HTTP connection.",
+          "probe": "Toggle a valid cache hit.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Toggle a valid cache hit.",
+        "expected": "0 upstream queries in this model",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "assess",
+        "assessment_ref": "networking.dns.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.percentage.successive.01.v1",
+      "base_lesson_id": "aptitude.percentage.successive.01",
+      "base_content_version": 2,
+      "base_blob_sha": "cd71751e3a82d924e6f2652da757cc2cd40eb9d2",
+      "skill_id": "aptitude.successive_percentage",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "The base keeps changing",
+      "objective": "Apply successive percentage multipliers to the current value.",
+      "example": {
+        "kind": "conceptual_model",
+        "language": "model",
+        "code": null,
+        "expected": "96",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "CalculationCanvas",
+        "params": {
+          "base": 100,
+          "changes": [
+            20,
+            -20
+          ],
+          "actions": [
+            "change_base",
+            "change_rate",
+            "apply_step"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A shop raises a ₹100 price by 20%, then offers a 20% discount.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "visual",
+          "narration": "The first operation produces ₹120; the second uses ₹120 as its base.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What is the final price?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Calculate 120 × 0.8 = 96. Compare the original and final bars.",
+          "visual_direction": "Use CalculationCanvas to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Adding +20 and -20 ignores the changed base.",
+          "visual_direction": "Highlight the changing base and compare the two absolute changes.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Start with ₹800, increase by 10%, then decrease by 10%.",
+          "visual_direction": "Start at 800; +10%, then −10%.",
+          "prompt": "Start at 800; +10%, then −10%."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain why equal nonzero percentage increases and decreases do not cancel.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is the final price?",
+        "options": [
+          "₹100",
+          "₹96",
+          "₹80"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The second percentage applies to 120.",
+          "Twenty percent of 120 is 24."
+        ],
+        "explanation": "120 − 24 = 96, a 4% loss relative to 100.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "The second percentage applies to 120.",
+          "primitive": "CalculationCanvas"
+        },
+        {
+          "stage": "observation",
+          "narration": "Twenty percent of 120 is 24.",
+          "primitive": "CalculationCanvas"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Highlight the changing base and compare the two absolute changes.",
+          "primitive": "CalculationCanvas"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "CalculationCanvas",
+        "narration": [
+          "The first operation produces ₹120; the second uses ₹120 as its base.",
+          "Calculate 120 × 0.8 = 96. Compare the original and final bars.",
+          "Adding +20 and -20 ignores the changed base."
+        ],
+        "expected": "96",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "percentage_base_confusion",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Highlight the changing base and compare the two absolute changes.",
+          "probe": "Start at 800; +10%, then −10%.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Start at 800; +10%, then −10%.",
+        "expected": "792",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "aptitude.percentage.successive.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.ratios.01.v1",
+      "base_lesson_id": "aptitude.ratios.01",
+      "base_content_version": 2,
+      "base_blob_sha": "0cbe567a346fbb639d354feacf4680d0b3ce4be1",
+      "skill_id": "aptitude.quantitative",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Split the whole into equal shares",
+      "objective": "Divide a total into parts proportional to a ratio.",
+      "example": {
+        "kind": "conceptual_model",
+        "language": "model",
+        "code": null,
+        "expected": "100,150",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "RatioBar",
+        "params": {
+          "total": 250,
+          "parts": [
+            2,
+            3
+          ],
+          "actions": [
+            "partition",
+            "change_total",
+            "change_ratio"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Two friends divide ₹250 in the ratio 2:3.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "visual",
+          "narration": "Draw five equal units. Each unit is ₹50.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "How much does the first friend receive?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Group two units for the first friend and three for the second.",
+          "visual_direction": "Use RatioBar to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "2:3 is not 2/3 of the total for the first friend; the denominator is five.",
+          "visual_direction": "Show the entire five-unit bar before selecting two units.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "Divide ₹420 in ratio 3:4.",
+          "visual_direction": "Split 420 in ratio 3:4.",
+          "prompt": "Split 420 in ratio 3:4."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain why the sum of the shares equals the total.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "How much does the first friend receive?",
+        "options": [
+          "₹100",
+          "₹150",
+          "₹166.67"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "There are 2+3 units altogether.",
+          "Each unit is 250/5."
+        ],
+        "explanation": "Two units are worth ₹100.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "There are 2+3 units altogether.",
+          "primitive": "RatioBar"
+        },
+        {
+          "stage": "observation",
+          "narration": "Each unit is 250/5.",
+          "primitive": "RatioBar"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Show the entire five-unit bar before selecting two units.",
+          "primitive": "RatioBar"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "RatioBar",
+        "narration": [
+          "Draw five equal units. Each unit is ₹50.",
+          "Group two units for the first friend and three for the second.",
+          "2:3 is not 2/3 of the total for the first friend; the denominator is five."
+        ],
+        "expected": "100,150",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "ratio_part_vs_whole",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Show the entire five-unit bar before selecting two units.",
+          "probe": "Split 420 in ratio 3:4.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Split 420 in ratio 3:4.",
+        "expected": "180,240",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "aptitude.ratios.01.construct.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.reasoning.syllogisms.01.v1",
+      "base_lesson_id": "reasoning.syllogisms.01",
+      "base_content_version": 2,
+      "base_blob_sha": "9973fee2db5930bbec77267187d587bad3f821a2",
+      "skill_id": "reasoning.syllogisms",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Possible is not guaranteed",
+      "objective": "Distinguish logical entailment from a possible overlap.",
+      "example": {
+        "kind": "conceptual_model",
+        "language": "model",
+        "code": null,
+        "expected": "not necessarily",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "LogicArrangement",
+        "params": {
+          "universe": [
+            "a",
+            "b",
+            "c"
+          ],
+          "sets": {
+            "A": [
+              "a"
+            ],
+            "B": [
+              "a",
+              "b"
+            ],
+            "C": [
+              "b",
+              "c"
+            ]
+          },
+          "actions": [
+            "toggle_membership",
+            "validate_premises"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "All club A members belong to club B. Some B members belong to club C.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "visual",
+          "narration": "Place A inside B, with C overlapping B.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Must some A members belong to C?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Construct a valid arrangement where A is disjoint from C.",
+          "visual_direction": "Use LogicArrangement to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A possible overlap does not establish that every allowed arrangement overlaps.",
+          "visual_direction": "Show two permissible set arrangements with different A–C overlaps.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "All A are B; all B are C. Must all A be C?",
+          "visual_direction": "All A are B; all B are C. Must all A be C?",
+          "prompt": "All A are B; all B are C. Must all A be C?"
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain how one valid counterexample defeats a claimed necessity.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Must some A members belong to C?",
+        "options": [
+          "Yes, necessarily",
+          "No, not necessarily",
+          "A and C must be disjoint"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Can C overlap B outside A?",
+          "A counterexample only needs to satisfy both premises."
+        ],
+        "explanation": "The overlap can be entirely outside A, so the conclusion is not entailed.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "Can C overlap B outside A?",
+          "primitive": "LogicArrangement"
+        },
+        {
+          "stage": "observation",
+          "narration": "A counterexample only needs to satisfy both premises.",
+          "primitive": "LogicArrangement"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Show two permissible set arrangements with different A–C overlaps.",
+          "primitive": "LogicArrangement"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "LogicArrangement",
+        "narration": [
+          "Place A inside B, with C overlapping B.",
+          "Construct a valid arrangement where A is disjoint from C.",
+          "A possible overlap does not establish that every allowed arrangement overlaps."
+        ],
+        "expected": "not necessarily",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "possible_equals_necessary",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Show two permissible set arrangements with different A–C overlaps.",
+          "probe": "All A are B; all B are C. Must all A be C?",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "All A are B; all B are C. Must all A be C?",
+        "expected": "yes",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": null,
+        "assessment_ref": null,
+        "verification": "MISSING_RESERVED_ASSESSMENT"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.verbal.vocabulary_context.01.v1",
+      "base_lesson_id": "verbal.vocabulary_context.01",
+      "base_content_version": 2,
+      "base_blob_sha": "250cb2c485db0934174cdffb26d0ec23b8dba596",
+      "skill_id": "verbal.vocabulary",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Let the sentence explain the word",
+      "objective": "Infer a contextual meaning using explicit clues.",
+      "example": {
+        "kind": "conceptual_model",
+        "language": "model",
+        "code": null,
+        "expected": "Difficult",
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "visual_binding": {
+        "primitive": "EvidenceHighlighter",
+        "params": {
+          "passage": "The trail was arduous; after hours of steep climbing, the hikers were exhausted.",
+          "target": "arduous",
+          "clues": [
+            "steep climbing",
+            "exhausted"
+          ],
+          "actions": [
+            "select_evidence",
+            "compare_replacement"
+          ]
+        },
+        "registry_binding_status": "PROPOSED_NOT_RESOLVED"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A familiar-looking word may mean something different in a sentence.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "visual",
+          "narration": "The trail was arduous; after hours of steep climbing, the hikers were exhausted.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": null
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What does arduous most nearly mean here?",
+          "visual_direction": "Hold result until prediction is committed.",
+          "prompt": "Commit a prediction before revealing the result."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Highlight 'steep climbing' and 'exhausted' as evidence of difficulty.",
+          "visual_direction": "Use EvidenceHighlighter to step through the declared state.",
+          "prompt": null
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Do not select a synonym because it sounds similar; test it in the whole sentence.",
+          "visual_direction": "Replace the word with each candidate and compare the contextual meaning.",
+          "prompt": null
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "visual",
+          "narration": "The instructions were concise, using only a few words. Infer concise.",
+          "visual_direction": "The instructions were concise, using only a few words.",
+          "prompt": "The instructions were concise, using only a few words."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Explain which words justify the inferred meaning.",
+          "visual_direction": "Use the relevant semantic anchor and declared model.",
+          "prompt": "Explain the rule in your own words."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does arduous most nearly mean here?",
+        "options": [
+          "Brief",
+          "Difficult",
+          "Careless"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look at what the hikers experienced.",
+          "Exhaustion after steep climbing suggests effort."
+        ],
+        "explanation": "Arduous means requiring considerable effort.",
+        "scored": false
+      },
+      "visual_hints": [
+        {
+          "stage": "attention",
+          "narration": "Look at what the hikers experienced.",
+          "primitive": "EvidenceHighlighter"
+        },
+        {
+          "stage": "observation",
+          "narration": "Exhaustion after steep climbing suggests effort.",
+          "primitive": "EvidenceHighlighter"
+        },
+        {
+          "stage": "repair_scaffold",
+          "narration": "Replace the word with each candidate and compare the contextual meaning.",
+          "primitive": "EvidenceHighlighter"
+        }
+      ],
+      "worked_solution": {
+        "primitive": "EvidenceHighlighter",
+        "narration": [
+          "The trail was arduous; after hours of steep climbing, the hikers were exhausted.",
+          "Highlight 'steep climbing' and 'exhausted' as evidence of difficulty.",
+          "Do not select a synonym because it sounds similar; test it in the whole sentence."
+        ],
+        "expected": "Difficult",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "sound_over_context",
+          "trigger": "Incorrect formative prediction; collect discriminating evidence before diagnosis.",
+          "repair": "Replace the word with each candidate and compare the contextual meaning.",
+          "probe": "The instructions were concise, using only a few words.",
+          "probe_status": "REVIEW_REQUIRED"
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "The instructions were concise, using only a few words.",
+        "expected": "Brief",
+        "scored": false,
+        "verification": "PENDING_INDEPENDENT_VERIFICATION"
+      },
+      "independent_assessment": {
+        "activity_id": "apply",
+        "assessment_ref": "verbal.vocabulary_context.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}
