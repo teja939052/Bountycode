@@ -22,8 +22,10 @@ test("answer keys must be explicit and agree",()=>{
  assert.equal(choiceStatus(row("a","x",{correct_answer:"no"})),"conflicting_key");
  assert.equal(choiceStatus(row("a","x",{correct_index:true})),"invalid_key");
  assert.equal(choiceStatus({options:["B","A"],answer:"A"}),"invalid_key");
+ assert.equal(choiceStatus({options:{A:"F",B:"E",C:"D",D:"G"},answer_key:"C",answer:"D"}),"consistent_key");
+ assert.equal(choiceStatus({options:{A:"F",B:"E",C:"D",D:"G"},answer_key:"D",answer:"D"}),"invalid_key");
  assert.equal(choiceStatus({options:{A:"one",B:"two"},answer_key:"B",answer:"two"}),"consistent_key");
- assert.equal(choiceStatus({options:[],question_type:"short_answer"}),"not_choice");
+ for(const question_type of ["short_answer","output_prediction","code_repair","debugging"])assert.equal(choiceStatus({options:[],question_type}),"not_choice");
  assert.equal(choiceStatus({options:[],question_type:"single_choice"}),"invalid_options");
 });
 test("four-language source presence is counted once, not as four problems",()=>{
