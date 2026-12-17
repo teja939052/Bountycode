@@ -9,10 +9,12 @@ LANGUAGES = {"c", "cpp", "python", "java"}
 
 def target_context(selected, language):
     """Resolve the same company/role lens used in practice, including shared-only companies."""
+    if not isinstance(selected, (list, tuple)) or not isinstance(language, str) or language not in LANGUAGES:
+        return []
     companies = {c["id"]: c for c in directory()}
     seen = set()
     result = []
-    for item in selected or ():
+    for item in selected:
         if not isinstance(item, dict):
             continue
         key = company_id(item.get("company_id", "")) if isinstance(item.get("company_id"), str) else ""
@@ -80,7 +82,7 @@ def briefing(*, next_action, skills, history, records, due_by_skill, repair_skil
         return result
     sid = next_action.skill_id
     kind = next_action.type
-    source = next((s for s in skills if s.get("skill_id") == sid), None)
+    source = next((s for s in skills if isinstance(s, dict) and s.get("skill_id") == sid), None)
     level, count = evidence_state(source)
     messages = {
         "lesson": "Explore the concept and predict a result before checking the explanation.",
