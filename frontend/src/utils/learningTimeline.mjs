@@ -19,3 +19,17 @@ export function changedCells(before,after){
 export function validGuidedLab(lab){
  return !!lab&&lab.version==="guided-trace-v1"&&typeof lab.title==="string"&&typeof lab.goal==="string"&&Array.isArray(lab.scenarios)&&lab.scenarios.length>0&&lab.scenarios.length<=12&&lab.scenarios.every(s=>s&&typeof s.label==="string"&&typeof s.setup==="string"&&Array.isArray(s.steps)&&s.steps.length>0&&s.steps.length<=100&&s.steps.every(st=>st&&typeof st.prompt==="string"&&typeof st.explanation==="string"&&Array.isArray(st.options)&&st.options.length>=2&&st.options.length<=6&&st.options.every(o=>typeof o==="string")&&Number.isInteger(st.correct_index)&&st.correct_index>=0&&st.correct_index<st.options.length&&[st.state,st.next_state].every(cells=>Array.isArray(cells)&&cells.length<=100&&cells.every(c=>c&&typeof c.label==="string"&&typeof c.value==="string"))));
 }
+
+ // Suggestions are keyed by an explicit reported category, not guessed from source or stderr.
+export function diagnosticHints(kind){
+ switch(kind){
+ case "syntax":return ["Read the parser message and inspect the reported line and the preceding line.","Check delimiters, indentation and the language syntax before requesting analysis again."];
+ case "compile":return ["Read the first compiler error; later messages may be consequences.","Check the reported declaration, type or syntax against the language rules, then compile again."];
+ case "runtime":return ["Identify the smallest input that reproduces the reported failure.","Inspect the state near the failing operation and test one correction at a time."];
+ case "tle":return ["Check whether the loop or recursion makes progress on every iteration.","Compare growth in operations as input size increases; do not infer complexity from a single timeout."];
+ case "mle":return ["Check the size of allocated collections and recursive call depth.","Compare memory requirements with the stated limits using a smaller input."];
+ case "network":return ["Check whether the execution or analysis service is reachable.","Retry only when the connection is available; a network error is not evidence of a code defect."];
+ case "validation":return ["Compare the input with the stated contract.","Check required fields, delimiters and permitted ranges."];
+ default:return [];
+ }
+}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {clampCursor,nextCursor,revealHints,changedCells,validGuidedLab} from "./learningTimeline.mjs";
+import {clampCursor,nextCursor,revealHints,changedCells,validGuidedLab,diagnosticHints} from "./learningTimeline.mjs";
 import {normalizeTrace} from "./tracePresentation.mjs";
 test("cursor clamping and reversible navigation",()=>{
  for(let length=0;length<100;length++){
@@ -49,4 +49,11 @@ test("syntax diagnostic bounds, missing output and truncation",()=>{
  const r=normalizeTrace({success:true,source:"runtime_trace",execution_verified:true,complete:true,truncated:true,steps:[{line:1}]},1);
  assert.equal(r.output,null);assert.equal(r.truncated,true);assert.match(r.message,/completeness/);
  assert.equal(normalizeTrace({success:true,source:"ai_trace",steps:[null]},1).kind,"unavailable");
+});
+
+test("diagnostic suggestions require an explicit reported category",()=>{
+ assert.equal(diagnosticHints("unknown").length,0);
+ assert.equal(diagnosticHints("analysis").length,0);
+ assert.equal(diagnosticHints("syntax").length,2);
+ assert.match(diagnosticHints("network")[1],/not evidence of a code defect/);
 });

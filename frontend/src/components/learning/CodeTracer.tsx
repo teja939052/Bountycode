@@ -3,6 +3,7 @@ import {compilerApi} from "../../services/api/coding";
 import {normalizeTrace} from "../../utils/tracePresentation.mjs";
 import VisualState from "./VisualState";
 import TraceControls from "./TraceControls";
+import DiagnosticHints from "./DiagnosticHints";
 import {clampCursor} from "../../utils/learningTimeline.mjs";
 import GuideCreature from "./GuideCreature";
 import "./cresnelReview.css";
@@ -46,7 +47,7 @@ export default function CodeTracer({code,language="python",stdin="",className=""
     {step.cells.length?<VisualState cells={step.cells} layout="relation" label={trace?.kind==="recorded"?"Recorded variable state":"Illustrative variable state"}/>:<p className="cr-note">No runtime variable values are available for this item.</p>}
    </div>}
   </div>
-  {trace?.diagnostic&&<p role="alert" className="cr-note">Syntax{trace.diagnostic.line?" · line "+trace.diagnostic.line:""}: {trace.diagnostic.message}</p>}
+  {trace?.diagnostic&&<><p role="alert" className="cr-note">Syntax{trace.diagnostic.line?" · line "+trace.diagnostic.line:""}: {trace.diagnostic.message}</p><DiagnosticHints key={trace.diagnostic.line+":"+trace.diagnostic.message} kind="syntax"/></>}
   <TraceControls index={index} length={steps.length} playing={playing} speed={speed} onSpeed={setSpeed} onMove={move} onReset={()=>move(0)} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setIndex(0);setPlaying(true)}}}/>
   {trace?.truncated&&<p className="cr-note">Only the first 200 events are displayed.</p>}
   {trace?.kind==="recorded"&&trace.output!==null&&<div className="cr-result"><strong>Reported runtime output</strong><pre>{trace.output||"(empty)"}</pre></div>}

@@ -5,6 +5,7 @@ import Editor from "@monaco-editor/react";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import AlgorithmVisualizer from "../components/AlgorithmVisualizer";
 import CodeTracer from "../components/learning/CodeTracer";
+import DiagnosticHints from "../components/learning/DiagnosticHints";
 import {normalizeTrace} from "../utils/tracePresentation.mjs";
 import { playSound } from "../utils/soundEffects";
 import { useCompilerQueue } from "../hooks/useCompilerQueue";
@@ -488,7 +489,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
         setStatusNote(normalized.message);
       } else {
         setTraceData(null);
-        setError({ message: normalized.message, type: "runtime" });
+        setError({ message: normalized.message, type: "analysis" });
         setActiveTab("console");
       }
     } catch (err) {
@@ -1182,6 +1183,7 @@ text-brand-dim hover:text-brand-primary" title="Fullscreen">
                                <p className="text-[10px] text-brand-secondary whitespace-pre-wrap">{error.explanation}</p>
                             </div>
                           )}
+                          <DiagnosticHints key={error.type+":"+error.message} kind={error.type}/>
                           {error.hint && (
                              <p className="mt-2 text-[10px] text-brand-dim italic">{error.hint}</p>
                            )}
