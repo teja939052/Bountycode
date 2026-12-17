@@ -59,6 +59,53 @@ const families=[
   const check=base+base*up/100-(base+base*up/100)*down/100;
   return model("A price of "+base+" rises by "+up+"% and then falls by "+down+"%. What is the final price?",answer,"The discount is calculated from the increased price, not the original price.","Apply the increase and then the decrease to the changed base.",[cell("Original",base),cell("Increase",up+"%"),cell("Decrease",down+"%")],[cell("After increase",first),cell("Final",answer)],check,[base,base*(100+up-down)/100,answer+10,answer-10]);
  }}
+ ,{key:"pseudocode-sum",skill:"pseudocode.accumulator_patterns",layout:"timeline",make:i=>{
+  const n=i+3,start=i+1,vals=Array.from({length:n},(_,j)=>j+1),answer=start+n*(n+1)/2;
+  let check=start;for(const v of vals)check+=v;
+  return model("Pseudocode: total ← "+start+"; FOR k ← 1 TO "+n+" inclusive: total ← total + k. PRINT total. What is printed?",answer,"Keep the previous total before each addition.","Add every integer from 1 through "+n+" to the initial total.",[cell("Initial total",start),cell("Loop values",fmt(vals))],[cell("Final total",answer)],check,[answer-start,answer-n,answer+1,answer+2]);
+ }},
+ {key:"rank-from-bottom",skill:"reasoning.ordering_ranking",layout:"timeline",make:i=>{
+  const total=30+i,top=4+i%11,answer=total-top+1,positions=Array.from({length:total},(_,j)=>j+1);
+  return model("In a queue of "+total+" people, Riya is "+top+"th from the front. What is her rank from the back? Count Riya herself.",answer,"Count the people behind Riya, then include her.","There are "+(total-top)+" behind her; add one.",[cell("Total people",total),cell("Front rank",top)],[cell("Behind",total-top),cell("Back rank",answer)],positions.reverse().indexOf(top)+1,[total-top,top,answer+1,answer+2]);
+ }},
+ {key:"reading-comparison",skill:"verbal.reading_comprehension",layout:"relation",make:i=>{
+  const a=22+i*3,b=11+i,delta=a-b;
+  return model("Read: The library recorded "+a+" book returns on Monday and "+b+" on Tuesday. No other days are discussed. Which statement is supported?", "Monday had "+delta+" more returns than Tuesday.","Use only the two reported counts; do not generalize beyond them.","Monday's count exceeds Tuesday's by "+delta+". No weekly trend or borrowing count is stated.",[cell("Monday returns",a),cell("Tuesday returns",b)],[cell("Difference",delta)],"Monday had "+Array.from({length:a},(_,j)=>j).slice(b).length+" more returns than Tuesday.",["Tuesday had more returns than Monday.","The library lent "+a+" books on Monday.","Returns fell every day that week."]);
+ }},
+ {key:"sql-group-count",skill:"sql.group_by_aggregation",layout:"relation",make:i=>{
+  const a=i+2,b=i%4+1,rows=[...Array(a).fill("A"),...Array(b).fill("B")],answer=rows.filter(x=>x==="A").length;
+  let check=0;for(const r of rows)if(r==="A")check++;
+  return model("A table has "+a+" rows with team='A' and "+b+" rows with team='B'. For SELECT team, COUNT(*) FROM T GROUP BY team, what count appears on the A row?",answer,"GROUP BY separates rows by their team value.","COUNT(*) counts the rows in the A group, not both groups.",[cell("A rows",a),cell("B rows",b)],[cell("A count",answer),cell("B count",b)],check,[a+b,b,a+1,a-1]);
+ }},
+ {key:"network-subnet",skill:"networking.subnetting",layout:"array",make:i=>{
+  const prefix=25+i%5,octet=i,host=32-prefix,answer=2**host-2,mask=2**host;
+  let check=0;for(let j=1;j<mask-1;j++)check++;
+  return model("An ordinary IPv4 subnet 192.168."+octet+".0/"+prefix+" reserves its network and broadcast addresses. How many usable host addresses does it contain?",answer,"Subtract the prefix from 32 to find the host bits.","There are 2^"+host+" addresses; exclude network and broadcast.",[cell("Prefix",prefix),cell("Total bits",32)],[cell("Host bits",host),cell("Usable addresses",answer)],check,[mask,mask-1,answer+1,host]);
+ }},
+ {key:"page-offset",skill:"os.virtual_memory_paging",layout:"array",make:i=>{
+  const page=2**(8+i%5),index=i+2,offset=7+i*3,address=page*index+offset;
+  let remaining=address;while(remaining>=page)remaining-=page;
+  return model("A byte-addressed system uses "+page+"-byte pages. What is the offset within the page for virtual byte address "+address+"?",offset,"Divide by page size and keep the remainder.","The address is "+index+" complete pages plus "+offset+" bytes.",[cell("Page size",page),cell("Address",address)],[cell("Page number",index),cell("Offset",offset)],remaining,[index,page-offset,address,offset+1]);
+ }},
+ {key:"branch-coverage",skill:"software_engineering.testing_unit",layout:"flow",make:i=>{
+  const threshold=i+10,answer=threshold-1+" and "+threshold;
+  const check=[threshold-1,threshold].filter((v,j,a)=>j===0||(v>=threshold)!==(a[0]>=threshold)).join(" and ");
+  return model("A function has one condition: IF x >= "+threshold+" then return 1 ELSE return 0. Which pair covers both outcomes and includes the nearest value on either side of the boundary?",answer,"The condition is true at the threshold, false immediately below.","Test "+(threshold-1)+" for false and "+threshold+" for true.",[cell("Condition","x >= "+threshold)],[cell("False boundary",threshold-1),cell("True boundary",threshold)],check,[threshold+" and "+(threshold+1),(threshold-2)+" and "+(threshold-1),(threshold-2)+" and "+(threshold+2)]);
+ }},
+ {key:"stack-pop",skill:"dsa.stack",layout:"array",make:i=>{
+  const a=i+5,b=i+12,c=i+21,arr=[a,b,c];const check=arr.pop(); 
+  return model("An empty stack receives PUSH("+a+"), PUSH("+b+"), PUSH("+c+"). What value does one POP return?",c,"A stack returns the last item added.","The most recent push is "+c+"; the earlier values remain.",[cell("Bottom",a),cell("Middle",b),cell("Top",c)],[cell("Popped",c),cell("New top",b)],check,[a,b,c+1]);
+ }},
+ {key:"simple-interest",skill:"aptitude.simple_interest",layout:"flow",make:i=>{
+  const principal=1000*(i+1),rate=5+i%5,years=1+i%4,answer=principal*rate*years/100;
+  let check=0;for(let y=0;y<years;y++)check+=principal*rate/100;
+  return model("A principal of "+principal+" earns simple interest at "+rate+"% per year for "+years+" years. What is the total interest, excluding principal?",answer,"Each year earns interest on the original principal.","Multiply principal, annual rate as a fraction, and years.",[cell("Principal",principal),cell("Rate",rate+"%"),cell("Years",years)],[cell("Annual interest",principal*rate/100),cell("Total interest",answer)],check,[principal+answer,answer+10,answer-10]);
+ }},
+ {key:"cache-miss-count",skill:"architecture.cache_memory",layout:"relation",make:i=>{
+  const total=40+i*2,hits=20+i,answer=total-hits,flags=[...Array(hits).fill(true),...Array(answer).fill(false)];
+  return model("A cache sees "+total+" requests, of which "+hits+" are hits. Every request is either a hit or a miss. How many misses occur?",answer,"Subtract the hits from all requests.","Each request contributes to exactly one of the two counts.",[cell("Requests",total),cell("Hits",hits)],[cell("Misses",answer)],flags.filter(v=>!v).length,[total,hits+1,answer-1,answer+2]);
+ }}
+
 ];
 
 function choices(m,i){
@@ -89,7 +136,7 @@ function generate(count=20){
     ...(f.language?{language:f.language}:{}),difficulty:"easy",question:m.prompt,title:f.key.replaceAll("-"," "),options,correct_index,correct_answer:m.answer,
     explanation:m.explanation,hints:[m.hint],assessment_only:false,review_state:"unverified",trust_status:"UNVERIFIED",serving_status:"UNPUBLISHED",
     skill_id:f.skill,estimated_minutes:3,companies:[],family:"parametric:"+f.key,
-    proposed_lesson_id:f.lesson,provenance:"Original deterministic parametric intake; no employer attribution",
+    ...(f.lesson?{proposed_lesson_id:f.lesson}:{}),provenance:"Original deterministic parametric intake; no employer attribution",
     candidate_binding:{skill_id:f.skill,version:"golden-parametric-v1",estimated_minutes:3},
     proposed_practice_visuals:{version:"practice-visual-v1",review_status:"UNVERIFIED",
      neutral:{layout:f.layout,caption:"Initial information",cells:m.before},

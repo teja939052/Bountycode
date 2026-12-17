@@ -1,0 +1,3088 @@
+{
+  "schema_version": 1,
+  "batch": 16,
+  "family": "parametric:page-offset",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-page-offset-001",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 519?",
+      "title": "page offset",
+      "options": [
+        "7",
+        "2",
+        "249",
+        "519"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "The address is 2 complete pages plus 7 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "256"
+            },
+            {
+              "label": "Address",
+              "value": "519"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "256"
+              },
+              {
+                "label": "Address",
+                "value": "519"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 2 complete pages plus 7 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 519?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "256"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "519"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 519?",
+                  "options": [
+                    "7",
+                    "2",
+                    "249",
+                    "519"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 2 complete pages plus 7 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 1546?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "512"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "1546"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 1546?",
+                  "options": [
+                    "3",
+                    "502",
+                    "1546",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 3 complete pages plus 10 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-002",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 1546?",
+      "title": "page offset",
+      "options": [
+        "3",
+        "502",
+        "1546",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "The address is 3 complete pages plus 10 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "512"
+            },
+            {
+              "label": "Address",
+              "value": "1546"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "512"
+              },
+              {
+                "label": "Address",
+                "value": "1546"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 3 complete pages plus 10 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 1546?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "512"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "1546"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 1546?",
+                  "options": [
+                    "3",
+                    "502",
+                    "1546",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 3 complete pages plus 10 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 4109?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "1024"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "4109"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 4109?",
+                  "options": [
+                    "1011",
+                    "4109",
+                    "13",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 4 complete pages plus 13 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-003",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 4109?",
+      "title": "page offset",
+      "options": [
+        "1011",
+        "4109",
+        "13",
+        "4"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13",
+      "explanation": "The address is 4 complete pages plus 13 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "1024"
+            },
+            {
+              "label": "Address",
+              "value": "4109"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "1024"
+              },
+              {
+                "label": "Address",
+                "value": "4109"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 4 complete pages plus 13 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 4109?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "1024"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "4109"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 4109?",
+                  "options": [
+                    "1011",
+                    "4109",
+                    "13",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 4 complete pages plus 13 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 10256?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "2048"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "10256"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 10256?",
+                  "options": [
+                    "10256",
+                    "16",
+                    "5",
+                    "2032"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 5 complete pages plus 16 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-004",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 10256?",
+      "title": "page offset",
+      "options": [
+        "10256",
+        "16",
+        "5",
+        "2032"
+      ],
+      "correct_index": 1,
+      "correct_answer": "16",
+      "explanation": "The address is 5 complete pages plus 16 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "2048"
+            },
+            {
+              "label": "Address",
+              "value": "10256"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "2048"
+              },
+              {
+                "label": "Address",
+                "value": "10256"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 5 complete pages plus 16 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 10256?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "2048"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "10256"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 10256?",
+                  "options": [
+                    "10256",
+                    "16",
+                    "5",
+                    "2032"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 5 complete pages plus 16 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 24595?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "4096"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "24595"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 24595?",
+                  "options": [
+                    "19",
+                    "6",
+                    "4077",
+                    "24595"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 6 complete pages plus 19 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-005",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 24595?",
+      "title": "page offset",
+      "options": [
+        "19",
+        "6",
+        "4077",
+        "24595"
+      ],
+      "correct_index": 0,
+      "correct_answer": "19",
+      "explanation": "The address is 6 complete pages plus 19 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "4096"
+            },
+            {
+              "label": "Address",
+              "value": "24595"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "4096"
+              },
+              {
+                "label": "Address",
+                "value": "24595"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 6 complete pages plus 19 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 24595?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "4096"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "24595"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 24595?",
+                  "options": [
+                    "19",
+                    "6",
+                    "4077",
+                    "24595"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 6 complete pages plus 19 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 1814?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "256"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "1814"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 1814?",
+                  "options": [
+                    "7",
+                    "234",
+                    "1814",
+                    "22"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 7 complete pages plus 22 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-006",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 1814?",
+      "title": "page offset",
+      "options": [
+        "7",
+        "234",
+        "1814",
+        "22"
+      ],
+      "correct_index": 3,
+      "correct_answer": "22",
+      "explanation": "The address is 7 complete pages plus 22 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "256"
+            },
+            {
+              "label": "Address",
+              "value": "1814"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "256"
+              },
+              {
+                "label": "Address",
+                "value": "1814"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 7 complete pages plus 22 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 1814?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "256"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "1814"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 1814?",
+                  "options": [
+                    "7",
+                    "234",
+                    "1814",
+                    "22"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 7 complete pages plus 22 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 4121?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "512"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "4121"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 4121?",
+                  "options": [
+                    "487",
+                    "4121",
+                    "25",
+                    "8"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 8 complete pages plus 25 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-007",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 4121?",
+      "title": "page offset",
+      "options": [
+        "487",
+        "4121",
+        "25",
+        "8"
+      ],
+      "correct_index": 2,
+      "correct_answer": "25",
+      "explanation": "The address is 8 complete pages plus 25 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "512"
+            },
+            {
+              "label": "Address",
+              "value": "4121"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "512"
+              },
+              {
+                "label": "Address",
+                "value": "4121"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 8 complete pages plus 25 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 4121?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "512"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "4121"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 4121?",
+                  "options": [
+                    "487",
+                    "4121",
+                    "25",
+                    "8"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 8 complete pages plus 25 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 9244?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "1024"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "9244"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 9244?",
+                  "options": [
+                    "9244",
+                    "28",
+                    "9",
+                    "996"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 9 complete pages plus 28 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-008",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 9244?",
+      "title": "page offset",
+      "options": [
+        "9244",
+        "28",
+        "9",
+        "996"
+      ],
+      "correct_index": 1,
+      "correct_answer": "28",
+      "explanation": "The address is 9 complete pages plus 28 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "1024"
+            },
+            {
+              "label": "Address",
+              "value": "9244"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "1024"
+              },
+              {
+                "label": "Address",
+                "value": "9244"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 9 complete pages plus 28 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 9244?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "1024"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "9244"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 9244?",
+                  "options": [
+                    "9244",
+                    "28",
+                    "9",
+                    "996"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 9 complete pages plus 28 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 20511?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "2048"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "20511"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 20511?",
+                  "options": [
+                    "31",
+                    "10",
+                    "2017",
+                    "20511"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 10 complete pages plus 31 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-009",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 20511?",
+      "title": "page offset",
+      "options": [
+        "31",
+        "10",
+        "2017",
+        "20511"
+      ],
+      "correct_index": 0,
+      "correct_answer": "31",
+      "explanation": "The address is 10 complete pages plus 31 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "2048"
+            },
+            {
+              "label": "Address",
+              "value": "20511"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "2048"
+              },
+              {
+                "label": "Address",
+                "value": "20511"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 10 complete pages plus 31 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 20511?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "2048"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "20511"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 20511?",
+                  "options": [
+                    "31",
+                    "10",
+                    "2017",
+                    "20511"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 10 complete pages plus 31 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 45090?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "4096"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "45090"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 45090?",
+                  "options": [
+                    "11",
+                    "4062",
+                    "45090",
+                    "34"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 11 complete pages plus 34 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-010",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 45090?",
+      "title": "page offset",
+      "options": [
+        "11",
+        "4062",
+        "45090",
+        "34"
+      ],
+      "correct_index": 3,
+      "correct_answer": "34",
+      "explanation": "The address is 11 complete pages plus 34 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "4096"
+            },
+            {
+              "label": "Address",
+              "value": "45090"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "4096"
+              },
+              {
+                "label": "Address",
+                "value": "45090"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 11 complete pages plus 34 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 45090?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "4096"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "45090"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 45090?",
+                  "options": [
+                    "11",
+                    "4062",
+                    "45090",
+                    "34"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 11 complete pages plus 34 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 3109?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "256"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "3109"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 3109?",
+                  "options": [
+                    "219",
+                    "3109",
+                    "37",
+                    "12"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 12 complete pages plus 37 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-011",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 3109?",
+      "title": "page offset",
+      "options": [
+        "219",
+        "3109",
+        "37",
+        "12"
+      ],
+      "correct_index": 2,
+      "correct_answer": "37",
+      "explanation": "The address is 12 complete pages plus 37 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "256"
+            },
+            {
+              "label": "Address",
+              "value": "3109"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "256"
+              },
+              {
+                "label": "Address",
+                "value": "3109"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 12 complete pages plus 37 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 3109?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "256"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "3109"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 3109?",
+                  "options": [
+                    "219",
+                    "3109",
+                    "37",
+                    "12"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 12 complete pages plus 37 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 6696?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "512"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "6696"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 6696?",
+                  "options": [
+                    "6696",
+                    "40",
+                    "13",
+                    "472"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 13 complete pages plus 40 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-012",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 6696?",
+      "title": "page offset",
+      "options": [
+        "6696",
+        "40",
+        "13",
+        "472"
+      ],
+      "correct_index": 1,
+      "correct_answer": "40",
+      "explanation": "The address is 13 complete pages plus 40 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "512"
+            },
+            {
+              "label": "Address",
+              "value": "6696"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "512"
+              },
+              {
+                "label": "Address",
+                "value": "6696"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 13 complete pages plus 40 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 6696?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "512"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "6696"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 6696?",
+                  "options": [
+                    "6696",
+                    "40",
+                    "13",
+                    "472"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 13 complete pages plus 40 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 14379?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "1024"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "14379"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 14379?",
+                  "options": [
+                    "43",
+                    "14",
+                    "981",
+                    "14379"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 14 complete pages plus 43 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "43"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-013",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 14379?",
+      "title": "page offset",
+      "options": [
+        "43",
+        "14",
+        "981",
+        "14379"
+      ],
+      "correct_index": 0,
+      "correct_answer": "43",
+      "explanation": "The address is 14 complete pages plus 43 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "1024"
+            },
+            {
+              "label": "Address",
+              "value": "14379"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "1024"
+              },
+              {
+                "label": "Address",
+                "value": "14379"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 14 complete pages plus 43 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 14379?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "1024"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "14379"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 14379?",
+                  "options": [
+                    "43",
+                    "14",
+                    "981",
+                    "14379"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 14 complete pages plus 43 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "43"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 30766?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "2048"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "30766"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 30766?",
+                  "options": [
+                    "15",
+                    "2002",
+                    "30766",
+                    "46"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 15 complete pages plus 46 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "46"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-014",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 30766?",
+      "title": "page offset",
+      "options": [
+        "15",
+        "2002",
+        "30766",
+        "46"
+      ],
+      "correct_index": 3,
+      "correct_answer": "46",
+      "explanation": "The address is 15 complete pages plus 46 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "2048"
+            },
+            {
+              "label": "Address",
+              "value": "30766"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "2048"
+              },
+              {
+                "label": "Address",
+                "value": "30766"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 15 complete pages plus 46 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 30766?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "2048"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "30766"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 30766?",
+                  "options": [
+                    "15",
+                    "2002",
+                    "30766",
+                    "46"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 15 complete pages plus 46 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "46"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 65585?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "4096"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "65585"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 65585?",
+                  "options": [
+                    "4047",
+                    "65585",
+                    "49",
+                    "16"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 16 complete pages plus 49 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-015",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 65585?",
+      "title": "page offset",
+      "options": [
+        "4047",
+        "65585",
+        "49",
+        "16"
+      ],
+      "correct_index": 2,
+      "correct_answer": "49",
+      "explanation": "The address is 16 complete pages plus 49 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "4096"
+            },
+            {
+              "label": "Address",
+              "value": "65585"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "4096"
+              },
+              {
+                "label": "Address",
+                "value": "65585"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 16 complete pages plus 49 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 65585?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "4096"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "65585"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 65585?",
+                  "options": [
+                    "4047",
+                    "65585",
+                    "49",
+                    "16"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 16 complete pages plus 49 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 4404?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "256"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "4404"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 4404?",
+                  "options": [
+                    "4404",
+                    "52",
+                    "17",
+                    "204"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 17 complete pages plus 52 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "52"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-016",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 4404?",
+      "title": "page offset",
+      "options": [
+        "4404",
+        "52",
+        "17",
+        "204"
+      ],
+      "correct_index": 1,
+      "correct_answer": "52",
+      "explanation": "The address is 17 complete pages plus 52 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "256"
+            },
+            {
+              "label": "Address",
+              "value": "4404"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "256"
+              },
+              {
+                "label": "Address",
+                "value": "4404"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 17 complete pages plus 52 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 4404?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "256"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "4404"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 4404?",
+                  "options": [
+                    "4404",
+                    "52",
+                    "17",
+                    "204"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 17 complete pages plus 52 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "52"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 9271?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "512"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "9271"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 9271?",
+                  "options": [
+                    "55",
+                    "18",
+                    "457",
+                    "9271"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 18 complete pages plus 55 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "55"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-017",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 9271?",
+      "title": "page offset",
+      "options": [
+        "55",
+        "18",
+        "457",
+        "9271"
+      ],
+      "correct_index": 0,
+      "correct_answer": "55",
+      "explanation": "The address is 18 complete pages plus 55 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "512"
+            },
+            {
+              "label": "Address",
+              "value": "9271"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "512"
+              },
+              {
+                "label": "Address",
+                "value": "9271"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 18 complete pages plus 55 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 9271?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "512"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "9271"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 512-byte pages. What is the offset within the page for virtual byte address 9271?",
+                  "options": [
+                    "55",
+                    "18",
+                    "457",
+                    "9271"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 18 complete pages plus 55 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "55"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 19514?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "1024"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "19514"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 19514?",
+                  "options": [
+                    "19",
+                    "966",
+                    "19514",
+                    "58"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 19 complete pages plus 58 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "58"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-018",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 19514?",
+      "title": "page offset",
+      "options": [
+        "19",
+        "966",
+        "19514",
+        "58"
+      ],
+      "correct_index": 3,
+      "correct_answer": "58",
+      "explanation": "The address is 19 complete pages plus 58 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "1024"
+            },
+            {
+              "label": "Address",
+              "value": "19514"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "1024"
+              },
+              {
+                "label": "Address",
+                "value": "19514"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 19 complete pages plus 58 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 19514?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "1024"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "19514"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 1024-byte pages. What is the offset within the page for virtual byte address 19514?",
+                  "options": [
+                    "19",
+                    "966",
+                    "19514",
+                    "58"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The address is 19 complete pages plus 58 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "58"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 41021?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "2048"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "41021"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 41021?",
+                  "options": [
+                    "1987",
+                    "41021",
+                    "61",
+                    "20"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 20 complete pages plus 61 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "61"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-019",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 41021?",
+      "title": "page offset",
+      "options": [
+        "1987",
+        "41021",
+        "61",
+        "20"
+      ],
+      "correct_index": 2,
+      "correct_answer": "61",
+      "explanation": "The address is 20 complete pages plus 61 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "2048"
+            },
+            {
+              "label": "Address",
+              "value": "41021"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "2048"
+              },
+              {
+                "label": "Address",
+                "value": "41021"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 20 complete pages plus 61 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 41021?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "2048"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "41021"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 2048-byte pages. What is the offset within the page for virtual byte address 41021?",
+                  "options": [
+                    "1987",
+                    "41021",
+                    "61",
+                    "20"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The address is 20 complete pages plus 61 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "61"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 86080?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "4096"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "86080"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 86080?",
+                  "options": [
+                    "86080",
+                    "64",
+                    "21",
+                    "4032"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 21 complete pages plus 64 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "64"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-page-offset-020",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "virtual_memory_paging",
+      "difficulty": "easy",
+      "question": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 86080?",
+      "title": "page offset",
+      "options": [
+        "86080",
+        "64",
+        "21",
+        "4032"
+      ],
+      "correct_index": 1,
+      "correct_answer": "64",
+      "explanation": "The address is 21 complete pages plus 64 bytes.",
+      "hints": [
+        "Divide by page size and keep the remainder."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:page-offset",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Page size",
+              "value": "4096"
+            },
+            {
+              "label": "Address",
+              "value": "86080"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Divide by page size and keep the remainder.",
+            "cells": [
+              {
+                "label": "Page size",
+                "value": "4096"
+              },
+              {
+                "label": "Address",
+                "value": "86080"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore page offset",
+          "goal": "The address is 21 complete pages plus 64 bytes.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 86080?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "4096"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "86080"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 4096-byte pages. What is the offset within the page for virtual byte address 86080?",
+                  "options": [
+                    "86080",
+                    "64",
+                    "21",
+                    "4032"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The address is 21 complete pages plus 64 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "64"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 519?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Page size",
+                      "value": "256"
+                    },
+                    {
+                      "label": "Address",
+                      "value": "519"
+                    }
+                  ],
+                  "prompt": "A byte-addressed system uses 256-byte pages. What is the offset within the page for virtual byte address 519?",
+                  "options": [
+                    "7",
+                    "2",
+                    "249",
+                    "519"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The address is 2 complete pages plus 7 bytes.",
+                  "next_state": [
+                    {
+                      "label": "Page number",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Offset",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
