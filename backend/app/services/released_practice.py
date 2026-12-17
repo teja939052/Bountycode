@@ -37,8 +37,8 @@ def _view(row, q):
     used = int((row.hints_used or {}).get("count", 0))
     hints = [h for h in q.get("hints", []) if isinstance(h, str) and h.strip()] if isinstance(q.get("hints"), list) else []
     result = (row.step_results or {}).get("verdict")
-    visual = practice_visuals(q, hints_used=used, answered=row.completed is True and isinstance(result,dict) and result.get("status")=="accepted")
     review = practice_review(q, row)
+    visual = practice_visuals(q, hints_used=used, answered=review is not None)
     return {
         **({"review":review} if review is not None else {}),
         **({"visuals":visual} if visual is not None else {}),
