@@ -117,10 +117,11 @@ export default function LaunchLanding(){
   </nav></header>
   <main id="fl-main">
    <section className="fl-hero fl-wrap">
-    <div className="fl-kicker"><span>01 / THE ORIGIN OF UNDERSTANDING</span><span>BOUNTYCODE — MASTER THE UNKNOWN</span></div>
-    <div className="fl-hero-art"><PaperArchitecture/></div>
-    <h1><span>Every idea</span><span>begins with</span><em>a line.</em></h1>
-    <div className="fl-hero-bottom"><div><p>From your first line of code to solving problems no one has shown you before.</p><Link className="fl-action" to={start}>{user?"Continue learning":"Start learning"} <ArrowRight size={20}/></Link></div><a className="fl-follow" href="#learning"><span>Follow the red line</span><span aria-hidden="true">↓</span></a></div>
+    <div className="fl-kicker"><span>PROGRAMMING &amp; PLACEMENT PREPARATION</span><span>BOUNTYCODE</span></div>
+    <div className="fl-hero-composition">
+     <div className="fl-hero-copy"><h1>Learn to code.<br/><em>Learn to think.</em></h1><p>Understand programming, solve unfamiliar problems, and prepare for your next opportunity.</p><div className="fl-hero-actions"><Link className="fl-action" to={start}>{user?"Continue learning":"Start learning"} <ArrowRight size={20}/></Link><a className="fl-follow" href="#learning">Explore the method <span aria-hidden="true">↓</span></a></div></div>
+     <div className="fl-hero-art"><PaperArchitecture/></div>
+    </div>
    </section>
    <div className="fl-cutline fl-wrap" aria-hidden="true"><span>THOUGHT</span><i/><span>STRUCTURE</span><i/><span>UNDERSTANDING</span></div>
    <div className="fl-story">
@@ -137,7 +138,7 @@ export default function LaunchLanding(){
     <section className="fl-chapter fl-wrap" id="companies"><i className="fl-thread-segment" aria-hidden="true"/><div className="fl-kicker"><span>04 / THE DESTINATION</span><span>PLACEMENT PREPARATION</span></div><div className="fl-editorial"><h2>Ambition needs<br/><em>a direction.</em></h2><p>Choose a company. Build transferable skills. Then practise toward a specific role.</p></div><CompanyStudio start={start}/></section>
     <section className="fl-chapter fl-wrap" id="planner"><i className="fl-thread-segment" aria-hidden="true"/><div className="fl-kicker"><span>05 / THE DAILY PRACTICE</span><span>YOUR OWN PACE</span></div><div className="fl-language"><div><h2>Small steps.<br/><em>Real progress.</em></h2><p>Adjust the time available. See how a balanced session fits your day.</p><div className="fl-check"><Check size={18}/> Understand, practise, review.</div></div><PlanStudio/></div></section>
    </div>
-   <section className="fl-ending"><div className="fl-wrap"><span className="fl-mini">06 / THE LINE CONTINUES</span><h2>Write your<br/><em>next chapter.</em></h2><svg viewBox="0 0 400 300" aria-hidden="true" className="fl-end-arch">{Array.from({length:7},(_,i)=><path className="fl-architecture-line" pathLength="1" key={i} d={"M"+(8+i*25)+" 300V"+(55+i*22)+"L200 "+(8+i*25)+"L"+(392-i*25)+" "+(55+i*22)+"V300"} fill="none" stroke="#f7f7ee" strokeOpacity=".5"/>) }<path className="fl-architecture-line" pathLength="1" d="M0 280H80L200 184V15" fill="none" stroke="#ff806d" strokeWidth="3"/></svg><Link className="fl-action" to={start}>{user?"Open dashboard":"Enter the unknown"} <ArrowUpRight size={20}/></Link></div></section>
+   <section className="fl-ending"><div className="fl-wrap"><span className="fl-mini">06 / THE LINE CONTINUES</span><div className="fl-end-composition"><div><h2>Build what<br/><em>comes next.</em></h2><Link className="fl-action" to={start}>{user?"Open dashboard":"Get started"} <ArrowUpRight size={20}/></Link></div><svg viewBox="0 0 400 300" aria-hidden="true" className="fl-end-arch">{Array.from({length:7},(_,i)=><path className="fl-architecture-line" pathLength="1" key={i} d={"M"+(8+i*25)+" 300V"+(55+i*22)+"L200 "+(8+i*25)+"L"+(392-i*25)+" "+(55+i*22)+"V300"} fill="none" stroke="#f7f7ee" strokeOpacity=".5"/>) }<path className="fl-architecture-line" pathLength="1" d="M0 280H80L200 184V15" fill="none" stroke="#ff806d" strokeWidth="3"/></svg></div></div></section>
   </main>
   <footer className="fl-wrap fl-footer"><Brand/><span>Built for engineering students.</span><div><Link to="/pricing">Pricing</Link><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link></div></footer>
  </div>;

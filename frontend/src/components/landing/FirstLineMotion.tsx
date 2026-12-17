@@ -1,42 +1,34 @@
-import {useEffect,useId,useRef,useState,type RefObject} from "react";
+import {useEffect,useRef,useState,type RefObject} from "react";
 import {ArrowRight,RotateCcw} from "lucide-react";
 
-const count=10;
-export function paperGeometry(fold:number){
- const f=Math.max(0,Math.min(1,fold));
- const vertices=Array.from({length:count+1},(_,i)=>{
-  const x=62+i*61, z=(i%2?1:0)*72*f, drift=Math.sin(i*.7)*24*f;
-  const top=66+Math.sin(i*.43)*29*f, bottom=397+Math.cos(i*.56)*22*f;
-  return {a:[x-z*.62,top-z*.45+drift],b:[x-z*.62,bottom-z*.45+drift]};
- });
- const panels=Array.from({length:count},(_,i)=>{
-  const a=vertices[i],b=vertices[i+1];
-  return [a.a,b.a,b.b,a.b].map(p=>p.join(",")).join(" ");
- });
- const mid=vertices.map((v,i)=>[v.a[0],v.a[1]+(v.b[1]-v.a[1])*(.48+Math.sin(i*.66)*.12*f)]);
- const thread=[[0,mid[0][1]],...mid,[760,mid[mid.length-1][1]]].map(p=>p.join(",")).join(" ");
- return {panels,thread};
+const clamp=(x:number)=>Math.max(0,Math.min(1,Number.isFinite(x)?x:0));
+const ease=(x:number)=>{const t=clamp(x);return t*t*(3-2*t);};
+export function machineFrame(progress:number){
+ const p=clamp(progress),rise=ease(p/.25),travel=ease((p-.25)/.39),output=ease((p-.67)/.33);
+ return {left:128+144*travel,right:512-144*travel,y:111+55*rise,wire:ease(p),inputOpacity:1-ease((p-.59)/.11),resultY:204+44*output,resultOpacity:output};
 }
-const tones=["#d1d8ce","#fffdf4","#bccac1","#eeeae0","#cbd5c9","#fdfbf2","#aebfb5","#f1eee5","#d4dbcf","#fffdf4"];
 export function PaperArchitecture({gateway=false}:{gateway?:boolean}){
- const geometry=paperGeometry(1);
- const uid=useId().replace(/:/g,"");
- return <svg className={"fl-paper-art"+(gateway?" fl-gateway-art":"")} viewBox="0 0 760 470" role="img" aria-label={gateway?"An origami gateway joined by a continuous red line":"Folded paper architecture joined by a continuous red line"}>
-  <defs><pattern id={uid+"ruling"} width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14H14" stroke="#51675b" strokeOpacity=".14" strokeWidth=".7"/></pattern>
-   <clipPath id={uid+"paper"}>{geometry.panels.map((p,i)=><polygon data-fl-clip={i} key={i} points={p}/>)}</clipPath></defs>
-  <g className="fl-paper-shadow" fill="#20382a" opacity=".10" transform="translate(9 15)">{geometry.panels.map((p,i)=><polygon data-fl-shadow={i} key={i} points={p}/>)}</g>
-  {geometry.panels.map((p,i)=><polygon className="fl-fold-panel" data-fl-panel={i} key={i} points={p} fill={tones[i]} stroke="#7f9183" strokeWidth=".7"/>)}
-  <g clipPath={"url(#"+uid+"paper)"}><rect width="760" height="470" fill={"url(#"+uid+"ruling)"}/>
-   <g className="fl-paper-type" fontFamily="Arial,sans-serif" fontWeight="800" fontSize="156" fill="#284cdd" opacity=".86">
-    <text x="84" y="237">{"{"}</text><text x="285" y="327" fill="#172922">if</text><text x="482" y="211" fill="#284cdd">{"}"}</text>
+ return <div className="fl-machine-art" role="img" aria-label="An illustrated program transforming input values into a result">
+  <div className="fl-art-top"><span>THE EXECUTION MODEL</span><span>01 / PROGRAM FLOW</span></div>
+  <svg viewBox="0 0 640 330" aria-hidden="true">
+   <g fill="none" stroke="#c4ccc4" strokeWidth="1"><path d="M32 30H608M32 300H608"/><path d="M32 30V300M608 30V300" strokeDasharray="2 6"/></g>
+   <g stroke="#aab7af" fill="none" strokeWidth="1.2"><path d="M128 111V166H272M512 111V166H368M320 204V248"/><path d="M264 160L272 166L264 172M376 160L368 166L376 172"/></g>
+   <g className="fl-art-input fl-art-left" transform="translate(128 72)">
+    <rect x="-45" y="-27" width="90" height="66" rx="4" fill="#ffffff" stroke="#92a296"/><text x="0" y="-5" textAnchor="middle" fontSize="11" fill="#4b6054">INPUT A</text><text x="0" y="23" textAnchor="middle" fontSize="27" fontWeight="700" fill="#172922">3</text>
    </g>
-   <text x="128" y="357" fontFamily="monospace" fontSize="13" letterSpacing="3" fill="#40594b">INPUT / REASON / OUTPUT</text>
-  </g>
-  <polyline className="fl-paper-thread" points={geometry.thread} pathLength="1" fill="none" stroke="#e14430" strokeWidth="3.2" strokeLinejoin="round"/>
-  <g fill="#56685d" fontFamily="monospace" fontSize="11"><text x="65" y="445">FIG. 01 — THE FIRST LINE</text><text x="693" y="445" textAnchor="end">FOLD / FORM / LOGIC</text></g>
- </svg>;
+   <g className="fl-art-input fl-art-right" transform="translate(512 72)">
+    <rect x="-45" y="-27" width="90" height="66" rx="4" fill="#ffffff" stroke="#92a296"/><text x="0" y="-5" textAnchor="middle" fontSize="11" fill="#4b6054">INPUT B</text><text x="0" y="23" textAnchor="middle" fontSize="27" fontWeight="700" fill="#172922">4</text>
+   </g>
+   <path className="fl-art-wire" pathLength="1" d="M128 111V166H272M512 111V166H368M320 204V248" stroke="#275744" strokeWidth="2.8" fill="none" strokeDasharray="1"/>
+   <g><rect x="272" y="128" width="96" height="76" rx="4" fill="#234e3c"/><text x="320" y="148" textAnchor="middle" fontSize="10" fill="#dcece0">EXECUTE</text><text x="320" y="179" textAnchor="middle" fontSize="25" fontFamily="monospace" fill="#fff">a+b</text></g>
+   <g><rect x="259" y="248" width="122" height="52" rx="4" fill="#d8e8d9" stroke="#72967d"/><text x="282" y="269" fontSize="10" fill="#405a48">OUTPUT</text><text x="345" y="282" textAnchor="middle" fontSize="31" fontWeight="700" fill="#172922">7</text></g>
+   <circle className="fl-art-packet" cx="128" cy="111" r="5.5" fill="#b94830"/>
+   <circle className="fl-art-packet-b" cx="512" cy="111" r="5.5" fill="#b94830"/>
+   <circle className="fl-art-result-packet" cx="320" cy="248" r="5.5" fill="#b94830"/>
+  </svg>
+  <div className="fl-art-bottom"><code>result = 3 + 4</code><span>{gateway?"UNDERSTAND → BUILD":"INPUT → PROCESS → OUTPUT"}</span></div>
+ </div>;
 }
-
 export function DecisionMachine(){
  const [n,setN]=useState(4),[phase,setPhase]=useState(0);
  const root=useRef<HTMLDivElement>(null),sequence=useRef(0);
@@ -88,60 +80,46 @@ export function DecisionMachine(){
  </div>;
 }
 
+
 export function useFirstLineMotion(root:RefObject<HTMLDivElement>,ready:boolean,gateway=false){
  useEffect(()=>{
-  const el=root.current;
-  if(!el||!ready||!window.matchMedia)return;
-  const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let disposed=false,loading=false,clean:(()=>void)|undefined;
-  const q=(s:string)=>Array.from(el.querySelectorAll<HTMLElement|SVGElement>(s));
-  function reset(){clean?.();clean=undefined;}
-  async function start(){
-   if(disposed||mq.matches||clean||loading)return;loading=true;
+  const el=root.current;if(!el||!ready||typeof window.matchMedia!=="function")return;
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let disposed=false,loading=false,stop:(()=>void)|undefined;
+  function reset(){stop?.();stop=undefined;}
+  async function setup(){
+   if(disposed||reduce.matches||loading||stop)return;loading=true;
    try{
-    const {gsap}=await import("gsap");
-    if(disposed||mq.matches)return;
+    const {gsap}=await import("gsap");if(disposed||reduce.matches)return;
     const plugin=gateway?null:await import("gsap/ScrollTrigger");
-    if(disposed||mq.matches)return;
-    if(plugin)gsap.registerPlugin(plugin.ScrollTrigger);
-    const ctx=gsap.context(()=>{
-     const paper=q(".fl-paper-art")[0];
-     if(paper){
-      const panels=Array.from(paper.querySelectorAll<SVGPolygonElement>("[data-fl-panel]"));
-      const clips=Array.from(paper.querySelectorAll<SVGPolygonElement>("[data-fl-clip]"));
-      const shadows=Array.from(paper.querySelectorAll<SVGPolygonElement>("[data-fl-shadow]"));
-      const thread=paper.querySelector<SVGPolylineElement>(".fl-paper-thread");
-      const state={fold:gateway?0:0.25};
-      function pose(fold:number){const frame=paperGeometry(fold);for(let i=0;i<panels.length;i++){panels[i].setAttribute("points",frame.panels[i]);clips[i]?.setAttribute("points",frame.panels[i]);shadows[i]?.setAttribute("points",frame.panels[i]);}thread?.setAttribute("points",frame.thread);}
-      pose(state.fold);
-      const intro=gsap.timeline({defaults:{ease:"power3.inOut"}});
-      intro.to(state,{fold:1,duration:1.15,onUpdate:()=>pose(state.fold)},0);
-      if(thread)intro.fromTo(thread,{strokeDashoffset:1},{strokeDashoffset:0,duration:1.4},.1);
-      if(!gateway&&plugin&&window.matchMedia("(min-width: 851px)").matches){
-       const hero=el.querySelector<HTMLElement>(".fl-hero");
-       if(hero){
-        // The same sheet flattens as the reader moves into the decision chapter.
-        const scroll={fold:1};
-        gsap.to(scroll,{fold:.07,ease:"none",onUpdate:()=>{if(intro.isActive()){intro.kill();if(thread)thread.style.strokeDashoffset="0";}pose(scroll.fold);},scrollTrigger:{trigger:hero,start:"top top",end:"bottom 35%",scrub:.35},immediateRender:false});
-       }
+    if(disposed||reduce.matches)return;if(plugin)gsap.registerPlugin(plugin.ScrollTrigger);
+    const context=gsap.context(()=>{
+     const wire=el.querySelector(".fl-art-wire"),a=el.querySelector(".fl-art-packet"),b=el.querySelector(".fl-art-packet-b"),c=el.querySelector(".fl-art-result-packet");
+     if(wire&&a&&b&&c){
+      // A single execution sequence; no artwork moves over the copy.
+      const cursor={p:0};
+      function pose(){
+       const f=machineFrame(cursor.p);
+       gsap.set(a,{attr:{cx:f.left,cy:f.y},opacity:f.inputOpacity});
+       gsap.set(b,{attr:{cx:f.right,cy:f.y},opacity:f.inputOpacity});
+       gsap.set(c,{attr:{cy:f.resultY},opacity:f.resultOpacity});
+       gsap.set(wire,{strokeDashoffset:1-f.wire});
       }
-      // Restore procedural geometry on media change or route teardown.
-      return ()=>{pose(1);thread?.style.removeProperty("stroke-dashoffset");};
+      pose();
+      gsap.to(cursor,{p:1,duration:1.55,ease:"none",onUpdate:pose});
+     }
+     if(plugin&&!gateway){
+      el.querySelectorAll<SVGPathElement>(".fl-architecture-line").forEach(path=>{
+       const section=path.closest("section");if(!section)return;
+       gsap.fromTo(path,{strokeDashoffset:1},{strokeDashoffset:0,ease:"none",scrollTrigger:{trigger:section,start:"top 90%",end:"center center",scrub:.35}});
+      });
      }
     },el);
-    clean=()=>ctx.revert();
-    if(!gateway){
-      const more=gsap.context(()=>{
-       q(".fl-thread-segment").forEach(line=>gsap.fromTo(line,{scaleY:.08},{scaleY:1,transformOrigin:"top",ease:"none",scrollTrigger:{trigger:line.parentElement!,start:"top 90%",end:"bottom 55%",scrub:.35}}));
-       q(".fl-architecture-line").forEach(path=>gsap.fromTo(path,{strokeDashoffset:1},{strokeDashoffset:0,ease:"none",scrollTrigger:{trigger:path.closest("section")!,start:"top 85%",end:"center center",scrub:.35}}));
-      },el);const prior=clean;clean=()=>{more.revert();prior?.();};
-    }
-    plugin?.ScrollTrigger.refresh();
-   }catch{reset();}
-   finally{loading=false;}
+    stop=()=>context.revert();
+   }catch{reset();}finally{loading=false;}
   }
-  function change(){if(mq.matches)reset();else void start();}
-  mq.addEventListener?.("change",change);void start();
-  return ()=>{disposed=true;mq.removeEventListener?.("change",change);reset();};
+  const change=()=>{if(reduce.matches)reset();else void setup();};
+  reduce.addEventListener?.("change",change);void setup();
+  return()=>{disposed=true;reduce.removeEventListener?.("change",change);reset();};
  },[root,ready,gateway]);
 }

@@ -12,7 +12,7 @@ function awaitRoute(id:string,skip:()=>void){
   const observer=new MutationObserver(()=>{if(ready())finish(false);});
   function finish(timeout:boolean){observer.disconnect();window.clearTimeout(timer);if(timeout)skip();resolve();}
   observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["data-public-route"]});
-  timer=window.setTimeout(()=>finish(true),550);
+  timer=window.setTimeout(()=>finish(true),280);
  });
 }
 

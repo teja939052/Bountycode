@@ -2,15 +2,15 @@ import {render,screen,fireEvent} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 import {describe,it,expect,vi} from "vitest";
 import LaunchLanding from "./LaunchLanding";
-import {paperGeometry} from "../components/landing/FirstLineMotion";
+import {machineFrame} from "../components/landing/FirstLineMotion";
 vi.mock("../components/landing/GoogleOneTap",()=>({default:()=>null}));
 describe("The First Line",()=>{
  const open=()=>render(<MemoryRouter><LaunchLanding/></MemoryRouter>);
- it("uses the original editorial architecture with an accessible account path",()=>{
-  const {container}=open();expect(screen.getByRole("heading",{level:1}).textContent).toContain("Every idea");
+ it("keeps the headline and the illustration separate with an accessible account path",()=>{
+  const {container}=open();expect(screen.getByRole("heading",{level:1}).textContent).toContain("Learn to code.");
   expect(screen.getByRole("link",{name:"Start learning"}).getAttribute("href")).toBe("/register");
   expect(container.querySelector("canvas,video")).toBeNull();
-  expect(screen.getByRole("img",{name:/Folded paper architecture/})).toBeTruthy();
+  expect(screen.getByRole("img",{name:/illustrated program transforming input/})).toBeTruthy();
  });
  it("retains the working binary search and comparison trace",()=>{
   open();const compare=screen.getByRole("button",{name:"Compare middle"});
@@ -28,7 +28,15 @@ describe("The First Line",()=>{
   expect(screen.getByText("Exactly. 0 + 1 + 2 + 3 = 6.")).toBeTruthy();
   fireEvent.click(screen.getByRole("button",{name:/Infosys/}));expect(screen.getByRole("heading",{name:"Infosys"})).toBeTruthy();
  });
- it("keeps every paper edge connected and every frame deterministic",()=>{
-  for(let f=0;f<=1;f+=.025){const a=paperGeometry(f);expect(a.panels).toHaveLength(10);expect(a).toEqual(paperGeometry(f));for(let i=0;i<9;i++){const left=a.panels[i].split(" "),right=a.panels[i+1].split(" ");expect(left[1]).toBe(right[0]);expect(left[2]).toBe(right[3]);}}
+ it("keeps motion positions finite and repeatable",()=>{
+  expect(machineFrame(0)).toMatchObject({left:128,right:512,y:111,wire:0,inputOpacity:1,resultOpacity:0});
+  expect(machineFrame(1)).toMatchObject({left:272,right:368,y:166,wire:1,inputOpacity:0,resultY:248,resultOpacity:1});
+  for(let f=0;f<=1;f+=.025)expect(machineFrame(f)).toEqual(machineFrame(f));
+ });
+ it("renders the hero art and text in separate layout containers",()=>{
+  const {container}=open();
+  expect(container.querySelector(".fl-hero-copy h1")).toBeTruthy();
+  expect(container.querySelector(".fl-hero-art h1")).toBeNull();
+  expect(container.querySelector(".fl-end-composition > div h2")).toBeTruthy();
  });
 });
