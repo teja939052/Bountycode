@@ -84,3 +84,16 @@ test("lexical structure is bounded and not attached to recorded or AI events",()
   assert.equal(normalizeTrace({...base,source,execution_verified},4).steps[0].structure,undefined);
  }
 });
+
+
+test("guided predictions reject ambiguous choices and oversized labels",()=>{
+ const step={prompt:"What next?",explanation:"Explanation",options:["a","b"],correct_index:1,state:[],next_state:[]};
+ const scenario={label:"A",setup:"S",steps:[step]};
+ const lab={version:"guided-trace-v1",title:"T",goal:"G",scenarios:[scenario]};
+ assert.ok(validGuidedLab(lab));
+ for(const options of [["same  text"," Same text "],["","b"],["a".repeat(181),"b"]]){
+  assert.equal(validGuidedLab({...lab,scenarios:[{...scenario,steps:[{...step,options}]}]}),false);
+ }
+ assert.equal(validGuidedLab({...lab,scenarios:[scenario,scenario]}),false);
+ assert.equal(validGuidedLab({...lab,scenarios:[{...scenario,steps:[{...step,state:[{label:"x".repeat(81),value:"1"}]}]}]}),false);
+});
