@@ -12,6 +12,7 @@ import json
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from scripts.public_content_catalog import build_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 APPROVALS = ROOT / "app/data/releases/public_content_approvals.json"
@@ -86,11 +87,18 @@ def project_question(raw, resolved, row):
         raise ValueError("Reserved, protocol or ambiguous item")
     if resolved.get("format") != "single":
         raise ValueError("Only reviewed single-choice practice statements initially supported")
-    return {"kind":"question","id":text(resolved["id"]),"version":text(resolved["version"]),
+    item = {"kind":"question","id":text(resolved["id"]),"version":text(resolved["version"]),
             "title":text(resolved.get("title") or resolved["question"]),
             "skill_id":text(resolved["skill_id"]),"prompt":text(resolved["question"]),
             "options":strings(resolved["options"]),"difficulty":text(resolved["difficulty"]),
             "mode":"public_formative_read_only"}
+    # Only independently reviewed, neutral public visuals may travel with a statement.
+    # The exact source approval binds the whole source; hints and solutions stay private.
+    from app.services.practice_visuals import practice_visuals
+    visuals = practice_visuals(resolved, hints_used=0, answered=False)
+    if visuals is not None:
+        item["neutral"] = visuals["neutral"]
+    return item
 
 def validate_binding(row, version, digest):
     if row["version"] != str(version) or row["source_sha256"] != digest:
@@ -109,7 +117,7 @@ def validate_projection(item):
     kind = item.get("kind")
     if kind == "question":
         expected = common | {"prompt", "options", "difficulty"}
-        if set(item) != expected:
+        if not expected <= set(item) <= expected | {"neutral"}:
             raise ValueError("Unexpected public question fields")
         text(item["prompt"])
         options = strings(item["options"])
@@ -117,6 +125,10 @@ def validate_projection(item):
             raise ValueError("Invalid public options")
         if item["difficulty"] not in {"easy", "medium", "hard", "beginner", "intermediate", "advanced", "expert"}:
             raise ValueError("Invalid public difficulty")
+        if "neutral" in item:
+            from app.services.practice_visuals import frame
+            if frame(item["neutral"]) is None:
+                raise ValueError("Invalid public neutral visual")
     elif kind == "lesson":
         if set(item) != common | {"objective", "theme", "scenes"}:
             raise ValueError("Unexpected public lesson fields")
@@ -151,6 +163,8 @@ def validate_projection(item):
         raise ValueError("Invalid public kind")
     for key in common:
         text(item.get(key))
+    if not ID.fullmatch(item["skill_id"]) or len(item["version"]) > 200:
+        raise ValueError("Invalid public skill or version")
     if item["mode"] != "public_formative_read_only" or not ID.fullmatch(item["id"]):
         raise ValueError("Invalid public identity")
 
@@ -167,6 +181,7 @@ def pack(items, output):
         objects = stage/"objects"
         objects.mkdir()
         shards = {}
+        catalog_entries = []
         seen = set()
         def put(value):
             raw = encode(value)
@@ -181,9 +196,15 @@ def pack(items, output):
                 raise ValueError("Invalid or duplicate public object")
             seen.add((kind,identity))
             shard = kind + "-" + hash_bytes(identity.encode("utf-8"))[:2]
-            shards.setdefault(shard,[]).append({"id":identity,"version":item["version"],"title":item["title"],"skill_id":item["skill_id"],"hash":put(item)})
+            entry = {"id":identity,"version":item["version"],"title":item["title"][:200],"skill_id":item["skill_id"],"hash":put(item)}
+            shards.setdefault(shard,[]).append(entry)
+            catalog_entries.append({"kind":kind, **entry})
         manifest = {"schema":1,"shards":{k:put({"schema":1,"entries":v}) for k,v in sorted(shards.items())},"count":len(items)}
-        (stage/"manifest.json").write_bytes(encode(manifest))
+        manifest["catalog"] = build_catalog(catalog_entries, put)
+        manifest_raw = encode(manifest)
+        if len(manifest_raw) > MAX_BYTES:
+            raise ValueError("Manifest too large")
+        (stage/"manifest.json").write_bytes(manifest_raw)
         stage.rename(output)
     return manifest
 
