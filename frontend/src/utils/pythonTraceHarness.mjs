@@ -7,7 +7,7 @@ export function buildPythonTraceProgram(code,nonce){
  const encoded=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(""));
  return "import base64 as _bc64\n_bc_source = _bc64.b64decode('"+encoded+"').decode('utf-8')\n_bc_nonce = '"+nonce+"'\n"+PYTHON;
 }
-const PYTHON = `
+const PYTHON = String.raw`
 import sys as _bc_sys
 import json as _bc_json
 import builtins as _bc_b
@@ -51,7 +51,7 @@ def _bc_scalar(v):
         values = []
         for x in v[:6]:
             values.append(_bc_scalar(x) if type(x) in (str, int, float, bool, type(None)) else "<object>")
-        return ("[" + ", ".join(values) + (", ..." if len(v)>6 else "") + "]")[:80]
+        return (("[" if t is list else "(") + ", ".join(values) + (", ..." if len(v)>6 else "") + ("]" if t is list else ")"))[:80]
     return "<object>"
 def _bc_trace(frame, event, arg):
     global _bc_truncated
@@ -108,8 +108,8 @@ export function parsePythonTrace(result,nonce,lineCount){
   if(!e||!Number.isSafeInteger(e.line)||e.line<1||e.line>lineCount||!["line","return","exception"].includes(e.event)||typeof e.scope!=="string"||!e.scope||e.scope.length>64||!e.variables||typeof e.variables!=="object"||Array.isArray(e.variables))return unavailable("Invalid observed event.");
   const vars=Object.entries(e.variables);
   if(vars.length>5||vars.some(([k,v])=>!k||k.length>64||typeof v!=="string"||v.length>80))return unavailable("Invalid observed local values.");
-  steps.push({line:e.line,action:e.event==="line"?"Before line executes":e.event==="return"?"Function exit event":"Exception event",explanation:"Scope: "+e.scope+". Captured by the instrumented browser run; not independent evidence.",variables:Object.fromEntries(vars)});
+  steps.push({line:e.line,action:e.event==="line"?"Before line executes":e.event==="return"?"Frame exit event":"Exception event",explanation:"Scope: "+e.scope+". Captured by the instrumented browser run; not independent evidence.",variables:Object.fromEntries(vars)});
  }
  return {success:true,source:"browser_instrumented",execution_verified:false,steps,stdout:p.stdout,
-  truncated:p.truncated||p.output_truncated,guest_error:p.error,message:"Instrumented Python practice. Line events show state before execution; instrumentation can change behavior and is not tamper-proof."};
+  truncated:p.truncated||p.output_truncated,guest_error:p.error,guest_stderr:p.stderr,output_truncated:p.output_truncated,message:"Instrumented Python practice. Line events show state before execution; instrumentation can change behavior and is not tamper-proof."};
 }
