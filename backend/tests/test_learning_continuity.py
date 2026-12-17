@@ -44,3 +44,17 @@ def test_adaptive_difficulty_uses_evidence_not_self_report_alone():
     assert adaptive_difficulty(.8, "hard", advanced) > adaptive_difficulty(.8, "easy", advanced)
     assert adaptive_difficulty(.8, "hard", {"distinct_questions": 2, "mastery_probability": 1}) == .8
     assert adaptive_difficulty(.8, "easy", {"distinct_questions": 18, "mastery_probability": float("nan")}) == .8
+
+
+def test_actionable_repair_displaces_only_competing_generic_check():
+    from app.services.learning_continuity import without_competing_checks
+    def row(kind, skill, *, available=True, urgency=0):
+        return SimpleNamespace(kind=kind, skill_id=skill, available=available, retention_urgency=urgency)
+    generic = row("assessment", "coding.variables")
+    due = row("assessment", "coding.variables", urgency=.8)
+    other = row("assessment", "dsa.binary_search")
+    repair = row("repair", "coding.variables")
+    assert without_competing_checks([generic, due, other, repair]) == [due, other, repair]
+    unavailable = row("repair", "coding.variables", available=False)
+    assert without_competing_checks([generic, unavailable]) == [generic, unavailable]
+    assert without_competing_checks([generic, other]) == [generic, other]

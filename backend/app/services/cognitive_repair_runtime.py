@@ -6,7 +6,7 @@ from sqlalchemy import select
 from app.models.learning import LearningSession, RepairMission, Skill, QuestionEncounter
 from app.services.released_assessment import _lock_user, _seen
 from app.services.question_store import cognitive_protocol_items, get_grading_question
-from app.services.cognitive_protocol import PROTOCOL_VERSION, protocol_item, select_item, next_stage, diagnostic_state, reviewed_distractor
+from app.services.cognitive_protocol import PROTOCOL_VERSION, protocol_item, select_item, next_stage, diagnostic_state, reviewed_distractor, validate_history
 from app.services.cognitive_evidence import observed_families, record_exposure
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
@@ -48,12 +48,20 @@ def _dto(row,mission,skill,q=None):
             "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]}
     return result
 
+def current_stage_matches(history, mapping):
+    """Use the same stage contract for a resumed repair and planner visibility."""
+    if not isinstance(mapping, dict) or not validate_history(history):
+        return False
+    role, target = next_stage(history)
+    return role in {"diagnostic", "intervention", "retest"} and mapping.get("role") == role and (target is None or mapping.get("discriminator") == target)
+
+
 async def _question(session,row,skill):
     current=(row.simulation_states or {}).get("current")
     q=await get_grading_question(current["item"],session=session,version=current["version"],lock=True,
                                  allow_reserved=True,allow_protocol=True)
-    if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"]:
-        raise HTTPException(409,"The reviewed release changed; this repair remains open.")
+    if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"] or not current_stage_matches(_history(row), current["mapping"]):
+        raise HTTPException(409,"The reviewed release or repair stage changed; this repair remains open.")
     return q
 
 async def _preferred_discriminator(session,uid,mission_id,skill):
@@ -85,6 +93,8 @@ async def advance(session,uid,mission_id):
     if row and (row.simulation_states or {}).get("current"):
         return _dto(row,mission,skill,await _question(session,row,skill))
     history=_history(row)
+    if not validate_history(history):
+        raise HTTPException(409,"Repair evidence history requires reconciliation.")
     stage,_=next_stage(history)
     if stage in {"uncertain","complete"}:
         return _dto(row,mission,skill)
@@ -193,6 +203,8 @@ async def available_repair_steps(session,uid):
         if row and row.completed:
             continue
         history=_history(row)
+        if not validate_history(history):
+            continue
         stage,_=next_stage(history)
         if stage not in {"diagnostic","intervention","retest"} or len(history)>=32:
             continue
@@ -200,7 +212,7 @@ async def available_repair_steps(session,uid):
         if current:
             q=await get_grading_question(current["item"],session=session,version=current["version"],
                 allow_reserved=True,allow_protocol=True)
-            if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"]:
+            if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"] or not current_stage_matches(history, current["mapping"]):
                 continue
         else:
             if skill not in inventory:

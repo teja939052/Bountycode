@@ -64,6 +64,9 @@ async def catalog(session, uid, skill_id=None):
             continue
         current = active.get(skill)
         if current is not None:
+            # An owned repair follow-up is resumed from its mission, not the ordinary catalog.
+            if (current.simulation_states or {}).get("repair_mission_id"):
+                continue
             if current.lesson_id != PREFIX+q["id"] or current.content_version != q["version"]:
                 continue
             if "cognitive_check" in q and (current.simulation_states.get("cognitive_check_basis") or {}).get("mapping") != check_mapping(q):
@@ -122,8 +125,10 @@ async def start(session, uid, skill, *, repair_mission_id=None):
     for row in rows:
         if row.completed or row.simulation_states.get("skill_id") != skill:
             continue
-        if repair_mission_id is not None and row.simulation_states.get("repair_mission_id") != str(repair_mission_id):
-            raise HTTPException(409, "Finish the active independent check before starting a repair follow-up")
+        active_mission = (row.simulation_states or {}).get("repair_mission_id")
+        requested_mission = str(repair_mission_id) if repair_mission_id is not None else None
+        if active_mission != requested_mission:
+            raise HTTPException(409, "Resume the active check from its original learning or repair route")
         q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True, allow_reserved=True, allow_cognitive_check=True)
         if _valid(q, skill):
             row.simulation_states = record_exposure(row.simulation_states, q)

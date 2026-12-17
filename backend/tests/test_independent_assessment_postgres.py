@@ -238,6 +238,10 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert check["repair_resolution_verified"] is False
                         assert check["question"]["id"] not in {first["question"]["id"], second["question"]["id"]}
                         assert (await client.post(followup_path)).json()["session_id"] == check["session_id"]
+                        assert await checks.catalog(db,user.id,skill.name) == []
+                        with pytest.raises(HTTPException) as wrong_route:
+                            await checks.start(db,user.id,skill.name)
+                        assert wrong_route.value.status_code == 409
                         check_path = "/api/v1/questions/assessment/" + check["session_id"]
                         identity["id"] = str(other.id)
                         assert (await client.post(followup_path)).status_code == 404
