@@ -1,0 +1,3108 @@
+{
+  "schema_version": 1,
+  "batch": 40,
+  "family": "parametric:compound-two-years",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-compound-two-years-001",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 10000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "11025",
+        "11000",
+        "10500",
+        "11125"
+      ],
+      "correct_index": 0,
+      "correct_answer": "11025",
+      "explanation": "Each year multiplies the current balance by 105/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "10000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "10000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 105/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 10000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "10000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 10000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "11025",
+                    "11000",
+                    "10500",
+                    "11125"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "10500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "11025"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 20000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "20000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 20000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "24000",
+                    "22000",
+                    "24300",
+                    "24200"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "22000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "24200"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-002",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 20000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "24000",
+        "22000",
+        "24300",
+        "24200"
+      ],
+      "correct_index": 3,
+      "correct_answer": "24200",
+      "explanation": "Each year multiplies the current balance by 110/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "20000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "20000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 110/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 20000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "20000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 20000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "24000",
+                    "22000",
+                    "24300",
+                    "24200"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "22000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "24200"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 30000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "30000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 30000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "34500",
+                    "39775",
+                    "39675",
+                    "39000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "34500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "39675"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-003",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 30000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "34500",
+        "39775",
+        "39675",
+        "39000"
+      ],
+      "correct_index": 2,
+      "correct_answer": "39675",
+      "explanation": "Each year multiplies the current balance by 115/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "30000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "30000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 115/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 30000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "30000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 30000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "34500",
+                    "39775",
+                    "39675",
+                    "39000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "34500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "39675"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 40000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "40000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 40000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "57700",
+                    "57600",
+                    "56000",
+                    "48000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "48000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "57600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-004",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 40000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "57700",
+        "57600",
+        "56000",
+        "48000"
+      ],
+      "correct_index": 1,
+      "correct_answer": "57600",
+      "explanation": "Each year multiplies the current balance by 120/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "40000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "40000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 120/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 40000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "40000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 40000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "57700",
+                    "57600",
+                    "56000",
+                    "48000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "48000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "57600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 50000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "50000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 50000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "55125",
+                    "55000",
+                    "52500",
+                    "55225"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "52500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "55125"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-005",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 50000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "55125",
+        "55000",
+        "52500",
+        "55225"
+      ],
+      "correct_index": 0,
+      "correct_answer": "55125",
+      "explanation": "Each year multiplies the current balance by 105/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "50000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "50000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 105/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 50000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "50000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 50000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "55125",
+                    "55000",
+                    "52500",
+                    "55225"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "52500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "55125"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 60000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "60000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 60000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "72000",
+                    "66000",
+                    "72700",
+                    "72600"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "66000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "72600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-006",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 60000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "72000",
+        "66000",
+        "72700",
+        "72600"
+      ],
+      "correct_index": 3,
+      "correct_answer": "72600",
+      "explanation": "Each year multiplies the current balance by 110/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "60000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "60000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 110/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 60000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "60000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 60000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "72000",
+                    "66000",
+                    "72700",
+                    "72600"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "66000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "72600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 70000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "70000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 70000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "80500",
+                    "92675",
+                    "92575",
+                    "91000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "80500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "92575"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-007",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 70000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "80500",
+        "92675",
+        "92575",
+        "91000"
+      ],
+      "correct_index": 2,
+      "correct_answer": "92575",
+      "explanation": "Each year multiplies the current balance by 115/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "70000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "70000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 115/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 70000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "70000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 70000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "80500",
+                    "92675",
+                    "92575",
+                    "91000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "80500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "92575"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 80000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "80000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 80000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "115300",
+                    "115200",
+                    "112000",
+                    "96000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "96000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "115200"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-008",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 80000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "115300",
+        "115200",
+        "112000",
+        "96000"
+      ],
+      "correct_index": 1,
+      "correct_answer": "115200",
+      "explanation": "Each year multiplies the current balance by 120/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "80000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "80000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 120/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 80000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "80000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 80000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "115300",
+                    "115200",
+                    "112000",
+                    "96000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "96000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "115200"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 90000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "90000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 90000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "99225",
+                    "99000",
+                    "94500",
+                    "99325"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "94500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "99225"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-009",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 90000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "99225",
+        "99000",
+        "94500",
+        "99325"
+      ],
+      "correct_index": 0,
+      "correct_answer": "99225",
+      "explanation": "Each year multiplies the current balance by 105/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "90000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "90000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 105/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 90000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "90000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 90000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "99225",
+                    "99000",
+                    "94500",
+                    "99325"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "94500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "99225"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 100000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "100000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 100000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "120000",
+                    "110000",
+                    "121100",
+                    "121000"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "110000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "121000"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-010",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 100000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "120000",
+        "110000",
+        "121100",
+        "121000"
+      ],
+      "correct_index": 3,
+      "correct_answer": "121000",
+      "explanation": "Each year multiplies the current balance by 110/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "100000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "100000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 110/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 100000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "100000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 100000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "120000",
+                    "110000",
+                    "121100",
+                    "121000"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "110000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "121000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 110000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "110000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 110000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "126500",
+                    "145575",
+                    "145475",
+                    "143000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "126500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "145475"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-011",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 110000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "126500",
+        "145575",
+        "145475",
+        "143000"
+      ],
+      "correct_index": 2,
+      "correct_answer": "145475",
+      "explanation": "Each year multiplies the current balance by 115/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "110000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "110000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 115/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 110000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "110000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 110000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "126500",
+                    "145575",
+                    "145475",
+                    "143000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "126500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "145475"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 120000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "120000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 120000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "172900",
+                    "172800",
+                    "168000",
+                    "144000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "144000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "172800"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-012",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 120000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "172900",
+        "172800",
+        "168000",
+        "144000"
+      ],
+      "correct_index": 1,
+      "correct_answer": "172800",
+      "explanation": "Each year multiplies the current balance by 120/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "120000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "120000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 120/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 120000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "120000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 120000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "172900",
+                    "172800",
+                    "168000",
+                    "144000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "144000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "172800"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 130000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "130000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 130000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "143325",
+                    "143000",
+                    "136500",
+                    "143425"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "136500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "143325"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-013",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 130000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "143325",
+        "143000",
+        "136500",
+        "143425"
+      ],
+      "correct_index": 0,
+      "correct_answer": "143325",
+      "explanation": "Each year multiplies the current balance by 105/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "130000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "130000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 105/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 130000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "130000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 130000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "143325",
+                    "143000",
+                    "136500",
+                    "143425"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "136500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "143325"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 140000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "140000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 140000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "168000",
+                    "154000",
+                    "169500",
+                    "169400"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "154000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "169400"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-014",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 140000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "168000",
+        "154000",
+        "169500",
+        "169400"
+      ],
+      "correct_index": 3,
+      "correct_answer": "169400",
+      "explanation": "Each year multiplies the current balance by 110/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "140000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "140000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 110/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 140000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "140000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 140000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "168000",
+                    "154000",
+                    "169500",
+                    "169400"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "154000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "169400"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 150000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "150000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 150000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "172500",
+                    "198475",
+                    "198375",
+                    "195000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "172500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "198375"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-015",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 150000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "172500",
+        "198475",
+        "198375",
+        "195000"
+      ],
+      "correct_index": 2,
+      "correct_answer": "198375",
+      "explanation": "Each year multiplies the current balance by 115/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "150000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "150000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 115/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 150000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "150000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 150000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "172500",
+                    "198475",
+                    "198375",
+                    "195000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "172500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "198375"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 160000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "160000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 160000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "230500",
+                    "230400",
+                    "224000",
+                    "192000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "192000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "230400"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-016",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 160000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "230500",
+        "230400",
+        "224000",
+        "192000"
+      ],
+      "correct_index": 1,
+      "correct_answer": "230400",
+      "explanation": "Each year multiplies the current balance by 120/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "160000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "160000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 120/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 160000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "160000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 160000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "230500",
+                    "230400",
+                    "224000",
+                    "192000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "192000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "230400"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 170000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "170000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 170000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "187425",
+                    "187000",
+                    "178500",
+                    "187525"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "178500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "187425"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-017",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 170000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "187425",
+        "187000",
+        "178500",
+        "187525"
+      ],
+      "correct_index": 0,
+      "correct_answer": "187425",
+      "explanation": "Each year multiplies the current balance by 105/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "170000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "170000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 105/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 170000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "170000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 170000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "187425",
+                    "187000",
+                    "178500",
+                    "187525"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "178500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "187425"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 180000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "180000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 180000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "216000",
+                    "198000",
+                    "217900",
+                    "217800"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "198000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "217800"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-018",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 180000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "216000",
+        "198000",
+        "217900",
+        "217800"
+      ],
+      "correct_index": 3,
+      "correct_answer": "217800",
+      "explanation": "Each year multiplies the current balance by 110/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "180000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "180000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 110/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 180000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "180000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A deposit of 180000 earns 10% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "216000",
+                    "198000",
+                    "217900",
+                    "217800"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each year multiplies the current balance by 110/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "198000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "217800"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 190000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "190000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 190000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "218500",
+                    "251375",
+                    "251275",
+                    "247000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "218500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "251275"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-019",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 190000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "218500",
+        "251375",
+        "251275",
+        "247000"
+      ],
+      "correct_index": 2,
+      "correct_answer": "251275",
+      "explanation": "Each year multiplies the current balance by 115/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "190000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "190000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 115/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 190000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "190000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A deposit of 190000 earns 15% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "218500",
+                    "251375",
+                    "251275",
+                    "247000"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each year multiplies the current balance by 115/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "218500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "251275"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 200000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "200000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 200000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "288100",
+                    "288000",
+                    "280000",
+                    "240000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "240000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "288000"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-compound-two-years-020",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "compound_interest",
+      "difficulty": "easy",
+      "question": "A deposit of 200000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+      "title": "compound two years",
+      "options": [
+        "288100",
+        "288000",
+        "280000",
+        "240000"
+      ],
+      "correct_index": 1,
+      "correct_answer": "288000",
+      "explanation": "Each year multiplies the current balance by 120/100.",
+      "hints": [
+        "Apply the second year's rate to the first year's balance."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:compound-two-years",
+      "proposed_lesson_id": "aptitude.compound_interest.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Principal",
+              "value": "200000"
+            },
+            {
+              "label": "Annual rate",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Apply the second year's rate to the first year's balance.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "200000"
+              },
+              {
+                "label": "Annual rate",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore compound two years",
+          "goal": "Each year multiplies the current balance by 120/100.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A deposit of 200000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "200000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A deposit of 200000 earns 20% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "288100",
+                    "288000",
+                    "280000",
+                    "240000"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each year multiplies the current balance by 120/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "240000"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "288000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A deposit of 10000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Principal",
+                      "value": "10000"
+                    },
+                    {
+                      "label": "Annual rate",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A deposit of 10000 earns 5% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",
+                  "options": [
+                    "11025",
+                    "11000",
+                    "10500",
+                    "11125"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each year multiplies the current balance by 105/100.",
+                  "next_state": [
+                    {
+                      "label": "Year 1",
+                      "value": "10500"
+                    },
+                    {
+                      "label": "Year 2",
+                      "value": "11025"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

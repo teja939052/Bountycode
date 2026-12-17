@@ -177,6 +177,88 @@ const families=[
  return model("Choose the maximum number of non-overlapping half-open intervals: "+intervals.map(v=>"["+v.join(",")+")").join(", ")+". Touching endpoints are allowed. How many can be selected?",count,"Pick the earliest finishing compatible interval.","Earliest finish leaves maximal room for remaining choices.",[cell("Intervals",intervals.map(v=>v.join("–")).join(", "))],[cell("Max count",count)],best,[1,2,4]);
  }}
 
+ ,{key:"percent-of-base",skill:"aptitude.percentage_fundamentals",lesson:"aptitude.percentage.fundamentals.01",layout:"flow",make:i=>{
+ const base=100*(i+2),rate=5*(i%8+1),answer=base*rate/100;
+ return model("What is "+rate+"% of "+base+"?",answer,"Divide the base into 100 equal shares.","Take "+rate+" shares of "+base/100+".",[cell("Base",base),cell("Percent",rate)],[cell("Result",answer)],Array(rate).fill(base/100).reduce((s,x)=>s+x,0),[answer+1,answer+10,base-answer]);
+ }},
+ {key:"profit-percent",skill:"aptitude.profit_loss",lesson:"aptitude.profit_loss.01",layout:"flow",make:i=>{
+ const cost=100*(i+2),rate=10+5*(i%7),selling=cost+cost*rate/100;
+ return model("An item costs "+cost+" and sells for "+selling+". What is the profit percentage based on cost?",rate,"Profit is selling price minus cost; divide by cost.","Profit percentage is 100 × profit / cost.",[cell("Cost",cost),cell("Selling",selling)],[cell("Profit",selling-cost),cell("Profit %",rate)],(selling-cost)/(cost/100),[rate+5,rate-5,rate+1]);
+ }},
+ {key:"discount-amount",skill:"aptitude.marked_price_discounts",layout:"flow",make:i=>{
+ const marked=200*(i+1),rate=5*(i%8+1),discount=marked*rate/100,answer=marked-discount;
+ return model("A marked price of "+marked+" has a "+rate+"% discount. What price is payable?",answer,"Subtract the discount from the marked price.","Pay the remaining "+(100-rate)+"% of the marked price.",[cell("Marked price",marked),cell("Discount %",rate)],[cell("Discount",discount),cell("Payable",answer)],marked*(100-rate)/100,[discount,marked+discount,answer+10]);
+ }},
+ {key:"compound-two-years",skill:"aptitude.compound_interest",lesson:"aptitude.compound_interest.01",layout:"timeline",make:i=>{
+ const p=10000*(i+1),rate=5*(i%4+1),first=p+p*rate/100,answer=first+first*rate/100;
+ return model("A deposit of "+p+" earns "+rate+"% annual compound interest for two years, with no deposits or withdrawals. What is the final amount?",answer,"Apply the second year's rate to the first year's balance.","Each year multiplies the current balance by "+(100+rate)+"/100.",[cell("Principal",p),cell("Annual rate",rate)],[cell("Year 1",first),cell("Year 2",answer)],p*(100+rate)*(100+rate)/10000,[p+2*p*rate/100,first,answer+100]);
+ }},
+ {key:"equal-worker-time",skill:"aptitude.combined_work",lesson:"aptitude.combined_work.01",layout:"timeline",make:i=>{
+ const workers=2+i%4,days=workers*(i+2),answer=days/workers;
+ return model("One worker completes a job in "+days+" days. "+workers+" identical workers work together at constant independent rates. How many days are needed?",answer,"Multiply the one-worker daily rate by the worker count.","Total worker-days stay constant.",[cell("Worker-days",days),cell("Workers",workers)],[cell("Days",answer)],Array(answer).fill(workers).reduce((s,x)=>s+x,0)===days?answer:-1,[days,answer+1,answer+workers]);
+ }},
+ {key:"ratio-share",skill:"aptitude.ratio_proportion",lesson:"aptitude.ratios.01",layout:"relation",make:i=>{
+ const a=2+i%4,b=3+i%5,u=10*(i+1),total=(a+b)*u;
+ return model("Divide "+total+" in the ratio "+a+":"+b+". What is the first share?",a*u,"Add the ratio parts and calculate one part.","Multiply one part by the first ratio number.",[cell("Total",total),cell("Ratio",a+":"+b)],[cell("One part",u),cell("First share",a*u)],total/(a+b)*a,[total-u,total,a*u+1]);
+ }},
+ {key:"missing-average",skill:"aptitude.averages",layout:"array",make:i=>{
+ const mean=i+12,a=mean-3,b=mean+1,c=mean-1,answer=mean+3;
+ return model("Four scores have mean "+mean+". Three scores are "+fmt([a,b,c])+". What is the fourth?",answer,"Find the total of all four scores first.","Subtract the known three scores from four times the mean.",[cell("Mean",mean),cell("Known scores",fmt([a,b,c]))],[cell("Required total",4*mean),cell("Missing",answer)],4*mean-a-b-c,[mean,mean-3,answer+1]);
+ }},
+ {key:"opposite-direction",skill:"aptitude.relative_speed",lesson:"aptitude.relative_speed.01",layout:"relation",make:i=>{
+ const a=20+i,b=30+i%8,t=1+i%4,dist=(a+b)*t;
+ return model("Two cyclists start "+dist+" km apart and travel directly toward each other at "+a+" and "+b+" km/h. After how many hours do they meet?",t,"Their closing speed is the sum of their speeds.","Divide the initial separation by the closing speed.",[cell("Distance",dist),cell("Speeds",a+" + "+b)],[cell("Closing speed",a+b),cell("Hours",t)],dist/(a+b),[t+1,t+2,dist]);
+ }},
+ {key:"probability-count",skill:"aptitude.probability",lesson:"aptitude.probability.01",layout:"relation",make:i=>{
+ const red=i+2,blue=red*3,total=red+blue,answer="1/4";
+ return model("A bag contains "+red+" red and "+blue+" blue balls. One ball is drawn uniformly. What is the probability of red in lowest terms?",answer,"Divide favorable outcomes by all outcomes.","Red accounts for one of four equal groups.",[cell("Red",red),cell("Blue",blue)],[cell("Total",total),cell("Probability",answer)],red*4===total?"1/4":"error",["1/3","3/4","1/2"]);
+ }},
+ {key:"gcd-shared-factor",skill:"aptitude.hcf_lcm",lesson:"aptitude.hcf_lcm.01",layout:"relation",make:i=>{
+ const k=i+2,a=6*k,b=9*k;let x=a,y=b;while(y)[x,y]=[y,x%y];
+ return model("What is the greatest common divisor of "+a+" and "+b+"?",3*k,"Find the largest number dividing both values.","The scaled factors 6 and 9 have GCD 3.",[cell("First",a),cell("Second",b)],[cell("GCD",3*k)],x,[k,6*k,9*k]);
+ }},
+ {key:"mixture-concentration",skill:"aptitude.mixtures_alligation",layout:"relation",make:i=>{
+ const a=10*(i+1),b=a*3,c=20+i%5*4,answer=c/4;
+ return model("Mix "+a+" litres of a "+c+"% solution with "+b+" litres of pure water. Assume additive volumes. What is the resulting concentration in percent?",answer,"The amount of solute stays unchanged.","The total volume becomes four times the original solution volume.",[cell("Solution litres",a),cell("Water litres",b),cell("Initial percent",c)],[cell("Final percent",answer)],a*c/(a+b),[c,c/2,answer+1]);
+ }},
+ {key:"table-change",skill:"aptitude.data_interpretation",lesson:"aptitude.data_interpretation.01",layout:"array",make:i=>{
+ const a=50+i*10,b=a+10+5*(i%5),c=a-5;
+ return model("A shop records sales units: Monday "+a+", Tuesday "+b+", Wednesday "+c+". By how many units did sales increase from Monday to Tuesday?",b-a,"Compare only the two specified days.","Tuesday minus Monday gives the absolute increase.",[cell("Mon",a),cell("Tue",b),cell("Wed",c)],[cell("Increase",b-a)],sum([b,-a]),[b-c,a-c,b-a+1]);
+ }},
+ {key:"arithmetic-series-next",skill:"reasoning.series",lesson:"reasoning.number_series.01",layout:"timeline",make:i=>{
+ const start=3+i,d=2+i%6,a=Array.from({length:4},(_,j)=>start+j*d),answer=start+4*d;
+ return model("The sequence ["+fmt(a)+"] has a constant difference. What is the next term?",answer,"Subtract adjacent terms.","Add the same difference "+d+" to the last term.",[cell("Sequence",fmt(a))],[cell("Difference",d),cell("Next",answer)],a.at(-1)+(a[1]-a[0]),[answer+d,answer-1,a.at(-1)]);
+ }},
+ {key:"direction-net-east",skill:"reasoning.direction_sense",lesson:"reasoning.direction_sense.01",layout:"relation",make:i=>{
+ const east=8+i,north=2+i%5,west=3+i%4,answer=east-west;
+ return model("A person walks "+east+" m east, "+north+" m north, then "+west+" m west. How far east of the starting point are they?",answer,"Track east-west displacement separately from north-south.","Subtract westward movement from eastward movement.",[cell("East",east),cell("North",north),cell("West",west)],[cell("East displacement",answer)],sum([east,0,-west]),[east+west,east,answer+1]);
+ }},
+ {key:"letter-shift",skill:"reasoning.coding_decoding",lesson:"reasoning.coding_decoding.01",layout:"flow",make:i=>{
+ const s=String.fromCharCode(65+i)+String.fromCharCode(66+i),shift=1+i%3,answer=[...s].map(x=>String.fromCharCode(x.charCodeAt(0)+shift)).join("");
+ const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ",check=[...s].map(x=>alphabet[alphabet.indexOf(x)+shift]).join("");
+ return model("A code replaces each letter with the letter "+shift+" positions later in the alphabet. How is "+s+" encoded?",answer,"Shift each letter independently.","Apply the same forward shift to both letters.",[cell("Original",s),cell("Shift",shift)],[cell("Encoded",answer)],check,[s,[...answer].reverse().join(""),answer[0]+s[1]]);
+ }},
+ {key:"linear-seat-order",skill:"reasoning.seating_arrangements",layout:"timeline",make:i=>{
+ const names=["Asha","Bina","Chitra","Diya","Esha","Farah","Gita","Hema","Ira","Jaya","Kavya","Lata","Maya","Nila","Ovi","Priya","Riya","Sara","Tara","Uma"],a=names[i],b="Meera",c="Neha",seq=[a,b,c];
+ return model("Three people sit in a row facing north. "+a+" is immediately left of Meera, and Neha is immediately right of Meera. Who sits in the middle?","Meera","Join the two immediate-neighbor constraints.","The only order from left to right is "+seq.join(", ")+".",[cell("Left relation",a+" < Meera"),cell("Right relation","Meera < Neha")],[cell("Order",seq.join(", "))],seq[1],[a,c,"Cannot determine"]);
+ }},
+ {key:"subject-verb-singular",skill:"verbal.sentence_correction",lesson:"verbal.sentence_correction.01",layout:"passage",make:i=>{
+ const nouns=["box","bag","basket","bundle","set","pack","carton","packet","collection","stack","pile","case","tray","container","jar","bottle","crate","shelf","drawer","folder"],n=nouns[i],s="The "+n+" of supplies";
+ return model("Choose the standard present-tense sentence: "+s+" ___ ready.",s+" is ready.","Identify the head noun before the of-phrase.","The singular head noun "+n+" agrees with is.",[cell("Subject",s),cell("Head noun",n)],[cell("Verb","is")],s+" is ready.",[s+" are ready.",s+" am ready.",s+" be ready."]);
+ }},
+ {key:"plural-agreement",skill:"verbal.grammar",layout:"passage",make:i=>{
+ const nouns=["students","workers","teachers","players","artists","drivers","readers","writers","pilots","doctors","nurses","farmers","singers","dancers","runners","engineers","designers","visitors","members","editors"],n=nouns[i],s="The "+n+" in the hall";
+ return model("Select the standard simple-present form: "+s+" ___ quietly.",s+" work quietly.","The main subject is plural.","Use the base verb with a plural subject.",[cell("Subject",n),cell("Verb","work")],[cell("Correct","work")],s+" work quietly.",[s+" works quietly.",s+" working quietly.",s+" has worked quietly. (not simple present)"]);
+ }},
+ {key:"passage-explicit-fact",skill:"verbal.reading_comprehension",layout:"passage",make:i=>{
+ const names=["Asha","Bina","Chitra","Diya","Esha","Farah","Gita","Hema","Ira","Jaya","Kavya","Lata","Maya","Nila","Ovi","Priya","Riya","Sara","Tara","Uma"],n=names[i],items=["notebooks","pens","folders","maps"][i%4],count=i+3,answer=n+" collected "+count+" "+items+".";
+ return model("Read: "+n+" collected "+count+" "+items+" on Monday. The passage does not mention their price or Tuesday. Which claim is explicitly supported?",answer,"Do not infer facts outside the passage.","The count and item are stated directly.",[cell("Person",n),cell("Item",items),cell("Count",count)],[cell("Supported fact",answer)],answer,[n+" bought them for free.",n+" collected more on Tuesday.",n+" sold every item."]);
+ }},
+ {key:"chronological-connectors",skill:"verbal.para_jumbles",layout:"timeline",make:i=>{
+ const nouns=["report","letter","essay","proposal","notice","article","memo","summary","review","story","draft","outline","email","application","script","plan","description","statement","document","message"],n=nouns[i];
+ return model("Order these sentences using their explicit time markers: A. Finally, she submitted the "+n+". B. First, she wrote the "+n+". C. Next, she revised the "+n+".","B, C, A","Follow first, next, finally.","Writing precedes revision, which precedes submission.",[cell("A","Finally"),cell("B","First"),cell("C","Next")],[cell("Order","B, C, A")],["B","C","A"].join(", "),["A, B, C","C, A, B","B, A, C"]);
+ }}
+
 ];
 
 function choices(m,i){

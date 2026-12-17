@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {generate} from "./golden_parametric.mjs";
-test("thirty-six deterministic unpublished review batches with unique prompts",()=>{
+test("fifty-six deterministic unpublished review batches with unique prompts",()=>{
  const all=generate().flatMap(b=>b.questions);
- assert.equal(all.length,720);
- assert.equal(new Set(all.map(q=>q.id)).size,720);
- assert.equal(new Set(all.map(q=>q.question)).size,720);
- assert.equal(new Set(all.map(q=>q.family)).size,36);
+ assert.equal(all.length,1120);
+ assert.equal(new Set(all.map(q=>q.id)).size,1120);
+ assert.equal(new Set(all.map(q=>q.question)).size,1120);
+ assert.equal(new Set(all.map(q=>q.family)).size,56);
  assert.deepEqual(generate(),generate());
  for(const q of all){
   assert.equal(q.options[q.correct_index],q.correct_answer);
@@ -75,8 +75,20 @@ test("programming and computational-thinking extensions remain formative",()=>{
 
 
 test("DSA extensions retain distinct formative families",()=>{
- const fresh=generate().slice(26);
+ const fresh=generate().slice(26,36);
  assert.equal(fresh.length,10);
+ for(const q of fresh.flatMap(b=>b.questions)){
+  assert.equal(q.assessment_only,false);
+  assert.equal(q.serving_status,"UNPUBLISHED");
+  assert.deepEqual(q.companies,[]);
+ }
+});
+
+
+test("aptitude, reasoning and verbal extensions retain distinct formative families",()=>{
+ const fresh=generate().slice(36);
+ assert.equal(fresh.length,20);
+ assert.equal(fresh.flatMap(b=>b.questions).length,400);
  for(const q of fresh.flatMap(b=>b.questions)){
   assert.equal(q.assessment_only,false);
   assert.equal(q.serving_status,"UNPUBLISHED");
