@@ -27,3 +27,28 @@ def test_event_truncation_not_execution():
     assert result["truncated"] is True
     assert len(result["steps"]) == MAX_EVENTS
     assert not result["execution_verified"]
+
+
+def test_lexical_nesting_is_not_a_runtime_stack():
+    code = "def f():\n    if True:\n        for x in []:\n            pass\n    return 1\nf()"
+    result = analyze_python_structure(code)
+    assert result["execution_verified"] is False
+    expected = [
+        (1, 0, 5, None, None),
+        (2, 1, 4, 1, "FunctionDef"),
+        (3, 2, 4, 2, "If"),
+        (4, 3, 4, 3, "For"),
+        (5, 1, 5, 1, "FunctionDef"),
+        (6, 0, 6, None, None),
+    ]
+    assert [(s["line"], s["source_structure"]["depth"], s["source_structure"]["end_line"],
+             s["source_structure"]["parent_line"], s["source_structure"]["parent_kind"])
+            for s in result["steps"]] == expected
+    assert all(s["variables"] == {} for s in result["steps"])
+
+
+def test_handler_and_match_case_keep_nearest_statement_parent():
+    result = analyze_python_structure("try:\n    pass\nexcept Exception:\n    pass\nmatch 1:\n    case 1:\n        pass")
+    steps = result["steps"]
+    assert [s["node_type"] for s in steps] == ["Try", "Pass", "Pass", "Match", "Pass"]
+    assert [s["source_structure"]["parent_line"] for s in steps] == [None, 1, 1, None, 5]
