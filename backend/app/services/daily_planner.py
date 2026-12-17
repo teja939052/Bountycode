@@ -360,7 +360,7 @@ class DailyPlanner:
             tasks.append(DailyTask(
                 id=mission.action_id,
                 type=mission.kind,
-                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else "Kestrel repair: " + mission.skill_id.replace("_"," ").replace("."," · ") if mission.kind == "repair" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
+                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else "Cresnel repair: " + mission.skill_id.replace("_"," ").replace("."," · ") if mission.kind == "repair" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
                 description=mission.content_id,
                 reason="; ".join(mission.reason),
                 estimated_minutes=mission.estimated_minutes,
@@ -606,6 +606,11 @@ class DailyPlanner:
             if sid not in installed or not is_canonical(sid) or q.get("format") != "single":
                 continue
             lang = q.get("language")
+            domain = sid.split(".",1)[0]
+            if lang is None and domain in {"c", "cpp", "python", "java"}:
+                lang = domain
+            if lang == "sql" and domain in {"sql", "dbms"}:
+                lang = None  # SQL is shared across programming-language tracks.
             if lang not in (None, "c", "cpp", "python", "java"):
                 continue
             mins = q.get("estimated_minutes")
