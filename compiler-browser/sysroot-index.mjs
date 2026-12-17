@@ -19,9 +19,13 @@ export function createSysrootInstaller(fallback) {
     }
     return files;
   }
-  return function install(module,tar,extraFiles){
+  return function install(module,tar,extraFiles,options){
     // Preserve upstream behavior for nonstandard archive/extra-file requests.
     if(extraFiles!=null||!(tar instanceof ArrayBuffer))return fallback(module,tar,extraFiles);
+    const prefix=typeof options?.prefix === "string" ? options.prefix : null;
+    const prefixes=Array.isArray(options?.prefixes)
+      ? options.prefixes.filter(value => typeof value === "string" && value.length > 0)
+      : [];
     let files=indexes.get(tar);
     if(!files){
       try{files=index(tar);}catch{return fallback(module,tar,extraFiles);}
@@ -29,10 +33,14 @@ export function createSysrootInstaller(fallback) {
     }
     const bytes=new Uint8Array(tar),dirs=new Set();
     for(const file of files){
+      if((prefix && !file.name.startsWith(prefix)) ||
+         (prefixes.length && !prefixes.some(value => file.name.startsWith(value))))continue;
       if(!dirs.has(file.dir)){
         if(!module.FS.analyzePath(file.dir).exists)module.FS.mkdirTree(file.dir);
         dirs.add(file.dir);
       }
+      // Keep each virtual filesystem's file bytes independent from the
+      // retained archive and from every other compiler instance.
       module.FS.writeFile(file.name,bytes.slice(file.start,file.end));
     }
   };

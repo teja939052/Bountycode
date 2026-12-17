@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { precompileBrowserCode } from "./browserCompiler";
 
-it("drains an edited draft, retains the compiler on syntax errors and discards it on failure", async () => {
+it("cancels superseded draft compilation instead of blocking the next run", async () => {
   const origin = "https://draft.example.net";
   vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN", origin);
   const sandbox = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "sandbox");
@@ -24,22 +24,31 @@ it("drains an edited draft, retains the compiler on syntax errors and discards i
     };
     const id = start();
     edit.abort("draft-edited");
+    await expect(first).rejects.toThrow("cancelled");
+    expect(frame.isConnected).toBe(false);
     const second = precompileBrowserCode("cpp", "int main(){return 2;}");
     await Promise.resolve();
-    expect(frame.isConnected).toBe(true);
-    expect(post).toHaveBeenCalledTimes(1);
-    receive("result", {id, result:{exit_code:1, compile_error:"expected }"}});
-    await expect(first).rejects.toThrow("cancelled");
-    const next = start();
+    const nextFrame = document.querySelector("iframe")!;
+    const nextSource = nextFrame.contentWindow!;
+    const nextPost = vi.spyOn(nextSource, "postMessage").mockImplementation(() => {});
+    const receiveNext = (type:string, extra = {}) => window.dispatchEvent(new MessageEvent("message", {
+      origin, source:nextSource, data:{protocol:"bountyforge-v1", type, ccSplitWorkers:true, ...extra}
+    }));
+    receiveNext("ready");
+    const nextRequest = nextPost.mock.calls.at(-1)![0];
+    expect(nextRequest.type).toBe("precompile");
+    const next = nextRequest.id;
     expect(next).not.toBe(id);
-    expect(post.mock.calls.at(-1)![0].code).toBe("int main(){return 2;}");
-    receive("precompiled", {id:next});
+    expect(nextRequest.code).toBe("int main(){return 2;}");
+    receiveNext("precompiled", {id:next});
     await second;
     const third = precompileBrowserCode("c", "int main(){}");
     await Promise.resolve();
-    receive("unavailable", {id:start()});
+    receiveNext("ready");
+    const thirdRequest = nextPost.mock.calls.at(-1)![0];
+    receiveNext("unavailable", {id:thirdRequest.id});
     await expect(third).rejects.toThrow("failed");
-    expect(frame.isConnected).toBe(false);
+    expect(nextFrame.isConnected).toBe(false);
   } finally {
     if (sandbox) Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",sandbox);
     else Reflect.deleteProperty(HTMLIFrameElement.prototype,"sandbox");

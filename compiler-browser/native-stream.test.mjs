@@ -32,6 +32,20 @@ function tar(){
  a.set([7,8,9],512);
  return a.buffer;
 }
+function tarEntries(entries){
+ const blocks=[];
+ for(const {name,bytes} of entries){
+  const block=new Uint8Array(512+Math.ceil(bytes.length/512)*512),encode=new TextEncoder();
+  block.set(encode.encode(name),0);
+  block.set(encode.encode(bytes.length.toString(8).padStart(11,"0")),124);
+  block.set(bytes,512);
+  blocks.push(block);
+ }
+ const out=new Uint8Array(blocks.reduce((n,b)=>n+b.length,1024));
+ let offset=0;
+ for(const block of blocks){out.set(block,offset);offset+=block.length;}
+ return out.buffer;
+}
 test("fresh sysroots preserve archive bytes and never share file buffers",()=>{
  const install=createSysrootInstaller(()=>assert.fail("fallback"));
  const archive=tar(),received=[];
@@ -43,4 +57,18 @@ test("fresh sysroots preserve archive bytes and never share file buffers",()=>{
 test("extra files retain upstream installer path",()=>{
  let calls=0;const install=createSysrootInstaller(()=>calls++);
  install({},tar(),{"file.h":"test"});assert.equal(calls,1);
+});
+test("linker-only sysroot view excludes headers without changing library bytes",()=>{
+ const install=createSysrootInstaller(assert.fail);
+ const archive=tarEntries([
+  {name:"include/stdio.h",bytes:new Uint8Array([1,2,3])},
+  {name:"lib/clang/20/include/stddef.h",bytes:new Uint8Array([7,8,9])},
+  {name:"lib/clang/20/lib/libclang_rt.builtins.a",bytes:new Uint8Array([10,11,12])},
+  {name:"lib/wasm32-wasi/libc.a",bytes:new Uint8Array([4,5,6])},
+ ]);
+ const writes=[];
+ const module={FS:{analyzePath:()=>({exists:false}),mkdirTree:()=>{},writeFile:(name,bytes)=>writes.push([name,Buffer.from(bytes)])}};
+ install(module,archive,undefined,{prefixes:["lib/wasm32-wasi/","lib/clang/20/lib/"]});
+ assert.deepEqual(writes.map(([name])=>name),["lib/clang/20/lib/libclang_rt.builtins.a","lib/wasm32-wasi/libc.a"]);
+ assert.deepEqual(writes.map(([,bytes])=>bytes),[Buffer.from([10,11,12]),Buffer.from([4,5,6])]);
 });

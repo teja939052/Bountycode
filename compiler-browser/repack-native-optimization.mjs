@@ -39,7 +39,7 @@ for(const entry of original){
  cpSync(join(source,entry.path),path,{errorOnExist:true,force:false});
 }
 const cc=join(out,"bountyforge/vendor/browsercc/dist/index.js");
-patchBrowserCc(cc,{refreshModuleHashes:hashes,enablePch:process.env.BOUNTYFORGE_BROWSERCC_PCH==="true"});
+patchBrowserCc(cc,{refreshModuleHashes:hashes,enablePch:process.env.BOUNTYFORGE_BROWSERCC_PCH==="true",lldLibOnly:process.env.BOUNTYFORGE_BROWSERCC_LLD_LIB_ONLY==="true"});
 // The Ristretto bridge used to broadcast its initial `ready` message to every
 // historical staging origin. That is incorrect when an iframe is embedded by
 // only one parent and produces cross-origin postMessage errors for the others.

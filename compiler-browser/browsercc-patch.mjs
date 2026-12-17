@@ -5,7 +5,7 @@ import {dirname,join} from "node:path";
 // BrowserCC 0.1.1 patch. Keep this deliberately narrow: immutable WASM
 // modules and sysroot bytes are shared; every compile still receives fresh
 // Emscripten instances and fresh virtual filesystems.
-export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = null, refreshModuleHashes = null, enablePch = false} = {}) {
+export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = null, refreshModuleHashes = null, enablePch = false, lldLibOnly = false} = {}) {
   const source = readFileSync(path, "utf8");
   const refresh=refreshModuleHashes!==null;
   const refreshAnchor='import {createDriverInvocationCache} from "./bountyforge-driver-cache.mjs";';
@@ -373,7 +373,10 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     lld.FS.writeFile(invocation.compilerArtifact, binary);
     const lldSysrootStart = performance.now();
     stage("lld:sysroot");
-    bountyForgeInstallSysroot(lld, runtime.sysroot, extraFiles);
+    bountyForgeInstallSysroot(lld, runtime.sysroot, extraFiles,
+      BOUNTYFORGE_LLD_LIB_ONLY && extraFiles == null
+        ? {prefixes: ["lib/wasm32-wasi/", "lib/clang/20/lib/"]}
+        : undefined);
     stage("lld:sysroot-ready");
     profile.lldSysrootMs = Math.round(performance.now() - lldSysrootStart);
     const lldLinkStart = performance.now();
@@ -399,7 +402,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     return { compileOutput: stderr, module, profile, outputBytes: output.slice() };
 }
 `;
-  writeFileSync(path, source.slice(0, replaceStart) + "import {createSysrootInstaller} from \"./bountyforge-sysroot-index.mjs\";\nimport {createDriverInvocationCache} from \"./bountyforge-driver-cache.mjs\";\nimport {validProgram} from \"./bountyforge-program-cache.mjs\";\nimport {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\nconst BOUNTYFORGE_MODULE_HASHES = "+JSON.stringify(moduleHashes)+";\nconst BOUNTYFORGE_PCH = "+JSON.stringify(Boolean(enablePch))+";\n" + replacement + source.slice(end));
+  writeFileSync(path, source.slice(0, replaceStart) + "import {createSysrootInstaller} from \"./bountyforge-sysroot-index.mjs\";\nimport {createDriverInvocationCache} from \"./bountyforge-driver-cache.mjs\";\nimport {validProgram} from \"./bountyforge-program-cache.mjs\";\nimport {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\nconst BOUNTYFORGE_MODULE_HASHES = "+JSON.stringify(moduleHashes)+";\nconst BOUNTYFORGE_PCH = "+JSON.stringify(Boolean(enablePch))+";\nconst BOUNTYFORGE_LLD_LIB_ONLY = "+JSON.stringify(Boolean(lldLibOnly))+";\n" + replacement + source.slice(end));
   for (const sibling of ["clang.js", "lld.js"]) {
     const factoryPath = path.replace(/[\\/]index\.js$/, `/${sibling}`);
     const factorySource = readFileSync(factoryPath, "utf8");

@@ -220,7 +220,6 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
       else if (error) reject(error); else resolve();
     };
     const cancel = () => {
-      if (sent && signal?.reason === "draft-edited") return;
       finish(new Error("Run cancelled."));
     };
     const hello = () => {
