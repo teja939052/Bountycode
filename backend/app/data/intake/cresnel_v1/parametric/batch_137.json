@@ -1,0 +1,2608 @@
+{
+  "schema_version": 1,
+  "batch": 137,
+  "family": "parametric:array-equilibrium-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-array-equilibrium-count-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [1, 2, 3, 2, 1] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "1",
+        "0",
+        "5",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "1, 2, 3, 2, 1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 2, 3, 2, 1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [1, 2, 3, 2, 1] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "1, 2, 3, 2, 1"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [1, 2, 3, 2, 1] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "0",
+                    "5",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [2, 2, 3, 2, 3] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "2, 2, 3, 2, 3"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [2, 2, 3, 2, 3] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [2, 2, 3, 2, 3] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "5",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 3,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "2, 2, 3, 2, 3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, 2, 3, 2, 3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [2, 2, 3, 2, 3] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "2, 2, 3, 2, 3"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [2, 2, 3, 2, 3] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [3, 2, 3, 2, 5] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "3, 2, 3, 2, 5"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [3, 2, 3, 2, 5] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [3, 2, 3, 2, 5] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "5"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "3, 2, 3, 2, 5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, 2, 3, 2, 5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [3, 2, 3, 2, 5] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "3, 2, 3, 2, 5"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [3, 2, 3, 2, 5] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [4, 2, 3, 2, 4] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "4, 2, 3, 2, 4"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [4, 2, 3, 2, 4] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "1",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [4, 2, 3, 2, 4] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "5"
+      ],
+      "correct_index": 1,
+      "correct_answer": "1",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "4, 2, 3, 2, 4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, 2, 3, 2, 4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [4, 2, 3, 2, 4] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "4, 2, 3, 2, 4"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [4, 2, 3, 2, 4] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "1",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [5, 2, 3, 2, 6] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "5, 2, 3, 2, 6"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [5, 2, 3, 2, 6] have equal sums strictly to their left and right?",
+                  "options": [
+                    "0",
+                    "5",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [5, 2, 3, 2, 6] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "0",
+        "5",
+        "1",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "5, 2, 3, 2, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, 2, 3, 2, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [5, 2, 3, 2, 6] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "5, 2, 3, 2, 6"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [5, 2, 3, 2, 6] have equal sums strictly to their left and right?",
+                  "options": [
+                    "0",
+                    "5",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [6, 2, 3, 2, 8] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "6, 2, 3, 2, 8"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [6, 2, 3, 2, 8] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [6, 2, 3, 2, 8] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "5",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 3,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "6, 2, 3, 2, 8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, 2, 3, 2, 8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [6, 2, 3, 2, 8] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "6, 2, 3, 2, 8"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [6, 2, 3, 2, 8] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [7, 2, 3, 2, 7] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "7, 2, 3, 2, 7"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [7, 2, 3, 2, 7] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "2",
+                    "1",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [7, 2, 3, 2, 7] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "5",
+        "2",
+        "1",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "1",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "7, 2, 3, 2, 7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, 2, 3, 2, 7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [7, 2, 3, 2, 7] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "7, 2, 3, 2, 7"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [7, 2, 3, 2, 7] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "2",
+                    "1",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [8, 2, 3, 2, 9] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "8, 2, 3, 2, 9"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [8, 2, 3, 2, 9] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "0",
+                    "5",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [8, 2, 3, 2, 9] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "2",
+        "0",
+        "5",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "8, 2, 3, 2, 9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, 2, 3, 2, 9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [8, 2, 3, 2, 9] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "8, 2, 3, 2, 9"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [8, 2, 3, 2, 9] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "0",
+                    "5",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [9, 2, 3, 2, 11] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "9, 2, 3, 2, 11"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [9, 2, 3, 2, 11] have equal sums strictly to their left and right?",
+                  "options": [
+                    "0",
+                    "5",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [9, 2, 3, 2, 11] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "0",
+        "5",
+        "1",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "9, 2, 3, 2, 11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, 2, 3, 2, 11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [9, 2, 3, 2, 11] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "9, 2, 3, 2, 11"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [9, 2, 3, 2, 11] have equal sums strictly to their left and right?",
+                  "options": [
+                    "0",
+                    "5",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [10, 2, 3, 2, 10] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "10, 2, 3, 2, 10"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [10, 2, 3, 2, 10] have equal sums strictly to their left and right?",
+                  "options": [
+                    "0",
+                    "5",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [10, 2, 3, 2, 10] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "0",
+        "5",
+        "2",
+        "1"
+      ],
+      "correct_index": 3,
+      "correct_answer": "1",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "10, 2, 3, 2, 10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 2, 3, 2, 10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [10, 2, 3, 2, 10] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "10, 2, 3, 2, 10"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [10, 2, 3, 2, 10] have equal sums strictly to their left and right?",
+                  "options": [
+                    "0",
+                    "5",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [11, 2, 3, 2, 12] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "11, 2, 3, 2, 12"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [11, 2, 3, 2, 12] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [11, 2, 3, 2, 12] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "5"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "11, 2, 3, 2, 12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 2, 3, 2, 12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [11, 2, 3, 2, 12] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "11, 2, 3, 2, 12"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [11, 2, 3, 2, 12] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [12, 2, 3, 2, 14] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "12, 2, 3, 2, 14"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [12, 2, 3, 2, 14] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "0",
+                    "5",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [12, 2, 3, 2, 14] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "2",
+        "0",
+        "5",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "12, 2, 3, 2, 14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 2, 3, 2, 14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [12, 2, 3, 2, 14] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "12, 2, 3, 2, 14"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [12, 2, 3, 2, 14] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "0",
+                    "5",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [13, 2, 3, 2, 13] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "13, 2, 3, 2, 13"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [13, 2, 3, 2, 13] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "0",
+                    "5",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [13, 2, 3, 2, 13] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "1",
+        "0",
+        "5",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "13, 2, 3, 2, 13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 2, 3, 2, 13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [13, 2, 3, 2, 13] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "13, 2, 3, 2, 13"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [13, 2, 3, 2, 13] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "0",
+                    "5",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [14, 2, 3, 2, 15] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "14, 2, 3, 2, 15"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [14, 2, 3, 2, 15] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [14, 2, 3, 2, 15] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "5",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 3,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "14, 2, 3, 2, 15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 2, 3, 2, 15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [14, 2, 3, 2, 15] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "14, 2, 3, 2, 15"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [14, 2, 3, 2, 15] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [15, 2, 3, 2, 17] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "15, 2, 3, 2, 17"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [15, 2, 3, 2, 17] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [15, 2, 3, 2, 17] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "5"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "15, 2, 3, 2, 17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 2, 3, 2, 17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [15, 2, 3, 2, 17] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "15, 2, 3, 2, 17"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [15, 2, 3, 2, 17] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [16, 2, 3, 2, 16] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "16, 2, 3, 2, 16"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [16, 2, 3, 2, 16] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "1",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [16, 2, 3, 2, 16] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "5"
+      ],
+      "correct_index": 1,
+      "correct_answer": "1",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "16, 2, 3, 2, 16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 2, 3, 2, 16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [16, 2, 3, 2, 16] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "16, 2, 3, 2, 16"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [16, 2, 3, 2, 16] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "1",
+                    "0",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [17, 2, 3, 2, 18] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "17, 2, 3, 2, 18"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [17, 2, 3, 2, 18] have equal sums strictly to their left and right?",
+                  "options": [
+                    "0",
+                    "5",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [17, 2, 3, 2, 18] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "0",
+        "5",
+        "1",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "17, 2, 3, 2, 18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 2, 3, 2, 18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [17, 2, 3, 2, 18] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "17, 2, 3, 2, 18"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [17, 2, 3, 2, 18] have equal sums strictly to their left and right?",
+                  "options": [
+                    "0",
+                    "5",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [18, 2, 3, 2, 20] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "18, 2, 3, 2, 20"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [18, 2, 3, 2, 20] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [18, 2, 3, 2, 20] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "5",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 3,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "18, 2, 3, 2, 20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 2, 3, 2, 20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [18, 2, 3, 2, 20] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "18, 2, 3, 2, 20"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [18, 2, 3, 2, 20] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [19, 2, 3, 2, 19] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "19, 2, 3, 2, 19"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [19, 2, 3, 2, 19] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "2",
+                    "1",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [19, 2, 3, 2, 19] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "5",
+        "2",
+        "1",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "1",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "19, 2, 3, 2, 19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 2, 3, 2, 19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [19, 2, 3, 2, 19] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "19, 2, 3, 2, 19"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [19, 2, 3, 2, 19] have equal sums strictly to their left and right?",
+                  "options": [
+                    "5",
+                    "2",
+                    "1",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [20, 2, 3, 2, 21] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "20, 2, 3, 2, 21"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [20, 2, 3, 2, 21] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "0",
+                    "5",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-equilibrium-count-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "How many equilibrium indices in [20, 2, 3, 2, 21] have equal sums strictly to their left and right?",
+      "title": "array equilibrium count",
+      "options": [
+        "2",
+        "0",
+        "5",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+      "hints": [
+        "Compare prefix and suffix excluding the current element."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-equilibrium-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "20, 2, 3, 2, 21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare prefix and suffix excluding the current element.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, 2, 3, 2, 21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array equilibrium count",
+          "goal": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "How many equilibrium indices in [20, 2, 3, 2, 21] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "20, 2, 3, 2, 21"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [20, 2, 3, 2, 21] have equal sums strictly to their left and right?",
+                  "options": [
+                    "2",
+                    "0",
+                    "5",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "How many equilibrium indices in [1, 2, 3, 2, 1] have equal sums strictly to their left and right?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "1, 2, 3, 2, 1"
+                    }
+                  ],
+                  "prompt": "How many equilibrium indices in [1, 2, 3, 2, 1] have equal sums strictly to their left and right?",
+                  "options": [
+                    "1",
+                    "0",
+                    "5",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the current value from the prefix sum and compare it with the remaining suffix.",
+                  "next_state": [
+                    {
+                      "label": "Count",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

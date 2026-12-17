@@ -1,3 +1,4 @@
+import {registerGapFamilies} from "./parametric_gap_families.mjs";
 // Deterministic extension of the existing parametric intake workflow.
 // No LLM calls, no execution of arbitrary question source, no release authority.
 // Each family is formative only; numeric variants are NOT independent families.
@@ -475,6 +476,7 @@ add33("quant-combination-pairs","aptitude.permutations_combinations","relation",
 add33("quant-age-ratio-future","aptitude.quantitative","timeline",i=>{const x=i+5,a=2*x,b=3*x,t=x;return ["Two people are currently "+a+" and "+b+" years old. Sum of ages "+t+" years from now?",a+b+2*t,(a+t)+(b+t),"Both ages increase.","Add elapsed years to both people.",{"Age A":a,"Age B":b,Years:t},{"Future A":a+t,"Future B":b+t,Sum:a+b+2*t},[a+b,a+b+t]];});
 add33("quant-divisibility-count","aptitude.quantitative","timeline",i=>{const n=30+3*i,ans=Math.floor(n/4)+Math.floor(n/6)-Math.floor(n/12);return ["Integers 1 through "+n+" inclusive divisible by 4 or 6 or both: how many?",ans,seq(n,j=>j+1).filter(x=>x%4===0||x%6===0).length,"Subtract the overlap.","Inclusion-exclusion removes multiples of twelve counted twice.",{Limit:n},{Multiples4:Math.floor(n/4),Multiples6:Math.floor(n/6),Overlap:Math.floor(n/12),Count:ans},[Math.floor(n/4)+Math.floor(n/6),Math.floor(n/12)]];});
 
+registerGapFamilies(add33);
 function choices(m,i){
  const options=[...new Set([m.answer,...m.distractors])].slice(0,4);
  if(options.length<3||m.answer!==m.check)throw Error("Oracle or distractor mismatch");
