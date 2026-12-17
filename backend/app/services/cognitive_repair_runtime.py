@@ -28,10 +28,16 @@ async def _owned(session, uid, mission_id):
     return mission,skill,row
 
 def _history(row):
-    return list((row.step_results or {}).get("history",[])) if row else []
+    if row is None:
+        return []
+    results = row.step_results
+    return results.get("history", []) if isinstance(results, dict) else None
 
 def _dto(row,mission,skill,q=None):
     history=_history(row)
+    if not valid_repair_history(history):
+        return {"mission_id":str(mission.id),"skill_id":skill,"stage":"unavailable",
+                "verified":False,"history_count":0,"message":"Repair history requires reconciliation."}
     stage,_=next_stage(history)
     current=(row.simulation_states or {}).get("current") if row else None
     result={"mission_id":str(mission.id),"skill_id":skill,"stage":stage,
@@ -56,6 +62,11 @@ def valid_repair_history(history):
         return False
 
 
+def current_snapshot_valid(current):
+    return (isinstance(current, dict) and all(isinstance(current.get(k), str) and current[k]
+            for k in ("item", "version", "encounter")) and isinstance(current.get("mapping"), dict))
+
+
 def current_stage_matches(history, mapping):
     """Use the same stage contract for a resumed repair and planner visibility."""
     if not isinstance(mapping, dict) or not valid_repair_history(history):
@@ -66,6 +77,8 @@ def current_stage_matches(history, mapping):
 
 async def _question(session,row,skill):
     current=(row.simulation_states or {}).get("current")
+    if not current_snapshot_valid(current) or not current_stage_matches(_history(row), current["mapping"]):
+        raise HTTPException(409,"Repair state requires reconciliation.")
     q=await get_grading_question(current["item"],session=session,version=current["version"],lock=True,
                                  allow_reserved=True,allow_protocol=True)
     if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"] or not current_stage_matches(_history(row), current["mapping"]):
@@ -120,7 +133,7 @@ async def advance(session,uid,mission_id):
         return {**_dto(row,mission,skill),"stage":"unavailable","message":"Not enough reviewed, unused repair material. Your mission stays open."}
     q=await get_grading_question(q["id"],session=session,version=q["version"],lock=True,
                                  allow_reserved=True,allow_protocol=True)
-    if not q or q["skill_id"]!=skill or not protocol_item(q):
+    if not q or q["skill_id"]!=skill or not current_stage_matches(history, protocol_item(q)):
         raise HTTPException(409,"Repair release unavailable")
     if row is None:
         row=LearningSession(user_id=uid,lesson_id=PREFIX+str(mission.id),content_version=PROTOCOL_VERSION,
@@ -141,6 +154,8 @@ async def answer(session,uid,mission_id,operation_id,encounter_id,option_id,vers
     if row is None:
         raise HTTPException(404,"Repair session not found")
     history=_history(row)
+    if not valid_repair_history(history):
+        raise HTTPException(409,"Repair evidence history requires reconciliation.")
     for h in history:
         if h["operation_id"]==str(operation_id):
             if (h["encounter"],h["option"],h["version"])!=(str(encounter_id),option_id,version):
@@ -148,7 +163,7 @@ async def answer(session,uid,mission_id,operation_id,encounter_id,option_id,vers
             # A replay must not submit or expose another question.
             return _dto(row,mission,skill)
     current=(row.simulation_states or {}).get("current")
-    if mission.status not in {"open","in_progress"} or not current or current["encounter"]!=str(encounter_id) or current["version"]!=version:
+    if mission.status not in {"open","in_progress"} or not current_snapshot_valid(current) or current["encounter"]!=str(encounter_id) or current["version"]!=version:
         raise HTTPException(409,"Reload the current repair step")
     q=await _question(session,row,skill)
     meta=current["mapping"]
@@ -218,6 +233,8 @@ async def available_repair_steps(session,uid):
             continue
         current=(row.simulation_states or {}).get("current") if row else None
         if current:
+            if not current_snapshot_valid(current) or not current_stage_matches(history, current["mapping"]):
+                continue
             q=await get_grading_question(current["item"],session=session,version=current["version"],
                 allow_reserved=True,allow_protocol=True)
             if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"] or not current_stage_matches(history, current["mapping"]):

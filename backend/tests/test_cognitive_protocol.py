@@ -95,11 +95,12 @@ def test_protocol_events_count_saved_steps_before_mission_completion():
     row=SimpleNamespace(state="cognitive_repair_protocol",lesson_id="cognitive-repair:m",
         simulation_states={"skill_id":SKILL},completed=False,
         step_results={"history":[{"role":"diagnostic","item":"a","family":"f","version":"1","encounter":"e",
-            "at":"2026-12-10T00:00:00+00:00","correct":False,"estimated_minutes":4}]})
+            "at":"2026-12-10T00:00:00+00:00","correct":False,"estimated_minutes":4,
+            "discriminator":"stall","operation_id":"op","attempt_id":None}]})
     rows=repair_events(row)
     assert len(rows)==1 and rows[0]["estimated_minutes"]==4
     row.step_results["history"].append(dict(row.step_results["history"][0]))
-    assert len(repair_events(row))==1
+    assert len(repair_events(row))==0
 
 def test_inventory_counts_only_live_reviewed_routes():
     from app.services.cognitive_inventory import audit
@@ -217,3 +218,14 @@ def test_replayed_attempt_identity_and_malformed_history_fail_closed():
     assert validate_history(rows)
     assert not validate_history([None])
     assert not validate_history({"history":[]})
+
+
+def test_corrupt_protocol_history_cannot_project_independent_evidence():
+    from types import SimpleNamespace
+    from app.services.cognitive_evidence import repair_events
+    row=SimpleNamespace(state="cognitive_repair_protocol",lesson_id="cognitive-repair:m",
+        simulation_states={"skill_id":SKILL},step_results={"history":[
+            {"role":"retest","item":"r","version":"1","family":"f","encounter":"e",
+             "operation_id":"op","discriminator":"stall","attempt_id":"a",
+             "correct":True,"at":"2026-12-10T00:00:00+00:00"}]})
+    assert repair_events(row)==[]
