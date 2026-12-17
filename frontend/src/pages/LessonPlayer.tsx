@@ -23,10 +23,8 @@ import {
   ChevronDown,
   Play,
   RotateCcw,
-  Layers,
   Rocket,
 } from "lucide-react";
-import { compilerApi } from "../services/api/coding";
 import api from "../services/api";
 import {requestWithRetry} from "../services/api/request";
 import type {StudyProfile} from "../components/learning/experience/contracts";
@@ -38,6 +36,7 @@ import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
 import CodeTracer from "../components/learning/CodeTracer";
+import {revealHints} from "../utils/learningTimeline.mjs";
 import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBuilder, MemoryDiagram, AlgorithmDesigner } from "../components/learning";
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
@@ -184,22 +183,6 @@ export default function LessonPlayer() {
   const lessonStartedAt = useRef<number>(Date.now());
   const progressLoaded = useRef(false);
   const [resumedFromStep, setResumedFromStep] = useState(false);
-  const [traceResult, setTraceResult] = useState<any>(null);
-  const [isGeneratingTrace, setIsGeneratingTrace] = useState(false);
-
-  const generateTrace = useCallback(async () => {
-    if (!codeDraft.trim()) return;
-    setIsGeneratingTrace(true);
-    try {
-      const result = await compilerApi.traceCode({ code: codeDraft, language: "python", stdin: "" });
-      setTraceResult(result);
-    } catch (e: any) {
-      setTraceResult({ error: e?.detail || "Trace generation failed", steps: [] });
-    } finally {
-      setIsGeneratingTrace(false);
-    }
-  }, [codeDraft]);
-
   useEffect(() => {
     let cancelled = false;
     progressLoaded.current = false;
@@ -950,7 +933,7 @@ export default function LessonPlayer() {
                 {hintsRevealed >= step.hints.length ? "All hints revealed" : `Reveal hint ${hintsRevealed + 1} of ${step.hints.length}`}
               </button>
               {hintsRevealed > 0 && (
-                <p className="mt-2 text-xs leading-relaxed text-text-secondary">{step.hints[hintsRevealed - 1]}</p>
+                <ol className="mt-2 list-decimal space-y-2 pl-5 text-xs leading-relaxed text-text-secondary">{revealHints(step.hints,hintsRevealed).map((hint,i)=><li key={i}>{hint}</li>)}</ol>
               )}
             </div>
           )}
@@ -1059,36 +1042,7 @@ export default function LessonPlayer() {
                   <p className="mt-2 text-[11px] text-text-secondary">The expected output stays hidden; use the feedback and hints to revise your code.</p>
                 </div>
               )}
-              {codeDraft.trim() && (
-                <div className="mt-4">
-                  <button
-                    type="button"
-                    onClick={generateTrace}
-                    disabled={isGeneratingTrace}
-                    className="w-full flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-semibold text-brand-sky hover:bg-slate-100 transition-colors"
-                  >
-                    {isGeneratingTrace ? (
-                      <Loader2 size={12} className="animate-spin" />
-                    ) : (
-                      <Layers size={12} />
-                    )}
-                    Visual Execution Trace
-                  </button>
-                  {traceResult && (
-                    <div className="mt-3 rounded-xl border border-slate-200 bg-[#0d1117] text-slate-100 overflow-hidden">
-                      <div className="bg-[#161b22] text-slate-100 border-b border-white/10 px-4 py-2 flex items-center justify-between">
-                        <span className="text-xs font-mono text-text-muted">Step-by-step execution</span>
-                        <span className="text-[10px] font-mono text-text-muted">{traceResult.steps?.length ?? 0} steps</span>
-                      </div>
-                      <CodeTracer
-                        code={codeDraft}
-                        language="python"
-                        className="mt-0"
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
+              {codeDraft.trim() && <CodeTracer key={lessonSlug+":"+currentStep} code={codeDraft} language="javascript" className="mt-4"/>}
             </div>
           )}
 
@@ -1341,7 +1295,7 @@ export default function LessonPlayer() {
                 )}
                 {step.component_id === "code_tracer" && (
                   <div className="space-y-3">
-                    <CodeTracer code={step.code ?? ""} language="python" className="mt-0" />
+                    <CodeTracer code={step.code ?? ""} language={step.language || "python"} className="mt-0" />
                     <Button
                       variant="outline"
                       size="sm"
