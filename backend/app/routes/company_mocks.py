@@ -15,7 +15,7 @@ from app.middleware.auth import get_current_user
 from app.database import get_session
 from app.models.learning import LearningSession, Skill
 from app.services.company_lens import company_id, directory, preparation_weights
-from app.services.company_mock_policy import SIZES, select_questions, remaining_seconds, score_practice
+from app.services.company_mock_policy import SIZES, select_questions, remaining_seconds, score_practice, pool_coverage, skill_review
 from app.services.released_assessment import _lock_user
 from app.services.question_store import find, get_grading_question
 from app.services.question_release import public_question
@@ -30,6 +30,7 @@ class StartPractice(BaseModel):
     role: str=Field(default="",max_length=100)
     language: str=Field(default="python",max_length=20)
     count: int=5
+    skill_id: str=Field(default="",max_length=200)
 
 class Choice(BaseModel):
     question_id: str=Field(min_length=1,max_length=255)
@@ -48,10 +49,11 @@ def state(row):
 def answers(row):
     return (row.step_results or {}).get("answers",{})
 
-def finish(row, stamp):
+def finish(row, stamp, reason="finished"):
     if not row.completed:
         row.completed=True
         row.completed_at=stamp
+        row.simulation_states={**state(row),"completion_reason":reason}
 
 async def owned(session,user,session_id):
     key=uid(user)
@@ -69,23 +71,26 @@ async def view(session,row):
     stamp=now()
     remaining=remaining_seconds(s.get("ends_at"),stamp)
     if not remaining:
-        finish(row,stamp)
+        finish(row,stamp,"time_expired")
     result={"session_id":str(row.id),"company":s["company"],"role":s["role"],
-            "language":s["language"],"ends_at":s["ends_at"],
+            "language":s["language"],"focus_skill":s.get("focus_skill",""),"ends_at":s["ends_at"],
             "time_remaining_seconds":0 if row.completed else remaining,
             "status":"completed" if row.completed else "in_progress",
             "answered_ids":list(answers(row)),
             "questions":[],"scope":"formative_timed_practice"}
     if row.completed:
         result["result"]=score_practice(s["bindings"],answers(row))
+        result["skill_review"]=skill_review(s["bindings"],answers(row))
+        result["completion_reason"]=state(row).get("completion_reason","finished")
     else:
         for item in s["bindings"]:
             q=await get_grading_question(item["id"],session=session,version=item["version"])
             if not q or q.get("skill_id")!=item["skill_id"] or q.get("format")!="single":
                 # Never serve a revoked or replaced item. Stop the session
                 # without representing its partial results as a certified exam.
-                finish(row,stamp)
+                finish(row,stamp,"release_changed")
                 result.update(status="completed",time_remaining_seconds=0,questions=[],
+                    skill_review=skill_review(s["bindings"],answers(row)),completion_reason="release_changed",
                     result=score_practice(s["bindings"],answers(row)),
                     message="A released question changed; this practice session was closed.")
                 break
@@ -120,6 +125,26 @@ async def config(company:str,user=Depends(get_current_user)):
     return {**item,"sizes":[{"count":n,"minutes":m} for n,m in SIZES.items()],
             "scope":"formative_timed_practice"}
 
+async def installed_weights(session, company, role, language, skill_id=""):
+    try:
+        weights=preparation_weights(company,role,language)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+    if skill_id and skill_id not in weights:
+        raise HTTPException(422,"Skill is outside the selected preparation lens")
+    installed=set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
+    return {k:v for k,v in weights.items() if k in installed and (not skill_id or k==skill_id)}
+
+
+@router.get("/{company}/availability")
+async def availability(company:str, role:str=Query("",max_length=100), language:str=Query("python",max_length=20),
+                       user=Depends(get_current_user),session=Depends(get_session)):
+    key=company_id(company)
+    weights=await installed_weights(session,key,role,language)
+    items=await find(session=session)
+    return {"company":key,"role":role,"language":language,**pool_coverage(items,key,weights,language)}
+
+
 @router.post("/{company}/start")
 async def start(company:str,request:StartPractice,round_name:str|None=Query(None),
                 user=Depends(get_current_user),session=Depends(get_session)):
@@ -127,16 +152,11 @@ async def start(company:str,request:StartPractice,round_name:str|None=Query(None
         raise HTTPException(503,"Official timed coding rounds are not certified.")
     company=company_id(company)
     if request.count not in SIZES:
-        raise HTTPException(422,"Choose 5 or 10 questions")
-    try:
-        weights=preparation_weights(company,request.role,request.language)
-    except ValueError as exc:
-        raise HTTPException(422,str(exc)) from exc
+        raise HTTPException(422,"Choose 5, 10 or 20 questions")
+    weights=await installed_weights(session,company,request.role,request.language,request.skill_id)
     current=await active(user,session)
     if current.get("session_id"):
         return current
-    installed=set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
-    weights={k:v for k,v in weights.items() if k in installed}
     items=await find(session=session)
     past=(await session.execute(select(LearningSession.simulation_states).where(
         LearningSession.user_id==uid(user),LearningSession.state==STATE,
@@ -156,7 +176,7 @@ async def start(company:str,request:StartPractice,round_name:str|None=Query(None
     row=LearningSession(user_id=uid(user),lesson_id=PREFIX+str(uuid4()),content_version=VERSION,
         state=STATE,current_step_index=0,step_results={"answers":{}},submissions=[],hints_used={},
         simulation_states={**exposure,"company":company,"role":request.role,"language":request.language,
-            "bindings":bindings,"ends_at":(stamp+timedelta(minutes=SIZES[request.count])).isoformat()},
+            "bindings":bindings,"focus_skill":request.skill_id,"ends_at":(stamp+timedelta(minutes=SIZES[request.count])).isoformat()},
         max_retries_per_step=1,completed=False)
     session.add(row)
     await session.flush()
@@ -193,13 +213,14 @@ async def answer(session_id:UUID,request:Choice,user=Depends(get_current_user),s
     row.step_results={"answers":saved}
     row.current_step_index=len(saved)
     if len(saved)==len(s["bindings"]):
-        finish(row,now())
+        finish(row,now(),"all_answered")
     return await view(session,row)
 
 @router.post("/{session_id}/complete")
 async def complete(session_id:UUID,user=Depends(get_current_user),session=Depends(get_session)):
     row=await owned(session,user,session_id)
-    finish(row,now())
+    stamp=now()
+    finish(row,stamp,"finished_early" if remaining_seconds(state(row).get("ends_at"),stamp) else "time_expired")
     return await view(session,row)
 
 @router.get("/{session_id}/results")
