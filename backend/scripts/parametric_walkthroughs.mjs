@@ -12,7 +12,7 @@ export function buildWalkthrough(q){
  const data=Object.fromEntries(original.cells.map(c=>[c.label,c.value]));
  const n=k=>Number(data[k]),a=k=>nums(data[k]);
  const frames=[],layout=original.layout;
- function push(caption,values){frames.push({layout,caption,cells:Object.entries(values).map(([k,v])=>cell(k,v))});}
+ function push(caption,values){if(frames.length>=80)throw Error("Frame budget exhausted");frames.push({layout,caption,cells:Object.entries(values).map(([k,v])=>cell(k,v))});}
  let answer,complexity=null;
  const cost=(time,space,assumptions)=>{complexity={time,space,assumptions};};
  push("Read the given inputs. This is an authored reasoning model.",data);
