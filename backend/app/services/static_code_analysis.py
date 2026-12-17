@@ -56,19 +56,31 @@ def analyze_python_structure(code):
     except (ValueError, RecursionError, MemoryError, UnicodeError):
         return _failure("Source cannot be parsed within analysis limits.")
 
+    # Iterative lexical traversal retains the nearest containing statement.
+    # Neither statement ancestry nor source order is a runtime call stack.
     nodes = []
-    for count, node in enumerate(ast.walk(tree), 1):
+    pending = [(tree, None, 0)]
+    count = 0
+    while pending:
+        node, parent, depth = pending.pop()
+        count += 1
         if count > MAX_NODES:
             return _failure("Source structure exceeds the node limit.")
         if isinstance(node, ast.stmt) and isinstance(getattr(node, "lineno", None), int):
-            nodes.append(node)
-    nodes.sort(key=lambda node: (node.lineno, node.col_offset))
+            nodes.append((node, parent, depth))
+            parent, depth = node, depth + 1
+        pending.extend((child, parent, depth) for child in reversed(list(ast.iter_child_nodes(node))))
+    nodes.sort(key=lambda entry: (entry[0].lineno, entry[0].col_offset))
     if not nodes:
         return _failure("No statements were found.")
     steps = []
-    for i, node in enumerate(nodes[:MAX_EVENTS], 1):
+    for i, (node, parent, depth) in enumerate(nodes[:MAX_EVENTS], 1):
         kind = type(node).__name__
         steps.append({"step": i, "line": node.lineno, "node_type": kind,
+                      "source_structure": {"depth": depth,
+                          "end_line": node.end_lineno or node.lineno,
+                          "parent_line": parent.lineno if parent is not None else None,
+                          "parent_kind": type(parent).__name__ if parent is not None else None},
                       "action": kind,
                       "explanation": DESCRIPTIONS.get(kind, "Source statement; runtime behavior is unknown."),
                       "variables": {}})
