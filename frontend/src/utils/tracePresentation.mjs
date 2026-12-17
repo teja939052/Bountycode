@@ -26,9 +26,10 @@ export function normalizeTrace(raw,lineCount){
   return result;
  }
  const recorded=(raw.source==="ast_trace"||raw.source==="runtime_trace")&&raw.execution_verified===true;
+ const observed=raw.source==="browser_instrumented"&&raw.execution_verified===false;
  const illustrative=raw.source==="ai_trace"&&raw.execution_verified!==true;
  const staticAnalysis=(raw.source==="static_ast"||raw.source==="static_lexical")&&raw.execution_verified===false;
- if(!recorded&&!illustrative&&!staticAnalysis)return empty("Trace provenance is missing or unsupported.");
+ if(!recorded&&!observed&&!illustrative&&!staticAnalysis)return empty("Trace provenance is missing or unsupported.");
  if(!Array.isArray(raw.steps)||!raw.steps.length)return empty("No trace events were captured.");
  const steps=[];
  for(const s of raw.steps.slice(0,200)){
@@ -40,8 +41,10 @@ export function normalizeTrace(raw,lineCount){
   steps.push({line,action:clean(s.action)||clean(s.explanation)||"Trace event",explanation:clean(s.explanation),cells,...(structure?{structure}:{})});
  }
  const complete=recorded&&raw.complete===true&&raw.truncated!==true&&raw.steps.length<=200;
- return {kind:recorded?"recorded":staticAnalysis?"static":"illustrative",source:raw.source,steps,
-  output:recorded&&typeof (raw.stdout??raw.output)==="string"?clean(raw.stdout??raw.output,12000):null,
-  message:recorded?(complete?"Recorded execution events.":"Recorded events; completeness has not been established."):staticAnalysis?(raw.source==="static_lexical"?"Lexical source landmarks — not an AST, execution order or runtime values.":"Static AST structure — not execution order or runtime values."):"Illustrative AI analysis — not measured execution, output or proof of correctness.",
+ return {kind:recorded?"recorded":observed?"observed":staticAnalysis?"static":"illustrative",source:raw.source,steps,
+  output:(recorded||observed)&&typeof (raw.stdout??raw.output)==="string"?clean(raw.stdout??raw.output,12000):null,
+  guestError:observed&&typeof raw.guest_error==="string"?clean(raw.guest_error,80):undefined,
+  guestStderr:observed&&typeof raw.guest_stderr==="string"?clean(raw.guest_stderr,3000):undefined,
+  message:observed?"Instrumented browser practice — line events show state before execution. Not tamper-proof or verified grading evidence.":recorded?(complete?"Recorded execution events.":"Recorded events; completeness has not been established."):staticAnalysis?(raw.source==="static_lexical"?"Lexical source landmarks — not an AST, execution order or runtime values.":"Static AST structure — not execution order or runtime values."):"Illustrative AI analysis — not measured execution, output or proof of correctness.",
   truncated:raw.truncated===true||raw.steps.length>200};
 }
