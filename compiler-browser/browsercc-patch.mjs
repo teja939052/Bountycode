@@ -43,7 +43,7 @@ const bountyForgeHexToBase64 = hex => {
     return btoa(binary);
 };
 const bountyForgeDigest = bytes => crypto.subtle.digest("SHA-256", bytes).then(value => Array.from(new Uint8Array(value), byte => byte.toString(16).padStart(2, "0")).join(""));
-const bountyForgeFetchSysroot = async url => {
+const bountyForgeFetchSysroot = async (url, stage = () => {}) => {
     const integrity = BOUNTYFORGE_SYSROOT?.transferSha256
         ? "sha256-" + bountyForgeHexToBase64(BOUNTYFORGE_SYSROOT.transferSha256)
         : undefined;
@@ -200,7 +200,7 @@ const bountyForgeRuntime = async (stage, serial) => {
     bountyForgeMemoize("sysroot", async () => {
         stage("sysroot:fetch");
         const sysroot = BOUNTYFORGE_SYSROOT
-            ? await bountyForgeFetchSysroot(new URL(BOUNTYFORGE_SYSROOT.file || BOUNTYFORGE_SYSROOT.chunks?.[0]?.file, import.meta.url).href)
+            ? await bountyForgeFetchSysroot(new URL(BOUNTYFORGE_SYSROOT.file || BOUNTYFORGE_SYSROOT.chunks?.[0]?.file, import.meta.url).href, stage)
             : null;
         if (sysroot?.cached) stage("sysroot:cache-hit");
         const bytes = BOUNTYFORGE_SYSROOT ? await bountyForgeReadSysroot(sysroot.response,{...BOUNTYFORGE_SYSROOT,transferVerified:sysroot.transferVerified},stage) : await bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
