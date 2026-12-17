@@ -1,0 +1,2929 @@
+{
+  "schema": 1,
+  "source_blob": "2ef7ffa68c8817d7576cff3f983ef21c6ee2d878",
+  "source_batch": 57,
+  "family": "parametric:sql-filter-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-sql-filter-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "0, 3, 6, 9, 12"
+              },
+              {
+                "label": "Threshold",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "threshold",
+                "value": "2"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "threshold",
+                "value": "2"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "threshold",
+                "value": "2"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "threshold",
+                "value": "2"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "threshold",
+                "value": "2"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "1, 4, 7, 10, 13"
+              },
+              {
+                "label": "Threshold",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "threshold",
+                "value": "4"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "4"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "threshold",
+                "value": "4"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "threshold",
+                "value": "4"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "threshold",
+                "value": "4"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "2, 5, 8, 11, 14"
+              },
+              {
+                "label": "Threshold",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "6"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "threshold",
+                "value": "6"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "6"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "threshold",
+                "value": "6"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "threshold",
+                "value": "6"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "3, 6, 9, 12, 15"
+              },
+              {
+                "label": "Threshold",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "4, 7, 10, 13, 16"
+              },
+              {
+                "label": "Threshold",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "10"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "5, 8, 11, 14, 17"
+              },
+              {
+                "label": "Threshold",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "6, 9, 12, 15, 18"
+              },
+              {
+                "label": "Threshold",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "7, 10, 13, 16, 19"
+              },
+              {
+                "label": "Threshold",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "8, 11, 14, 17, 20"
+              },
+              {
+                "label": "Threshold",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "9, 12, 15, 18, 21"
+              },
+              {
+                "label": "Threshold",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "10, 13, 16, 19, 22"
+              },
+              {
+                "label": "Threshold",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "threshold",
+                "value": "12"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "11, 14, 17, 20, 23"
+              },
+              {
+                "label": "Threshold",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "12, 15, 18, 21, 24"
+              },
+              {
+                "label": "Threshold",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "threshold",
+                "value": "16"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "13, 16, 19, 22, 25"
+              },
+              {
+                "label": "Threshold",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "25"
+              },
+              {
+                "label": "threshold",
+                "value": "18"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "14, 17, 20, 23, 26"
+              },
+              {
+                "label": "Threshold",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "26"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "15, 18, 21, 24, 27"
+              },
+              {
+                "label": "Threshold",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "threshold",
+                "value": "22"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "threshold",
+                "value": "22"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "threshold",
+                "value": "22"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "threshold",
+                "value": "22"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "27"
+              },
+              {
+                "label": "threshold",
+                "value": "22"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "16, 19, 22, 25, 28"
+              },
+              {
+                "label": "Threshold",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "25"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "28"
+              },
+              {
+                "label": "threshold",
+                "value": "24"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "17, 20, 23, 26, 29"
+              },
+              {
+                "label": "Threshold",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "threshold",
+                "value": "26"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "threshold",
+                "value": "26"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "threshold",
+                "value": "26"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "26"
+              },
+              {
+                "label": "threshold",
+                "value": "26"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "29"
+              },
+              {
+                "label": "threshold",
+                "value": "26"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "18, 21, 24, 27, 30"
+              },
+              {
+                "label": "Threshold",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "threshold",
+                "value": "28"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "threshold",
+                "value": "28"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "threshold",
+                "value": "28"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "27"
+              },
+              {
+                "label": "threshold",
+                "value": "28"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "30"
+              },
+              {
+                "label": "threshold",
+                "value": "28"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-filter-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql filter count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "19, 22, 25, 28, 31"
+              },
+              {
+                "label": "Threshold",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "threshold",
+                "value": "30"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "threshold",
+                "value": "30"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "25"
+              },
+              {
+                "label": "threshold",
+                "value": "30"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "28"
+              },
+              {
+                "label": "threshold",
+                "value": "30"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "count",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Keep the row only when the WHERE comparison is true.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "31"
+              },
+              {
+                "label": "threshold",
+                "value": "30"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Equality qualifies for >=; SQL NULL comparisons are not true.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}
