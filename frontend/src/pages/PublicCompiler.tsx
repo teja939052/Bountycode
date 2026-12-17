@@ -109,7 +109,14 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     runtimePrepareRef.current?.abort();
     runtimePrepareRef.current = null;
     setRuntimeReadyLanguage(null);
-    if ((language !== "c" && language !== "cpp") || !browserCompilerEnabled(language)) return;
+    // C/C++ and the split Java runtime can prepare safely in the background.
+    // Java used to require a manual button click here, so a student opening
+    // /compiler/java paid the full preparation cost at Run even when the
+    // staging build explicitly enabled Java prewarming. The Java bridge keeps
+    // the compiler worker separate from each disposable execution worker.
+    const canAutoPrepare = language === "c" || language === "cpp" ||
+      (language === "java" && allowPrepare);
+    if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
     const controller = new AbortController();
     runtimePrepareRef.current = controller;
     setPrepareMessage(`Preparing ${meta.name} locally while you edit…`);
