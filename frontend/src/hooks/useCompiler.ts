@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import {createCodeCache} from "../utils/codeDraftCache.mjs";
 
 export interface CompilerResult {
   success: boolean;
@@ -87,32 +88,8 @@ const DEFAULT_CODE_PROBLEM: Record<string, string> = {
   python: `import sys\n\n# Read all input from stdin\ndata = sys.stdin.read().strip().splitlines()\n# TODO: parse the input and print the answer\nprint("")`,
 };
 
-export const CodeCache = {
-  getKey: (problemId: string | undefined, language: string) =>
-    `pp_code_${problemId || "default"}_${language}`,
-  save: (problemId: string | undefined, language: string, code: string) => {
-    try {
-      localStorage.setItem(
-        CodeCache.getKey(problemId, language),
-        JSON.stringify({ code, ts: Date.now() })
-      );
-    } catch {}
-  },
-  load: (problemId: string | undefined, language: string): string | null => {
-    try {
-      const d = JSON.parse(
-        localStorage.getItem(CodeCache.getKey(problemId, language)) || "null"
-      );
-      if (d && Date.now() - d.ts < 7 * 86400000) return d.code;
-    } catch {}
-    return null;
-  },
-  remove: (problemId: string | undefined, language: string) => {
-    try {
-      localStorage.removeItem(CodeCache.getKey(problemId, language));
-    } catch {}
-  },
-};
+// Compatibility export: no owner is known for standalone utility callers.
+export const CodeCache=createCodeCache();
 
 function getDefaultCode(language: string, isProblemMode: boolean): string {
   if (isProblemMode && DEFAULT_CODE_PROBLEM[language]) return DEFAULT_CODE_PROBLEM[language];
@@ -183,6 +160,7 @@ export function getStarterProblemType(topics: string[]): string {
 }
 
 export function useCompiler(problemId?: string, problem?: any) {
+  const CodeCache=useMemo(()=>createCodeCache(),[]);
   const isProblemMode = Boolean(problemId);
 
   const [language, setLanguage] = useState(LANGUAGES[0].id);
@@ -259,7 +237,7 @@ export function useCompiler(problemId?: string, problem?: any) {
 
   const autoSaveCode = useCallback(() => {
     if (code && code !== DEFAULT_CODE[language]) {
-      CodeCache.save(problemId, language, code);
+      if(!CodeCache.save(problemId, language, code))return;
       setSavedIndicator(true);
       setTimeout(() => setSavedIndicator(false), 2000);
     }

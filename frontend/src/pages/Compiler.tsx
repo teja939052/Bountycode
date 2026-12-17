@@ -1,4 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import useAuthStore from "../store/authStore";
+import {createCodeCache} from "../utils/codeDraftCache.mjs";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../services/api";
 import Editor from "@monaco-editor/react";
@@ -131,24 +133,6 @@ const IDE_SHORTCUTS = [
   ["Ctrl + L", "Reset to template"],
 ];
 
-const CodeCache = {
-  getKey: (problemId, language) => `pp_code_${problemId || "default"}_${language}`,
-  save: (problemId, language, code) => {
-    try {
-      localStorage.setItem(CodeCache.getKey(problemId, language), JSON.stringify({ code, ts: Date.now() }));
-    } catch {}
-  },
-  load: (problemId, language) => {
-    try {
-      const d = JSON.parse(localStorage.getItem(CodeCache.getKey(problemId, language)));
-      if (d && Date.now() - d.ts < 7 * 86400000) return d.code;
-    } catch {}
-    return null;
-  },
-  remove: (problemId, language) => {
-    try { localStorage.removeItem(CodeCache.getKey(problemId, language)); } catch {}
-  },
-};
 
 function formatTime(seconds) {
   const h = Math.floor(seconds / 3600);
@@ -206,7 +190,13 @@ function getStarterProblemType(topics: string[]) {
   return "class";
 }
 
-export default function Compiler({ problemId, problem }: { problemId?: string; problem?: any } = {}) {
+type CompilerProps={problemId?:string;problem?:any};
+export default function Compiler(props:CompilerProps={}){
+ const owner=useAuthStore(s=>s.user?.id??null);
+ return <CompilerSession key={JSON.stringify([owner,props.problemId??null])} {...props} owner={owner}/>;
+}
+function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|null}){
+  const CodeCache=useMemo(()=>createCodeCache({owner,storage:typeof localStorage==="undefined"?null:localStorage,currentOwner:()=>useAuthStore.getState().user?.id??null}),[owner]);
   const isProblemMode = Boolean(problemId);
   const langs = isProblemMode ? PROBLEM_LANGUAGES : LANGUAGES;
 
@@ -306,11 +296,11 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   // Auto-save
   const autoSaveCode = useCallback(() => {
     if (code && code !== DEFAULT_CODE[language]) {
-      CodeCache.save(problemId, language, code);
+      if(!CodeCache.save(problemId, language, code))return;
       setSavedIndicator(true);
       setTimeout(() => setSavedIndicator(false), 2000);
     }
-  }, [code, language, problemId]);
+  }, [code, language, problemId, CodeCache]);
 
   useEffect(() => {
     const t = setTimeout(autoSaveCode, 3000);
