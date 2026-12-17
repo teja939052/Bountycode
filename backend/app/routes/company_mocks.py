@@ -20,6 +20,8 @@ from app.services.released_assessment import _lock_user
 from app.services.question_store import find, get_grading_question
 from app.services.question_release import public_question
 from app.services.cognitive_evidence import record_exposure
+from app.services.practice_walkthrough import project_choice_review
+from app.services.practice_visuals import practice_visuals
 
 router=APIRouter(prefix="/api/v1/company-mocks",tags=["company-mocks"])
 STATE="company_mock_practice"
@@ -82,6 +84,11 @@ async def view(session,row):
         result["result"]=score_practice(s["bindings"],answers(row))
         result["skill_review"]=skill_review(s["bindings"],answers(row))
         result["completion_reason"]=state(row).get("completion_reason","finished")
+        if result["completion_reason"]!="release_changed":
+            result["review_items"]=[{"id":b["id"],"skill_id":b["skill_id"],"outcome":
+                "unanswered" if b["id"] not in answers(row) else
+                "correct" if answers(row)[b["id"]].get("correct") is True else "incorrect"}
+                for b in s["bindings"]]
     else:
         for item in s["bindings"]:
             q=await get_grading_question(item["id"],session=session,version=item["version"])
@@ -230,3 +237,29 @@ async def results(session_id:UUID,user=Depends(get_current_user),session=Depends
     if not row.completed:
         raise HTTPException(409,"Finish timed practice before viewing results.")
     return result
+
+
+@router.get("/{session_id}/review/{question_id}")
+async def review_question(session_id:UUID,question_id:str,user=Depends(get_current_user),session=Depends(get_session)):
+    row=await owned(session,user,session_id)
+    s=state(row)
+    if not row.completed or s.get("completion_reason")=="release_changed":
+        raise HTTPException(409,"Finish an eligible timed practice session before reviewing answers.")
+    binding=next((b for b in s["bindings"] if b["id"]==question_id),None)
+    saved=answers(row).get(question_id)
+    if not binding or not isinstance(saved,dict) or saved.get("version")!=binding["version"]:
+        raise HTTPException(404,"No submitted answer to review.")
+    option=saved.get("option_id")
+    if type(option) is not int or option<0:
+        raise HTTPException(409,"Stored answer is invalid.")
+    q=await get_grading_question(question_id,session=session,version=binding["version"],lock=True)
+    if not q or q.get("skill_id")!=binding["skill_id"]:
+        raise HTTPException(409,"This question release is no longer available.")
+    review=project_choice_review(q,str(option),saved.get("correct"))
+    if review is None:
+        raise HTTPException(409,"This submitted answer cannot be reviewed.")
+    visual=practice_visuals(q,hints_used=0,answered=True)
+    return {"question":public_question(q),"review":review,
+            "explanation":q.get("explanation") if isinstance(q.get("explanation"),str) else "",
+            **({"visuals":visual} if visual is not None else {}),
+            "scope":"formative_timed_practice","mastery_credit":False}
