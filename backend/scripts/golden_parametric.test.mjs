@@ -261,6 +261,7 @@ test("Batch 7 pseudocode gap families remain deterministic and quarantined",()=>
    assert.deepEqual(q.companies,[]);
    assert.equal(q.correct_answer,q.options[q.correct_index]);
    assert.equal(q.candidate_binding.skill_id,q.skill_id);
+   assert.ok(["pseudocode.state_tracing","pseudocode.boundary_termination","pseudocode.accumulator_patterns","pseudocode.dry_run_techniques","pseudocode.algorithm_correctness","pseudocode.nested_loops"].includes(q.skill_id));
    assert.equal(q.proposed_practice_visuals.solution.scenarios.length,2);
    assert.ok(!("practice_visuals" in q));
   }

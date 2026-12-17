@@ -3,7 +3,7 @@
 export function registerQuantCompletion(add) {
   const gcd=(a,b)=>b?gcd(b,a%b):a;
   const fraction=(n,d)=>{const g=gcd(n,d);return `${n/g}/${d/g}`;};
-  add("quant-mixture-target-volume","aptitude.mixture_alligation","relation",i=>{
+  add("quant-mixture-target-volume","aptitude.mixtures_alligation","relation",i=>{
     const low=25+3*i,high=low+12+4*(i%3),total=40+4*i,required=total/4,target=low+(high-low)/4;
     const weighted=(low*(total-required)+high*required)/total;
     return [`A tank contains exactly ${total} litres blended from liquids costing ₹${low}/L and ₹${high}/L. The target weighted cost is ₹${target}/L. How many litres must be the higher-cost liquid?`,required,weighted===target?required:-1,
@@ -22,7 +22,7 @@ export function registerQuantCompletion(add) {
     {Principal:principal,"Year 1 %":first,"Year 2 %":second},{"Year 1 interest":year1,"Year 2 interest":year2,"Total interest":interest},
     [principal*(first+second)/100,final,interest+principal/100]];
   });
-  add("quant-three-club-union","aptitude.set_theory","relation",i=>{
+  add("quant-three-club-union","aptitude.quantitative","relation",i=>{
     const A=40+i,B=35+i,C=30+i,AB=13+i%3,AC=11+i%4,BC=9+i%2,ABC=4+i%2;
     const union=A+B+C-AB-AC-BC+ABC;
     const exclusive=A-AB-AC+ABC+B-AB-BC+ABC+C-AC-BC+ABC;
