@@ -47,6 +47,7 @@ from app.services.formative_progress import project_history, STATE as FORMATIVE_
 from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
 from app.services.daily_budget import saved_budget
+from app.services.learner_briefing import target_context, briefing
 
 logger = logging.getLogger(__name__)
 
@@ -150,6 +151,7 @@ class DailyPlan:
     excluded: Dict[str, str] = field(default_factory=dict)
     eligible_catalog_count: int = 0
     revision: int = 0
+    guidance: Dict[str, Any] = field(default_factory=dict)
 
 
 class _Signal:
@@ -272,19 +274,16 @@ class DailyPlanner:
             selected = []
         targets: List[Target] = []
         display_targets = []
-        for item in selected:
-            company = item["company_id"]
-            role = item["role_id"]
-            blueprint = get_blueprint(company)
-            if not blueprint:
-                continue
-            deadline = date.fromisoformat(item["deadline"]) if item.get("deadline") else None
-            display_targets.append({"company": blueprint.get("name", company), "role": role,
-                                    "deadline": deadline.isoformat() if deadline else None})
-            # Pattern-based relevance is a scheduling heuristic, not verified readiness.
-            skill_weights = self._blueprint_skill_weights(blueprint, skills, role=role, company=company)
-            if skill_weights and any(skill_weights.values()):
-                targets.append(Target(company, role, deadline, skill_weights))
+        language = preferences.get("language", "python")
+        if language not in {"c", "cpp", "python", "java"}:
+            language = "python"
+        for target in target_context(selected, language):
+            deadline = target["deadline"]
+            display_targets.append({"company": target["company"], "role": target["role"],
+                                    "deadline": deadline.isoformat() if deadline else None,
+                                    "blueprint_status": target["blueprint_status"]})
+            targets.append(Target(target["company_id"], target["role"] or "shared",
+                                  deadline, target["weights"]))
 
         history = project_history(snapshot.get("history", ()), snapshot["records"], day=target_date)
         existing = (*history["existing"], *completed_checks(snapshot.get("assessment_history", ()), target_date))
@@ -303,10 +302,6 @@ class DailyPlanner:
         # Due reviews and repair steps use the current owned snapshot.
 
         # ── Language ───────────────────────────────────────────────────
-        language = preferences.get("language", "python")
-        if language not in {"c", "cpp", "python", "java"}:
-            language = "python"
-
         # ── Catalog records: real versioned content ────────────────────
         raw_deadline = preferences.get("preparation_deadline")
         general_deadline = date.fromisoformat(raw_deadline) if raw_deadline else None
@@ -395,6 +390,11 @@ class DailyPlanner:
                 tasks.extend(fallback)
                 next_action = fallback[0]
 
+        guidance = briefing(next_action=next_action, skills=skills, history=history,
+            records=records, due_by_skill=snapshot.get("due_by_skill", {}),
+            repair_skills=snapshot.get("repair_skills", set()), day=target_date,
+            language=language, budget=budget, accounted=schedule.accounted_minutes + reference_minutes,
+            excluded=schedule.excluded)
         return DailyPlan(
             user_id=user_id,
             date=target_date.isoformat(),
@@ -410,6 +410,7 @@ class DailyPlanner:
             excluded=dict(schedule.excluded),
             eligible_catalog_count=len(records),
             revision=revision,
+            guidance=guidance,
         )
 
     async def load_snapshot(self, user_id: str) -> dict:
@@ -732,6 +733,7 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
             for t in plan.tasks
         ],
         "targets": plan.targets,
+        "guidance": plan.guidance,
         "tasks": [asdict(t) for t in plan.tasks],
         "next_action": asdict(plan.next_action) if plan.next_action else None,
         "excluded": plan.excluded,
