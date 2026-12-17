@@ -474,6 +474,12 @@ class PostgresLearningService:
                     eligible = bool(eligible and context_check is not None)
             independent = eligible and hints_used == 0 and attempt_number == 1 and existing_bkt is None
 
+            # Preserve server-resolved family identity in the canonical attempt.
+            family_snapshot = None
+            if independent:
+                from app.services.cognitive_evidence import mapping_snapshot
+                family_snapshot = mapping_snapshot(released)
+
             # 2. Determine diagnosis codes (server-computed on failure)
             passed = score >= 7
             diagnosis_codes = list(activity_data.get("diagnosis_codes", []))
@@ -522,6 +528,7 @@ class PostgresLearningService:
                     "difficulty": released.get("difficulty") if eligible else None,
                     "trust_status": "TRUSTED" if eligible else "UNVERIFIED",
                     "server_graded": eligible,
+                    **({"cognitive_mapping_snapshot": family_snapshot} if family_snapshot is not None else {}),
                     **({"cognitive_check":context_check,
                         "transfer_verified":bool(passed and context_check["kind"]=="transfer"),
                         "retention_verified":bool(passed and context_check["kind"]=="retention")}

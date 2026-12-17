@@ -134,10 +134,10 @@ def validate_history(history):
             return False
         if target is not None and h.get("discriminator")!=target:
             return False
-        if role=="diagnostic" and h.get("discriminator") in diagnostic_state(prefix)[1]:
-            return False
         if not all(isinstance(h.get(k),str) and h[k] for k in
                    ("item","family","encounter","operation_id","version","discriminator","at")) or type(h.get("correct")) is not bool:
+            return False
+        if role=="diagnostic" and h["discriminator"] in diagnostic_state(prefix)[1]:
             return False
         if h.get("signal") is not None and (role!="diagnostic" or h["correct"] or h["signal"]!=h["discriminator"]):
             return False
