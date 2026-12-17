@@ -7,6 +7,8 @@ import {SOURCES,TARGETS,audit,parametricSource} from "./founder_question_invento
 const root=fileURLToPath(new URL("../",import.meta.url));
 const args=process.argv.slice(2);
 if(args.length!==0&&(args.length!==2||args[0]!=="--output"))throw Error("Usage: node run_founder_question_inventory.mjs [--output report.json]");
+import {generate} from "./golden_parametric.mjs";
+const expectedCount=generate(1).length;
 const intake="app/data/intake/cresnel_v1/parametric/";
 const inputs=[...SOURCES];
 const missing=[];
@@ -19,8 +21,8 @@ try{
  const present=new Set(nums);
  if(present.size!==nums.length)throw Error("Duplicate parametric batch number");
  if(nums.some(n=>!Number.isSafeInteger(n)||n<1||n>1000))throw Error("Invalid parametric batch number");
- for(let i=1;i<=Math.max(96,...nums);i++){inputs.push(parametricSource(i));if(!present.has(i))missing.push(i);}
-}catch(e){discoveryFailed=true;console.error("Parametric inventory unavailable:",String(e));for(let i=1;i<=96;i++)inputs.push(parametricSource(i));}
+ for(let i=1;i<=Math.max(expectedCount,...nums);i++){inputs.push(parametricSource(i));if(!present.has(i))missing.push(i);}
+}catch(e){discoveryFailed=true;console.error("Parametric inventory unavailable:",String(e));for(let i=1;i<=expectedCount;i++)inputs.push(parametricSource(i));}
 const rows=inputs.map(([path,domain])=>{
  try{
   const raw=readFileSync(resolve(root,path));
@@ -30,6 +32,7 @@ const rows=inputs.map(([path,domain])=>{
 });
 const report=audit(rows);
 report.raw_target_comparison=Object.entries(TARGETS).map(([domain,target])=>({domain,target,raw:report.domains[domain].raw,raw_shortfall:Math.max(0,target-report.domains[domain].raw)}));
+report.expected_parametric_batches=expectedCount;
 report.missing_parametric_batches=missing;
 report.parametric_discovery_failed=discoveryFailed;
 const json=JSON.stringify(report,null,2)+"\n";
