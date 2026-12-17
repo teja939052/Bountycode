@@ -116,7 +116,8 @@ async def get_question_filters(user=Depends(get_current_user)):
     return {"companies": sorted({c for q in items for c in q["companies"]}),
             "topics": sorted({q["topic"] for q in items}),
             "difficulties": sorted({q["difficulty"] for q in items}),
-            "types": sorted({q["type"] for q in items})}
+            "types": sorted({q["type"] for q in items}),
+            "skills": sorted({q["skill_id"] for q in items if q.get("format") == "single" and q.get("skill_id")})}
 
 
 @router.get("/{question_id}")
