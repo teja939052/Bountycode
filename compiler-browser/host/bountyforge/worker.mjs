@@ -128,6 +128,7 @@ async function installChunkedRuntimeFetch() {
       };
       if (!conservative && init?.bountyforgeStreaming === true && /\/(clang|lld)\.wasm$/.test(asset.asset)) {
         return verifiedNativeResponse({asset,loadChunk,digest,signal:init?.signal,
+          concurrency:Math.min(4,asset.chunks.length),
           onProgress:loaded=>reportProgress(asset,loaded),
           onVerified:bytes=>writeCachedAsset(requestUrl,asset,bytes)});
       }
