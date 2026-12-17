@@ -1,6 +1,9 @@
 import {useState} from "react";
 import {diagnosticHints,revealHints} from "../../utils/learningTimeline.mjs";
-export default function DiagnosticHints({kind}:{kind:string}){
+export default function DiagnosticHints({kind,scope=""}:{kind:string;scope?:string}){
+ return <HintSequence key={JSON.stringify([kind,scope])} kind={kind}/>;
+}
+function HintSequence({kind}:{kind:string}){
  const [count,setCount]=useState(0),hints=diagnosticHints(kind);
  if(!hints.length)return null;
  return <div className="mt-2 rounded border p-2 text-xs" aria-label="Suggested debugging steps">
