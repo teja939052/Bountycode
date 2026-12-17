@@ -3,6 +3,7 @@ import GuideCreature from "../GuideCreature";
 import {useCresnelVoice,CresnelVoiceSelect} from "../useCresnelVoice";
 import VisualState from "../VisualState";
 import SnapshotChanges from "../SnapshotChanges";
+import DryRunStateTable from "../DryRunStateTable";
 import "./foundationVisual.css";
 import {Volume2} from "lucide-react";
 import TraceControls from "../TraceControls";
@@ -25,6 +26,7 @@ function FoundationSession({demo,preferredLanguage}:{demo:Demo;preferredLanguage
  const profile=useCresnelVoice(),localVoice=profile.localVoice;
  const [mode,setMode]=useState<"teach"|"experiment">("teach");
  const frames=useMemo(()=>demo.trace(values),[demo,values]);
+ const tableFrames=useMemo(()=>frames.map(f=>({caption:f.narration,cells:f.cells})),[frames]);
  const index=clampCursor(position,frames.length);
  const frame=frames[index],last=index===frames.length-1;
  useEffect(()=>{
@@ -52,6 +54,7 @@ function FoundationSession({demo,preferredLanguage}:{demo:Demo;preferredLanguage
   {index>0&&!playing&&<details className="text-sm"><summary className="cursor-pointer py-2">Compare with the previous frame</summary><SnapshotChanges before={frames[index-1].cells} after={frame.cells}/></details>}
   <div className="foundation-narration flex items-center gap-3 p-3 text-sm leading-relaxed"><GuideCreature state={playing?"speaking":"idle"} className="w-12 shrink-0"/><p aria-live="polite"><strong>Cresnel: </strong>{frame.narration}</p></div>
   <TraceControls index={index} length={frames.length} playing={playing} speed={speed} onSpeed={setSpeed} onMove={i=>{setPlaying(false);setPosition(clampCursor(i,frames.length))}} onReset={reset} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setPosition(0);setPlaying(true)}}}/>
+  {(mode==="experiment"||last)&&<DryRunStateTable frames={tableFrames} index={index} onMove={i=>{setPlaying(false);setPosition(clampCursor(i,frames.length))}}/>}
   {localVoice&&<label className="flex items-center gap-2 text-xs"><Volume2 size={15}/><input type="checkbox" checked={voice} onChange={e=>setVoice(e.target.checked)}/>Local voice</label>}
   <CresnelVoiceSelect profile={profile}/>
   {mode==="experiment"&&<><div className="space-y-3 border-t pt-4"><h4 className="text-sm font-semibold">Try changing the inputs</h4>{demo.controls.map(c=><label key={c.key} className="block text-sm"><span className="flex justify-between"><span>{c.label}</span><strong>{values[c.key]}</strong></span><input className="w-full accent-[#2846c7]" type="range" min={c.min} max={c.max} step={c.step??1} value={values[c.key]} onChange={e=>edit(c.key,Number(e.target.value))}/></label>)}</div>
