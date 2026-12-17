@@ -103,3 +103,8 @@ async def test_revoked_release_is_not_returned(monkeypatch,state):
     with pytest.raises(HTTPException) as exc:
         await practice._owned(session,user,row.id)
     assert exc.value.status_code==404
+
+
+def test_incorrect_formative_attempt_receives_authored_explanation():
+    q=question()
+    assert practice.choice_verdict(q,"1")["feedback"]==q["explanation"]

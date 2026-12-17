@@ -1,15 +1,27 @@
+import VisualState from "../components/learning/VisualState";
+import GuidedTraceLab from "../components/learning/GuidedTraceLab";
 import NextMission from '../components/learning/NextMission';
 import {useEffect,useRef,useState} from "react";
 import {Link,useParams} from "react-router-dom";
 import {QuestionRenderer,type Answer,type Result} from "../components/learning/QuestionRenderer";
 import {releasedPracticeApi,type PracticeView} from "../services/api/releasedPractice";
+import {publicContent} from "../utils/publicContent.mjs";
 export default function ReleasedPracticePage(){
  const {questionId=""}=useParams();
+ return <ReleasedPracticeSession key={questionId} questionId={questionId}/>;
+}
+function ReleasedPracticeSession({questionId}:{questionId:string}){
+ const [publicPrompt,setPublicPrompt]=useState<string|null>(null);
  const [view,setView]=useState<PracticeView|null>(null);
  const [loading,setLoading]=useState(true),[error,setError]=useState(""),[reload,setReload]=useState(0),[busy,setBusy]=useState(false);
  const epoch=useRef(0),lock=useRef(false),hintOperation=useRef<string|null>(null),answerOperation=useRef<string|null>(null);
  useEffect(()=>{
-  const e=++epoch.current;lock.current=false;hintOperation.current=null;answerOperation.current=null;setView(null);setLoading(true);setError("");setBusy(false);
+  const e=++epoch.current;lock.current=false;hintOperation.current=null;answerOperation.current=null;setView(null);setPublicPrompt(null);setLoading(true);setError("");setBusy(false);
+  // A public statement is only a read-only preview while the server opens the encounter.
+  // Never construct a QuestionView, grade, hint or award evidence from CDN data.
+  void publicContent.get("question",questionId).then(payload=>{
+   if(epoch.current===e&&typeof payload?.prompt==="string"&&payload.prompt.trim())setPublicPrompt(payload.prompt);
+  }).catch(()=>{});
   releasedPracticeApi.start(questionId).then(v=>{if(epoch.current===e)setView(v)}).catch(err=>{if(epoch.current===e)setError(err instanceof Error?err.message:"Practice unavailable.")}).finally(()=>{if(epoch.current===e)setLoading(false)});
   return()=>{epoch.current++};
  },[questionId,reload]);
@@ -29,7 +41,8 @@ export default function ReleasedPracticePage(){
  return <main className="mx-auto max-w-3xl space-y-5 p-4 text-slate-900 sm:p-6">
   <Link to="/prepare?area=practice" className="text-sm underline">Back to practice</Link>
   <header><p className="text-xs uppercase tracking-wide opacity-70">Released question · formative practice</p><h1 className="mt-1 text-2xl font-semibold">Apply your understanding</h1><p className="mt-2 text-sm opacity-75">Your answer and hint use are saved on the server. This practice does not award independent mastery.</p></header>
-  {loading&&<p role="status">Opening practice…</p>}{error&&<div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-800"><p>{error}</p><button onClick={()=>setReload(n=>n+1)} className="mt-2 underline">Reload session</button></div>}
-  {view&&<>{view.result?<section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5"><h2 className="font-semibold">{view.question.prompt}</h2><p role="status" className="text-lg font-semibold">{view.result.correct?"Correct":"Review this concept"}</p><p>{view.result.feedback}</p><Link to="/prepare?area=practice" className="inline-block rounded-lg border px-4 py-2">Choose another question</Link><Link to="/prepare?area=journey" className="ml-3 underline">Review concepts</Link><NextMission excludePath={"/prepare/practice/"+encodeURIComponent(questionId)}/></section>:<><QuestionRenderer key={view.session_id+":"+view.question.version} question={view.question} mode="practice" submit={submit}/><section className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="font-semibold">Progressive hints</h2>{view.hints.map((h,i)=><p key={i} className="mt-2 text-sm">{i+1}. {h}</p>)}<button disabled={busy||!!answerOperation.current||!view.hints_remaining} className="mt-3 rounded-lg border px-4 py-2 text-sm disabled:opacity-50" onClick={()=>void hint()}>{hintOperation.current?"Retry hint":view.hints_remaining?"Reveal next hint":"No more hints"}</button></section></>}</>}
+  {loading&&<p role="status">Opening practice…</p>}
+  {loading&&!view&&!error&&publicPrompt&&<section aria-label="Public question preview" className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4"><p className="text-sm text-slate-600">Read-only public preview · awaiting server confirmation</p><p className="whitespace-pre-wrap break-words">{publicPrompt}</p></section>}{error&&<div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-800"><p>{error}</p><button onClick={()=>setReload(n=>n+1)} className="mt-2 underline">Reload session</button></div>}
+  {view&&<>{view.result?<section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5"><h2 className="font-semibold">{view.question.prompt}</h2><p role="status" className="text-lg font-semibold">{view.result.correct?"Correct":"Review this concept"}</p><p>{view.result.feedback}</p>{view.visuals?.solution&&<GuidedTraceLab key={view.session_id+":"+view.question.version} lab={view.visuals.solution}/>}<Link to="/prepare?area=practice" className="inline-block rounded-lg border px-4 py-2">Choose another question</Link><Link to="/prepare?area=journey" className="ml-3 underline">Review concepts</Link><NextMission excludePath={"/prepare/practice/"+encodeURIComponent(questionId)}/></section>:<>{view.visuals?.neutral&&<section className="space-y-2" aria-label="Problem illustration"><p className="text-sm">{view.visuals.neutral.caption}</p><VisualState cells={view.visuals.neutral.cells} layout={view.visuals.neutral.layout}/></section>}<QuestionRenderer key={view.session_id+":"+view.question.version} question={view.question} mode="practice" submit={submit}/><section className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="font-semibold">Progressive hints</h2>{view.hints.map((h,i)=><div key={i} className="mt-3 space-y-2"><p className="text-sm">{i+1}. {h}</p>{view.visuals?.hints[i]&&<><p className="text-sm">{view.visuals.hints[i]!.caption}</p><VisualState cells={view.visuals.hints[i]!.cells} layout={view.visuals.hints[i]!.layout}/></>}</div>)}<button disabled={busy||!!answerOperation.current||!view.hints_remaining} className="mt-3 rounded-lg border px-4 py-2 text-sm disabled:opacity-50" onClick={()=>void hint()}>{hintOperation.current?"Retry hint":view.hints_remaining?"Reveal next hint":"No more hints"}</button></section></>}</>}
  </main>
 }
