@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {createContentLoader} from "./publicContent.mjs";
+import {createContentLoader,publicDestination,validNeutral} from "./publicContent.mjs";
 const hash=async text=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text))),x=>x.toString(16).padStart(2,"0")).join("");
 async function fixture(){
  const objects=new Map(),calls=[];
@@ -68,5 +68,53 @@ describe("public content bounds",()=>{
   const f=await fixture();
   const loader=createContentLoader({hash,fetcher:f.fetcher,persistent:{get:async()=>{throw Error("unavailable")},put:async()=>{throw Error("quota")}}});
   expect(await loader.get("lesson","demo.01")).toEqual(f.payload);
+ });
+});
+
+
+async function skillFixture(){
+ const f=await fixture(),skill="dsa.arrays",entries=Array.from({length:49},(_,i)=>({id:"sample."+i,version:"1",title:"Sample "+i,hash:"a".repeat(64)}));
+ async function put(v){const raw=JSON.stringify(v),key=await hash(raw);f.objects.set("/content/objects/"+key+".json",raw);return key;}
+ const pages=await Promise.all([entries.slice(0,48),entries.slice(48)].map((rows,i)=>put({schema:1,kind:"question",skill_id:skill,page:i+1,entries:rows})));
+ const bucket=await put({schema:1,groups:[{skill_id:skill,count:49,pages}]});
+ f.objects.set("/content/manifest.json",JSON.stringify({schema:1,count:49,shards:{},catalog:{["question-"+(await hash(skill)).slice(0,2)]:bucket}}));
+ return {...f,skill,entries,pages,bucket};
+}
+describe("paged public discovery",()=>{
+ it("loads only one page and caches the directory and page",async()=>{
+  const f=await skillFixture(),loader=createContentLoader({fetcher:f.fetcher,hash});
+  const first=await loader.listSkill("question",f.skill,1);
+  expect(first?.entries).toEqual(f.entries.slice(0,48));expect(first?.pages).toBe(2);expect(f.calls).toHaveLength(3);
+  const second=await loader.listSkill("question",f.skill,2);
+  expect(second?.entries).toEqual(f.entries.slice(48));expect(f.calls).toHaveLength(4);
+  expect((await loader.listSkill("question",f.skill,3))?.entries).toEqual([]);expect(f.calls).toHaveLength(4);
+  expect(f.calls.every(c=>c.opts.credentials==="omit")).toBe(true);
+ });
+ it("fails closed if page expires in transit or is corrupted",async()=>{
+  const f=await skillFixture();let now=0;
+  const loader=createContentLoader({hash,now:()=>now,fetcher:async(url,opts)=>{
+   const r=await f.fetcher(url,opts);if(url.endsWith(f.pages[0]+".json"))now=60001;return r;
+  }});
+  expect(await loader.listSkill("question",f.skill)).toBeNull();
+  f.objects.set("/content/objects/"+f.pages[0]+".json","{}");
+  expect(await createContentLoader({hash,fetcher:f.fetcher}).listSkill("question",f.skill)).toBeNull();
+ });
+ it("never prefetches assessments, answers, repairs or external URLs",()=>{
+  expect(publicDestination("/lessons/dsa.binary_search.01")).toEqual({kind:"lesson",id:"dsa.binary_search.01"});
+  expect(publicDestination("/prepare/practice/item%3A1")).toEqual({kind:"question",id:"item:1"});
+  for(const path of ["/prepare/assessment/skill","/prepare/reference/item","/repair/skill","https://example.com/lessons/x","/lessons/%2Fprivate","/lessons/x?secret=1","/prepare/practice/%ZZ"])expect(publicDestination(path)).toBeNull();
+ });
+ it("accepts only a reviewed neutral frame shape, no nested grading keys",()=>{
+  const neutral={layout:"array",caption:"Starting values",cells:[{label:"0",value:"4"}]};
+  expect(validNeutral(neutral)).toBe(true);
+  expect(validNeutral({...neutral,cells:[{...neutral.cells[0],correct_index:1}]})).toBe(false);
+  expect(validNeutral({...neutral,cells:[neutral.cells[0],neutral.cells[0]]})).toBe(false);
+ });
+ it("rejects a hash-valid but private-field-contaminated question object",async()=>{
+  const f=await fixture(),payload={kind:"question",id:"q.01",version:"1",title:"Question",skill_id:"dsa.arrays",mode:"public_formative_read_only",prompt:"Choose",options:["one","two"],difficulty:"easy",correct_index:0};
+  async function put(v){const raw=JSON.stringify(v),key=await hash(raw);f.objects.set("/content/objects/"+key+".json",raw);return key;}
+  const key=await put(payload),shard=await put({schema:1,entries:[{id:payload.id,version:"1",hash:key}]});
+  f.objects.set("/content/manifest.json",JSON.stringify({schema:1,count:1,shards:{["question-"+(await hash(payload.id)).slice(0,2)]:shard}}));
+  expect(await createContentLoader({hash,fetcher:f.fetcher}).get("question",payload.id)).toBeNull();
  });
 });
