@@ -1,0 +1,6389 @@
+{
+  "schema": 1,
+  "source_blob": "19442d485906f406e7abfc51b963f97049b41cc5",
+  "source_batch": 100,
+  "family": "parametric:array-missing-number",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-missing-number-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "5"
+              },
+              {
+                "label": "Array",
+                "value": "0, 2, 3, 4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "15"
+              },
+              {
+                "label": "actual",
+                "value": "14"
+              },
+              {
+                "label": "missing",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "6"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 3, 4, 5, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "21"
+              },
+              {
+                "label": "actual",
+                "value": "19"
+              },
+              {
+                "label": "missing",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "7"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 4, 5, 6, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "28"
+              },
+              {
+                "label": "actual",
+                "value": "25"
+              },
+              {
+                "label": "missing",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "8"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 3, 5, 6, 7, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "36"
+              },
+              {
+                "label": "actual",
+                "value": "32"
+              },
+              {
+                "label": "missing",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "9"
+              },
+              {
+                "label": "Array",
+                "value": "0, 2, 3, 4, 5, 6, 7, 8, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "45"
+              },
+              {
+                "label": "actual",
+                "value": "44"
+              },
+              {
+                "label": "missing",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "10"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 3, 4, 5, 6, 7, 8, 9, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "55"
+              },
+              {
+                "label": "actual",
+                "value": "53"
+              },
+              {
+                "label": "missing",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "11"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "66"
+              },
+              {
+                "label": "actual",
+                "value": "63"
+              },
+              {
+                "label": "missing",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "12"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "51"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "74"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "78"
+              },
+              {
+                "label": "actual",
+                "value": "74"
+              },
+              {
+                "label": "missing",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "13"
+              },
+              {
+                "label": "Array",
+                "value": "0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "54"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "65"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "91"
+              },
+              {
+                "label": "actual",
+                "value": "90"
+              },
+              {
+                "label": "missing",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "14"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "103"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "105"
+              },
+              {
+                "label": "actual",
+                "value": "103"
+              },
+              {
+                "label": "missing",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "15"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "75"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "88"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "102"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "117"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "120"
+              },
+              {
+                "label": "actual",
+                "value": "117"
+              },
+              {
+                "label": "missing",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "16"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "51"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "74"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "87"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "101"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "116"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "132"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "136"
+              },
+              {
+                "label": "actual",
+                "value": "132"
+              },
+              {
+                "label": "missing",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "17"
+              },
+              {
+                "label": "Array",
+                "value": "0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "54"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "65"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "104"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "119"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "135"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "sum",
+                "value": "152"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "153"
+              },
+              {
+                "label": "actual",
+                "value": "152"
+              },
+              {
+                "label": "missing",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "18"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "103"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "118"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "134"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "sum",
+                "value": "151"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "sum",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "171"
+              },
+              {
+                "label": "actual",
+                "value": "169"
+              },
+              {
+                "label": "missing",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "19"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "75"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "88"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "102"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "117"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "133"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "sum",
+                "value": "150"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "sum",
+                "value": "168"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "sum",
+                "value": "187"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "190"
+              },
+              {
+                "label": "actual",
+                "value": "187"
+              },
+              {
+                "label": "missing",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "20"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "51"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "74"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "87"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "101"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "116"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "132"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "sum",
+                "value": "149"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "sum",
+                "value": "167"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "sum",
+                "value": "186"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "sum",
+                "value": "206"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "210"
+              },
+              {
+                "label": "actual",
+                "value": "206"
+              },
+              {
+                "label": "missing",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "21"
+              },
+              {
+                "label": "Array",
+                "value": "0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "54"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "65"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "104"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "119"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "135"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "sum",
+                "value": "152"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "sum",
+                "value": "170"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "sum",
+                "value": "189"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "sum",
+                "value": "209"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "sum",
+                "value": "230"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "231"
+              },
+              {
+                "label": "actual",
+                "value": "230"
+              },
+              {
+                "label": "missing",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "22"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "89"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "103"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "118"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "134"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "sum",
+                "value": "151"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "sum",
+                "value": "169"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "sum",
+                "value": "188"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "sum",
+                "value": "208"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "sum",
+                "value": "229"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "sum",
+                "value": "251"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "253"
+              },
+              {
+                "label": "actual",
+                "value": "251"
+              },
+              {
+                "label": "missing",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "23"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "75"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "88"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "102"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "117"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "133"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "sum",
+                "value": "150"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "sum",
+                "value": "168"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "sum",
+                "value": "187"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "sum",
+                "value": "207"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "sum",
+                "value": "228"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "sum",
+                "value": "250"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "sum",
+                "value": "273"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "276"
+              },
+              {
+                "label": "actual",
+                "value": "273"
+              },
+              {
+                "label": "missing",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-missing-number-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array missing number",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Maximum",
+                "value": "24"
+              },
+              {
+                "label": "Array",
+                "value": "0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "sum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "51"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "74"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "87"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "101"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "116"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "132"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "sum",
+                "value": "149"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "sum",
+                "value": "167"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "sum",
+                "value": "186"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "19"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "sum",
+                "value": "206"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "20"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "sum",
+                "value": "227"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "21"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "sum",
+                "value": "249"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "22"
+              },
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "sum",
+                "value": "272"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Accumulate the supplied distinct integers.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "23"
+              },
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "sum",
+                "value": "296"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the actual sum from the complete range sum.",
+            "cells": [
+              {
+                "label": "expected",
+                "value": "300"
+              },
+              {
+                "label": "actual",
+                "value": "296"
+              },
+              {
+                "label": "missing",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Zero and the maximum can both be missing; duplicates invalidate the sum method.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Exactly one missing value, no duplicates, arithmetic without overflow."
+        }
+      }
+    }
+  ]
+}
