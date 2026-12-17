@@ -1,0 +1,2608 @@
+{
+  "schema_version": 1,
+  "batch": 124,
+  "family": "parametric:pseudo-continue-multiples",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 6 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "12",
+        "21",
+        "9",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "12",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 6 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 6 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "12",
+                    "21",
+                    "9",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 7 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 7 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "28",
+                    "9",
+                    "20",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 7 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "28",
+        "9",
+        "20",
+        "19"
+      ],
+      "correct_index": 3,
+      "correct_answer": "19",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 7 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 7 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "28",
+                    "9",
+                    "20",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 8 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 8 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "9",
+                    "28",
+                    "27",
+                    "36"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 8 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "9",
+        "28",
+        "27",
+        "36"
+      ],
+      "correct_index": 2,
+      "correct_answer": "27",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 8 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 8 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "9",
+                    "28",
+                    "27",
+                    "36"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 9 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 9 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "28",
+                    "27",
+                    "45",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 9 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "28",
+        "27",
+        "45",
+        "18"
+      ],
+      "correct_index": 1,
+      "correct_answer": "27",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 9 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 9 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "28",
+                    "27",
+                    "45",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 10 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 10 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "37",
+                    "55",
+                    "18",
+                    "38"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 10 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "37",
+        "55",
+        "18",
+        "38"
+      ],
+      "correct_index": 0,
+      "correct_answer": "37",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 10 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 10 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "37",
+                    "55",
+                    "18",
+                    "38"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 11 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 11 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "66",
+                    "18",
+                    "49",
+                    "48"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 11 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "66",
+        "18",
+        "49",
+        "48"
+      ],
+      "correct_index": 3,
+      "correct_answer": "48",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 11 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 11 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "66",
+                    "18",
+                    "49",
+                    "48"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 12 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 12 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "30",
+                    "49",
+                    "48",
+                    "78"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 12 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "30",
+        "49",
+        "48",
+        "78"
+      ],
+      "correct_index": 2,
+      "correct_answer": "48",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 12 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 12 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "30",
+                    "49",
+                    "48",
+                    "78"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 13 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 13 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "62",
+                    "61",
+                    "91",
+                    "30"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "61"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 13 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "62",
+        "61",
+        "91",
+        "30"
+      ],
+      "correct_index": 1,
+      "correct_answer": "61",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 13 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 13 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "62",
+                    "61",
+                    "91",
+                    "30"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "61"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 14 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 14 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "75",
+                    "105",
+                    "30",
+                    "76"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 14 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "75",
+        "105",
+        "30",
+        "76"
+      ],
+      "correct_index": 0,
+      "correct_answer": "75",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 14 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 14 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "75",
+                    "105",
+                    "30",
+                    "76"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 15 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 15 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "120",
+                    "45",
+                    "76",
+                    "75"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 15 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "120",
+        "45",
+        "76",
+        "75"
+      ],
+      "correct_index": 3,
+      "correct_answer": "75",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 15 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 15 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "120",
+                    "45",
+                    "76",
+                    "75"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 16 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 16 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "45",
+                    "92",
+                    "91",
+                    "136"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "91"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 16 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "45",
+        "92",
+        "91",
+        "136"
+      ],
+      "correct_index": 2,
+      "correct_answer": "91",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 16 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 16 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "45",
+                    "92",
+                    "91",
+                    "136"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "91"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 17 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 17 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "109",
+                    "108",
+                    "153",
+                    "45"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "108"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 17 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "109",
+        "108",
+        "153",
+        "45"
+      ],
+      "correct_index": 1,
+      "correct_answer": "108",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 17 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 17 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "109",
+                    "108",
+                    "153",
+                    "45"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "108"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 18 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 18 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "108",
+                    "171",
+                    "63",
+                    "109"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "108"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 18 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "108",
+        "171",
+        "63",
+        "109"
+      ],
+      "correct_index": 0,
+      "correct_answer": "108",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 18 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 18 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "108",
+                    "171",
+                    "63",
+                    "109"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "108"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 19 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 19 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "190",
+                    "63",
+                    "128",
+                    "127"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "127"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 19 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "190",
+        "63",
+        "128",
+        "127"
+      ],
+      "correct_index": 3,
+      "correct_answer": "127",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 19 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 19 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "190",
+                    "63",
+                    "128",
+                    "127"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "127"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 20 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 20 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "63",
+                    "148",
+                    "147",
+                    "210"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "147"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 20 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "63",
+        "148",
+        "147",
+        "210"
+      ],
+      "correct_index": 2,
+      "correct_answer": "147",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 20 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 20 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "63",
+                    "148",
+                    "147",
+                    "210"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "147"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 21 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 21 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "148",
+                    "147",
+                    "231",
+                    "84"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "147"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 21 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "148",
+        "147",
+        "231",
+        "84"
+      ],
+      "correct_index": 1,
+      "correct_answer": "147",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 21 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 21 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "148",
+                    "147",
+                    "231",
+                    "84"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "147"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 22 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 22 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "169",
+                    "253",
+                    "84",
+                    "170"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "169"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 22 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "169",
+        "253",
+        "84",
+        "170"
+      ],
+      "correct_index": 0,
+      "correct_answer": "169",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 22 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 22 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "169",
+                    "253",
+                    "84",
+                    "170"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "169"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 23 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 23 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "276",
+                    "84",
+                    "193",
+                    "192"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "192"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 23 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "276",
+        "84",
+        "193",
+        "192"
+      ],
+      "correct_index": 3,
+      "correct_answer": "192",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 23 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 23 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "276",
+                    "84",
+                    "193",
+                    "192"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "192"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 24 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 24 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "108",
+                    "193",
+                    "192",
+                    "300"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "192"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 24 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "108",
+        "193",
+        "192",
+        "300"
+      ],
+      "correct_index": 2,
+      "correct_answer": "192",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 24 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 24 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "108",
+                    "193",
+                    "192",
+                    "300"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "192"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 25 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 25 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "218",
+                    "217",
+                    "325",
+                    "108"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "217"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-continue-multiples-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "accumulator_patterns",
+      "difficulty": "medium",
+      "question": "total=0; FOR j=1 TO 25 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+      "title": "pseudo continue multiples",
+      "options": [
+        "218",
+        "217",
+        "325",
+        "108"
+      ],
+      "correct_index": 1,
+      "correct_answer": "217",
+      "explanation": "Subtract the sum of multiples of three.",
+      "hints": [
+        "CONTINUE skips this iteration only."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.accumulator_patterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-continue-multiples",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.accumulator_patterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Limit",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "CONTINUE skips this iteration only.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo continue multiples",
+          "goal": "Subtract the sum of multiples of three.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "total=0; FOR j=1 TO 25 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 25 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "218",
+                    "217",
+                    "325",
+                    "108"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "217"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "total=0; FOR j=1 TO 6 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "total=0; FOR j=1 TO 6 inclusive: IF j MOD 3=0 THEN CONTINUE; otherwise total=total+j. PRINT total.",
+                  "options": [
+                    "12",
+                    "21",
+                    "9",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Subtract the sum of multiples of three.",
+                  "next_state": [
+                    {
+                      "label": "Total",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

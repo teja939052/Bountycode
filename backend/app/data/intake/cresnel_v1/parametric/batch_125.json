@@ -1,0 +1,3248 @@
+{
+  "schema_version": 1,
+  "batch": 125,
+  "family": "parametric:pseudo-swap-with-temp",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=2; b=9; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "20",
+        "13",
+        "27",
+        "21"
+      ],
+      "correct_index": 0,
+      "correct_answer": "20",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "2"
+            },
+            {
+              "label": "Initial b",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "2"
+              },
+              {
+                "label": "Initial b",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=2; b=9; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "a=2; b=9; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "20",
+                    "13",
+                    "27",
+                    "21"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "9"
+                    },
+                    {
+                      "label": "b",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=3; b=10; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "a=3; b=10; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "16",
+                    "30",
+                    "24",
+                    "23"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "10"
+                    },
+                    {
+                      "label": "b",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=3; b=10; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "16",
+        "30",
+        "24",
+        "23"
+      ],
+      "correct_index": 3,
+      "correct_answer": "23",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "3"
+            },
+            {
+              "label": "Initial b",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "3"
+              },
+              {
+                "label": "Initial b",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=3; b=10; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "a=3; b=10; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "16",
+                    "30",
+                    "24",
+                    "23"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "10"
+                    },
+                    {
+                      "label": "b",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=4; b=11; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "a=4; b=11; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "33",
+                    "27",
+                    "26",
+                    "19"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "11"
+                    },
+                    {
+                      "label": "b",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=4; b=11; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "33",
+        "27",
+        "26",
+        "19"
+      ],
+      "correct_index": 2,
+      "correct_answer": "26",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "4"
+            },
+            {
+              "label": "Initial b",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "4"
+              },
+              {
+                "label": "Initial b",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=4; b=11; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "a=4; b=11; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "33",
+                    "27",
+                    "26",
+                    "19"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "11"
+                    },
+                    {
+                      "label": "b",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=5; b=12; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "a=5; b=12; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "30",
+                    "29",
+                    "22",
+                    "36"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "12"
+                    },
+                    {
+                      "label": "b",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=5; b=12; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "30",
+        "29",
+        "22",
+        "36"
+      ],
+      "correct_index": 1,
+      "correct_answer": "29",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "5"
+            },
+            {
+              "label": "Initial b",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "5"
+              },
+              {
+                "label": "Initial b",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=5; b=12; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "a=5; b=12; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "30",
+                    "29",
+                    "22",
+                    "36"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "12"
+                    },
+                    {
+                      "label": "b",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=6; b=13; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "a=6; b=13; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "32",
+                    "25",
+                    "39",
+                    "33"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "13"
+                    },
+                    {
+                      "label": "b",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=6; b=13; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "32",
+        "25",
+        "39",
+        "33"
+      ],
+      "correct_index": 0,
+      "correct_answer": "32",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "6"
+            },
+            {
+              "label": "Initial b",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "6"
+              },
+              {
+                "label": "Initial b",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=6; b=13; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "a=6; b=13; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "32",
+                    "25",
+                    "39",
+                    "33"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "13"
+                    },
+                    {
+                      "label": "b",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=7; b=14; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "a=7; b=14; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "28",
+                    "42",
+                    "36",
+                    "35"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "14"
+                    },
+                    {
+                      "label": "b",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=7; b=14; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "28",
+        "42",
+        "36",
+        "35"
+      ],
+      "correct_index": 3,
+      "correct_answer": "35",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "7"
+            },
+            {
+              "label": "Initial b",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "7"
+              },
+              {
+                "label": "Initial b",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=7; b=14; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "a=7; b=14; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "28",
+                    "42",
+                    "36",
+                    "35"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "14"
+                    },
+                    {
+                      "label": "b",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=8; b=15; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "a=8; b=15; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "45",
+                    "39",
+                    "38",
+                    "31"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "15"
+                    },
+                    {
+                      "label": "b",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=8; b=15; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "45",
+        "39",
+        "38",
+        "31"
+      ],
+      "correct_index": 2,
+      "correct_answer": "38",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "8"
+            },
+            {
+              "label": "Initial b",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "8"
+              },
+              {
+                "label": "Initial b",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=8; b=15; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "a=8; b=15; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "45",
+                    "39",
+                    "38",
+                    "31"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "15"
+                    },
+                    {
+                      "label": "b",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=9; b=16; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "a=9; b=16; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "42",
+                    "41",
+                    "34",
+                    "48"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "16"
+                    },
+                    {
+                      "label": "b",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "41"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=9; b=16; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "42",
+        "41",
+        "34",
+        "48"
+      ],
+      "correct_index": 1,
+      "correct_answer": "41",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "9"
+            },
+            {
+              "label": "Initial b",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "9"
+              },
+              {
+                "label": "Initial b",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=9; b=16; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "a=9; b=16; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "42",
+                    "41",
+                    "34",
+                    "48"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "16"
+                    },
+                    {
+                      "label": "b",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "41"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=10; b=17; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "a=10; b=17; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "44",
+                    "37",
+                    "51",
+                    "45"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "17"
+                    },
+                    {
+                      "label": "b",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "44"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=10; b=17; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "44",
+        "37",
+        "51",
+        "45"
+      ],
+      "correct_index": 0,
+      "correct_answer": "44",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "10"
+            },
+            {
+              "label": "Initial b",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "10"
+              },
+              {
+                "label": "Initial b",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=10; b=17; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "a=10; b=17; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "44",
+                    "37",
+                    "51",
+                    "45"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "17"
+                    },
+                    {
+                      "label": "b",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "44"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=11; b=18; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "a=11; b=18; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "40",
+                    "54",
+                    "48",
+                    "47"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "18"
+                    },
+                    {
+                      "label": "b",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=11; b=18; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "40",
+        "54",
+        "48",
+        "47"
+      ],
+      "correct_index": 3,
+      "correct_answer": "47",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "11"
+            },
+            {
+              "label": "Initial b",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "11"
+              },
+              {
+                "label": "Initial b",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=11; b=18; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "a=11; b=18; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "40",
+                    "54",
+                    "48",
+                    "47"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "18"
+                    },
+                    {
+                      "label": "b",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=12; b=19; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "a=12; b=19; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "57",
+                    "51",
+                    "50",
+                    "43"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "19"
+                    },
+                    {
+                      "label": "b",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "50"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=12; b=19; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "57",
+        "51",
+        "50",
+        "43"
+      ],
+      "correct_index": 2,
+      "correct_answer": "50",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "12"
+            },
+            {
+              "label": "Initial b",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "12"
+              },
+              {
+                "label": "Initial b",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=12; b=19; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "a=12; b=19; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "57",
+                    "51",
+                    "50",
+                    "43"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "19"
+                    },
+                    {
+                      "label": "b",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "50"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=13; b=20; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "a=13; b=20; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "54",
+                    "53",
+                    "46",
+                    "60"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "20"
+                    },
+                    {
+                      "label": "b",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "53"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=13; b=20; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "54",
+        "53",
+        "46",
+        "60"
+      ],
+      "correct_index": 1,
+      "correct_answer": "53",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "13"
+            },
+            {
+              "label": "Initial b",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "13"
+              },
+              {
+                "label": "Initial b",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=13; b=20; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "a=13; b=20; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "54",
+                    "53",
+                    "46",
+                    "60"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "20"
+                    },
+                    {
+                      "label": "b",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "53"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=14; b=21; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "a=14; b=21; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "56",
+                    "49",
+                    "63",
+                    "57"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "21"
+                    },
+                    {
+                      "label": "b",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "56"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=14; b=21; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "56",
+        "49",
+        "63",
+        "57"
+      ],
+      "correct_index": 0,
+      "correct_answer": "56",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "14"
+            },
+            {
+              "label": "Initial b",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "14"
+              },
+              {
+                "label": "Initial b",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=14; b=21; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "a=14; b=21; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "56",
+                    "49",
+                    "63",
+                    "57"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "21"
+                    },
+                    {
+                      "label": "b",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "56"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=15; b=22; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "a=15; b=22; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "52",
+                    "66",
+                    "60",
+                    "59"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "22"
+                    },
+                    {
+                      "label": "b",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "59"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=15; b=22; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "52",
+        "66",
+        "60",
+        "59"
+      ],
+      "correct_index": 3,
+      "correct_answer": "59",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "15"
+            },
+            {
+              "label": "Initial b",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "15"
+              },
+              {
+                "label": "Initial b",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=15; b=22; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "a=15; b=22; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "52",
+                    "66",
+                    "60",
+                    "59"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "22"
+                    },
+                    {
+                      "label": "b",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "59"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=16; b=23; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "a=16; b=23; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "69",
+                    "63",
+                    "62",
+                    "55"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "23"
+                    },
+                    {
+                      "label": "b",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "62"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=16; b=23; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "69",
+        "63",
+        "62",
+        "55"
+      ],
+      "correct_index": 2,
+      "correct_answer": "62",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "16"
+            },
+            {
+              "label": "Initial b",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "16"
+              },
+              {
+                "label": "Initial b",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=16; b=23; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "a=16; b=23; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "69",
+                    "63",
+                    "62",
+                    "55"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "23"
+                    },
+                    {
+                      "label": "b",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "62"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=17; b=24; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "a=17; b=24; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "66",
+                    "65",
+                    "58",
+                    "72"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "24"
+                    },
+                    {
+                      "label": "b",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "65"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=17; b=24; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "66",
+        "65",
+        "58",
+        "72"
+      ],
+      "correct_index": 1,
+      "correct_answer": "65",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "17"
+            },
+            {
+              "label": "Initial b",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "17"
+              },
+              {
+                "label": "Initial b",
+                "value": "24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=17; b=24; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "a=17; b=24; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "66",
+                    "65",
+                    "58",
+                    "72"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "24"
+                    },
+                    {
+                      "label": "b",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "65"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=18; b=25; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "a=18; b=25; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "68",
+                    "61",
+                    "75",
+                    "69"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "25"
+                    },
+                    {
+                      "label": "b",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "68"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=18; b=25; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "68",
+        "61",
+        "75",
+        "69"
+      ],
+      "correct_index": 0,
+      "correct_answer": "68",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "18"
+            },
+            {
+              "label": "Initial b",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "18"
+              },
+              {
+                "label": "Initial b",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=18; b=25; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "a=18; b=25; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "68",
+                    "61",
+                    "75",
+                    "69"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "25"
+                    },
+                    {
+                      "label": "b",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "68"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=19; b=26; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "a=19; b=26; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "64",
+                    "78",
+                    "72",
+                    "71"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "26"
+                    },
+                    {
+                      "label": "b",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "71"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=19; b=26; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "64",
+        "78",
+        "72",
+        "71"
+      ],
+      "correct_index": 3,
+      "correct_answer": "71",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "19"
+            },
+            {
+              "label": "Initial b",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "19"
+              },
+              {
+                "label": "Initial b",
+                "value": "26"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=19; b=26; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "a=19; b=26; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "64",
+                    "78",
+                    "72",
+                    "71"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "26"
+                    },
+                    {
+                      "label": "b",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "71"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=20; b=27; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "a=20; b=27; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "81",
+                    "75",
+                    "74",
+                    "67"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "27"
+                    },
+                    {
+                      "label": "b",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "74"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=20; b=27; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "81",
+        "75",
+        "74",
+        "67"
+      ],
+      "correct_index": 2,
+      "correct_answer": "74",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "20"
+            },
+            {
+              "label": "Initial b",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "20"
+              },
+              {
+                "label": "Initial b",
+                "value": "27"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=20; b=27; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "a=20; b=27; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "81",
+                    "75",
+                    "74",
+                    "67"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "27"
+                    },
+                    {
+                      "label": "b",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "74"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=21; b=28; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "a=21; b=28; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "78",
+                    "77",
+                    "70",
+                    "84"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "28"
+                    },
+                    {
+                      "label": "b",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "77"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "state_tracing",
+      "difficulty": "medium",
+      "question": "a=21; b=28; temp=a; a=b; b=temp; PRINT 2*a+b.",
+      "title": "pseudo swap with temp",
+      "options": [
+        "78",
+        "77",
+        "70",
+        "84"
+      ],
+      "correct_index": 1,
+      "correct_answer": "77",
+      "explanation": "The temporary preserves the old a.",
+      "hints": [
+        "Save the old a before overwriting it."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.state_tracing",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-swap-with-temp",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.state_tracing",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "21"
+            },
+            {
+              "label": "Initial b",
+              "value": "28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Save the old a before overwriting it.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "21"
+              },
+              {
+                "label": "Initial b",
+                "value": "28"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo swap with temp",
+          "goal": "The temporary preserves the old a.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "a=21; b=28; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "a=21; b=28; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "78",
+                    "77",
+                    "70",
+                    "84"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "28"
+                    },
+                    {
+                      "label": "b",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "77"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "a=2; b=9; temp=a; a=b; b=temp; PRINT 2*a+b.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "a=2; b=9; temp=a; a=b; b=temp; PRINT 2*a+b.",
+                  "options": [
+                    "20",
+                    "13",
+                    "27",
+                    "21"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The temporary preserves the old a.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "9"
+                    },
+                    {
+                      "label": "b",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Printed",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
