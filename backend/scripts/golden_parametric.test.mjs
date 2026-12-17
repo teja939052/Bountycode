@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {generate} from "./golden_parametric.mjs";
-test("136 deterministic unpublished review batches with unique prompts",()=>{
+test("175 deterministic unpublished review batches with unique prompts",()=>{
  const all=generate().flatMap(b=>b.questions);
- assert.equal(all.length,2720);
- assert.equal(new Set(all.map(q=>q.id)).size,2720);
- assert.equal(new Set(all.map(q=>q.question)).size,2720);
- assert.equal(new Set(all.map(q=>q.family)).size,136);
+ assert.equal(all.length,3500);
+ assert.equal(new Set(all.map(q=>q.id)).size,3500);
+ assert.equal(new Set(all.map(q=>q.question)).size,3500);
+ assert.equal(new Set(all.map(q=>q.family)).size,175);
  assert.deepEqual(generate(),generate());
  for(const q of all){
   assert.equal(q.options[q.correct_index],q.correct_answer);
@@ -170,7 +170,7 @@ test("depth expansion has 400 reference-checked formative candidates and honest 
 
 
 test("batch 33 expands underrepresented domains without merging numeric variants into evidence",()=>{
- const fresh=generate().slice(96),questions=fresh.flatMap(b=>b.questions);
+ const fresh=generate().slice(96,136),questions=fresh.flatMap(b=>b.questions);
  assert.equal(fresh.length,40);
  assert.equal(questions.length,800);
  assert.equal(questions.filter(q=>q.topic==="dsa").length,480);
@@ -191,6 +191,33 @@ test("batch 33 expands underrepresented domains without merging numeric variants
     assert.ok(frame.cells.length>=1&&frame.cells.length<=12);
     assert.equal(new Set(frame.cells.map(c=>c.label)).size,frame.cells.length);
     assert.ok(frame.cells.every(c=>c.label.trim()&&c.label.length<=80&&c.value.trim()&&c.value.length<=180));
+   }
+  }
+ }
+});
+
+test("batch 6 adds 780 gap-specific candidates without changing prior families",()=>{
+ const fresh=generate().slice(136),questions=fresh.flatMap(b=>b.questions);
+ assert.equal(fresh.length,39);
+ assert.equal(questions.length,780);
+ assert.equal(questions.filter(q=>q.topic==="dsa").length,640);
+ assert.equal(questions.filter(q=>q.topic==="pseudocode").length,140);
+ for(const b of fresh){
+  assert.equal(b.questions.length,20);
+  assert.ok(new Set(b.questions.map(q=>q.correct_answer)).size>1);
+  for(const q of b.questions){
+   assert.equal(q.family,b.family);
+   assert.equal(q.options[q.correct_index],q.correct_answer);
+   assert.equal(q.candidate_binding.skill_id,q.skill_id);
+   assert.equal(q.proposed_practice_visuals.review_status,"UNVERIFIED");
+   assert.equal(q.trust_status,"UNVERIFIED");
+   assert.equal(q.serving_status,"UNPUBLISHED");
+   assert.deepEqual(q.companies,[]);
+   const v=q.proposed_practice_visuals;
+   for(const f of [v.neutral,...v.hints,...v.solution.scenarios.flatMap(s=>s.steps.flatMap(t=>[{cells:t.state},{cells:t.next_state}]))]){
+    assert.ok(f.cells.length>=1&&f.cells.length<=12);
+    assert.equal(new Set(f.cells.map(c=>c.label)).size,f.cells.length);
+    assert.ok(f.cells.every(c=>c.label.trim()&&c.label.length<=80&&c.value.trim()&&c.value.length<=180));
    }
   }
  }
