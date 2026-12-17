@@ -10,22 +10,28 @@ export function normalizeTrace(raw,lineCount){
  const empty=(message,kind="unavailable")=>({kind,steps:[],output:null,message,source:"unavailable"});
  if(!raw||typeof raw!=="object")return empty("Trace response unavailable.");
  if(raw.status==="queued")return empty("Trace queued. No execution result has been returned yet.","queued");
- if(raw.success!==true)return empty(clean(raw.error)||"Trace unavailable.");
+ if(raw.success!==true){
+  const d=raw.diagnostic;
+  const result=empty(clean(raw.error)||"Trace unavailable.");
+  if(d&&d.kind==="syntax")return {...result,diagnostic:{line:Number.isInteger(d.line)&&d.line>=1&&d.line<=lineCount?d.line:null,message:clean(d.message,240)}};
+  return result;
+ }
  const recorded=(raw.source==="ast_trace"||raw.source==="runtime_trace")&&raw.execution_verified===true;
  const illustrative=raw.source==="ai_trace"&&raw.execution_verified!==true;
- if(!recorded&&!illustrative)return empty("Trace provenance is missing or unsupported.");
+ const staticAnalysis=raw.source==="static_ast"&&raw.execution_verified===false;
+ if(!recorded&&!illustrative&&!staticAnalysis)return empty("Trace provenance is missing or unsupported.");
  if(!Array.isArray(raw.steps)||!raw.steps.length)return empty("No trace events were captured.");
  const steps=[];
  for(const s of raw.steps.slice(0,200)){
   if(!s||typeof s!=="object"||Array.isArray(s))return empty("Invalid trace event.");
   const line=Number.isInteger(s.line)&&s.line>=1&&s.line<=lineCount?s.line:null;
   const vars=s.variables??s.vars;
-  const cells=vars&&typeof vars==="object"&&!Array.isArray(vars)?Object.entries(vars).slice(0,12).map(([label,v])=>({label:label.slice(0,80),value:valueText(v)})):[];
+  const cells=!staticAnalysis&&vars&&typeof vars==="object"&&!Array.isArray(vars)?Object.entries(vars).slice(0,12).map(([label,v])=>({label:label.slice(0,80),value:valueText(v)})):[];
   steps.push({line,action:clean(s.action)||clean(s.explanation)||"Trace event",explanation:clean(s.explanation),cells});
  }
  const complete=recorded&&raw.complete===true&&raw.steps.length<=200;
- return {kind:recorded?"recorded":"illustrative",source:raw.source,steps,
-  output:recorded?clean(raw.stdout??raw.output,12000):null,
-  message:recorded?(complete?"Recorded execution events.":"Recorded events; completeness has not been established."):"Illustrative AI analysis — not measured execution, output or proof of correctness.",
-  truncated:raw.steps.length>200};
+ return {kind:recorded?"recorded":staticAnalysis?"static":"illustrative",source:raw.source,steps,
+  output:recorded&&typeof (raw.stdout??raw.output)==="string"?clean(raw.stdout??raw.output,12000):null,
+  message:recorded?(complete?"Recorded execution events.":"Recorded events; completeness has not been established."):staticAnalysis?"Static source structure — not execution order or runtime values.":"Illustrative AI analysis — not measured execution, output or proof of correctness.",
+  truncated:raw.truncated===true||raw.steps.length>200};
 }
