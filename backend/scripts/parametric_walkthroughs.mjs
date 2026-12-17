@@ -114,7 +114,7 @@ export function buildWalkthrough(q){
  case "array-rotation-index":{
   const arr=a("Array"),k=n("Rotations"),j=n("Index");
   for(let t=0;t<k;t++){const tail=arr.pop();arr.unshift(tail);push("Move the last element to the front.",{rotation:t+1,array:fmt(arr)});}
-  answer=arr[j];push("Read the requested zero-based index.",{array:fmt(arr),index:j,value:answer});cost("O(n)","O(1)","Optimal in-place reversal rotation; this small teaching model explicitly performs each rotation.");break;
+  answer=arr[j];push("Read the requested zero-based index.",{array:fmt(arr),index:j,value:answer});cost("O(n × k)","O(1)","Repeated one-position array shifts, excluding teaching snapshots. A three-reversal rotation can instead achieve O(n) time.");break;
  }
  case "array-kadane-ending":{
   const arr=a("Array"),j=n("Index");let ending=arr[0];
