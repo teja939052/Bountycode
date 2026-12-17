@@ -1,0 +1,1342 @@
+{
+  "schema_version": 1,
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "source_comparison": {
+    "path": "app/data/interview_practice_bank.json",
+    "git_blob_sha": "bf8843cdf3dd596c54b74b7631229e3e8ffcdf1c",
+    "existing_records": 100,
+    "duplicate_check": "Exact normalized prompt only"
+  },
+  "questions": [
+    {
+      "id": "bc-interview-depth-001",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Transactions",
+      "skill_id": "interview.technical",
+      "difficulty": "medium",
+      "question": "Two users try to book the last seat at the same time. How would your database prevent both bookings from succeeding?",
+      "hints": [
+        "Describe the race between read and write."
+      ],
+      "reference_approach": "Use an atomic conditional update or row lock inside a transaction and enforce a uniqueness or capacity invariant. Check affected rows and handle conflicts; do not trust a previous read.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Identify the capacity invariant"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Describe an atomic database operation"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Handle a failed booking without double allocation"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-002",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "SQL joins",
+      "skill_id": "interview.technical",
+      "difficulty": "easy",
+      "question": "A report lists all students and their latest submission, including students who have never submitted. How would you write the query and avoid duplicate students?",
+      "hints": [
+        "Decide which table must retain every row."
+      ],
+      "reference_approach": "Use a left join against a subquery or ranked submissions with one deterministic latest row per student. Keep the rank filter within the join or subquery, not a WHERE filter that excludes unmatched students.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Preserve students without submissions"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Select one deterministic latest submission"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain handling of ties and NULL"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-003",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Database indexing",
+      "skill_id": "interview.technical",
+      "difficulty": "medium",
+      "question": "An index exists on (department_id, created_at). A query filters only created_at. What would you inspect before adding another index?",
+      "hints": [
+        "Consider the leading column and query plan."
+      ],
+      "reference_approach": "Inspect the actual query plan, table size, selectivity and ordering needs. A composite index may not efficiently support a filter on its second column alone. Measure a candidate index against write and storage overhead.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Explain the leading-column issue without claiming universal behavior"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Use a query plan and measurements"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Consider index maintenance cost"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-004",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "HTTP semantics",
+      "skill_id": "interview.technical",
+      "difficulty": "easy",
+      "question": "A browser retries a request after a network interruption. Explain why GET and an order-creation POST need different retry handling.",
+      "hints": [
+        "Imagine the server committed but the response was lost."
+      ],
+      "reference_approach": "GET should be safe and idempotent. An order POST may create duplicates; use an idempotency key bound to the operation and persist its result atomically. Do not retry arbitrary side effects blindly.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Distinguish safe and idempotent operations"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Explain duplicate creation risk"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Propose server-side idempotency"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-005",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Memory",
+      "skill_id": "interview.technical",
+      "difficulty": "easy",
+      "question": "Why can a C pointer remain non-null after the allocated object has been freed? What must a developer do about aliases?",
+      "hints": [
+        "Separate the address value from object lifetime."
+      ],
+      "reference_approach": "Free ends the object's lifetime but does not rewrite pointer variables. Avoid all subsequent accesses through aliases. Use clear ownership, lifetime discipline and safe cleanup; assigning one pointer NULL does not clear other copies.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Explain dangling pointers"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Account for aliases"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Describe ownership and avoiding use-after-free"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-006",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Java equality",
+      "skill_id": "interview.technical",
+      "difficulty": "easy",
+      "question": "Two separately created Java String objects contain the same characters. Explain how you would compare them and why reference comparison is different.",
+      "hints": [
+        "Ask whether you need identity or value equality."
+      ],
+      "reference_approach": "Use equals for content comparison and == for reference identity. Interning can make some references identical but does not change the comparison rule. Objects used in hash collections require compatible equals and hashCode behavior.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Distinguish equals from =="
+          },
+          {
+            "id": "criterion-2",
+            "description": "Avoid relying on interning"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain content equality example"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-007",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Python mutability",
+      "skill_id": "interview.technical",
+      "difficulty": "easy",
+      "question": "A Python function uses a list as its default argument and appends to it. Why might the second call see an item from the first call?",
+      "hints": [
+        "Consider when the default list is created."
+      ],
+      "reference_approach": "Defaults are evaluated when the function is defined, not on each call. Use None as the default and create a new list within the function when needed. Distinguish intentional sharing from accidental shared state.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Explain definition-time evaluation"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Show a safe default pattern"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Distinguish sharing from copying"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-008",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Networking",
+      "skill_id": "interview.technical",
+      "difficulty": "medium",
+      "question": "A website's DNS record has changed, but some users still connect to the old server. Explain a plausible cause and how to verify it.",
+      "hints": [
+        "Check different resolver responses."
+      ],
+      "reference_approach": "Recursive resolvers and clients can cache prior answers until TTL expiry. Compare authoritative and recursive DNS responses and account for local caching. Keep the old endpoint safe during migration rather than assuming instant propagation.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Explain TTL-based caching"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Compare authoritative and cached answers"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Describe safe migration overlap"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-009",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Debugging",
+      "skill_id": "interview.problem_solving",
+      "difficulty": "easy",
+      "question": "A function works for ordinary arrays but fails on empty input. How would you isolate the bug and decide the expected behavior?",
+      "hints": [
+        "Start with the input contract."
+      ],
+      "reference_approach": "Read the contract, make the smallest failing test, inspect assumptions about indexing or initialization, repair the boundary handling and rerun adjacent boundary and regression tests.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Define behavior for empty input"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Reproduce with a minimal case"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Add a regression and nearby boundaries"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-010",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Binary search",
+      "skill_id": "interview.problem_solving",
+      "difficulty": "medium",
+      "question": "You need the first index of a target that may occur multiple times in a sorted array. How do you adapt binary search and establish correctness?",
+      "hints": [
+        "Keep the first possible matching position."
+      ],
+      "reference_approach": "Use a lower-bound search with a half-open interval, moving the lower bound only when the midpoint is smaller than the target. At convergence verify bounds and equality. Test absent targets, duplicates and endpoints.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "State a search invariant"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Explain convergence and final validation"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Give complexity and boundary cases"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-011",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Graph traversal",
+      "skill_id": "interview.problem_solving",
+      "difficulty": "medium",
+      "question": "A prerequisite graph may contain a cycle. How would you determine whether every course can be completed?",
+      "hints": [
+        "Distinguish directed dependencies from undirected edges."
+      ],
+      "reference_approach": "Use topological sorting with indegrees and a queue, or DFS with an active recursion-state distinction. If the processed vertex count is smaller than the total, a directed cycle blocks completion. Include isolated vertices.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Describe cycle detection"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Account for disconnected vertices"
+          },
+          {
+            "id": "criterion-3",
+            "description": "State O(V+E) under adjacency-list assumptions"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-012",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Sliding window",
+      "skill_id": "interview.problem_solving",
+      "difficulty": "medium",
+      "question": "How would you find the longest substring without repeated characters? Explain what happens when a repeated character appears.",
+      "hints": [
+        "Track the validity of the current window."
+      ],
+      "reference_approach": "Maintain a window with no duplicates using counts or last-seen positions. Move the left boundary past the conflicting occurrence without moving it backwards, update the best length, and state the character representation assumption.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Maintain uniqueness invariant"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Advance left boundary correctly"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain time and space assumptions"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-013",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Testing",
+      "skill_id": "interview.problem_solving",
+      "difficulty": "medium",
+      "question": "Your payment form accepts decimal amounts. Design a small test set that catches rounding and boundary mistakes without using real payments.",
+      "hints": [
+        "Use a test payment provider and exact decimal policy."
+      ],
+      "reference_approach": "Use a sandbox and define currency precision and allowed limits. Test zero, minimum, maximum, above-limit, excess fractional digits and exact decimal operations. Verify validation, rounding policy and no external side effects.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Cover boundaries and decimal precision"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Avoid production payment effects"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain expected results for each case"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-014",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Incident triage",
+      "skill_id": "interview.problem_solving",
+      "difficulty": "medium",
+      "question": "An API returns errors only for one college's users after a deployment. How do you narrow the cause without exposing student records?",
+      "hints": [
+        "Compare tenant-specific configuration and recent changes."
+      ],
+      "reference_approach": "Segment aggregate errors by tenant and release, inspect redacted request IDs and schema or feature flags, reproduce using synthetic tenant fixtures, then mitigate or roll back and verify recovery. Do not copy private records into debugging tools.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Protect personal data"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Use controlled reproduction"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Provide mitigation and verification"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-015",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Concurrency",
+      "skill_id": "interview.depth",
+      "difficulty": "medium",
+      "question": "Why is incrementing a shared counter not necessarily atomic? Describe a correct implementation and how you would test it.",
+      "hints": [
+        "Split the increment into read and write."
+      ],
+      "reference_approach": "A read-modify-write can interleave between threads. Use an atomic increment or mutex with appropriate synchronization; distinguish single-process and distributed counters. Run concurrent tests but do not treat a passing stress test as a proof.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Explain lost updates"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Choose an appropriate synchronization mechanism"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Discuss test limitations"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-016",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Database consistency",
+      "skill_id": "interview.depth",
+      "difficulty": "medium",
+      "question": "A dashboard reads from a database replica just after a student updates their profile. What explains seeing old data and what policy would you choose?",
+      "hints": [
+        "Separate write success from replica visibility."
+      ],
+      "reference_approach": "Asynchronous replication may lag. Use primary reads or a session-consistency mechanism for read-your-writes when needed, and allow stale reads for low-stakes aggregates with a clear freshness policy.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Explain replica lag"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Propose read-your-writes handling"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Describe freshness and load tradeoffs"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-017",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Compiler stages",
+      "skill_id": "interview.depth",
+      "difficulty": "easy",
+      "question": "Distinguish a syntax error, a linker error and a runtime error using three small examples.",
+      "hints": [
+        "Think about parsing, linking and executing separately."
+      ],
+      "reference_approach": "Syntax errors violate language grammar, linker errors can arise from unresolved external symbols, and runtime errors occur during execution. Use language-appropriate examples and explain which stage can identify each.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Give a correct syntax example"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Give a correct link example"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Give a correct runtime example"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-018",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Access control",
+      "skill_id": "interview.depth",
+      "difficulty": "medium",
+      "question": "A student can change a URL containing an assignment ID to see another student's submission. Explain the underlying authorization failure.",
+      "hints": [
+        "Check authorization on each resource."
+      ],
+      "reference_approach": "Authentication establishes identity but each object access must also enforce ownership or permission on the server. Scope queries by the authenticated principal and test cross-user access; do not rely on obscured IDs.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Identify object-level authorization failure"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Enforce server-side resource scope"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Test cross-user denial"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-019",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Recursion",
+      "skill_id": "interview.explanation",
+      "difficulty": "easy",
+      "question": "Explain recursion to a first-year student using the sum of integers from 1 to n. Show the base case and how calls return.",
+      "hints": [
+        "Choose the smallest valid input."
+      ],
+      "reference_approach": "Define sum(0)=0 and sum(n)=n+sum(n-1) for nonnegative n. Trace n=3 through calls and returns, distinguish stack use from result, and explain termination.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "State the base case"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Trace calls and returns"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain progress toward termination"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-020",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Arrays",
+      "skill_id": "interview.explanation",
+      "difficulty": "easy",
+      "question": "Explain to a beginner why inserting at the front of a dynamic array often costs more than appending at the end.",
+      "hints": [
+        "Draw elements as numbered slots."
+      ],
+      "reference_approach": "Front insertion shifts existing elements to preserve order. Appending usually writes at the end, but occasional capacity growth copies elements; explain amortized O(1) append versus O(n) front insertion.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Show shifting"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Explain occasional growth"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Distinguish amortized from worst-case cost"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-021",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "SQL aggregation",
+      "skill_id": "interview.explanation",
+      "difficulty": "easy",
+      "question": "Explain WHERE versus HAVING to a classmate using a student marks table and a minimum group average.",
+      "hints": [
+        "Use a two-stage filtering analogy."
+      ],
+      "reference_approach": "WHERE filters individual rows before grouping, while HAVING filters groups after aggregation. Give a query that filters exam rows and then retains departments with a specified average. Clarify that changing WHERE changes the group inputs.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Distinguish row from group filtering"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Give a coherent example"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain impact on aggregate values"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-022",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Promises",
+      "skill_id": "interview.explanation",
+      "difficulty": "medium",
+      "question": "Explain to a beginner why awaiting a network request does not mean the browser must freeze until it finishes.",
+      "hints": [
+        "Separate the function from the main thread."
+      ],
+      "reference_approach": "Await pauses the current async function until a promise settles, allowing other event-loop work. CPU-heavy synchronous work can still block the main thread. Handle errors and avoid confusing async syntax with parallel computation.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Explain what await suspends"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Discuss main-thread blocking"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Distinguish asynchronous I/O from parallel execution"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-023",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Project introduction",
+      "skill_id": "interview.communication",
+      "difficulty": "easy",
+      "question": "In 90 seconds, describe a project you actually built: who it serves, what you contributed, and one verified outcome.",
+      "hints": [
+        "Choose one concrete project and one contribution."
+      ],
+      "reference_approach": "Use a concise problem, implementation, personal contribution and outcome structure. If outcome metrics were not collected, state that honestly and describe what you tested instead.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Make the problem understandable"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Identify personal work"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Use truthful evidence"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-024",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Uncertainty",
+      "skill_id": "interview.communication",
+      "difficulty": "easy",
+      "question": "An interviewer asks a technical question you cannot fully answer. How would you respond without bluffing?",
+      "hints": [
+        "Separate known facts from assumptions."
+      ],
+      "reference_approach": "State what you know, identify the uncertain part, reason from first principles and propose how to verify it. Ask a targeted clarification if needed.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Acknowledge uncertainty"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Reason clearly"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Offer a verification approach"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-025",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Requirement clarification",
+      "skill_id": "interview.communication",
+      "difficulty": "medium",
+      "question": "A recruiter asks you to implement a feature called 'fast search' without specifying a latency target. What questions would you ask before designing it?",
+      "hints": [
+        "Turn vague performance language into measurable requirements."
+      ],
+      "reference_approach": "Clarify users, data size, query types, freshness, latency percentile and constraints. Agree on an acceptance measure and example workloads before proposing implementation.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Clarify functional scope"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Clarify performance and data constraints"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Agree on acceptance criteria"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-026",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Team handoff",
+      "skill_id": "interview.communication",
+      "difficulty": "medium",
+      "question": "You are handing over a partially finished student project before exams. What would you document so a teammate can continue safely?",
+      "hints": [
+        "Imagine a new teammate running it tomorrow."
+      ],
+      "reference_approach": "Include current status, setup commands, known failures, tests, architecture decisions, environment configuration names without secrets, and next tasks with priorities. Demonstrate one working flow.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Make setup reproducible"
+          },
+          {
+            "id": "criterion-2",
+            "description": "State known issues and next steps"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Protect credentials and identify verification steps"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-027",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Caching",
+      "skill_id": "interview.tradeoff_reasoning",
+      "difficulty": "medium",
+      "question": "A placement portal stores frequently read lesson files and private student scores. Which data would you cache publicly, and which would you keep private?",
+      "hints": [
+        "Classify data by sensitivity and mutability."
+      ],
+      "reference_approach": "Public approved lesson content can be immutable and CDN-cached with versioned identifiers. Student scores and grading keys require authorization and private handling; avoid shared caches for personal responses. Include revocation and freshness strategy.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Separate public from private content"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Propose appropriate cache invalidation"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain leakage risks"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-028",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Storage",
+      "skill_id": "interview.tradeoff_reasoning",
+      "difficulty": "medium",
+      "question": "A small team needs to choose between relational storage and a document database for student progress and question drafts. How would you evaluate the options?",
+      "hints": [
+        "List invariants before choosing storage."
+      ],
+      "reference_approach": "Compare access patterns, relationships, invariants, transaction requirements, schema evolution and operations cost. Relational storage fits progress consistency; document storage can suit flexible drafts. Choose based on measured needs rather than fashion.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Identify relationship and transaction needs"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Consider schema evolution and query patterns"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain operational tradeoffs"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-029",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Performance",
+      "skill_id": "interview.tradeoff_reasoning",
+      "difficulty": "medium",
+      "question": "A developer suggests loading all 10,000 questions at app startup to avoid later requests. Evaluate the proposal for low-end mobile devices.",
+      "hints": [
+        "Separate first load from later navigation."
+      ],
+      "reference_approach": "Compare initial transfer, memory, parsing and interaction cost with small manifests and lazy content fetches. Prefetch bounded likely next items and use caching. Measure cold and warm behavior on representative devices.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Identify startup and memory costs"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Propose bounded lazy loading"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Specify measurements"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-030",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Code reuse",
+      "skill_id": "interview.tradeoff_reasoning",
+      "difficulty": "medium",
+      "question": "A team plans to create a separate animation for every coding problem. What alternative would you propose and what are its limitations?",
+      "hints": [
+        "Find the common visual state across problems."
+      ],
+      "reference_approach": "Build reusable state primitives and a declarative timeline schema, with problem-specific validated inputs and reviewed narration. Some unusual algorithms require specialized rendering. Test schema compatibility and avoid fake execution traces.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Propose reusable primitives"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Identify special-case limitations"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain validation and provenance"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-031",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Assessment integrity",
+      "skill_id": "interview.system_design",
+      "difficulty": "medium",
+      "question": "Design a small timed quiz service for a college with a requirement that answers cannot be changed after submission.",
+      "hints": [
+        "Think about concurrent retries and the server clock."
+      ],
+      "reference_approach": "Use authenticated session ownership, a server deadline, version-pinned items, transactional answer insertion with a uniqueness constraint, idempotent retries and server-side grading. Keep answer keys private and support clear completion states.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Enforce ownership and deadline"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Use atomic answer locking"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Keep grading private and handle retries"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-032",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "File delivery",
+      "skill_id": "interview.system_design",
+      "difficulty": "medium",
+      "question": "Design delivery for a library of immutable lesson JSON files with frequent content corrections.",
+      "hints": [
+        "Separate immutable objects from mutable discovery."
+      ],
+      "reference_approach": "Store versioned content-addressed objects on a CDN, publish a small current manifest, verify object hashes, cache immutable objects and revalidate manifest freshness. Revoke or replace versions through the manifest and preserve rollback control.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Use versioned manifests and object IDs"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Define cache policy and integrity checks"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain correction and rollback behavior"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-033",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Learning progress",
+      "skill_id": "interview.system_design",
+      "difficulty": "medium",
+      "question": "Design a progress model that distinguishes studying a worked example from passing an independent skill check.",
+      "hints": [
+        "Do not treat exposure as competence."
+      ],
+      "reference_approach": "Store separate event types with content version, user identity and evidence provenance. Derive formative completion separately from mastery based on reserved independent checks. Make writes idempotent and handle revocation without rewriting history.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Separate formative from independent evidence"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Use versioned idempotent events"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Explain derived progress and review"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-034",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Job queue",
+      "skill_id": "interview.system_design",
+      "difficulty": "medium",
+      "question": "Design a code-submission queue that remains usable when many students submit simultaneously.",
+      "hints": [
+        "Consider resource limits and retries."
+      ],
+      "reference_approach": "Authenticate requests, enforce quotas, enqueue bounded work with unique job IDs, isolate execution, limit CPU/memory/time and report pending/running/final states. Handle retries safely and avoid exposing hidden tests or mixing user results.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Design queue and worker isolation"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Enforce execution and fairness limits"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Keep private tests and results scoped"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    },
+    {
+      "id": "bc-interview-depth-035",
+      "type": "interview",
+      "topic": "interview",
+      "sub_topic": "Resilience",
+      "skill_id": "interview.system_design",
+      "difficulty": "medium",
+      "question": "A learning website depends on a backend that sometimes sleeps. Design an experience that remains useful during a cold start.",
+      "hints": [
+        "Separate read-only content from server-authoritative actions."
+      ],
+      "reference_approach": "Serve approved static content and app shell from edge storage, show explicit pending status for authenticated requests, use bounded retries and fallbacks, and do not pretend grading or login succeeded. Measure cold and warm latency and choose a reliable backend plan for critical work.",
+      "rubric": {
+        "kind": "formative_self_review",
+        "criteria": [
+          {
+            "id": "criterion-1",
+            "description": "Keep safe static learning available"
+          },
+          {
+            "id": "criterion-2",
+            "description": "Handle unavailable authenticated actions honestly"
+          },
+          {
+            "id": "criterion-3",
+            "description": "Measure latency and reliability"
+          }
+        ],
+        "scoring": "Self-reflection only; not a hiring score or independent mastery."
+      },
+      "options": [],
+      "companies": [],
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "review_state": "draft",
+      "provenance": "Original interview practice scenario; not an employer-reported question."
+    }
+  ]
+}
