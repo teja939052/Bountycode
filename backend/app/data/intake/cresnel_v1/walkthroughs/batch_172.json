@@ -1,0 +1,5949 @@
+{
+  "schema": 1,
+  "source_blob": "dcfe8fcbe34a8c2397134251433ab000350314fc",
+  "source_batch": 172,
+  "family": "parametric:pseudo-else-if-exclusive",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "23"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-else-if-exclusive-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo else if exclusive",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Limit",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "1"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch fails; second succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "added",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Neither branch succeeds.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "23"
+              },
+              {
+                "label": "added",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "First branch succeeds; skip ELSE IF.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "24"
+              },
+              {
+                "label": "added",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Multiples of six contribute two, not five.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential conditional branches."
+        }
+      }
+    }
+  ]
+}

@@ -82,6 +82,7 @@ test("780 gap candidates have source-pinned authored walkthroughs",()=>{
   const source=JSON.parse(raw.toString("utf8"));
   const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
   const out=buildBatch(source,sha);families.add(out.family);
+  assert.deepEqual(out,JSON.parse(readFileSync(file("walkthroughs",n),"utf8")));
   assert.equal(out.release_status,"UNVERIFIED_UNPUBLISHED");
   for(const [i,item] of out.items.entries()){
    assert.ok(!ids.has(item.id));ids.add(item.id);
