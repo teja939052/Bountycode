@@ -11,6 +11,7 @@ import api from "@/services/api";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
 import useReducedMotion from "@/hooks/useReducedMotion";
+import CodingWorkspace from "./CodingWorkspace";
 
 interface AssessmentQuestion {
   id: string;
@@ -20,8 +21,17 @@ interface AssessmentQuestion {
   subject: string;
   difficulty: string;
   points: number;
+  title?: string;
+  description?: string;
+  constraints?: string[] | string;
   timeLimitSeconds?: number;
-  starterCode?: string;
+  starterCode?: string | Record<string, string>;
+  function_name?: string;
+  language?: string;
+  canonicalSkillId?: string;
+  hints?: Array<{ level: number; text: string }>;
+  maxAttempts?: number;
+  examples?: Array<{ input?: string; output?: string; expected?: string }>;
   testCases?: Array<{ input: string; expected: string }>;
 }
 
@@ -44,6 +54,32 @@ interface AssessmentState {
   currentSection: string;
   startedAt: number;
   submitted: boolean;
+}
+
+const SUPPORTED_LANGUAGES = ["python", "c", "cpp", "java"] as const;
+
+function questionLanguage(question: AssessmentQuestion) {
+  if (question.language && SUPPORTED_LANGUAGES.includes(question.language as (typeof SUPPORTED_LANGUAGES)[number])) {
+    return question.language;
+  }
+  if (question.starterCode && typeof question.starterCode === "object") {
+    const available = Object.keys(question.starterCode);
+    const match = SUPPORTED_LANGUAGES.find((language) => available.includes(language));
+    if (match) return match;
+  }
+  return "python";
+}
+
+function starterForLanguage(question: AssessmentQuestion, language: string) {
+  if (typeof question.starterCode === "string") return question.starterCode;
+  return question.starterCode?.[language] || question.starterCode?.python || "";
+}
+
+function publicCases(question: AssessmentQuestion) {
+  return (question.testCases || question.examples || []).map((example: any) => ({
+    input: String(example.input ?? ""),
+    expected: String(example.expected ?? example.output ?? ""),
+  }));
 }
 
 export default function AssessmentWorkspace({
@@ -316,20 +352,46 @@ export default function AssessmentWorkspace({
                   </div>
                 )}
                   {currentQuestion?.type === "coding" && (
-                    <div className="flex flex-col gap-3">
-                      <textarea
-                        className="w-full h-64 p-4 font-mono text-sm text-text-primary focus:outline-none focus:border-brand-primary resize-none"
-                        placeholder="Write your code here..."
-                        value={state.answers[currentQuestion.id] || currentQuestion.starterCode || ""}
-                        onChange={(e) => handleAnswerChange(currentQuestion.id, e.target.value)}
-                      />
-                      <div className="flex gap-2">
-                        <Button variant="outline" size="sm" onClick={() => handleAnswerChange(currentQuestion.id, state.answers[currentQuestion.id] || "")}>
-                          <Play size={14} className="mr-2" />
-                          Run Code
-                        </Button>
-                      </div>
-                    </div>
+                    <CodingWorkspace
+                      configuration={{
+                        questionId: currentQuestion.id,
+                        draftId: `${config.sessionId}:${currentQuestion.id}`,
+                        starterCode: starterForLanguage(currentQuestion, questionLanguage(currentQuestion)),
+                        language: questionLanguage(currentQuestion),
+                        lockLanguage: true,
+                        testCases: publicCases(currentQuestion),
+                        problemTitle: currentQuestion.title || "Assessment coding question",
+                        problemStatement: currentQuestion.description || currentQuestion.question,
+                        constraints: Array.isArray(currentQuestion.constraints)
+                          ? currentQuestion.constraints
+                          : currentQuestion.constraints ? [currentQuestion.constraints] : [],
+                        examples: (currentQuestion.examples || []).map((example: any) => ({
+                          input: String(example.input ?? ""),
+                          output: String(example.output ?? example.expected ?? ""),
+                        })),
+                        functionName: currentQuestion.function_name,
+                        canonicalSkillId: currentQuestion.canonicalSkillId,
+                        hints: currentQuestion.hints || [],
+                        maxAttempts: currentQuestion.maxAttempts,
+                      }}
+                      studentState={{ attempts: 0, hintsUsed: 0, timeSpentSeconds: 0 }}
+                      onSubmit={(result) => handleAnswerChange(currentQuestion.id, result.code)}
+                      onVerifiedSubmit={async ({ code, language }) => {
+                        const response = await api.companyMocks.submitAnswer(config.sessionId, {
+                          question_id: currentQuestion.id,
+                          code,
+                          language,
+                        });
+                        handleAnswerChange(currentQuestion.id, code);
+                        return {
+                          score: response.score,
+                          passed: response.is_correct,
+                          results: [],
+                        };
+                      }}
+                      onHint={() => undefined}
+                      onComplete={() => undefined}
+                    />
                   )}
                   {currentQuestion?.type === "numeric" && (
                     <input

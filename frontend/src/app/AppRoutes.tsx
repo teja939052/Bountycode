@@ -35,7 +35,7 @@ import {
   PlacementDrives,
   CareerProfile,
   ApplicationTracker,
-  Compiler,
+  PublicCompiler,
   SolveProblem,
   ForgotPassword,
   ResetPassword,
@@ -90,10 +90,12 @@ import FeatureErrorBoundary from "../components/FeatureErrorBoundary";
 import TwoPointersMission from "../pages/TwoPointersMission";
 
 const AuthLayout = lazy(() => import("../components/AuthLayout"));
+const ANALYTICS_ENABLED = import.meta.env.VITE_ANALYTICS_ENABLED !== "false";
 
 function usePageTracking() {
   const lastTrackedPath = useRef<string | null>(null);
   useEffect(() => {
+    if (!ANALYTICS_ENABLED) return;
     const location = window.location;
     if (lastTrackedPath.current === location.pathname) return;
     lastTrackedPath.current = location.pathname;
@@ -117,6 +119,9 @@ export function AnimatedRoutes() {
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/compiler" element={<PublicCompiler />} />
+      <Route path="/compiler/:language" element={<PublicCompiler />} />
+      <Route path="/compiler/:language/examples" element={<PublicCompiler />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/pricing" element={<Pricing />} />
@@ -457,14 +462,6 @@ export function AnimatedRoutes() {
           element={
             <FeatureErrorBoundary featureName="Question Bank">
               <SolveProblem />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
-          path="/compiler"
-          element={
-            <FeatureErrorBoundary featureName="Compiler">
-              <Compiler />
             </FeatureErrorBoundary>
           }
         />

@@ -23,6 +23,7 @@ import type { CandyColor } from "../components/candy/palette";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import useReducedMotion from "../hooks/useReducedMotion";
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
+import { browserCompilerEnabled, runBrowserCode } from "../services/browserCompiler";
 import useAuthStore from "../store/authStore";
 
 type LessonStep = {
@@ -239,8 +240,8 @@ export default function LessonPage() {
     setOutput("");
     setError("");
     try {
-      if (isBrowserNative("python")) {
-        const result = await browserExecute("python", code, "", 10000);
+      if (browserCompilerEnabled("python") || isBrowserNative("python")) {
+        const result = browserCompilerEnabled("python") ? await runBrowserCode("python", code) : await browserExecute("python", code, "", 10000);
         if (result.success) {
           setOutput(result.stdout || "(no output)");
         } else {

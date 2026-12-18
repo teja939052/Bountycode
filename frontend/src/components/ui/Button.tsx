@@ -8,7 +8,7 @@ export default function Button({ children, variant = "primary", className = "", 
 
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold px-5 py-3 text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${variants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold px-5 py-3 text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap btn-${variant} ${variants[variant]} ${className}`}
       disabled={disabled}
       aria-disabled={disabled}
       {...props}

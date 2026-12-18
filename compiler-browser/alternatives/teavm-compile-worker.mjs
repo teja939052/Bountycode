@@ -1,0 +1,88 @@
+// Experimental Java 21 compile-only adapter for upstream TeaVM javac.
+// Does not execute student bytecode or expose a JVM to the application origin.
+let runs=0, busy=false, activeId, compiler, loadedBackend;
+let diagnostics=[];
+const MAX_RUNS=20;
+function clearRequest(){
+ compiler.clearSourceFiles();
+ compiler.clearInputClassFiles();
+ compiler.clearOutputFiles();
+}
+self.addEventListener("securitypolicyviolation", event=>{self.postMessage({id:activeId,type:"phase",name:"csp-violation",directive:event.effectiveDirective,blockedURI:event.blockedURI});});
+self.onmessage=async({data})=>{
+ const {id,source,backend="wasm",reuse=false}=data??{};
+ if(busy || runs>=MAX_RUNS || (runs>0&&(!reuse||!compiler||loadedBackend!==backend)) || !["wasm","js"].includes(backend) || typeof id!=="string" || typeof source!=="string" || !source.trim() || source.length>120000){
+   self.postMessage({id,type:"unavailable",message:"Invalid or repeated compile request"});return;
+ }
+ busy=true;
+ runs++;
+ activeId=id;
+ diagnostics=[];
+ const start=performance.now();
+ const stage=name=>self.postMessage({id,type:"phase",name,ms:Math.round(performance.now()-start)});
+ try{
+   const sessionReused=Boolean(compiler);
+   if(!compiler){
+   stage("load-compiler");
+   let compilerLib;
+   if(backend==="js") compilerLib=await import("./vendor/compiler.js");
+   else {
+     const {load}=await import("./vendor/compiler.wasm-runtime.js");
+     compilerLib=(await load(new URL("./vendor/compiler.wasm",import.meta.url).href)).exports;
+   }
+   if(typeof compilerLib.createCompiler!=="function")throw Error("Compiler export missing");
+   stage("load-sdk");
+   const response=await fetch(new URL("./vendor/compile-classlib-teavm.bin",import.meta.url));
+   if(!response.ok)throw Error("Missing pinned compiler SDK: "+response.status);
+   compiler=compilerLib.createCompiler();
+   loadedBackend=backend;
+   compiler.setSdk(new Int8Array(await response.arrayBuffer()));
+   compiler.onDiagnostic(d=>{
+     if(diagnostics.length<100)diagnostics.push({severity:String(d.severity),message:String(d.message).slice(0,2000),line:Number(d.lineNumber)});
+   });
+   }
+   clearRequest();
+   stage(sessionReused?"sdk-reused":"sdk-ready");
+   compiler.addSourceFile("Main.java",source);
+   stage("compile");
+   const ok=compiler.compile();
+   if(!ok){
+     const record={id,type:diagnostics.some(d=>d.severity==="error")?"compile-error":"unavailable",diagnostics,sessionReused,elapsedMs:Math.round(performance.now()-start)};
+     // A diagnostic must not poison the persistent worker.  The next request
+     // may safely rebuild the compiler session in this worker; keeping the
+     // worker avoids a browser-side module-load deadlock after invalid input.
+     clearRequest();
+     compiler=undefined;
+     loadedBackend=undefined;
+     runs=0;
+     self.postMessage(record);
+     return;
+   }
+   stage("collect-class-files");
+   const names=compiler.listOutputFiles();
+   if(!Array.isArray(names)||names.length===0||names.length>256)throw Error("Invalid class output count");
+   let size=0;
+   const files=[];
+   for(const name of names){
+     if(typeof name!=="string"||!/^([A-Za-z_$][\w$]*\/)*[A-Za-z_$][\w$]*\.class$/.test(name))throw Error("Unexpected class path");
+     const raw=compiler.getOutputFile(name);
+     if(!raw||!ArrayBuffer.isView(raw))throw Error("Missing class output");
+     const bytes=new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength).slice();
+     size+=bytes.length;
+     if(size>262144||bytes.length<8||bytes[0]!==202||bytes[1]!==254||bytes[2]!==186||bytes[3]!==190)throw Error("Invalid class output");
+     const major=bytes[6]*256+bytes[7];
+     if(major!==65||bytes[4]!==0||bytes[5]!==0)throw Error("Expected non-preview Java 21 bytecode; got "+major);
+     files.push({name,bytes});
+   }
+   if(!files.some(f=>f.name==="Main.class"))throw Error("Main.class missing");
+   stage("clear-compiled-request");
+   clearRequest();
+   self.postMessage({id,type:"class-files",files,diagnostics,sessionReused,elapsedMs:Math.round(performance.now()-start)},files.map(f=>f.bytes.buffer));
+ }catch(error){
+   compiler=undefined;
+   loadedBackend=undefined;
+   runs=0;
+   self.postMessage({id,type:"unavailable",message:String(error).slice(0,16000),stack:String(error?.stack??"").slice(0,48000),diagnostics});
+ }
+ finally{busy=false;}
+};

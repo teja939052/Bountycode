@@ -1,0 +1,134 @@
+{
+  "generated_from": "feature/browser-first-compiler@371f949d",
+  "generated_at": "2026-12-09",
+  "supported_languages": ["c", "cpp", "python", "java"],
+  "canonical_execution": {
+    "practice": "frontend/src/services/browserCompiler.ts",
+    "function_contracts": "frontend/src/services/browserFunctionHarness.ts",
+    "workspace_state": "frontend/src/components/practice-universal/workspaceState.ts",
+    "official_grading": "server-side judge routes and services; browser results are non-authoritative"
+  },
+  "surfaces": [
+    {
+      "id": "universal-practice",
+      "route": "practice configuration routes",
+      "component": "frontend/src/components/practice-universal/CodingWorkspace.tsx",
+      "execution_path": "browserCompiler / browserFunctionHarness for practice; API for official submission",
+      "grading_authority": "server",
+      "status": "integrated",
+      "evidence": ["frontend/src/components/practice-universal/CodingWorkspace.state.test.ts"]
+    },
+    {
+      "id": "standalone-compiler",
+      "route": "/compiler",
+      "component": "frontend/src/pages/Compiler.tsx",
+      "execution_path": "browserCompiler when enabled; API fallback otherwise",
+      "grading_authority": "server for submit",
+      "status": "partially-integrated",
+      "notes": "Uses the canonical browser runtime but retains legacy editor state and submission orchestration."
+    },
+    {
+      "id": "code-sandbox",
+      "route": "embedded widget",
+      "component": "frontend/src/components/widgets/CodeSandbox.tsx",
+      "execution_path": "browserCompiler",
+      "grading_authority": "practice-only unless parent submits through a trusted route",
+      "status": "partially-integrated"
+    },
+    {
+      "id": "coding-workshop",
+      "route": "lesson workshop",
+      "component": "frontend/src/components/learning/pages/CodingWorkshopPage.tsx",
+      "execution_path": "legacy API compiler loop per visible test",
+      "grading_authority": "mixed; frontend compares outputs before lesson runtime notification",
+      "status": "legacy-path",
+      "blocker": "Must adopt browserCompiler for practice and keep completion/server evidence authoritative."
+    },
+    {
+      "id": "mock-oa",
+      "route": "/mock-oa",
+      "component": "frontend/src/pages/MockOA.tsx",
+      "execution_path": "CodingWorkspace for visible practice plus company-mock server submission for hidden grading",
+      "grading_authority": "server company-mock judge",
+      "status": "integrated_in_source",
+      "evidence": ["frontend/src/pages/MockOA.tsx", "frontend/src/services/api/companyPrep.ts", "backend/app/routes/company_mocks.py"],
+      "blocker": "Requires authenticated runtime evidence for start, visible run, hidden submission, resume and completion."
+    },
+    {
+      "id": "assessment-workspace",
+      "route": "assessment routes",
+      "component": "frontend/src/components/practice-universal/AssessmentWorkspace.tsx",
+      "execution_path": "stateful assessment UI; coding renderer not yet connected here",
+      "grading_authority": "server",
+      "status": "audit-required"
+    },
+    {
+      "id": "coding-challenge",
+      "route": "/coding-challenge",
+      "component": "frontend/src/pages/CodingChallenge.tsx",
+      "execution_path": "challenge API submission",
+      "grading_authority": "server challenge service",
+      "status": "integrated",
+      "evidence": ["frontend/src/pages/CodingChallenge.tsx", "backend/app/routes/coding.py"]
+    },
+    {
+      "id": "interview-session",
+      "route": "/interview/session",
+      "component": "frontend/src/pages/InterviewSession.tsx",
+      "execution_path": "text-answer interview flow; executable coding mode not verified",
+      "grading_authority": "interview service for feedback; coding correctness not wired",
+      "status": "audit-required"
+    },
+    {
+      "id": "learning-missions",
+      "route": "mission and repair routes",
+      "component": "frontend/src/engine/MissionStepRenderer.tsx",
+      "execution_path": "capability-specific; executable step integration requires audit",
+      "grading_authority": "canonical lesson/practice services",
+      "status": "audit-required"
+    },
+    {
+      "id": "dsa-practice",
+      "route": "question practice routes",
+      "component": "frontend/src/components/practice-universal/UniversalPracticeRenderer.tsx",
+      "execution_path": "universal renderer plus registered capabilities",
+      "grading_authority": "server question judge",
+      "status": "partially-integrated",
+      "blocker": "Registry wiring and actual executable question coverage require runtime evidence."
+    },
+    {
+      "id": "independent-practice",
+      "route": "lesson independent practice",
+      "component": "frontend/src/components/learning/pages/IndependentPracticePage.tsx",
+      "execution_path": "CodingWorkspace browser practice plus question or lesson server submission",
+      "grading_authority": "server for executable activities; deterministic evaluator for MCQ/text",
+      "status": "migrated_in_source",
+      "blocker": "Requires runtime journey evidence and canonical question/step identity in every executable payload."
+    }
+  ],
+  "release_blockers": [
+    "Java Ristretto browser execution evidence",
+    "Mock OA coding end-to-end evidence",
+    "AI coding interview execution evidence",
+    "Question-contract coverage and incorrect-solution rejection",
+    "Permanent runtime hosting and cross-browser certification",
+    "Successful TypeScript verification"
+  ],
+  "verification_evidence": [
+    {
+      "criterion": "server_hidden_test_sanitization",
+      "status": "verified",
+      "evidence": "Direct backend assertions confirm lesson hidden_results are replaced by aggregate counts/verdicts and coding challenge responses exclude hidden cases."
+    },
+    {
+      "criterion": "challenge_language_binding",
+      "status": "verified_in_source",
+      "evidence": "Coding challenge submissions reject a requested language that differs from the language stored for the authenticated attempt."
+    },
+    {
+      "criterion": "frontend_workspace_regressions",
+      "status": "verified",
+      "evidence": "CodingWorkspace and browser compiler focused suite: 9 tests passed."
+    }
+  ]
+}

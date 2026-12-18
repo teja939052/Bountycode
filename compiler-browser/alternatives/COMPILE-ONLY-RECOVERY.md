@@ -1,0 +1,9 @@
+# Static JS compile-only projection
+
+Observed after 1faf60ab: WSL recovered, 2048 MiB Gradle heap fixed the earlier OOM/crash, and generateJavaScript failed with native method org.teavm.backend.wasm.runtime.gc.WasmGCResources.acquireResources() has no implementation.
+
+The pinned upstream Compiler exposes both javac and a second TeaVM compiler (generateWebAssembly). CompilerLib.installWorker reaches that nested compiler through Worker.compileAll. BountyForge needs only class files; it already has a separate worker and Ristretto JVM. The JS build now removes the nested compiler methods, exports and fields, removes installWorker, and excludes the unused upstream playground Worker.java from Java compilation. The existing javac implementation, SDK loading, diagnostic callbacks and bytecode retrieval remain unchanged. This is a narrow dependency-pruning hypothesis, not proven attribution of the missing native method. TeaVM's other class-library dependencies may still require WASM-only intrinsics.
+
+Retry run-static-js-candidate.sh with the same clean pinned upstream checkout, verified SDK, native oracle, 2048 MiB build heap and new results directory. The helper records the projection diff next to the candidate output, then restores the exact original upstream file bytes on normal success or failure. Use a disposable checkout. If WSL crashes, inspect git diff and recover only these known changes after preserving evidence; never reset unrelated work.
+
+If the same native method is still reachable, capture the full TeaVM diagnostic call chain (not just its last line), and stop this static-JS lane until the exact dependency is understood. Do not stub acquireResources, disable diagnostics, loosen CSP or upgrade javac to Java 25 as a shortcut. A successful build still must pass strict-CSP smoke and native parity before any Ristretto integration. Main and production remain untouched.

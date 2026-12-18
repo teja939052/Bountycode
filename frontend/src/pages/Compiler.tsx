@@ -6,6 +6,7 @@ import CelebrationOverlay from "../components/CelebrationOverlay";
 import AlgorithmVisualizer from "../components/AlgorithmVisualizer";
 import { playSound } from "../utils/soundEffects";
 import { useCompilerQueue } from "../hooks/useCompilerQueue";
+import { browserCompilerEnabled, runBrowserCode, runBrowserTests } from "../services/browserCompiler";
 import {
   Play, RotateCcw, Plus, Trash2, CheckCircle, XCircle,
   AlertTriangle, Terminal, Settings2, Send,
@@ -80,35 +81,23 @@ interface Submission {
 
 const LANGUAGES = [
   { id: "python", name: "Python", version: "3.10.0", icon: "🐍" },
-  { id: "javascript", name: "JavaScript", version: "18.15.0", icon: "🟨" },
-  { id: "typescript", name: "TypeScript", version: "5.0.3", icon: "🔷" },
   { id: "java", name: "Java", version: "15.0.2", icon: "☕" },
   { id: "cpp", name: "C++", version: "10.2.0", icon: "⚡" },
   { id: "c", name: "C", version: "10.2.0", icon: "🔧" },
-  { id: "go", name: "Go", version: "1.16.2", icon: "🐹" },
-  { id: "rust", name: "Rust", version: "1.68.2", icon: "🦀" },
 ];
 
 const PROBLEM_LANGUAGES = [
   { id: "python", name: "Python", version: "3.10.0", icon: "🐍" },
   { id: "java", name: "Java", version: "15.0.2", icon: "☕" },
   { id: "cpp", name: "C++", version: "10.2.0", icon: "⚡" },
-  { id: "javascript", name: "JavaScript", version: "18.15.0", icon: "🟨" },
   { id: "c", name: "C", version: "10.2.0", icon: "🔧" },
-  { id: "go", name: "Go", version: "1.16.2", icon: "🐹" },
-  { id: "rust", name: "Rust", version: "1.68.2", icon: "🦀" },
-  { id: "typescript", name: "TypeScript", version: "5.0.3", icon: "🔷" },
 ];
 
 const DEFAULT_CODE = {
   python: `def solution():\n    # Your code here\n    pass\n\nif __name__ == "__main__":\n    print(solution())`,
-  javascript: `function solution() {\n    // Your code here\n}\n\nconsole.log(solution());`,
   java: `public class Main {\n    public static void main(String[] args) {\n        // Your code here\n    }\n}`,
   cpp: `#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Your code here\n    return 0;\n}`,
   c: `#include <stdio.h>\n\nint main() {\n    // Your code here\n    return 0;\n}`,
-  go: `package main\n\nimport "fmt"\n\nfunc main() {\n    // Your code here\n}`,
-  rust: `fn main() {\n    // Your code here\n}`,
-  typescript: `function solution(): any {\n    // Your code here\n}\n\nconsole.log(solution());`,
 };
 
 const DEFAULT_CODE_PROBLEM = {
@@ -228,6 +217,8 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   const [testCases, setTestCases] = useState([{ id: 1, input: "", expected: "", isHidden: false }]);
   const [results, setResults] = useState<ExecutionData | null>(null);
   const [loading, setLoading] = useState(false);
+  const localRunRef = useRef<AbortController | null>(null);
+  useEffect(() => () => localRunRef.current?.abort(), []);
   const [error, setError] = useState<ErrorInfo | null>(null);
   const [executionTime, setExecutionTime] = useState<number | null>(null);
   const [memoryUsage, setMemoryUsage] = useState<number | null>(null);
@@ -377,13 +368,18 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   }, [handleSplitDrag]);
 
   const handleRun = async () => {
+    if (loading || localRunRef.current) return;
+    const controller = browserCompilerEnabled(language) ? new AbortController() : null;
+    localRunRef.current = controller;
     setLoading(true);
     setError(null);
     setResults(null);
     setExecutionTime(null);
     setMemoryUsage(null);
     try {
-      const data: any = await executeCompilerJob({
+      const data: any = browserCompilerEnabled(language)
+        ? await runBrowserCode(language, code, stdin, controller?.signal)
+        : await executeCompilerJob({
         run: () => api.executeCompilerCode({ code, language, stdin, timeout: 10 }),
         submitAsync: () => api.executeCompilerCode({ code, language, stdin, timeout: 10, async_mode: true }),
       });
@@ -392,7 +388,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
         setExecutionTime(data.execution_time);
         setMemoryUsage(data.memory_usage);
         setActiveTab("console");
-        setStatusNote(`Run finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
+        setStatusNote(`${data.source === "browser-practice" ? "Local practice" : "Run"} finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
         playSound.success();
       } else {
         playSound.error();
@@ -418,12 +414,14 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       });
       setActiveTab("console");
     } finally {
+      localRunRef.current = null;
       setLoading(false);
     }
   };
 
   const handleRunTestCases = async () => {
-    const valid = testCases.filter((tc) => tc.input || tc.expected);
+    if (loading || localRunRef.current) return;
+    const valid = testCases.filter((tc) => !tc.isHidden && (tc.input || tc.expected));
     if (!valid.length) {
       setActiveTab("testcases");
       setActiveTestCase(0);
@@ -431,13 +429,17 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       setStatusNote("Add a visible test case to run against");
       return;
     }
+    const controller = browserCompilerEnabled(language) ? new AbortController() : null;
+    localRunRef.current = controller;
     setLoading(true);
     setError(null);
     setResults(null);
     setExecutionTime(null);
     setMemoryUsage(null);
     try {
-      const data: any = await executeCompilerJob({
+      const data: any = browserCompilerEnabled(language)
+        ? await runBrowserTests(language, code, valid, controller?.signal)
+        : await executeCompilerJob({
         run: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10 }),
         submitAsync: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10, async_mode: true }),
       });
@@ -445,7 +447,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       const totalTime = data.results?.reduce((a, r) => a + (r.execution_time || 0), 0) || 0;
       setExecutionTime(totalTime);
       setActiveTab("console");
-      setStatusNote(data.all_passed ? "All test cases passed" : "Some test cases still fail");
+      setStatusNote((data.source === "browser-practice" ? "Local practice — " : "") + (data.all_passed ? "All test cases passed" : "Some test cases still fail"));
       if (data.all_passed) playSound.success();
       else playSound.error();
     } catch (err) {
@@ -457,6 +459,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       });
       setActiveTab("console");
     } finally {
+      localRunRef.current = null;
       setLoading(false);
     }
   };
@@ -557,6 +560,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   };
 
   const handleSubmit = async () => {
+    if (loading || localRunRef.current) return;
     if (!problemId) { setError({ message: "No problem selected. Open a problem to submit.", type: "validation" }); return; }
     setLoading(true);
     setError(null);
@@ -644,7 +648,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   };
 
   const downloadCode = () => {
-    const ext = LANGUAGES.find(l => l.id === language)?.icon ? `.${language === "cpp" ? "cpp" : language === "javascript" ? "js" : language === "typescript" ? "ts" : language}` : ".txt";
+    const ext = LANGUAGES.find(l => l.id === language)?.icon ? `.${language === "cpp" ? "cpp" : language}` : ".txt";
     const blob = new Blob([code], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -734,13 +738,14 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
             </button>
           </div>
 
-          <select value={language} onChange={(e) => setLanguage(e.target.value)} className="max-w-[100px] rounded border border-black/5 bg-white px-2 py-1 text-xs text-brand-secondary focus:outline-none sm:max-w-none">
+          <select value={language} disabled={loading} onChange={(e) => setLanguage(e.target.value)} className="max-w-[100px] rounded border border-black/5 bg-white px-2 py-1 text-xs text-brand-secondary focus:outline-none sm:max-w-none">
             {langs.map((l) => <option key={l.id} value={l.id}>{l.icon} {l.name}</option>)}
           </select>
           <button onClick={handleRun} disabled={loading} className="flex items-center gap-1 px-2 sm:px-2.5 py-1 bg-brand-emerald hover:bg-brand-emerald-dark disabled:opacity-50 text-text-primary text-xs font-medium rounded transition-colors">
             {loading ? <Loader size={11} className="animate-spin" /> : <><Play size={11} /> <span className="hidden sm:inline">Run</span></>}
           </button>
-          <button onClick={handleTraceCode} disabled={traceLoading} className="flex items-center gap-1 px-2 sm:px-2.5 py-1 bg-brand-lavender hover:bg-brand-lavender-dark disabled:opacity-50 text-text-primary text-xs font-medium rounded transition-colors shadow-brand-lavender/30">
+          {loading && localRunRef.current && <button type="button" onClick={() => localRunRef.current?.abort()} className="px-2 py-1 text-xs text-brand-secondary border rounded">Stop</button>}
+           <button onClick={handleTraceCode} disabled={traceLoading} className="flex items-center gap-1 px-2 sm:px-2.5 py-1 bg-brand-lavender hover:bg-brand-lavender-dark disabled:opacity-50 text-text-primary text-xs font-medium rounded transition-colors shadow-brand-lavender/30">
             {traceLoading ? <Loader size={11} className="animate-spin" /> : <><Sparkles size={11} /> <span className="hidden sm:inline">Visualize</span></>}
           </button>
           <button onClick={handleCreativeMind} disabled={creativeLoading} className="flex items-center gap-1 px-2 sm:px-2.5 py-1 bg-brand-rose hover:bg-brand-rose-dark disabled:opacity-50 text-text-primary text-xs font-medium rounded transition-colors shadow-brand-rose/30">

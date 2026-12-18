@@ -119,7 +119,7 @@ export const questionsApi = {
   ): Promise<SubmitResult> {
     return request(
       `/api/v1/questions/${encodeURIComponent(questionId)}/submit`,
-      payload,
+      { method: "POST", body: JSON.stringify(payload) },
     );
   },
 

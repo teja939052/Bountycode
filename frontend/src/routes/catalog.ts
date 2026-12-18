@@ -89,7 +89,7 @@ const SolveProblem = lazy(() => import("../pages/SolveProblem"));
 const ProblemOfTheDay = lazy(() => import("../pages/ProblemOfTheDay"));
 const DSAVisualizer = lazy(() => import("../pages/DSAVisualizer"));
 const CompareVisualizer = lazy(() => import("../pages/CompareVisualizer"));
-const Compiler = lazy(() => import("../pages/Compiler"));
+const PublicCompiler = lazy(() => import("../pages/PublicCompiler"));
 const CodePlayground = lazy(() => import("../pages/CodePlayground"));
 
 const TowerDashboard = lazy(() => import("../pages/TowerDashboard"));
@@ -609,13 +609,32 @@ export const ROUTE_CATALOG: RouteDefinition[] = [
     id: "compiler",
     path: "/compiler",
     hub: "practice",
-    auth: "protected",
-    component: Compiler,
+    auth: "public",
+    component: PublicCompiler,
     errorBoundary: "Compiler",
-    apis: [
-      "/api/v1/compiler/languages",
-      "/api/v1/compiler/execute",
-    ],
+    apis: [],
+    loading: "Loading compiler…",
+    navLocation: "practice",
+  },
+  {
+    id: "compiler-language",
+    path: "/compiler/:language",
+    hub: "practice",
+    auth: "public",
+    component: PublicCompiler,
+    errorBoundary: "Compiler",
+    apis: [],
+    loading: "Loading compiler…",
+    navLocation: "practice",
+  },
+  {
+    id: "compiler-examples",
+    path: "/compiler/:language/examples",
+    hub: "practice",
+    auth: "public",
+    component: PublicCompiler,
+    errorBoundary: "Compiler",
+    apis: [],
     loading: "Loading compiler…",
     navLocation: "practice",
   },

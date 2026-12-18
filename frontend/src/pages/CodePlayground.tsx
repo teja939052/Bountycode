@@ -1,3 +1,4 @@
+import { browserCompilerEnabled, runBrowserCode } from "../services/browserCompiler";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Editor from "@monaco-editor/react";
@@ -109,7 +110,9 @@ export default function CodePlayground() {
 
     // For non-HTML projects, use Piston API
     try {
-      const result = await api.executeCompilerCode({
+      const result: any = browserCompilerEnabled(activeFile?.language || "python")
+        ? await runBrowserCode(activeFile?.language || "python", activeFile?.content || "")
+        : await api.executeCompilerCode({
         code: activeFile?.content || "",
         language: activeFile?.language || "python",
         stdin: "",
@@ -119,7 +122,7 @@ export default function CodePlayground() {
         setOutput(result.stdout || "✓ Executed successfully (no output)");
         if (result.stderr) setOutput((prev) => prev + "\n⚠ " + result.stderr);
       } else {
-        setOutput("✗ Error: " + (result.error || result.stderr || "Execution failed"));
+        setOutput("✗ Error: " + (result.compile_error || result.error || result.stderr || "Execution failed"));
       }
     } catch (err) {
       setOutput("✗ Execution failed: " + (err.message || "Unknown error"));

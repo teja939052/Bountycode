@@ -22,6 +22,7 @@ from sqlalchemy import select, update, func, and_
 
 from app.models.gamification import GamificationProfile, XPEventLedger
 from app.models.identity import User
+from app.services.gamification_core import normalize_badge_ids
 from app.repositories.gamification import (
     GamificationProfileRepository,
     XPEventLedgerRepository,
@@ -173,7 +174,7 @@ class PostgresGamificationService:
         # Badge criteria are curated server data. Unknown criteria never award.
         badge_repo = BadgeRepository(self.session)
         user_badges = UserBadgeRepository(self.session)
-        earned = set(profile.badges or [])
+        earned = set(normalize_badge_ids(profile.badges))
         new_badges = []
         for badge in await badge_repo.get_active():
             if badge.badge_id in earned:
@@ -216,7 +217,7 @@ class PostgresGamificationService:
         return {
             "user_id": str(profile.user_id), "xp": profile.xp, "level": profile.level,
             "streak": profile.streak, "coins": profile.coins, "stars": profile.stars,
-            "diamonds": profile.diamonds, "badges": profile.badges or [],
+            "diamonds": profile.diamonds, "badges": normalize_badge_ids(profile.badges),
             "created_at": profile.created_at.isoformat() if profile.created_at else None,
             "updated_at": profile.updated_at.isoformat() if profile.updated_at else None,
         }

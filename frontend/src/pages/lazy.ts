@@ -36,6 +36,7 @@ const routeImportFns = {
   ReadinessPage: () => import("./ReadinessPage"),
   Enterprise: () => import("./Enterprise"),
   Compiler: () => import("./Compiler"),
+  PublicCompiler: () => import("./PublicCompiler"),
   SolveProblem: () => import("./SolveProblem"),
   ForgotPassword: () => import("./ForgotPassword"),
   ResetPassword: () => import("./ResetPassword"),
@@ -166,6 +167,7 @@ const Analytics = lazy(() => import("./Analytics"));
 const Enterprise = lazy(() => import("./Enterprise"));
 const ReadinessPage = lazy(() => import("./ReadinessPage"));
 const Compiler = lazy(() => import("./Compiler"));
+const PublicCompiler = lazy(() => import("./PublicCompiler"));
 const SolveProblem = lazy(() => import("./SolveProblem"));
 const ForgotPassword = lazy(() => import("./ForgotPassword"));
 const ResetPassword = lazy(() => import("./ResetPassword"));
@@ -271,6 +273,7 @@ export {
   Enterprise,
   ReadinessPage,
   Compiler,
+  PublicCompiler,
   SolveProblem,
   ForgotPassword,
   ResetPassword,
