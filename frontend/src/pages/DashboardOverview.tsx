@@ -3,7 +3,7 @@ import {ConsistencyPanel,type Consistency} from '../components/learning/experien
 const RewardHud=lazy(()=>import('../components/learning/experience/RewardHud'));
 import {lazy,Suspense,useCallback,useEffect,useState,useRef,type FormEvent} from "react";
 import {Link,useNavigate} from "react-router-dom";
-import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,Clock,Target,RefreshCw,Layers,LayoutDashboard,Code2,Building2,ClipboardCheck,BarChart3,Settings2,LogOut,ChevronDown,Menu,X,Flame} from "lucide-react";
+import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,Clock,Target,RefreshCw,Layers,LayoutDashboard,Code2,Building2,ClipboardCheck,BarChart3,Settings2,LogOut,ChevronDown,Menu,X,Play,Flame} from "lucide-react";
 import {BountyTriquetra} from "../components/brand/BountyTriquetra";
 import GuideCreature from "../components/learning/GuideCreature";
 import useAuthStore from "../store/authStore";
