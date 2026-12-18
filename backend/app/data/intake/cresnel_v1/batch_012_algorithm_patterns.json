@@ -1,0 +1,846 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.dsa.coin_change.01.v1",
+      "base_lesson_id": "dsa.coin_change.01",
+      "base_content_version": 1,
+      "base_blob_sha": "c85a352948fbfd27517536e65625dd0883fd22f5",
+      "skill_id": "dsa.dp",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Minimum coins need a recurrence",
+      "objective": "Use an amount-indexed dynamic program rather than a greedy assumption.",
+      "example": {
+        "language": "conceptual",
+        "expected": "2",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Minimum coins need a recurrence."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Coins 1,3,4; amount 6. Let dp[0]=0 and dp[x]=1+min(dp[x-c]) over available coins c≤x."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What is the minimum number of coins for 6?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Two 3s make 6. The greedy 4+1+1 uses three coins."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A locally largest coin does not always lead to the global minimum."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Use coins 2,5 and amount 3. No exact sum is possible."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Use an amount-indexed dynamic program rather than a greedy assumption."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is the minimum number of coins for 6?",
+        "options": [
+          "2",
+          "3",
+          "6"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "Two 3s make 6. The greedy 4+1+1 uses three coins.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Use coins 2,5 and amount 3. No exact sum is possible.",
+        "expected": "-1",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.lcs.01.v1",
+      "base_lesson_id": "dsa.lcs.01",
+      "base_content_version": 1,
+      "base_blob_sha": "51927500011a278f32f585398d5f8a02584fe73f",
+      "skill_id": "dsa.dp",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Keep order while skipping characters",
+      "objective": "Distinguish a subsequence from a contiguous substring.",
+      "example": {
+        "language": "conceptual",
+        "expected": "3",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Keep order while skipping characters."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Strings ABCD and ACBD share subsequences ABD and ACD. Let dp[i][j] store the best length for their first i and j characters."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What is the LCS length?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "A length-three subsequence exists; length four would require identical strings."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Matching characters extend the diagonal state; otherwise take the maximum of the top and left states."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Compare ABC with BAC."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Distinguish a subsequence from a contiguous substring."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is the LCS length?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "A length-three subsequence exists; length four would require identical strings.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Compare ABC with BAC.",
+        "expected": "2",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.lis.01.v1",
+      "base_lesson_id": "dsa.lis.01",
+      "base_content_version": 1,
+      "base_blob_sha": "dfd788c555ac27aeb14753d807d9680b55a1f50e",
+      "skill_id": "dsa.dp",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Extend only strictly increasing endings",
+      "objective": "Trace the longest increasing subsequence recurrence.",
+      "example": {
+        "language": "conceptual",
+        "expected": "3",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Extend only strictly increasing endings."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Array [3,1,2,2,5]. Let dp[i] be the longest strictly increasing subsequence ending at i; start each at 1."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What is the LIS length?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "1,2,5 is length three. The repeated 2 cannot extend a strict increase."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A subsequence may skip items. Equal values do not extend a strictly increasing sequence."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Replace the second 2 by 4."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Trace the longest increasing subsequence recurrence."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is the LIS length?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "1,2,5 is length three. The repeated 2 cannot extend a strict increase.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Replace the second 2 by 4.",
+        "expected": "4",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.knapsack_01.01.v1",
+      "base_lesson_id": "dsa.knapsack_01.01",
+      "base_content_version": 1,
+      "base_blob_sha": "e56d645c1a82a9944a4df424b02cd8ef43fb9f90",
+      "skill_id": "dsa.dp",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Choose each item at most once",
+      "objective": "Compare take and skip under a capacity constraint.",
+      "example": {
+        "language": "conceptual",
+        "expected": "14",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Choose each item at most once."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Capacity 5; items (weight,value)=(2,6),(3,8),(4,9). Each is available once."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Maximum total value?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The first two fit exactly and give 14. No other pair fits."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "In a one-dimensional 0/1 DP, iterate capacity downward to avoid reusing the current item."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Reduce capacity to 4."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Compare take and skip under a capacity constraint."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Maximum total value?",
+        "options": [
+          "9",
+          "14",
+          "16"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "The first two fit exactly and give 14. No other pair fits.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Reduce capacity to 4.",
+        "expected": "9",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.trie.ops.01.v1",
+      "base_lesson_id": "dsa.trie.ops.01",
+      "base_content_version": 1,
+      "base_blob_sha": "372ec1b680bfd2cbf379aead08b689ed9f2168db",
+      "skill_id": "dsa.foundations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Store shared prefixes, mark complete words",
+      "objective": "Distinguish trie path existence from word membership.",
+      "example": {
+        "language": "conceptual",
+        "expected": "No",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Store shared prefixes, mark complete words."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Insert cat, car, and cart into a trie. The nodes c→a→r exist, with r marked terminal; t is also terminal."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Is ca a stored complete word?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The path ca exists, but no terminal marker was set for ca."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A word may end at a node that also has children; do not equate terminal with leaf."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Insert ca itself, keeping every other word."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Distinguish trie path existence from word membership."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Is ca a stored complete word?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if it is a leaf"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "The path ca exists, but no terminal marker was set for ca.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Insert ca itself, keeping every other word.",
+        "expected": "ca is now a complete word",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.intervals.01.v1",
+      "base_lesson_id": "dsa.intervals.01",
+      "base_content_version": 1,
+      "base_blob_sha": "bbbe35328518553a95dd759e17d7639bb2ead416",
+      "skill_id": "dsa.graph",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Merge overlapping intervals after sorting",
+      "objective": "Maintain the current merged interval and extend its end.",
+      "example": {
+        "language": "conceptual",
+        "expected": "[1,6], [8,9]",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Merge overlapping intervals after sorting."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Closed intervals [1,4], [3,6], [8,9]. Sort by start and merge when next.start≤current.end."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Merged intervals?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "1..4 overlaps 3..6, creating 1..6. There is a gap before 8."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Use max(current.end,next.end) so a nested interval cannot shrink the merged range."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Insert [5,8] into the original set."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Maintain the current merged interval and extend its end."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Merged intervals?",
+        "options": [
+          "[1,6], [8,9]",
+          "[1,9]",
+          "[1,4], [3,6], [8,9]"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "1..4 overlaps 3..6, creating 1..6. There is a gap before 8.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Insert [5,8] into the original set.",
+        "expected": "[1,9]",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.sorting.merge.01.v1",
+      "base_lesson_id": "dsa.sorting.merge.01",
+      "base_content_version": 1,
+      "base_blob_sha": "9343a1c80a81f290b2bd962efb4496467f50b56b",
+      "skill_id": "dsa.foundations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Merge two sorted halves",
+      "objective": "Advance one pointer at a time to combine sorted sequences.",
+      "example": {
+        "language": "conceptual",
+        "expected": "1,2,3",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Merge two sorted halves."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Left [1,4,7], right [2,3,8]. Compare the current first unmerged items and append the smaller one."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What are the first three merged values?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Choose 1 from left, then 2 and 3 from right."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "For stability, choose the left item on equal keys when left contains earlier original items."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Merge [2,2] with [2,5], preserving left-before-right ties."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Advance one pointer at a time to combine sorted sequences."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What are the first three merged values?",
+        "options": [
+          "1,2,3",
+          "1,4,7",
+          "2,3,4"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "Choose 1 from left, then 2 and 3 from right.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Merge [2,2] with [2,5], preserving left-before-right ties.",
+        "expected": "2,2,2,5",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.bit_manipulation.01.v1",
+      "base_lesson_id": "dsa.bit_manipulation.01",
+      "base_content_version": 1,
+      "base_blob_sha": "b72b23c33779a7f6c3fbbc5c5910610c02831299",
+      "skill_id": "dsa.bit_manipulation",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Use XOR to cancel matching bits",
+      "objective": "Reason about XOR and equal-value cancellation.",
+      "example": {
+        "language": "conceptual",
+        "expected": "3",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Use XOR to cancel matching bits."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "For nonnegative integers, XOR produces 1 where corresponding bits differ. Thus x XOR x=0 and x XOR 0=x."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Evaluate 6 XOR 3 XOR 6."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The two 6 values cancel, leaving 3."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "XOR is not addition or OR; repeated values cancel only in pairs."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Evaluate 9 XOR 2 XOR 9 XOR 2 XOR 7."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Reason about XOR and equal-value cancellation."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Evaluate 6 XOR 3 XOR 6.",
+        "options": [
+          "0",
+          "3",
+          "5"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "The two 6 values cancel, leaving 3.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Evaluate 9 XOR 2 XOR 9 XOR 2 XOR 7.",
+        "expected": "7",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.edit_distance.01.v1",
+      "base_lesson_id": "dsa.edit_distance.01",
+      "base_content_version": 1,
+      "base_blob_sha": "037800902439daf3edf313327cdd502633f3d005",
+      "skill_id": "dsa.dp",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Count edits between prefixes",
+      "objective": "Use insert, delete and replace at unit cost.",
+      "example": {
+        "language": "conceptual",
+        "expected": "1",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Count edits between prefixes."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Transform cat into cut with unit-cost insertion, deletion or substitution. No transposition operation is allowed."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Minimum edit distance?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Replace a by u; one substitution suffices and zero cannot."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "When characters differ, the recurrence compares delete, insert and substitute; it is not merely the length difference."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Transform an empty string into abc."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Use insert, delete and replace at unit cost."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Minimum edit distance?",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "Replace a by u; one substitution suffices and zero cannot.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Transform an empty string into abc.",
+        "expected": "3",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.arrays.two_sum.01.v1",
+      "base_lesson_id": "dsa.arrays.two_sum.01",
+      "base_content_version": 1,
+      "base_blob_sha": "96141697a2adb5a953316beaa9436f6324e63828",
+      "skill_id": "dsa.foundations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Move two pointers using sorted order",
+      "objective": "Find a pair in a sorted array without revisiting ruled-out candidates.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Right moves left",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Cresnel opens a concrete challenge: Move two pointers using sorted order."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Sorted [1,2,4,7,11], target 9. Start left=0, right=4; current sum=12."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which pointer moves first?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "12 exceeds 9, so decrease the sum by moving the right pointer left."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "This elimination relies on sorted ascending values; do not apply it unchanged to an unsorted array."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Continue the trace to find 2+7."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Find a pair in a sorted array without revisiting ruled-out candidates."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which pointer moves first?",
+        "options": [
+          "Left moves right",
+          "Right moves left",
+          "Both move inward"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the stated invariant and the current state before choosing."
+        ],
+        "explanation": "12 exceeds 9, so decrease the sum by moving the right pointer left.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Continue the trace to find 2+7.",
+        "expected": "indices 1 and 3",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}
