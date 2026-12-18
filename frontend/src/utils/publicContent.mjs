@@ -22,6 +22,27 @@ function validQuestion(q){
  if(Object.hasOwn(q,'neutral'))keys.push('neutral');
  return exact(q,keys)&&text(q.prompt)&&text(q.title)&&text(q.version,200)&&typeof q.skill_id==='string'&&ID.test(q.skill_id)&&['easy','medium','hard','beginner','intermediate','advanced','expert'].includes(q.difficulty)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&q.options.every(x=>text(x))&&(!Object.hasOwn(q,'neutral')||validNeutral(q.neutral));
 }
+// Keep the client lesson boundary as narrow as the canonical CDN exporter.
+const PHASES=["feel","discover","predict","build","break","transfer","return"];
+export function validPublicLesson(item){
+ const keys=["kind","id","version","title","skill_id","mode","objective","theme","scenes"];
+ if(!exact(item,keys)||item.kind!=="lesson"||item.mode!=="public_formative_read_only"
+    ||typeof item.id!=="string"||!ID.test(item.id)||typeof item.skill_id!=="string"||!ID.test(item.skill_id)
+    ||!text(item.version,200)||!text(item.title)||!text(item.objective)||!text(item.theme,80)
+    ||!Array.isArray(item.scenes)||item.scenes.length!==PHASES.length)return false;
+ return item.scenes.every((scene,i)=>{
+  const phase=PHASES[i],required=["phase","title","narration"];
+  if(!plain(scene)||scene.phase!==phase||!text(scene.title)||!text(scene.narration))return false;
+  if(phase==="predict")return exact(scene,[...required,"prompt","options"])&&text(scene.prompt)
+    &&Array.isArray(scene.options)&&scene.options.length>=2&&scene.options.length<=6
+    &&scene.options.every(v=>text(v));
+  if(phase==="discover"&&(Object.hasOwn(scene,"code")||Object.hasOwn(scene,"language")))
+    return exact(scene,[...required,"code","language"])&&text(scene.code)&&text(scene.language,80);
+  if(phase==="build"&&Object.hasOwn(scene,"visual_lab"))
+    return exact(scene,[...required,"visual_lab"])&&scene.visual_lab===true;
+  return exact(scene,required);
+ });
+}
 function validEntry(e){return exact(e,['id','version','title','hash'])&&typeof e.id==='string'&&ID.test(e.id)&&text(e.version,200)&&text(e.title,200)&&typeof e.hash==='string'&&HASH.test(e.hash);}
 
 function bounded(promise,ms){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Cache unavailable")),ms)})]).finally(()=>clearTimeout(timer));}
@@ -93,7 +114,7 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
    const entry=matches[0],payload=await object(entry.hash);
    // A manifest may have expired or been replaced while object reads were in flight.
    if(m!==manifest||now()>=expires)return null;
-   if(!plain(payload)||payload.kind!==kind||payload.id!==id||payload.version!==entry.version||payload.mode!=="public_formative_read_only"||(kind==="question"&&!validQuestion(payload)))return null;
+   if(!plain(payload)||payload.kind!==kind||payload.id!==id||payload.version!==entry.version||payload.mode!=="public_formative_read_only"||(kind==="question"?!validQuestion(payload):!validPublicLesson(payload)))return null;
    return structuredClone(payload);
   }catch{return null;}
  }
