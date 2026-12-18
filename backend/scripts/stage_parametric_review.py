@@ -18,6 +18,8 @@ import tempfile
 
 from app.services.question_release import digest, normalize_question
 from app.services.skill_taxonomy import is_canonical
+from app.services.practice_visuals import frame
+from app.services.cognitive_lab import validate_lab
 
 ROOT = Path(__file__).resolve().parents[1]
 INTAKE = ROOT / "app/data/intake/cresnel_v1/parametric"
@@ -135,11 +137,33 @@ def build_bank(directory=INTAKE):
             except (ValueError, TypeError, KeyError) as exc:
                 rejected.append({"batch": path.name, "id": raw.get("id") if isinstance(raw, dict) else None,
                                  "reason": str(exc)})
+    visual_review = Counter()
+    for candidate in questions:
+        draft = candidate.get("proposed_practice_visuals")
+        walkthrough = candidate.get("proposed_practice_walkthrough")
+        if isinstance(draft, dict):
+            visual_review["visual_drafts"] += 1
+            if frame(draft.get("neutral")) is not None:
+                visual_review["valid_neutral_frames"] += 1
+            hints = draft.get("hints")
+            if (isinstance(hints, list) and len(hints) == len(candidate["hints"])
+                    and all(h is None or frame(h) is not None for h in hints)):
+                visual_review["valid_hint_frames"] += 1
+            if validate_lab(draft.get("solution")) is not None:
+                visual_review["valid_guided_labs"] += 1
+            else:
+                visual_review["guided_lab_needs_revision"] += 1
+        if isinstance(walkthrough, dict):
+            frames = walkthrough.get("frames")
+            if isinstance(frames, list) and 2 <= len(frames) <= 80 and all(frame(f) is not None for f in frames):
+                visual_review["valid_walkthrough_frames"] += 1
+            else:
+                visual_review["walkthrough_needs_revision"] += 1
     bank = {"schema_version": 1, "release_status": "UNVERIFIED_UNPUBLISHED", "questions": questions}
     report = {"batches": len(seen_batches), "candidates": len(questions), "rejected": rejected,
               "domains": dict(sorted(domain_counts.items())), "families": dict(sorted(family_counts.items())),
               "walkthroughs": walkthrough_count, "missing_walkthroughs": len(questions) - walkthrough_count,
-              "published": 0}
+              "visual_review": dict(sorted(visual_review.items())), "published": 0}
     return bank, report
 
 
