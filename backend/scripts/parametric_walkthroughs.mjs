@@ -1,3 +1,4 @@
+import {GAP_FAMILIES,modelGap} from "./parametric_gap_walkthroughs.mjs";
 import {COMPLETION_FAMILIES,modelCompletion} from "./parametric_completion_walkthroughs.mjs";
 import {REMAINING_FAMILIES,modelRemaining} from "./parametric_remaining_walkthroughs.mjs";
 import {CORE_FAMILIES,modelCore} from "./parametric_core_walkthroughs.mjs";
@@ -9,7 +10,7 @@ const cell=(label,value)=>({label,value:String(value)});
 const fmt=a=>a.join(", ");
 const nums=s=>s.split(",").map(v=>Number(v.trim()));
 const sum=a=>a.reduce((x,y)=>x+y,0);
-export const FAMILIES=Object.freeze(["range-count","fixed-window","round-robin","pseudocode-sum","prefix-range","hash-frequency","sorted-pair-scan","dp-stairs","fifo-page-faults","lower-bound-first","bubble-inversion-swaps","dfs-branch-order","pseudo-triangular-iterations","sql-having-threshold","weighted-group-mean","array-rotation-index","array-kadane-ending","prefix-zero-sum-count","hash-complement-pair-count","two-pointer-merge-rank","window-distinct-max","monotonic-next-greater-distance","binary-upper-bound","dp-min-coin-count","dp-lis-length",...DSA_FAMILIES,...PLACEMENT_FAMILIES,...CORE_FAMILIES,...REMAINING_FAMILIES,...COMPLETION_FAMILIES]);
+export const FAMILIES=Object.freeze(["range-count","fixed-window","round-robin","pseudocode-sum","prefix-range","hash-frequency","sorted-pair-scan","dp-stairs","fifo-page-faults","lower-bound-first","bubble-inversion-swaps","dfs-branch-order","pseudo-triangular-iterations","sql-having-threshold","weighted-group-mean","array-rotation-index","array-kadane-ending","prefix-zero-sum-count","hash-complement-pair-count","two-pointer-merge-rank","window-distinct-max","monotonic-next-greater-distance","binary-upper-bound","dp-min-coin-count","dp-lis-length",...DSA_FAMILIES,...PLACEMENT_FAMILIES,...CORE_FAMILIES,...REMAINING_FAMILIES,...COMPLETION_FAMILIES,...GAP_FAMILIES]);
 export function buildWalkthrough(q){
  const family=String(q.family).replace(/^parametric:/,"");
  if(!FAMILIES.includes(family))return null;
@@ -171,7 +172,7 @@ export function buildWalkthrough(q){
   for(let j=1;j<arr.length;j++){for(let k=0;k<j;k++){const old=dp[j],valid=arr[k]<arr[j];if(valid)dp[j]=Math.max(dp[j],dp[k]+1);push(valid?"An earlier smaller value can extend its subsequence.":"Equal or larger values cannot extend a strictly increasing subsequence.",{index:j,earlier:k,value:arr[j],priorValue:arr[k],previous:old,current:dp[j],table:fmt(dp)});}}
   answer=Math.max(...dp);push("Take the maximum ending length across all positions.",{table:fmt(dp),length:answer});cost("O(n²)","O(n)","Quadratic dynamic programming, not the faster tails-based algorithm.");break;
  }
- default:answer=COMPLETION_FAMILIES.includes(family)?modelCompletion(family,{data,n,a,push,cost}):REMAINING_FAMILIES.includes(family)?modelRemaining(family,{q,data,n,a,push,cost}):CORE_FAMILIES.includes(family)?modelCore(family,{data,n,a,push,cost}):PLACEMENT_FAMILIES.includes(family)?modelPlacement(family,{data,n,a,push,cost}):modelDSA(family,{data,n,a,push,cost});break;
+ default:answer=GAP_FAMILIES.includes(family)?modelGap(family,{data,n,a,push,cost}):COMPLETION_FAMILIES.includes(family)?modelCompletion(family,{data,n,a,push,cost}):REMAINING_FAMILIES.includes(family)?modelRemaining(family,{q,data,n,a,push,cost}):CORE_FAMILIES.includes(family)?modelCore(family,{data,n,a,push,cost}):PLACEMENT_FAMILIES.includes(family)?modelPlacement(family,{data,n,a,push,cost}):modelDSA(family,{data,n,a,push,cost});break;
  }
  if(String(answer)!==q.correct_answer)throw Error("Walkthrough answer mismatch "+q.id+": "+answer+" vs "+q.correct_answer);
  const checkText=(s,n)=>typeof s==="string"&&s.trim()&&s.length<=n;
