@@ -46,5 +46,29 @@ test("all 2720 walkthrough drafts regenerate from exact committed source batches
    frames+=w.frames.length;
   }
  }
- assert.equal(ids.size,2720);assert.equal(families.size,FAMILIES.length);assert.equal(frames,19558);
+ assert.equal(ids.size,2720);assert.equal(families.size,136);assert.equal(frames,19558);
+});
+
+
+test("220 recent candidates have source-bound deterministic walkthroughs",()=>{
+ const ids=new Set(),families=new Set();
+ for(let n=176;n<=186;n++){
+  const raw=readFileSync(file("parametric",n));
+  const source=JSON.parse(raw.toString("utf8"));
+  const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+  const out=buildBatch(source,sha);
+  assert.equal(out.release_status,"UNVERIFIED_UNPUBLISHED");
+  assert.equal(out.source_blob,sha);
+  assert.deepEqual(out,buildBatch(source,sha));
+  families.add(out.family);
+  for(const [i,item] of out.items.entries()){
+   assert.ok(!ids.has(item.id));ids.add(item.id);
+   const w=item.proposed_practice_walkthrough;
+   assert.equal(w.review_status,"UNVERIFIED");
+   assert.equal(w.answer,source.questions[i].correct_answer);
+   assert.match(w.frames.at(-1).caption,/^Edge case to remember:/);
+   if(n>=180)assert.ok(w.complexity?.time&&w.complexity?.space);
+  }
+ }
+ assert.equal(ids.size,220);assert.equal(families.size,11);assert.equal(FAMILIES.length,147);
 });
