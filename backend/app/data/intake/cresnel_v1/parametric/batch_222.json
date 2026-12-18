@@ -1,0 +1,3428 @@
+{
+  "schema_version": 1,
+  "batch": 222,
+  "family": "parametric:dsu-component-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-dsu-component-count-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 5 initially isolated nodes numbered 0 to 4. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "correct_index": 1,
+      "correct_answer": "1",
+      "explanation": "Component count after each union: 0-1: 4; 1-2: 3; 0-2: 3; 3-4: 2; 2-3: 1; 4-4: 1. Final count 1.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "5"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "5"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 4; 1-2: 3; 0-2: 3; 3-4: 2; 2-3: 1; 4-4: 1. Final count 1.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 5 initially isolated nodes numbered 0 to 4. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-4"
+                    }
+                  ],
+                  "prompt": "There are 5 initially isolated nodes numbered 0 to 4. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,4). How many connected components remain?",
+                  "options": [
+                    "2",
+                    "1",
+                    "3",
+                    "0"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Component count after each union: 0-1: 4; 1-2: 3; 0-2: 3; 3-4: 2; 2-3: 1; 4-4: 1. Final count 1.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 4; 1-2: 3; 0-2: 3; 3-4: 2; 2-3: 1; 4-4: 1"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 6 initially isolated nodes numbered 0 to 5. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "5"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "Component count after each union: 0-1: 5; 1-2: 4; 0-2: 4; 3-4: 3. Final count 3.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "6"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "6"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 5; 1-2: 4; 0-2: 4; 3-4: 3. Final count 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 6 initially isolated nodes numbered 0 to 5. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 6 initially isolated nodes numbered 0 to 5. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "2",
+                    "4",
+                    "3",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Component count after each union: 0-1: 5; 1-2: 4; 0-2: 4; 3-4: 3. Final count 3.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 5; 1-2: 4; 0-2: 4; 3-4: 3"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 7 initially isolated nodes numbered 0 to 6. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "Component count after each union: 0-1: 6; 1-2: 5; 0-2: 5; 3-4: 4; 2-3: 3. Final count 3.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "7"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "7"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 6; 1-2: 5; 0-2: 5; 3-4: 4; 2-3: 3. Final count 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 7 initially isolated nodes numbered 0 to 6. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 7 initially isolated nodes numbered 0 to 6. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "2",
+                    "4",
+                    "5",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Component count after each union: 0-1: 6; 1-2: 5; 0-2: 5; 3-4: 4; 2-3: 3. Final count 3.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 6; 1-2: 5; 0-2: 5; 3-4: 4; 2-3: 3"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 8 initially isolated nodes numbered 0 to 7. Perform unions (0,1), (1,2), (0,2), (3,4), (4,7). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "4",
+      "explanation": "Component count after each union: 0-1: 7; 1-2: 6; 0-2: 6; 3-4: 5; 4-7: 4. Final count 4.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "8"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 4-7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "8"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 7; 1-2: 6; 0-2: 6; 3-4: 5; 4-7: 4. Final count 4.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 8 initially isolated nodes numbered 0 to 7. Perform unions (0,1), (1,2), (0,2), (3,4), (4,7). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 4-7"
+                    }
+                  ],
+                  "prompt": "There are 8 initially isolated nodes numbered 0 to 7. Perform unions (0,1), (1,2), (0,2), (3,4), (4,7). How many connected components remain?",
+                  "options": [
+                    "4",
+                    "3",
+                    "5",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Component count after each union: 0-1: 7; 1-2: 6; 0-2: 6; 3-4: 5; 4-7: 4. Final count 4.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 7; 1-2: 6; 0-2: 6; 3-4: 5; 4-7: 4"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 9 initially isolated nodes numbered 0 to 8. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Component count after each union: 0-1: 8; 1-2: 7; 0-2: 7; 3-4: 6; 2-3: 5. Final count 5.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "9"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "9"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 8; 1-2: 7; 0-2: 7; 3-4: 6; 2-3: 5. Final count 5.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 9 initially isolated nodes numbered 0 to 8. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 9 initially isolated nodes numbered 0 to 8. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "4",
+                    "5",
+                    "6",
+                    "7"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Component count after each union: 0-1: 8; 1-2: 7; 0-2: 7; 3-4: 6; 2-3: 5. Final count 5.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 8; 1-2: 7; 0-2: 7; 3-4: 6; 2-3: 5"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 10 initially isolated nodes numbered 0 to 9. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "6",
+        "8",
+        "7",
+        "9"
+      ],
+      "correct_index": 2,
+      "correct_answer": "7",
+      "explanation": "Component count after each union: 0-1: 9; 1-2: 8; 0-2: 8; 3-4: 7. Final count 7.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "10"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "10"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 9; 1-2: 8; 0-2: 8; 3-4: 7. Final count 7.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 10 initially isolated nodes numbered 0 to 9. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 10 initially isolated nodes numbered 0 to 9. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "6",
+                    "8",
+                    "7",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Component count after each union: 0-1: 9; 1-2: 8; 0-2: 8; 3-4: 7. Final count 7.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 9; 1-2: 8; 0-2: 8; 3-4: 7"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 11 initially isolated nodes numbered 0 to 10. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,10). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "Component count after each union: 0-1: 10; 1-2: 9; 0-2: 9; 3-4: 8; 2-3: 7; 4-10: 6. Final count 6.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "11"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "11"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 10; 1-2: 9; 0-2: 9; 3-4: 8; 2-3: 7; 4-10: 6. Final count 6.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 11 initially isolated nodes numbered 0 to 10. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,10). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-10"
+                    }
+                  ],
+                  "prompt": "There are 11 initially isolated nodes numbered 0 to 10. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,10). How many connected components remain?",
+                  "options": [
+                    "5",
+                    "7",
+                    "8",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Component count after each union: 0-1: 10; 1-2: 9; 0-2: 9; 3-4: 8; 2-3: 7; 4-10: 6. Final count 6.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 10; 1-2: 9; 0-2: 9; 3-4: 8; 2-3: 7; 4-10: 6"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 12 initially isolated nodes numbered 0 to 11. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "9",
+        "8",
+        "10",
+        "11"
+      ],
+      "correct_index": 0,
+      "correct_answer": "9",
+      "explanation": "Component count after each union: 0-1: 11; 1-2: 10; 0-2: 10; 3-4: 9. Final count 9.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "12"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "12"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 11; 1-2: 10; 0-2: 10; 3-4: 9. Final count 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 12 initially isolated nodes numbered 0 to 11. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 12 initially isolated nodes numbered 0 to 11. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "9",
+                    "8",
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Component count after each union: 0-1: 11; 1-2: 10; 0-2: 10; 3-4: 9. Final count 9.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 11; 1-2: 10; 0-2: 10; 3-4: 9"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 13 initially isolated nodes numbered 0 to 12. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "Component count after each union: 0-1: 12; 1-2: 11; 0-2: 11; 3-4: 10; 2-3: 9. Final count 9.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "13"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "13"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 12; 1-2: 11; 0-2: 11; 3-4: 10; 2-3: 9. Final count 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 13 initially isolated nodes numbered 0 to 12. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 13 initially isolated nodes numbered 0 to 12. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "8",
+                    "9",
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Component count after each union: 0-1: 12; 1-2: 11; 0-2: 11; 3-4: 10; 2-3: 9. Final count 9.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 12; 1-2: 11; 0-2: 11; 3-4: 10; 2-3: 9"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "easy",
+      "question": "There are 14 initially isolated nodes numbered 0 to 13. Perform unions (0,1), (1,2), (0,2), (3,4), (4,13). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "9",
+        "11",
+        "10",
+        "12"
+      ],
+      "correct_index": 2,
+      "correct_answer": "10",
+      "explanation": "Component count after each union: 0-1: 13; 1-2: 12; 0-2: 12; 3-4: 11; 4-13: 10. Final count 10.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "14"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 4-13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "14"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 13; 1-2: 12; 0-2: 12; 3-4: 11; 4-13: 10. Final count 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 14 initially isolated nodes numbered 0 to 13. Perform unions (0,1), (1,2), (0,2), (3,4), (4,13). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 4-13"
+                    }
+                  ],
+                  "prompt": "There are 14 initially isolated nodes numbered 0 to 13. Perform unions (0,1), (1,2), (0,2), (3,4), (4,13). How many connected components remain?",
+                  "options": [
+                    "9",
+                    "11",
+                    "10",
+                    "12"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Component count after each union: 0-1: 13; 1-2: 12; 0-2: 12; 3-4: 11; 4-13: 10. Final count 10.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 13; 1-2: 12; 0-2: 12; 3-4: 11; 4-13: 10"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 15 initially isolated nodes numbered 0 to 14. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "10",
+        "12",
+        "13",
+        "11"
+      ],
+      "correct_index": 3,
+      "correct_answer": "11",
+      "explanation": "Component count after each union: 0-1: 14; 1-2: 13; 0-2: 13; 3-4: 12; 2-3: 11. Final count 11.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "15"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "15"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 14; 1-2: 13; 0-2: 13; 3-4: 12; 2-3: 11. Final count 11.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 15 initially isolated nodes numbered 0 to 14. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 15 initially isolated nodes numbered 0 to 14. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "10",
+                    "12",
+                    "13",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Component count after each union: 0-1: 14; 1-2: 13; 0-2: 13; 3-4: 12; 2-3: 11. Final count 11.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 14; 1-2: 13; 0-2: 13; 3-4: 12; 2-3: 11"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 16 initially isolated nodes numbered 0 to 15. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "13",
+        "12",
+        "14",
+        "15"
+      ],
+      "correct_index": 0,
+      "correct_answer": "13",
+      "explanation": "Component count after each union: 0-1: 15; 1-2: 14; 0-2: 14; 3-4: 13. Final count 13.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "16"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "16"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 15; 1-2: 14; 0-2: 14; 3-4: 13. Final count 13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 16 initially isolated nodes numbered 0 to 15. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 16 initially isolated nodes numbered 0 to 15. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "13",
+                    "12",
+                    "14",
+                    "15"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Component count after each union: 0-1: 15; 1-2: 14; 0-2: 14; 3-4: 13. Final count 13.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 15; 1-2: 14; 0-2: 14; 3-4: 13"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 17 initially isolated nodes numbered 0 to 16. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,16). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "correct_index": 1,
+      "correct_answer": "12",
+      "explanation": "Component count after each union: 0-1: 16; 1-2: 15; 0-2: 15; 3-4: 14; 2-3: 13; 4-16: 12. Final count 12.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "17"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "17"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 16; 1-2: 15; 0-2: 15; 3-4: 14; 2-3: 13; 4-16: 12. Final count 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 17 initially isolated nodes numbered 0 to 16. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,16). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-16"
+                    }
+                  ],
+                  "prompt": "There are 17 initially isolated nodes numbered 0 to 16. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,16). How many connected components remain?",
+                  "options": [
+                    "11",
+                    "12",
+                    "13",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Component count after each union: 0-1: 16; 1-2: 15; 0-2: 15; 3-4: 14; 2-3: 13; 4-16: 12. Final count 12.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 16; 1-2: 15; 0-2: 15; 3-4: 14; 2-3: 13; 4-16: 12"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 18 initially isolated nodes numbered 0 to 17. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "14",
+        "16",
+        "15",
+        "17"
+      ],
+      "correct_index": 2,
+      "correct_answer": "15",
+      "explanation": "Component count after each union: 0-1: 17; 1-2: 16; 0-2: 16; 3-4: 15. Final count 15.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "18"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "18"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 17; 1-2: 16; 0-2: 16; 3-4: 15. Final count 15.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 18 initially isolated nodes numbered 0 to 17. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 18 initially isolated nodes numbered 0 to 17. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "14",
+                    "16",
+                    "15",
+                    "17"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Component count after each union: 0-1: 17; 1-2: 16; 0-2: 16; 3-4: 15. Final count 15.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 17; 1-2: 16; 0-2: 16; 3-4: 15"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 19 initially isolated nodes numbered 0 to 18. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "14",
+        "16",
+        "17",
+        "15"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15",
+      "explanation": "Component count after each union: 0-1: 18; 1-2: 17; 0-2: 17; 3-4: 16; 2-3: 15. Final count 15.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "19"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "19"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 18; 1-2: 17; 0-2: 17; 3-4: 16; 2-3: 15. Final count 15.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 19 initially isolated nodes numbered 0 to 18. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 19 initially isolated nodes numbered 0 to 18. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "14",
+                    "16",
+                    "17",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Component count after each union: 0-1: 18; 1-2: 17; 0-2: 17; 3-4: 16; 2-3: 15. Final count 15.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 18; 1-2: 17; 0-2: 17; 3-4: 16; 2-3: 15"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 20 initially isolated nodes numbered 0 to 19. Perform unions (0,1), (1,2), (0,2), (3,4), (4,19). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "16",
+        "15",
+        "17",
+        "18"
+      ],
+      "correct_index": 0,
+      "correct_answer": "16",
+      "explanation": "Component count after each union: 0-1: 19; 1-2: 18; 0-2: 18; 3-4: 17; 4-19: 16. Final count 16.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "20"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 4-19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "20"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-19"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 19; 1-2: 18; 0-2: 18; 3-4: 17; 4-19: 16. Final count 16.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 20 initially isolated nodes numbered 0 to 19. Perform unions (0,1), (1,2), (0,2), (3,4), (4,19). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 4-19"
+                    }
+                  ],
+                  "prompt": "There are 20 initially isolated nodes numbered 0 to 19. Perform unions (0,1), (1,2), (0,2), (3,4), (4,19). How many connected components remain?",
+                  "options": [
+                    "16",
+                    "15",
+                    "17",
+                    "18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Component count after each union: 0-1: 19; 1-2: 18; 0-2: 18; 3-4: 17; 4-19: 16. Final count 16.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 19; 1-2: 18; 0-2: 18; 3-4: 17; 4-19: 16"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 21 initially isolated nodes numbered 0 to 20. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "correct_index": 1,
+      "correct_answer": "17",
+      "explanation": "Component count after each union: 0-1: 20; 1-2: 19; 0-2: 19; 3-4: 18; 2-3: 17. Final count 17.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "21"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "21"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 20; 1-2: 19; 0-2: 19; 3-4: 18; 2-3: 17. Final count 17.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 21 initially isolated nodes numbered 0 to 20. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 21 initially isolated nodes numbered 0 to 20. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "16",
+                    "17",
+                    "18",
+                    "19"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Component count after each union: 0-1: 20; 1-2: 19; 0-2: 19; 3-4: 18; 2-3: 17. Final count 17.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 20; 1-2: 19; 0-2: 19; 3-4: 18; 2-3: 17"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 22 initially isolated nodes numbered 0 to 21. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "18",
+        "20",
+        "19",
+        "21"
+      ],
+      "correct_index": 2,
+      "correct_answer": "19",
+      "explanation": "Component count after each union: 0-1: 21; 1-2: 20; 0-2: 20; 3-4: 19. Final count 19.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "22"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "22"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 21; 1-2: 20; 0-2: 20; 3-4: 19. Final count 19.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 22 initially isolated nodes numbered 0 to 21. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 22 initially isolated nodes numbered 0 to 21. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "18",
+                    "20",
+                    "19",
+                    "21"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Component count after each union: 0-1: 21; 1-2: 20; 0-2: 20; 3-4: 19. Final count 19.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 21; 1-2: 20; 0-2: 20; 3-4: 19"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 23 initially isolated nodes numbered 0 to 22. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,22). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "17",
+        "19",
+        "20",
+        "18"
+      ],
+      "correct_index": 3,
+      "correct_answer": "18",
+      "explanation": "Component count after each union: 0-1: 22; 1-2: 21; 0-2: 21; 3-4: 20; 2-3: 19; 4-22: 18. Final count 18.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "23"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "23"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-22"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 22; 1-2: 21; 0-2: 21; 3-4: 20; 2-3: 19; 4-22: 18. Final count 18.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 23 initially isolated nodes numbered 0 to 22. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,22). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-22"
+                    }
+                  ],
+                  "prompt": "There are 23 initially isolated nodes numbered 0 to 22. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,22). How many connected components remain?",
+                  "options": [
+                    "17",
+                    "19",
+                    "20",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Component count after each union: 0-1: 22; 1-2: 21; 0-2: 21; 3-4: 20; 2-3: 19; 4-22: 18. Final count 18.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 22; 1-2: 21; 0-2: 21; 3-4: 20; 2-3: 19; 4-22: 18"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 24 initially isolated nodes numbered 0 to 23. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "21",
+        "20",
+        "22",
+        "23"
+      ],
+      "correct_index": 0,
+      "correct_answer": "21",
+      "explanation": "Component count after each union: 0-1: 23; 1-2: 22; 0-2: 22; 3-4: 21. Final count 21.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "24"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "24"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 23; 1-2: 22; 0-2: 22; 3-4: 21. Final count 21.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 24 initially isolated nodes numbered 0 to 23. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 24 initially isolated nodes numbered 0 to 23. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "21",
+                    "20",
+                    "22",
+                    "23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Component count after each union: 0-1: 23; 1-2: 22; 0-2: 22; 3-4: 21. Final count 21.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 23; 1-2: 22; 0-2: 22; 3-4: 21"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-021",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 25 initially isolated nodes numbered 0 to 24. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "20",
+        "21",
+        "22",
+        "23"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21",
+      "explanation": "Component count after each union: 0-1: 24; 1-2: 23; 0-2: 23; 3-4: 22; 2-3: 21. Final count 21.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "25"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "25"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 24; 1-2: 23; 0-2: 23; 3-4: 22; 2-3: 21. Final count 21.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 25 initially isolated nodes numbered 0 to 24. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 25 initially isolated nodes numbered 0 to 24. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "20",
+                    "21",
+                    "22",
+                    "23"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Component count after each union: 0-1: 24; 1-2: 23; 0-2: 23; 3-4: 22; 2-3: 21. Final count 21.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 24; 1-2: 23; 0-2: 23; 3-4: 22; 2-3: 21"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-022",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 26 initially isolated nodes numbered 0 to 25. Perform unions (0,1), (1,2), (0,2), (3,4), (4,25). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "21",
+        "23",
+        "22",
+        "24"
+      ],
+      "correct_index": 2,
+      "correct_answer": "22",
+      "explanation": "Component count after each union: 0-1: 25; 1-2: 24; 0-2: 24; 3-4: 23; 4-25: 22. Final count 22.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "26"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 4-25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "26"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-25"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 25; 1-2: 24; 0-2: 24; 3-4: 23; 4-25: 22. Final count 22.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 26 initially isolated nodes numbered 0 to 25. Perform unions (0,1), (1,2), (0,2), (3,4), (4,25). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 4-25"
+                    }
+                  ],
+                  "prompt": "There are 26 initially isolated nodes numbered 0 to 25. Perform unions (0,1), (1,2), (0,2), (3,4), (4,25). How many connected components remain?",
+                  "options": [
+                    "21",
+                    "23",
+                    "22",
+                    "24"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Component count after each union: 0-1: 25; 1-2: 24; 0-2: 24; 3-4: 23; 4-25: 22. Final count 22.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 25; 1-2: 24; 0-2: 24; 3-4: 23; 4-25: 22"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-023",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 27 initially isolated nodes numbered 0 to 26. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "22",
+        "24",
+        "25",
+        "23"
+      ],
+      "correct_index": 3,
+      "correct_answer": "23",
+      "explanation": "Component count after each union: 0-1: 26; 1-2: 25; 0-2: 25; 3-4: 24; 2-3: 23. Final count 23.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "27"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "27"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 26; 1-2: 25; 0-2: 25; 3-4: 24; 2-3: 23. Final count 23.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 27 initially isolated nodes numbered 0 to 26. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 27 initially isolated nodes numbered 0 to 26. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "22",
+                    "24",
+                    "25",
+                    "23"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Component count after each union: 0-1: 26; 1-2: 25; 0-2: 25; 3-4: 24; 2-3: 23. Final count 23.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 26; 1-2: 25; 0-2: 25; 3-4: 24; 2-3: 23"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-024",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 28 initially isolated nodes numbered 0 to 27. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "25",
+        "24",
+        "26",
+        "27"
+      ],
+      "correct_index": 0,
+      "correct_answer": "25",
+      "explanation": "Component count after each union: 0-1: 27; 1-2: 26; 0-2: 26; 3-4: 25. Final count 25.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "28"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "28"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 27; 1-2: 26; 0-2: 26; 3-4: 25. Final count 25.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 28 initially isolated nodes numbered 0 to 27. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 28 initially isolated nodes numbered 0 to 27. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "25",
+                    "24",
+                    "26",
+                    "27"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Component count after each union: 0-1: 27; 1-2: 26; 0-2: 26; 3-4: 25. Final count 25.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 27; 1-2: 26; 0-2: 26; 3-4: 25"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-025",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 29 initially isolated nodes numbered 0 to 28. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,28). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "23",
+        "24",
+        "25",
+        "26"
+      ],
+      "correct_index": 1,
+      "correct_answer": "24",
+      "explanation": "Component count after each union: 0-1: 28; 1-2: 27; 0-2: 27; 3-4: 26; 2-3: 25; 4-28: 24. Final count 24.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "29"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "29"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-28"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 28; 1-2: 27; 0-2: 27; 3-4: 26; 2-3: 25; 4-28: 24. Final count 24.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 29 initially isolated nodes numbered 0 to 28. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,28). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "29"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-28"
+                    }
+                  ],
+                  "prompt": "There are 29 initially isolated nodes numbered 0 to 28. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3), (4,28). How many connected components remain?",
+                  "options": [
+                    "23",
+                    "24",
+                    "25",
+                    "26"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Component count after each union: 0-1: 28; 1-2: 27; 0-2: 27; 3-4: 26; 2-3: 25; 4-28: 24. Final count 24.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 28; 1-2: 27; 0-2: 27; 3-4: 26; 2-3: 25; 4-28: 24"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-026",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 30 initially isolated nodes numbered 0 to 29. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "26",
+        "28",
+        "27",
+        "29"
+      ],
+      "correct_index": 2,
+      "correct_answer": "27",
+      "explanation": "Component count after each union: 0-1: 29; 1-2: 28; 0-2: 28; 3-4: 27. Final count 27.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "30"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "30"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 29; 1-2: 28; 0-2: 28; 3-4: 27. Final count 27.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 30 initially isolated nodes numbered 0 to 29. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 30 initially isolated nodes numbered 0 to 29. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "26",
+                    "28",
+                    "27",
+                    "29"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Component count after each union: 0-1: 29; 1-2: 28; 0-2: 28; 3-4: 27. Final count 27.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 29; 1-2: 28; 0-2: 28; 3-4: 27"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-027",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 31 initially isolated nodes numbered 0 to 30. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "26",
+        "28",
+        "29",
+        "27"
+      ],
+      "correct_index": 3,
+      "correct_answer": "27",
+      "explanation": "Component count after each union: 0-1: 30; 1-2: 29; 0-2: 29; 3-4: 28; 2-3: 27. Final count 27.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "31"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "31"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 30; 1-2: 29; 0-2: 29; 3-4: 28; 2-3: 27. Final count 27.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 31 initially isolated nodes numbered 0 to 30. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 31 initially isolated nodes numbered 0 to 30. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "26",
+                    "28",
+                    "29",
+                    "27"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Component count after each union: 0-1: 30; 1-2: 29; 0-2: 29; 3-4: 28; 2-3: 27. Final count 27.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 30; 1-2: 29; 0-2: 29; 3-4: 28; 2-3: 27"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-028",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 32 initially isolated nodes numbered 0 to 31. Perform unions (0,1), (1,2), (0,2), (3,4), (4,31). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "28",
+        "27",
+        "29",
+        "30"
+      ],
+      "correct_index": 0,
+      "correct_answer": "28",
+      "explanation": "Component count after each union: 0-1: 31; 1-2: 30; 0-2: 30; 3-4: 29; 4-31: 28. Final count 28.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "32"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 4-31"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "32"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-31"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 31; 1-2: 30; 0-2: 30; 3-4: 29; 4-31: 28. Final count 28.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 32 initially isolated nodes numbered 0 to 31. Perform unions (0,1), (1,2), (0,2), (3,4), (4,31). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "32"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 4-31"
+                    }
+                  ],
+                  "prompt": "There are 32 initially isolated nodes numbered 0 to 31. Perform unions (0,1), (1,2), (0,2), (3,4), (4,31). How many connected components remain?",
+                  "options": [
+                    "28",
+                    "27",
+                    "29",
+                    "30"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Component count after each union: 0-1: 31; 1-2: 30; 0-2: 30; 3-4: 29; 4-31: 28. Final count 28.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 31; 1-2: 30; 0-2: 30; 3-4: 29; 4-31: 28"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-029",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 33 initially isolated nodes numbered 0 to 32. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "correct_index": 1,
+      "correct_answer": "29",
+      "explanation": "Component count after each union: 0-1: 32; 1-2: 31; 0-2: 31; 3-4: 30; 2-3: 29. Final count 29.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "33"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "33"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 32; 1-2: 31; 0-2: 31; 3-4: 30; 2-3: 29. Final count 29.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 33 initially isolated nodes numbered 0 to 32. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "33"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+                    }
+                  ],
+                  "prompt": "There are 33 initially isolated nodes numbered 0 to 32. Perform unions (0,1), (1,2), (0,2), (3,4), (2,3). How many connected components remain?",
+                  "options": [
+                    "28",
+                    "29",
+                    "30",
+                    "31"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Component count after each union: 0-1: 32; 1-2: 31; 0-2: 31; 3-4: 30; 2-3: 29. Final count 29.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 32; 1-2: 31; 0-2: 31; 3-4: 30; 2-3: 29"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-030",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "question": "There are 34 initially isolated nodes numbered 0 to 33. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+      "title": "Disjoint-set component counting",
+      "options": [
+        "30",
+        "32",
+        "31",
+        "33"
+      ],
+      "correct_index": 2,
+      "correct_answer": "31",
+      "explanation": "Component count after each union: 0-1: 33; 1-2: 32; 0-2: 32; 3-4: 31. Final count 31.",
+      "hints": [
+        "Subtract one only when a union joins different components."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:dsu-component-count",
+      "proposed_lesson_id": "dsa.union_find.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Nodes",
+              "value": "34"
+            },
+            {
+              "label": "Unions",
+              "value": "0-1, 1-2, 0-2, 3-4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "34"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Disjoint-set component counting",
+          "goal": "Component count after each union: 0-1: 33; 1-2: 32; 0-2: 32; 3-4: 31. Final count 31.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "There are 34 initially isolated nodes numbered 0 to 33. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Nodes",
+                      "value": "34"
+                    },
+                    {
+                      "label": "Unions",
+                      "value": "0-1, 1-2, 0-2, 3-4"
+                    }
+                  ],
+                  "prompt": "There are 34 initially isolated nodes numbered 0 to 33. Perform unions (0,1), (1,2), (0,2), (3,4). How many connected components remain?",
+                  "options": [
+                    "30",
+                    "32",
+                    "31",
+                    "33"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Component count after each union: 0-1: 33; 1-2: 32; 0-2: 32; 3-4: 31. Final count 31.",
+                  "next_state": [
+                    {
+                      "label": "Count trace",
+                      "value": "0-1: 33; 1-2: 32; 0-2: 32; 3-4: 31"
+                    },
+                    {
+                      "label": "Components",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
