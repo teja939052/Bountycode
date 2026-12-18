@@ -1,0 +1,2548 @@
+{
+  "schema_version": 1,
+  "batch": 196,
+  "family": "parametric:cpp-set-erase-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-001",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: std::set<int> s{7, 1, 4, 1}; s.erase(1); s.insert(9); s.insert(4); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "1",
+        "4",
+        "7",
+        "9"
+      ],
+      "correct_index": 1,
+      "correct_answer": "4",
+      "explanation": "The remaining distinct ordered keys are 4, 7, 9. The first key is 4.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[1, 4, 7]"
+            },
+            {
+              "label": "Erase",
+              "value": "1"
+            },
+            {
+              "label": "Insert",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[1, 4, 7]"
+              },
+              {
+                "label": "Erase",
+                "value": "1"
+              },
+              {
+                "label": "Insert",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 4, 7, 9. The first key is 4.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{7, 1, 4, 1}; s.erase(1); s.insert(9); s.insert(4); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[1, 4, 7]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{7, 1, 4, 1}; s.erase(1); s.insert(9); s.insert(4); What is *s.begin()?",
+                  "options": [
+                    "1",
+                    "4",
+                    "7",
+                    "9"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The remaining distinct ordered keys are 4, 7, 9. The first key is 4.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[4, 7, 9]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-002",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: std::set<int> s{8, 2, 5, 2}; s.erase(2); s.insert(10); s.insert(5); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "2",
+        "8",
+        "3",
+        "10"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 5, 8, 10. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[2, 5, 8]"
+            },
+            {
+              "label": "Erase",
+              "value": "2"
+            },
+            {
+              "label": "Insert",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[2, 5, 8]"
+              },
+              {
+                "label": "Erase",
+                "value": "2"
+              },
+              {
+                "label": "Insert",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 5, 8, 10. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{8, 2, 5, 2}; s.erase(2); s.insert(10); s.insert(5); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[2, 5, 8]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{8, 2, 5, 2}; s.erase(2); s.insert(10); s.insert(5); What is s.size()?",
+                  "options": [
+                    "2",
+                    "8",
+                    "3",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The remaining distinct ordered keys are 5, 8, 10. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[5, 8, 10]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-003",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: std::set<int> s{9, 3, 6, 3}; s.erase(3); s.insert(11); s.insert(6); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "3",
+        "9",
+        "11",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "The remaining distinct ordered keys are 6, 9, 11. The first key is 6.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[3, 6, 9]"
+            },
+            {
+              "label": "Erase",
+              "value": "3"
+            },
+            {
+              "label": "Insert",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[3, 6, 9]"
+              },
+              {
+                "label": "Erase",
+                "value": "3"
+              },
+              {
+                "label": "Insert",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 6, 9, 11. The first key is 6.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{9, 3, 6, 3}; s.erase(3); s.insert(11); s.insert(6); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[3, 6, 9]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{9, 3, 6, 3}; s.erase(3); s.insert(11); s.insert(6); What is *s.begin()?",
+                  "options": [
+                    "3",
+                    "9",
+                    "11",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The remaining distinct ordered keys are 6, 9, 11. The first key is 6.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[6, 9, 11]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-004",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: std::set<int> s{10, 4, 7, 4}; s.erase(4); s.insert(12); s.insert(7); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "3",
+        "4",
+        "10",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 7, 10, 12. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[4, 7, 10]"
+            },
+            {
+              "label": "Erase",
+              "value": "4"
+            },
+            {
+              "label": "Insert",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[4, 7, 10]"
+              },
+              {
+                "label": "Erase",
+                "value": "4"
+              },
+              {
+                "label": "Insert",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 7, 10, 12. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{10, 4, 7, 4}; s.erase(4); s.insert(12); s.insert(7); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[4, 7, 10]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{10, 4, 7, 4}; s.erase(4); s.insert(12); s.insert(7); What is s.size()?",
+                  "options": [
+                    "3",
+                    "4",
+                    "10",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The remaining distinct ordered keys are 7, 10, 12. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[7, 10, 12]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-005",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: std::set<int> s{11, 5, 8, 5}; s.erase(5); s.insert(13); s.insert(8); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "5",
+        "8",
+        "11",
+        "13"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8",
+      "explanation": "The remaining distinct ordered keys are 8, 11, 13. The first key is 8.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[5, 8, 11]"
+            },
+            {
+              "label": "Erase",
+              "value": "5"
+            },
+            {
+              "label": "Insert",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[5, 8, 11]"
+              },
+              {
+                "label": "Erase",
+                "value": "5"
+              },
+              {
+                "label": "Insert",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 8, 11, 13. The first key is 8.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{11, 5, 8, 5}; s.erase(5); s.insert(13); s.insert(8); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[5, 8, 11]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{11, 5, 8, 5}; s.erase(5); s.insert(13); s.insert(8); What is *s.begin()?",
+                  "options": [
+                    "5",
+                    "8",
+                    "11",
+                    "13"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The remaining distinct ordered keys are 8, 11, 13. The first key is 8.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[8, 11, 13]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-006",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: std::set<int> s{12, 6, 9, 6}; s.erase(6); s.insert(14); s.insert(9); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "6",
+        "12",
+        "3",
+        "14"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 9, 12, 14. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[6, 9, 12]"
+            },
+            {
+              "label": "Erase",
+              "value": "6"
+            },
+            {
+              "label": "Insert",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[6, 9, 12]"
+              },
+              {
+                "label": "Erase",
+                "value": "6"
+              },
+              {
+                "label": "Insert",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 9, 12, 14. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{12, 6, 9, 6}; s.erase(6); s.insert(14); s.insert(9); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[6, 9, 12]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{12, 6, 9, 6}; s.erase(6); s.insert(14); s.insert(9); What is s.size()?",
+                  "options": [
+                    "6",
+                    "12",
+                    "3",
+                    "14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The remaining distinct ordered keys are 9, 12, 14. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[9, 12, 14]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-007",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "easy",
+      "question": "C++: std::set<int> s{13, 7, 10, 7}; s.erase(7); s.insert(15); s.insert(10); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "7",
+        "13",
+        "15",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "The remaining distinct ordered keys are 10, 13, 15. The first key is 10.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[7, 10, 13]"
+            },
+            {
+              "label": "Erase",
+              "value": "7"
+            },
+            {
+              "label": "Insert",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[7, 10, 13]"
+              },
+              {
+                "label": "Erase",
+                "value": "7"
+              },
+              {
+                "label": "Insert",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 10, 13, 15. The first key is 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{13, 7, 10, 7}; s.erase(7); s.insert(15); s.insert(10); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[7, 10, 13]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{13, 7, 10, 7}; s.erase(7); s.insert(15); s.insert(10); What is *s.begin()?",
+                  "options": [
+                    "7",
+                    "13",
+                    "15",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The remaining distinct ordered keys are 10, 13, 15. The first key is 10.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[10, 13, 15]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-008",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{14, 8, 11, 8}; s.erase(8); s.insert(16); s.insert(11); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "3",
+        "8",
+        "14",
+        "16"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 11, 14, 16. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[8, 11, 14]"
+            },
+            {
+              "label": "Erase",
+              "value": "8"
+            },
+            {
+              "label": "Insert",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[8, 11, 14]"
+              },
+              {
+                "label": "Erase",
+                "value": "8"
+              },
+              {
+                "label": "Insert",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 11, 14, 16. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{14, 8, 11, 8}; s.erase(8); s.insert(16); s.insert(11); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[8, 11, 14]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{14, 8, 11, 8}; s.erase(8); s.insert(16); s.insert(11); What is s.size()?",
+                  "options": [
+                    "3",
+                    "8",
+                    "14",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The remaining distinct ordered keys are 11, 14, 16. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[11, 14, 16]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-009",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{15, 9, 12, 9}; s.erase(9); s.insert(17); s.insert(12); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "9",
+        "12",
+        "15",
+        "17"
+      ],
+      "correct_index": 1,
+      "correct_answer": "12",
+      "explanation": "The remaining distinct ordered keys are 12, 15, 17. The first key is 12.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[9, 12, 15]"
+            },
+            {
+              "label": "Erase",
+              "value": "9"
+            },
+            {
+              "label": "Insert",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[9, 12, 15]"
+              },
+              {
+                "label": "Erase",
+                "value": "9"
+              },
+              {
+                "label": "Insert",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 12, 15, 17. The first key is 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{15, 9, 12, 9}; s.erase(9); s.insert(17); s.insert(12); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[9, 12, 15]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{15, 9, 12, 9}; s.erase(9); s.insert(17); s.insert(12); What is *s.begin()?",
+                  "options": [
+                    "9",
+                    "12",
+                    "15",
+                    "17"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The remaining distinct ordered keys are 12, 15, 17. The first key is 12.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[12, 15, 17]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-010",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{16, 10, 13, 10}; s.erase(10); s.insert(18); s.insert(13); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "10",
+        "16",
+        "3",
+        "18"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 13, 16, 18. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[10, 13, 16]"
+            },
+            {
+              "label": "Erase",
+              "value": "10"
+            },
+            {
+              "label": "Insert",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[10, 13, 16]"
+              },
+              {
+                "label": "Erase",
+                "value": "10"
+              },
+              {
+                "label": "Insert",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 13, 16, 18. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{16, 10, 13, 10}; s.erase(10); s.insert(18); s.insert(13); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[10, 13, 16]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{16, 10, 13, 10}; s.erase(10); s.insert(18); s.insert(13); What is s.size()?",
+                  "options": [
+                    "10",
+                    "16",
+                    "3",
+                    "18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The remaining distinct ordered keys are 13, 16, 18. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[13, 16, 18]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-011",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{17, 11, 14, 11}; s.erase(11); s.insert(19); s.insert(14); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "11",
+        "17",
+        "19",
+        "14"
+      ],
+      "correct_index": 3,
+      "correct_answer": "14",
+      "explanation": "The remaining distinct ordered keys are 14, 17, 19. The first key is 14.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[11, 14, 17]"
+            },
+            {
+              "label": "Erase",
+              "value": "11"
+            },
+            {
+              "label": "Insert",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[11, 14, 17]"
+              },
+              {
+                "label": "Erase",
+                "value": "11"
+              },
+              {
+                "label": "Insert",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 14, 17, 19. The first key is 14.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{17, 11, 14, 11}; s.erase(11); s.insert(19); s.insert(14); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[11, 14, 17]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{17, 11, 14, 11}; s.erase(11); s.insert(19); s.insert(14); What is *s.begin()?",
+                  "options": [
+                    "11",
+                    "17",
+                    "19",
+                    "14"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The remaining distinct ordered keys are 14, 17, 19. The first key is 14.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[14, 17, 19]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-012",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{18, 12, 15, 12}; s.erase(12); s.insert(20); s.insert(15); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "3",
+        "12",
+        "18",
+        "20"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 15, 18, 20. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[12, 15, 18]"
+            },
+            {
+              "label": "Erase",
+              "value": "12"
+            },
+            {
+              "label": "Insert",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[12, 15, 18]"
+              },
+              {
+                "label": "Erase",
+                "value": "12"
+              },
+              {
+                "label": "Insert",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 15, 18, 20. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{18, 12, 15, 12}; s.erase(12); s.insert(20); s.insert(15); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[12, 15, 18]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{18, 12, 15, 12}; s.erase(12); s.insert(20); s.insert(15); What is s.size()?",
+                  "options": [
+                    "3",
+                    "12",
+                    "18",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The remaining distinct ordered keys are 15, 18, 20. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[15, 18, 20]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-013",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{19, 13, 16, 13}; s.erase(13); s.insert(21); s.insert(16); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "13",
+        "16",
+        "19",
+        "21"
+      ],
+      "correct_index": 1,
+      "correct_answer": "16",
+      "explanation": "The remaining distinct ordered keys are 16, 19, 21. The first key is 16.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[13, 16, 19]"
+            },
+            {
+              "label": "Erase",
+              "value": "13"
+            },
+            {
+              "label": "Insert",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[13, 16, 19]"
+              },
+              {
+                "label": "Erase",
+                "value": "13"
+              },
+              {
+                "label": "Insert",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 16, 19, 21. The first key is 16.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{19, 13, 16, 13}; s.erase(13); s.insert(21); s.insert(16); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[13, 16, 19]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{19, 13, 16, 13}; s.erase(13); s.insert(21); s.insert(16); What is *s.begin()?",
+                  "options": [
+                    "13",
+                    "16",
+                    "19",
+                    "21"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The remaining distinct ordered keys are 16, 19, 21. The first key is 16.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[16, 19, 21]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-014",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{20, 14, 17, 14}; s.erase(14); s.insert(22); s.insert(17); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "14",
+        "20",
+        "3",
+        "22"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 17, 20, 22. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[14, 17, 20]"
+            },
+            {
+              "label": "Erase",
+              "value": "14"
+            },
+            {
+              "label": "Insert",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[14, 17, 20]"
+              },
+              {
+                "label": "Erase",
+                "value": "14"
+              },
+              {
+                "label": "Insert",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 17, 20, 22. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{20, 14, 17, 14}; s.erase(14); s.insert(22); s.insert(17); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[14, 17, 20]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{20, 14, 17, 14}; s.erase(14); s.insert(22); s.insert(17); What is s.size()?",
+                  "options": [
+                    "14",
+                    "20",
+                    "3",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The remaining distinct ordered keys are 17, 20, 22. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[17, 20, 22]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-015",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{21, 15, 18, 15}; s.erase(15); s.insert(23); s.insert(18); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "15",
+        "21",
+        "23",
+        "18"
+      ],
+      "correct_index": 3,
+      "correct_answer": "18",
+      "explanation": "The remaining distinct ordered keys are 18, 21, 23. The first key is 18.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[15, 18, 21]"
+            },
+            {
+              "label": "Erase",
+              "value": "15"
+            },
+            {
+              "label": "Insert",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[15, 18, 21]"
+              },
+              {
+                "label": "Erase",
+                "value": "15"
+              },
+              {
+                "label": "Insert",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 18, 21, 23. The first key is 18.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{21, 15, 18, 15}; s.erase(15); s.insert(23); s.insert(18); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[15, 18, 21]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{21, 15, 18, 15}; s.erase(15); s.insert(23); s.insert(18); What is *s.begin()?",
+                  "options": [
+                    "15",
+                    "21",
+                    "23",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The remaining distinct ordered keys are 18, 21, 23. The first key is 18.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[18, 21, 23]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-016",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{22, 16, 19, 16}; s.erase(16); s.insert(24); s.insert(19); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "3",
+        "16",
+        "22",
+        "24"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 19, 22, 24. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[16, 19, 22]"
+            },
+            {
+              "label": "Erase",
+              "value": "16"
+            },
+            {
+              "label": "Insert",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[16, 19, 22]"
+              },
+              {
+                "label": "Erase",
+                "value": "16"
+              },
+              {
+                "label": "Insert",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 19, 22, 24. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{22, 16, 19, 16}; s.erase(16); s.insert(24); s.insert(19); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[16, 19, 22]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{22, 16, 19, 16}; s.erase(16); s.insert(24); s.insert(19); What is s.size()?",
+                  "options": [
+                    "3",
+                    "16",
+                    "22",
+                    "24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The remaining distinct ordered keys are 19, 22, 24. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[19, 22, 24]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-017",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{23, 17, 20, 17}; s.erase(17); s.insert(25); s.insert(20); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "17",
+        "20",
+        "23",
+        "25"
+      ],
+      "correct_index": 1,
+      "correct_answer": "20",
+      "explanation": "The remaining distinct ordered keys are 20, 23, 25. The first key is 20.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[17, 20, 23]"
+            },
+            {
+              "label": "Erase",
+              "value": "17"
+            },
+            {
+              "label": "Insert",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[17, 20, 23]"
+              },
+              {
+                "label": "Erase",
+                "value": "17"
+              },
+              {
+                "label": "Insert",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 20, 23, 25. The first key is 20.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{23, 17, 20, 17}; s.erase(17); s.insert(25); s.insert(20); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[17, 20, 23]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{23, 17, 20, 17}; s.erase(17); s.insert(25); s.insert(20); What is *s.begin()?",
+                  "options": [
+                    "17",
+                    "20",
+                    "23",
+                    "25"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The remaining distinct ordered keys are 20, 23, 25. The first key is 20.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[20, 23, 25]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-018",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{24, 18, 21, 18}; s.erase(18); s.insert(26); s.insert(21); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "18",
+        "24",
+        "3",
+        "26"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 21, 24, 26. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[18, 21, 24]"
+            },
+            {
+              "label": "Erase",
+              "value": "18"
+            },
+            {
+              "label": "Insert",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[18, 21, 24]"
+              },
+              {
+                "label": "Erase",
+                "value": "18"
+              },
+              {
+                "label": "Insert",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 21, 24, 26. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{24, 18, 21, 18}; s.erase(18); s.insert(26); s.insert(21); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[18, 21, 24]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{24, 18, 21, 18}; s.erase(18); s.insert(26); s.insert(21); What is s.size()?",
+                  "options": [
+                    "18",
+                    "24",
+                    "3",
+                    "26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The remaining distinct ordered keys are 21, 24, 26. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[21, 24, 26]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-019",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{25, 19, 22, 19}; s.erase(19); s.insert(27); s.insert(22); What is *s.begin()?",
+      "title": "Ordered set updates",
+      "options": [
+        "19",
+        "25",
+        "27",
+        "22"
+      ],
+      "correct_index": 3,
+      "correct_answer": "22",
+      "explanation": "The remaining distinct ordered keys are 22, 25, 27. The first key is 22.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[19, 22, 25]"
+            },
+            {
+              "label": "Erase",
+              "value": "19"
+            },
+            {
+              "label": "Insert",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[19, 22, 25]"
+              },
+              {
+                "label": "Erase",
+                "value": "19"
+              },
+              {
+                "label": "Insert",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 22, 25, 27. The first key is 22.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{25, 19, 22, 19}; s.erase(19); s.insert(27); s.insert(22); What is *s.begin()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[19, 22, 25]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{25, 19, 22, 19}; s.erase(19); s.insert(27); s.insert(22); What is *s.begin()?",
+                  "options": [
+                    "19",
+                    "25",
+                    "27",
+                    "22"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The remaining distinct ordered keys are 22, 25, 27. The first key is 22.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[22, 25, 27]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-cpp-set-erase-count-020",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "language": "cpp",
+      "difficulty": "medium",
+      "question": "C++: std::set<int> s{26, 20, 23, 20}; s.erase(20); s.insert(28); s.insert(23); What is s.size()?",
+      "title": "Ordered set updates",
+      "options": [
+        "3",
+        "20",
+        "26",
+        "28"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The remaining distinct ordered keys are 23, 26, 28. The size is 3.",
+      "hints": [
+        "Remove the erased key and ignore duplicate insertions."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:cpp-set-erase-count",
+      "proposed_lesson_id": "cpp.stl.set.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Initial keys",
+              "value": "[20, 23, 26]"
+            },
+            {
+              "label": "Erase",
+              "value": "20"
+            },
+            {
+              "label": "Insert",
+              "value": "28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Remove the erased key and ignore duplicate insertions.",
+            "cells": [
+              {
+                "label": "Initial keys",
+                "value": "[20, 23, 26]"
+              },
+              {
+                "label": "Erase",
+                "value": "20"
+              },
+              {
+                "label": "Insert",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Ordered set updates",
+          "goal": "The remaining distinct ordered keys are 23, 26, 28. The size is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "C++: std::set<int> s{26, 20, 23, 20}; s.erase(20); s.insert(28); s.insert(23); What is s.size()?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial keys",
+                      "value": "[20, 23, 26]"
+                    },
+                    {
+                      "label": "Erase",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Insert",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "C++: std::set<int> s{26, 20, 23, 20}; s.erase(20); s.insert(28); s.insert(23); What is s.size()?",
+                  "options": [
+                    "3",
+                    "20",
+                    "26",
+                    "28"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The remaining distinct ordered keys are 23, 26, 28. The size is 3.",
+                  "next_state": [
+                    {
+                      "label": "Final keys",
+                      "value": "[23, 26, 28]"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
