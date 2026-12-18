@@ -1,44 +1,15 @@
-# BountyCode 🚀
+# BountyCode
 
-AI-powered placement preparation platform with comprehensive features for job seekers.
+An interactive placement-preparation platform for engineering students, from beginner programming to independently demonstrated placement readiness.
 
-## ✨ Features
+## Current direction
+Cresnel teaches through visual stories and experiments. BountyForge supports browser-first programming practice. A shared question, hint and solution runtime connects to diagnostic repair, mastery, spaced retrieval, progressive difficulty and company preparation. Targets: 2,000 structured lessons, 10,000 unique trusted questions and 20 company lenses. These are targets, not released inventory counts.
 
-- **AI-Powered Interview Prep**: Generate role-specific questions with company insights
-- **Resume Analysis**: ATS-optimized resume feedback and suggestions
-- **Coding Challenges**: Topic-based coding problems with hints and solutions
-- **Aptitude Tests**: Category-based aptitude questions with explanations
-- **System Design**: Practice system design problems
-- **Cover Letter Generation**: AI-generated cover letters tailored to job descriptions
-- **Gamification**: XP, levels, and leaderboards to track progress
-- **Placement Prediction**: ML-based placement probability predictions
-- **Multi-Tier Plans**: Free, Premium, Pro, and Enterprise plans
+## Architecture
+React/Vite frontend; FastAPI modular monolith; PostgreSQL/Supabase; Cloudflare delivery and lightweight edge where appropriate; isolated browser practice and trusted official judging. The modular-monolith, shared visual engine and global experience-control migration are in progress.
 
-## 🏗️ Technology Stack
+## Source of truth
+Start with [founder vision](docs/FOUNDER_VISION_IMPLEMENTATION_CONTRACT.md) and [repository instructions](AGENTS.md). See [contributing](CONTRIBUTING.md) and [release controller](engineering/RELEASE_CONTROLLER.md). Historical instructions and reports are not current deployment configuration.
 
-### Backend
-- **Framework**: FastAPI (Python 3.11)
-- **Database**: MongoDB with Motor async driver
-- **Cache**: Redis (optional, falls back to in-memory)
-- **AI**: OpenRouter API with multiple model fallbacks
-- **Auth**: JWT with HTTP-only cookies
-- **Rate Limiting**: In-memory with Redis support
-- **Payment**: PayPal integration
-
-### Frontend
-- **Framework**: React with Vite
-- **Styling**: Modern CSS with responsive design
-- **State Management**: React Context API
-
-## 📋 Prerequisites
-
-- Python 3.11+
-- Node.js 18+
-- MongoDB (local or Atlas)
-- Redis (optional)
-- Docker & Docker Compose (optional)
-
-## 🚀 Quick Start
-
-### Option 1: Docker (Recommended)
-
+## Development
+Use an isolated branch, the dependency manifests and current environment templates. Configure local/test PostgreSQL and auth without production credentials. The backend entry point is `app.main:app` under `backend/`; install dependencies from `backend/requirements.txt`. Frontend commands (from `frontend/`): `npm ci`, `npm run dev`, `npm run typecheck`, `npm test`, `npm run build`. Backend tests live in `backend/tests/`; follow the current CI workflow for database and integration requirements. Consult active deployment configuration and security/release docs before deployment. Do not expose credentials or run untrusted student code in the API process.

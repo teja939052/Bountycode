@@ -131,4 +131,4 @@ Piston API  →  Wandbox  →  Glot.io  →  local sandbox (self-hosted, zero eg
 ## Related reading
 
 - OpenCode docs: https://opencode.ai (permission system is UX-only, not security).
-- Dany Fortin decomposition / Piston-API rate-limit observations tracked in `FUTURE.md`.
+- Dany Fortin decomposition / Piston-API rate-limit observations tracked in the [archived FUTURE.md](https://github.com/teja939052/Bountycode/blob/4670bc35324459c062e9daa20ead83c776c8250a/FUTURE.md).

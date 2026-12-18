@@ -1,5 +1,7 @@
 # 16 GAPS, V1 VS ROADMAP BOUNDARIES, AND RISKS
 
+> **Historical Phase 2 record.** The former tutor/UI specifications ([12_CAPTAIN_BYTE_EXPERIENCE.md](https://github.com/teja939052/Bountycode/blob/4670bc35324459c062e9daa20ead83c776c8250a/phase2_design/12_CAPTAIN_BYTE_EXPERIENCE.md) and [13_UI_UX_SPECIFICATION.md](https://github.com/teja939052/Bountycode/blob/4670bc35324459c062e9daa20ead83c776c8250a/phase2_design/13_UI_UX_SPECIFICATION.md)) are archived in Git history. The current design authority is the [founder contract](../docs/FOUNDER_VISION_IMPLEMENTATION_CONTRACT.md), [Cresnel design lock](../docs/CRESNEL_V1_DESIGN_LOCK.md) and [experience architecture](../docs/EXPERIENCE_ARCHITECTURE_V1.md). The original review findings below are retained for traceability.
+
 **BountyCode — Phase 2B Scope-Completeness Review**
 **Status: Design-only document**
 **No application code written**
