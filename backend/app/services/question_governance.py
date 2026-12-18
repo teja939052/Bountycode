@@ -39,6 +39,8 @@ BANK_OWNERSHIP: List[Dict[str, str]] = [
     {"bank": "app/data/releases/foundation_review_candidates.json", "owner": "question_store", "trust": "UNVERIFIED", "release_candidate": "yes"},
     {"bank": "app/data/releases/golden20_review_candidates.json", "owner": "question_store", "trust": "UNVERIFIED", "release_candidate": "yes"},
     {"bank": "app/data/releases/parametric_review_candidates.json", "owner": "question_store", "trust": "UNVERIFIED", "release_candidate": "yes"},
+    {"bank": "app/data/releases/coding_v1_review_candidates.json", "owner": "question_store", "trust": "UNVERIFIED", "release_candidate": "yes"},
+    {"bank": "app/data/releases/reserved_v1_review_candidates.json", "owner": "question_store", "trust": "UNVERIFIED", "release_candidate": "yes"},
     # Isolated unverified banks (not loaded by default; admin/candidate mode only).
     {"bank": "app/data/questions_bank.json",                "owner": "question_store", "trust": "UNVERIFIED"},
     {"bank": "app/data/leetcode_problems_seed.json",        "owner": "question_store", "trust": "UNVERIFIED"},
