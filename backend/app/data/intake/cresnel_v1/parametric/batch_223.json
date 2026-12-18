@@ -1,0 +1,3788 @@
+{
+  "schema_version": 1,
+  "batch": 223,
+  "family": "parametric:segment-tree-update-query",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-segment-tree-update-query-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [2, 4, 6, 8, 10, 12, 14, 16] (zero-based). Set index 1 to 7, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "30",
+        "40",
+        "33",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "33",
+      "explanation": "Updated array [2, 7, 6, 8, 10, 12, 14, 16]. Positions 0 through 4 contain [2, 7, 6, 8, 10]; their sum is 33.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[2, 4, 6, 8, 10, 12, 14, 16]"
+            },
+            {
+              "label": "Update",
+              "value": "1 ← 7"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[2, 4, 6, 8, 10, 12, 14, 16]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 7"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [2, 7, 6, 8, 10, 12, 14, 16]. Positions 0 through 4 contain [2, 7, 6, 8, 10]; their sum is 33.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [2, 4, 6, 8, 10, 12, 14, 16] (zero-based). Set index 1 to 7, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[2, 4, 6, 8, 10, 12, 14, 16]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "1 ← 7"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [2, 4, 6, 8, 10, 12, 14, 16] (zero-based). Set index 1 to 7, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "30",
+                    "40",
+                    "33",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Updated array [2, 7, 6, 8, 10, 12, 14, 16]. Positions 0 through 4 contain [2, 7, 6, 8, 10]; their sum is 33.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[2, 7, 6, 8, 10, 12, 14, 16]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [3, 5, 7, 9, 11, 13, 15, 17] (zero-based). Set index 2 to 11, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "45",
+        "60",
+        "36",
+        "49"
+      ],
+      "correct_index": 3,
+      "correct_answer": "49",
+      "explanation": "Updated array [3, 5, 11, 9, 11, 13, 15, 17]. Positions 1 through 5 contain [5, 11, 9, 11, 13]; their sum is 49.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[3, 5, 7, 9, 11, 13, 15, 17]"
+            },
+            {
+              "label": "Update",
+              "value": "2 ← 11"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[3, 5, 7, 9, 11, 13, 15, 17]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 11"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [3, 5, 11, 9, 11, 13, 15, 17]. Positions 1 through 5 contain [5, 11, 9, 11, 13]; their sum is 49.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [3, 5, 7, 9, 11, 13, 15, 17] (zero-based). Set index 2 to 11, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[3, 5, 7, 9, 11, 13, 15, 17]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "2 ← 11"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [3, 5, 7, 9, 11, 13, 15, 17] (zero-based). Set index 2 to 11, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "45",
+                    "60",
+                    "36",
+                    "49"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Updated array [3, 5, 11, 9, 11, 13, 15, 17]. Positions 1 through 5 contain [5, 11, 9, 11, 13]; their sum is 49.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[3, 5, 11, 9, 11, 13, 15, 17]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [4, 6, 8, 10, 12, 14, 16, 18] (zero-based). Set index 3 to 15, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "65",
+        "60",
+        "80",
+        "49"
+      ],
+      "correct_index": 0,
+      "correct_answer": "65",
+      "explanation": "Updated array [4, 6, 8, 15, 12, 14, 16, 18]. Positions 2 through 6 contain [8, 15, 12, 14, 16]; their sum is 65.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[4, 6, 8, 10, 12, 14, 16, 18]"
+            },
+            {
+              "label": "Update",
+              "value": "3 ← 15"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[4, 6, 8, 10, 12, 14, 16, 18]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 15"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [4, 6, 8, 15, 12, 14, 16, 18]. Positions 2 through 6 contain [8, 15, 12, 14, 16]; their sum is 65.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [4, 6, 8, 10, 12, 14, 16, 18] (zero-based). Set index 3 to 15, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[4, 6, 8, 10, 12, 14, 16, 18]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "3 ← 15"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [4, 6, 8, 10, 12, 14, 16, 18] (zero-based). Set index 3 to 15, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "65",
+                    "60",
+                    "80",
+                    "49"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Updated array [4, 6, 8, 15, 12, 14, 16, 18]. Positions 2 through 6 contain [8, 15, 12, 14, 16]; their sum is 65.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[4, 6, 8, 15, 12, 14, 16, 18]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "65"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [5, 7, 9, 11, 13, 15, 17, 19] (zero-based). Set index 4 to 19, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "45",
+        "51",
+        "70",
+        "32"
+      ],
+      "correct_index": 1,
+      "correct_answer": "51",
+      "explanation": "Updated array [5, 7, 9, 11, 19, 15, 17, 19]. Positions 0 through 4 contain [5, 7, 9, 11, 19]; their sum is 51.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[5, 7, 9, 11, 13, 15, 17, 19]"
+            },
+            {
+              "label": "Update",
+              "value": "4 ← 19"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[5, 7, 9, 11, 13, 15, 17, 19]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 19"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [5, 7, 9, 11, 19, 15, 17, 19]. Positions 0 through 4 contain [5, 7, 9, 11, 19]; their sum is 51.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [5, 7, 9, 11, 13, 15, 17, 19] (zero-based). Set index 4 to 19, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[5, 7, 9, 11, 13, 15, 17, 19]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "4 ← 19"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [5, 7, 9, 11, 13, 15, 17, 19] (zero-based). Set index 4 to 19, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "45",
+                    "51",
+                    "70",
+                    "32"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Updated array [5, 7, 9, 11, 19, 15, 17, 19]. Positions 0 through 4 contain [5, 7, 9, 11, 19]; their sum is 51.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[5, 7, 9, 11, 19, 15, 17, 19]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "51"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [6, 8, 10, 12, 14, 16, 18, 20] (zero-based). Set index 5 to 19, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "60",
+        "82",
+        "63",
+        "44"
+      ],
+      "correct_index": 2,
+      "correct_answer": "63",
+      "explanation": "Updated array [6, 8, 10, 12, 14, 19, 18, 20]. Positions 1 through 5 contain [8, 10, 12, 14, 19]; their sum is 63.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[6, 8, 10, 12, 14, 16, 18, 20]"
+            },
+            {
+              "label": "Update",
+              "value": "5 ← 19"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[6, 8, 10, 12, 14, 16, 18, 20]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 19"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [6, 8, 10, 12, 14, 19, 18, 20]. Positions 1 through 5 contain [8, 10, 12, 14, 19]; their sum is 63.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [6, 8, 10, 12, 14, 16, 18, 20] (zero-based). Set index 5 to 19, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[6, 8, 10, 12, 14, 16, 18, 20]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "5 ← 19"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [6, 8, 10, 12, 14, 16, 18, 20] (zero-based). Set index 5 to 19, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "60",
+                    "82",
+                    "63",
+                    "44"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Updated array [6, 8, 10, 12, 14, 19, 18, 20]. Positions 1 through 5 contain [8, 10, 12, 14, 19]; their sum is 63.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[6, 8, 10, 12, 14, 19, 18, 20]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "63"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [7, 9, 11, 13, 15, 17, 19, 21] (zero-based). Set index 1 to 13, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "88",
+        "56",
+        "76",
+        "75"
+      ],
+      "correct_index": 3,
+      "correct_answer": "75",
+      "explanation": "Updated array [7, 13, 11, 13, 15, 17, 19, 21]. Positions 2 through 6 contain [11, 13, 15, 17, 19]; their sum is 75.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[7, 9, 11, 13, 15, 17, 19, 21]"
+            },
+            {
+              "label": "Update",
+              "value": "1 ← 13"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[7, 9, 11, 13, 15, 17, 19, 21]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 13"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [7, 13, 11, 13, 15, 17, 19, 21]. Positions 2 through 6 contain [11, 13, 15, 17, 19]; their sum is 75.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [7, 9, 11, 13, 15, 17, 19, 21] (zero-based). Set index 1 to 13, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[7, 9, 11, 13, 15, 17, 19, 21]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "1 ← 13"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [7, 9, 11, 13, 15, 17, 19, 21] (zero-based). Set index 1 to 13, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "88",
+                    "56",
+                    "76",
+                    "75"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Updated array [7, 13, 11, 13, 15, 17, 19, 21]. Positions 2 through 6 contain [11, 13, 15, 17, 19]; their sum is 75.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[7, 13, 11, 13, 15, 17, 19, 21]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [8, 10, 12, 14, 16, 18, 20, 22] (zero-based). Set index 2 to 17, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "65",
+        "60",
+        "82",
+        "49"
+      ],
+      "correct_index": 0,
+      "correct_answer": "65",
+      "explanation": "Updated array [8, 10, 17, 14, 16, 18, 20, 22]. Positions 0 through 4 contain [8, 10, 17, 14, 16]; their sum is 65.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[8, 10, 12, 14, 16, 18, 20, 22]"
+            },
+            {
+              "label": "Update",
+              "value": "2 ← 17"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[8, 10, 12, 14, 16, 18, 20, 22]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 17"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [8, 10, 17, 14, 16, 18, 20, 22]. Positions 0 through 4 contain [8, 10, 17, 14, 16]; their sum is 65.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [8, 10, 12, 14, 16, 18, 20, 22] (zero-based). Set index 2 to 17, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[8, 10, 12, 14, 16, 18, 20, 22]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "2 ← 17"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [8, 10, 12, 14, 16, 18, 20, 22] (zero-based). Set index 2 to 17, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "65",
+                    "60",
+                    "82",
+                    "49"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Updated array [8, 10, 17, 14, 16, 18, 20, 22]. Positions 0 through 4 contain [8, 10, 17, 14, 16]; their sum is 65.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[8, 10, 17, 14, 16, 18, 20, 22]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "65"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [9, 11, 13, 15, 17, 19, 21, 23] (zero-based). Set index 3 to 21, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "75",
+        "81",
+        "102",
+        "62"
+      ],
+      "correct_index": 1,
+      "correct_answer": "81",
+      "explanation": "Updated array [9, 11, 13, 21, 17, 19, 21, 23]. Positions 1 through 5 contain [11, 13, 21, 17, 19]; their sum is 81.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[9, 11, 13, 15, 17, 19, 21, 23]"
+            },
+            {
+              "label": "Update",
+              "value": "3 ← 21"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[9, 11, 13, 15, 17, 19, 21, 23]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 21"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [9, 11, 13, 21, 17, 19, 21, 23]. Positions 1 through 5 contain [11, 13, 21, 17, 19]; their sum is 81.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [9, 11, 13, 15, 17, 19, 21, 23] (zero-based). Set index 3 to 21, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[9, 11, 13, 15, 17, 19, 21, 23]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "3 ← 21"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [9, 11, 13, 15, 17, 19, 21, 23] (zero-based). Set index 3 to 21, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "75",
+                    "81",
+                    "102",
+                    "62"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Updated array [9, 11, 13, 21, 17, 19, 21, 23]. Positions 1 through 5 contain [11, 13, 21, 17, 19]; their sum is 81.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[9, 11, 13, 21, 17, 19, 21, 23]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "81"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [10, 12, 14, 16, 18, 20, 22, 24] (zero-based). Set index 4 to 21, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "90",
+        "114",
+        "93",
+        "71"
+      ],
+      "correct_index": 2,
+      "correct_answer": "93",
+      "explanation": "Updated array [10, 12, 14, 16, 21, 20, 22, 24]. Positions 2 through 6 contain [14, 16, 21, 20, 22]; their sum is 93.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[10, 12, 14, 16, 18, 20, 22, 24]"
+            },
+            {
+              "label": "Update",
+              "value": "4 ← 21"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[10, 12, 14, 16, 18, 20, 22, 24]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 21"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [10, 12, 14, 16, 21, 20, 22, 24]. Positions 2 through 6 contain [14, 16, 21, 20, 22]; their sum is 93.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [10, 12, 14, 16, 18, 20, 22, 24] (zero-based). Set index 4 to 21, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[10, 12, 14, 16, 18, 20, 22, 24]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "4 ← 21"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [10, 12, 14, 16, 18, 20, 22, 24] (zero-based). Set index 4 to 21, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "90",
+                    "114",
+                    "93",
+                    "71"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Updated array [10, 12, 14, 16, 21, 20, 22, 24]. Positions 2 through 6 contain [14, 16, 21, 20, 22]; their sum is 93.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[10, 12, 14, 16, 21, 20, 22, 24]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "93"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "easy",
+      "question": "A sum segment tree stores [11, 13, 15, 17, 19, 21, 23, 25] (zero-based). Set index 5 to 25, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "100",
+        "56",
+        "76",
+        "75"
+      ],
+      "correct_index": 3,
+      "correct_answer": "75",
+      "explanation": "Updated array [11, 13, 15, 17, 19, 25, 23, 25]. Positions 0 through 4 contain [11, 13, 15, 17, 19]; their sum is 75.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[11, 13, 15, 17, 19, 21, 23, 25]"
+            },
+            {
+              "label": "Update",
+              "value": "5 ← 25"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[11, 13, 15, 17, 19, 21, 23, 25]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 25"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [11, 13, 15, 17, 19, 25, 23, 25]. Positions 0 through 4 contain [11, 13, 15, 17, 19]; their sum is 75.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [11, 13, 15, 17, 19, 21, 23, 25] (zero-based). Set index 5 to 25, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[11, 13, 15, 17, 19, 21, 23, 25]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "5 ← 25"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [11, 13, 15, 17, 19, 21, 23, 25] (zero-based). Set index 5 to 25, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "100",
+                    "56",
+                    "76",
+                    "75"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Updated array [11, 13, 15, 17, 19, 25, 23, 25]. Positions 0 through 4 contain [11, 13, 15, 17, 19]; their sum is 75.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[11, 13, 15, 17, 19, 25, 23, 25]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [12, 14, 16, 18, 20, 22, 24, 26] (zero-based). Set index 1 to 19, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "95",
+        "90",
+        "114",
+        "73"
+      ],
+      "correct_index": 0,
+      "correct_answer": "95",
+      "explanation": "Updated array [12, 19, 16, 18, 20, 22, 24, 26]. Positions 1 through 5 contain [19, 16, 18, 20, 22]; their sum is 95.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[12, 14, 16, 18, 20, 22, 24, 26]"
+            },
+            {
+              "label": "Update",
+              "value": "1 ← 19"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[12, 14, 16, 18, 20, 22, 24, 26]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 19"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [12, 19, 16, 18, 20, 22, 24, 26]. Positions 1 through 5 contain [19, 16, 18, 20, 22]; their sum is 95.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [12, 14, 16, 18, 20, 22, 24, 26] (zero-based). Set index 1 to 19, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[12, 14, 16, 18, 20, 22, 24, 26]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "1 ← 19"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [12, 14, 16, 18, 20, 22, 24, 26] (zero-based). Set index 1 to 19, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "95",
+                    "90",
+                    "114",
+                    "73"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Updated array [12, 19, 16, 18, 20, 22, 24, 26]. Positions 1 through 5 contain [19, 16, 18, 20, 22]; their sum is 95.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[12, 19, 16, 18, 20, 22, 24, 26]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "95"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [13, 15, 17, 19, 21, 23, 25, 27] (zero-based). Set index 2 to 23, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "105",
+        "111",
+        "134",
+        "86"
+      ],
+      "correct_index": 1,
+      "correct_answer": "111",
+      "explanation": "Updated array [13, 15, 23, 19, 21, 23, 25, 27]. Positions 2 through 6 contain [23, 19, 21, 23, 25]; their sum is 111.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[13, 15, 17, 19, 21, 23, 25, 27]"
+            },
+            {
+              "label": "Update",
+              "value": "2 ← 23"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[13, 15, 17, 19, 21, 23, 25, 27]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 23"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [13, 15, 23, 19, 21, 23, 25, 27]. Positions 2 through 6 contain [23, 19, 21, 23, 25]; their sum is 111.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [13, 15, 17, 19, 21, 23, 25, 27] (zero-based). Set index 2 to 23, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[13, 15, 17, 19, 21, 23, 25, 27]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "2 ← 23"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [13, 15, 17, 19, 21, 23, 25, 27] (zero-based). Set index 2 to 23, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "105",
+                    "111",
+                    "134",
+                    "86"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Updated array [13, 15, 23, 19, 21, 23, 25, 27]. Positions 2 through 6 contain [23, 19, 21, 23, 25]; their sum is 111.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[13, 15, 23, 19, 21, 23, 25, 27]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "111"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [14, 16, 18, 20, 22, 24, 26, 28] (zero-based). Set index 3 to 23, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "90",
+        "116",
+        "93",
+        "71"
+      ],
+      "correct_index": 2,
+      "correct_answer": "93",
+      "explanation": "Updated array [14, 16, 18, 23, 22, 24, 26, 28]. Positions 0 through 4 contain [14, 16, 18, 23, 22]; their sum is 93.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[14, 16, 18, 20, 22, 24, 26, 28]"
+            },
+            {
+              "label": "Update",
+              "value": "3 ← 23"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[14, 16, 18, 20, 22, 24, 26, 28]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 23"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [14, 16, 18, 23, 22, 24, 26, 28]. Positions 0 through 4 contain [14, 16, 18, 23, 22]; their sum is 93.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [14, 16, 18, 20, 22, 24, 26, 28] (zero-based). Set index 3 to 23, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[14, 16, 18, 20, 22, 24, 26, 28]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "3 ← 23"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [14, 16, 18, 20, 22, 24, 26, 28] (zero-based). Set index 3 to 23, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "90",
+                    "116",
+                    "93",
+                    "71"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Updated array [14, 16, 18, 23, 22, 24, 26, 28]. Positions 0 through 4 contain [14, 16, 18, 23, 22]; their sum is 93.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[14, 16, 18, 23, 22, 24, 26, 28]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "93"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [15, 17, 19, 21, 23, 25, 27, 29] (zero-based). Set index 4 to 27, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "105",
+        "136",
+        "84",
+        "109"
+      ],
+      "correct_index": 3,
+      "correct_answer": "109",
+      "explanation": "Updated array [15, 17, 19, 21, 27, 25, 27, 29]. Positions 1 through 5 contain [17, 19, 21, 27, 25]; their sum is 109.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[15, 17, 19, 21, 23, 25, 27, 29]"
+            },
+            {
+              "label": "Update",
+              "value": "4 ← 27"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[15, 17, 19, 21, 23, 25, 27, 29]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 27"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [15, 17, 19, 21, 27, 25, 27, 29]. Positions 1 through 5 contain [17, 19, 21, 27, 25]; their sum is 109.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [15, 17, 19, 21, 23, 25, 27, 29] (zero-based). Set index 4 to 27, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[15, 17, 19, 21, 23, 25, 27, 29]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "4 ← 27"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [15, 17, 19, 21, 23, 25, 27, 29] (zero-based). Set index 4 to 27, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "105",
+                    "136",
+                    "84",
+                    "109"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Updated array [15, 17, 19, 21, 27, 25, 27, 29]. Positions 1 through 5 contain [17, 19, 21, 27, 25]; their sum is 109.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[15, 17, 19, 21, 27, 25, 27, 29]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "109"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [16, 18, 20, 22, 24, 26, 28, 30] (zero-based). Set index 5 to 31, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "125",
+        "120",
+        "156",
+        "97"
+      ],
+      "correct_index": 0,
+      "correct_answer": "125",
+      "explanation": "Updated array [16, 18, 20, 22, 24, 31, 28, 30]. Positions 2 through 6 contain [20, 22, 24, 31, 28]; their sum is 125.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[16, 18, 20, 22, 24, 26, 28, 30]"
+            },
+            {
+              "label": "Update",
+              "value": "5 ← 31"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[16, 18, 20, 22, 24, 26, 28, 30]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 31"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [16, 18, 20, 22, 24, 31, 28, 30]. Positions 2 through 6 contain [20, 22, 24, 31, 28]; their sum is 125.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [16, 18, 20, 22, 24, 26, 28, 30] (zero-based). Set index 5 to 31, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[16, 18, 20, 22, 24, 26, 28, 30]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "5 ← 31"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [16, 18, 20, 22, 24, 26, 28, 30] (zero-based). Set index 5 to 31, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "125",
+                    "120",
+                    "156",
+                    "97"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Updated array [16, 18, 20, 22, 24, 31, 28, 30]. Positions 2 through 6 contain [20, 22, 24, 31, 28]; their sum is 125.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[16, 18, 20, 22, 24, 31, 28, 30]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "125"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [17, 19, 21, 23, 25, 27, 29, 31] (zero-based). Set index 1 to 25, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "105",
+        "111",
+        "136",
+        "86"
+      ],
+      "correct_index": 1,
+      "correct_answer": "111",
+      "explanation": "Updated array [17, 25, 21, 23, 25, 27, 29, 31]. Positions 0 through 4 contain [17, 25, 21, 23, 25]; their sum is 111.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[17, 19, 21, 23, 25, 27, 29, 31]"
+            },
+            {
+              "label": "Update",
+              "value": "1 ← 25"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[17, 19, 21, 23, 25, 27, 29, 31]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 25"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [17, 25, 21, 23, 25, 27, 29, 31]. Positions 0 through 4 contain [17, 25, 21, 23, 25]; their sum is 111.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [17, 19, 21, 23, 25, 27, 29, 31] (zero-based). Set index 1 to 25, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[17, 19, 21, 23, 25, 27, 29, 31]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "1 ← 25"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [17, 19, 21, 23, 25, 27, 29, 31] (zero-based). Set index 1 to 25, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "105",
+                    "111",
+                    "136",
+                    "86"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Updated array [17, 25, 21, 23, 25, 27, 29, 31]. Positions 0 through 4 contain [17, 25, 21, 23, 25]; their sum is 111.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[17, 25, 21, 23, 25, 27, 29, 31]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "111"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [18, 20, 22, 24, 26, 28, 30, 32] (zero-based). Set index 2 to 25, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "120",
+        "148",
+        "123",
+        "95"
+      ],
+      "correct_index": 2,
+      "correct_answer": "123",
+      "explanation": "Updated array [18, 20, 25, 24, 26, 28, 30, 32]. Positions 1 through 5 contain [20, 25, 24, 26, 28]; their sum is 123.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[18, 20, 22, 24, 26, 28, 30, 32]"
+            },
+            {
+              "label": "Update",
+              "value": "2 ← 25"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[18, 20, 22, 24, 26, 28, 30, 32]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 25"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [18, 20, 25, 24, 26, 28, 30, 32]. Positions 1 through 5 contain [20, 25, 24, 26, 28]; their sum is 123.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [18, 20, 22, 24, 26, 28, 30, 32] (zero-based). Set index 2 to 25, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[18, 20, 22, 24, 26, 28, 30, 32]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "2 ← 25"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [18, 20, 22, 24, 26, 28, 30, 32] (zero-based). Set index 2 to 25, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "120",
+                    "148",
+                    "123",
+                    "95"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Updated array [18, 20, 25, 24, 26, 28, 30, 32]. Positions 1 through 5 contain [20, 25, 24, 26, 28]; their sum is 123.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[18, 20, 25, 24, 26, 28, 30, 32]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "123"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [19, 21, 23, 25, 27, 29, 31, 33] (zero-based). Set index 3 to 29, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "135",
+        "168",
+        "108",
+        "139"
+      ],
+      "correct_index": 3,
+      "correct_answer": "139",
+      "explanation": "Updated array [19, 21, 23, 29, 27, 29, 31, 33]. Positions 2 through 6 contain [23, 29, 27, 29, 31]; their sum is 139.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[19, 21, 23, 25, 27, 29, 31, 33]"
+            },
+            {
+              "label": "Update",
+              "value": "3 ← 29"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[19, 21, 23, 25, 27, 29, 31, 33]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 29"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [19, 21, 23, 29, 27, 29, 31, 33]. Positions 2 through 6 contain [23, 29, 27, 29, 31]; their sum is 139.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [19, 21, 23, 25, 27, 29, 31, 33] (zero-based). Set index 3 to 29, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[19, 21, 23, 25, 27, 29, 31, 33]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "3 ← 29"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [19, 21, 23, 25, 27, 29, 31, 33] (zero-based). Set index 3 to 29, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "135",
+                    "168",
+                    "108",
+                    "139"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Updated array [19, 21, 23, 29, 27, 29, 31, 33]. Positions 2 through 6 contain [23, 29, 27, 29, 31]; their sum is 139.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[19, 21, 23, 29, 27, 29, 31, 33]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "139"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [20, 22, 24, 26, 28, 30, 32, 34] (zero-based). Set index 4 to 33, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "125",
+        "120",
+        "158",
+        "92"
+      ],
+      "correct_index": 0,
+      "correct_answer": "125",
+      "explanation": "Updated array [20, 22, 24, 26, 33, 30, 32, 34]. Positions 0 through 4 contain [20, 22, 24, 26, 33]; their sum is 125.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[20, 22, 24, 26, 28, 30, 32, 34]"
+            },
+            {
+              "label": "Update",
+              "value": "4 ← 33"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[20, 22, 24, 26, 28, 30, 32, 34]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 33"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [20, 22, 24, 26, 33, 30, 32, 34]. Positions 0 through 4 contain [20, 22, 24, 26, 33]; their sum is 125.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [20, 22, 24, 26, 28, 30, 32, 34] (zero-based). Set index 4 to 33, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[20, 22, 24, 26, 28, 30, 32, 34]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "4 ← 33"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [20, 22, 24, 26, 28, 30, 32, 34] (zero-based). Set index 4 to 33, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "125",
+                    "120",
+                    "158",
+                    "92"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Updated array [20, 22, 24, 26, 33, 30, 32, 34]. Positions 0 through 4 contain [20, 22, 24, 26, 33]; their sum is 125.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[20, 22, 24, 26, 33, 30, 32, 34]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "125"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [21, 23, 25, 27, 29, 31, 33, 35] (zero-based). Set index 5 to 37, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "135",
+        "141",
+        "178",
+        "104"
+      ],
+      "correct_index": 1,
+      "correct_answer": "141",
+      "explanation": "Updated array [21, 23, 25, 27, 29, 37, 33, 35]. Positions 1 through 5 contain [23, 25, 27, 29, 37]; their sum is 141.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[21, 23, 25, 27, 29, 31, 33, 35]"
+            },
+            {
+              "label": "Update",
+              "value": "5 ← 37"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[21, 23, 25, 27, 29, 31, 33, 35]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 37"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [21, 23, 25, 27, 29, 37, 33, 35]. Positions 1 through 5 contain [23, 25, 27, 29, 37]; their sum is 141.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [21, 23, 25, 27, 29, 31, 33, 35] (zero-based). Set index 5 to 37, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[21, 23, 25, 27, 29, 31, 33, 35]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "5 ← 37"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [21, 23, 25, 27, 29, 31, 33, 35] (zero-based). Set index 5 to 37, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "135",
+                    "141",
+                    "178",
+                    "104"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Updated array [21, 23, 25, 27, 29, 37, 33, 35]. Positions 1 through 5 contain [23, 25, 27, 29, 37]; their sum is 141.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[21, 23, 25, 27, 29, 37, 33, 35]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "141"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-021",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [22, 24, 26, 28, 30, 32, 34, 36] (zero-based). Set index 1 to 27, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "177",
+        "116",
+        "150",
+        "151"
+      ],
+      "correct_index": 2,
+      "correct_answer": "150",
+      "explanation": "Updated array [22, 27, 26, 28, 30, 32, 34, 36]. Positions 2 through 6 contain [26, 28, 30, 32, 34]; their sum is 150.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[22, 24, 26, 28, 30, 32, 34, 36]"
+            },
+            {
+              "label": "Update",
+              "value": "1 ← 27"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[22, 24, 26, 28, 30, 32, 34, 36]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 27"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [22, 27, 26, 28, 30, 32, 34, 36]. Positions 2 through 6 contain [26, 28, 30, 32, 34]; their sum is 150.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [22, 24, 26, 28, 30, 32, 34, 36] (zero-based). Set index 1 to 27, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[22, 24, 26, 28, 30, 32, 34, 36]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "1 ← 27"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [22, 24, 26, 28, 30, 32, 34, 36] (zero-based). Set index 1 to 27, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "177",
+                    "116",
+                    "150",
+                    "151"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Updated array [22, 27, 26, 28, 30, 32, 34, 36]. Positions 2 through 6 contain [26, 28, 30, 32, 34]; their sum is 150.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[22, 27, 26, 28, 30, 32, 34, 36]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "150"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-022",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [23, 25, 27, 29, 31, 33, 35, 37] (zero-based). Set index 2 to 31, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "135",
+        "170",
+        "108",
+        "139"
+      ],
+      "correct_index": 3,
+      "correct_answer": "139",
+      "explanation": "Updated array [23, 25, 31, 29, 31, 33, 35, 37]. Positions 0 through 4 contain [23, 25, 31, 29, 31]; their sum is 139.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[23, 25, 27, 29, 31, 33, 35, 37]"
+            },
+            {
+              "label": "Update",
+              "value": "2 ← 31"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[23, 25, 27, 29, 31, 33, 35, 37]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 31"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [23, 25, 31, 29, 31, 33, 35, 37]. Positions 0 through 4 contain [23, 25, 31, 29, 31]; their sum is 139.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [23, 25, 27, 29, 31, 33, 35, 37] (zero-based). Set index 2 to 31, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[23, 25, 27, 29, 31, 33, 35, 37]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "2 ← 31"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [23, 25, 27, 29, 31, 33, 35, 37] (zero-based). Set index 2 to 31, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "135",
+                    "170",
+                    "108",
+                    "139"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Updated array [23, 25, 31, 29, 31, 33, 35, 37]. Positions 0 through 4 contain [23, 25, 31, 29, 31]; their sum is 139.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[23, 25, 31, 29, 31, 33, 35, 37]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "139"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-023",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [24, 26, 28, 30, 32, 34, 36, 38] (zero-based). Set index 3 to 35, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "155",
+        "150",
+        "190",
+        "121"
+      ],
+      "correct_index": 0,
+      "correct_answer": "155",
+      "explanation": "Updated array [24, 26, 28, 35, 32, 34, 36, 38]. Positions 1 through 5 contain [26, 28, 35, 32, 34]; their sum is 155.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[24, 26, 28, 30, 32, 34, 36, 38]"
+            },
+            {
+              "label": "Update",
+              "value": "3 ← 35"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[24, 26, 28, 30, 32, 34, 36, 38]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 35"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [24, 26, 28, 35, 32, 34, 36, 38]. Positions 1 through 5 contain [26, 28, 35, 32, 34]; their sum is 155.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [24, 26, 28, 30, 32, 34, 36, 38] (zero-based). Set index 3 to 35, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[24, 26, 28, 30, 32, 34, 36, 38]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "3 ← 35"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [24, 26, 28, 30, 32, 34, 36, 38] (zero-based). Set index 3 to 35, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "155",
+                    "150",
+                    "190",
+                    "121"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Updated array [24, 26, 28, 35, 32, 34, 36, 38]. Positions 1 through 5 contain [26, 28, 35, 32, 34]; their sum is 155.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[24, 26, 28, 35, 32, 34, 36, 38]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "155"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-024",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [25, 27, 29, 31, 33, 35, 37, 39] (zero-based). Set index 4 to 39, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "165",
+        "171",
+        "210",
+        "134"
+      ],
+      "correct_index": 1,
+      "correct_answer": "171",
+      "explanation": "Updated array [25, 27, 29, 31, 39, 35, 37, 39]. Positions 2 through 6 contain [29, 31, 39, 35, 37]; their sum is 171.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[25, 27, 29, 31, 33, 35, 37, 39]"
+            },
+            {
+              "label": "Update",
+              "value": "4 ← 39"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[25, 27, 29, 31, 33, 35, 37, 39]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 39"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [25, 27, 29, 31, 39, 35, 37, 39]. Positions 2 through 6 contain [29, 31, 39, 35, 37]; their sum is 171.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [25, 27, 29, 31, 33, 35, 37, 39] (zero-based). Set index 4 to 39, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[25, 27, 29, 31, 33, 35, 37, 39]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "4 ← 39"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [25, 27, 29, 31, 33, 35, 37, 39] (zero-based). Set index 4 to 39, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "165",
+                    "171",
+                    "210",
+                    "134"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Updated array [25, 27, 29, 31, 39, 35, 37, 39]. Positions 2 through 6 contain [29, 31, 39, 35, 37]; their sum is 171.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[25, 27, 29, 31, 39, 35, 37, 39]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "171"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-025",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [26, 28, 30, 32, 34, 36, 38, 40] (zero-based). Set index 5 to 39, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "189",
+        "116",
+        "150",
+        "151"
+      ],
+      "correct_index": 2,
+      "correct_answer": "150",
+      "explanation": "Updated array [26, 28, 30, 32, 34, 39, 38, 40]. Positions 0 through 4 contain [26, 28, 30, 32, 34]; their sum is 150.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[26, 28, 30, 32, 34, 36, 38, 40]"
+            },
+            {
+              "label": "Update",
+              "value": "5 ← 39"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[26, 28, 30, 32, 34, 36, 38, 40]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 39"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [26, 28, 30, 32, 34, 39, 38, 40]. Positions 0 through 4 contain [26, 28, 30, 32, 34]; their sum is 150.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [26, 28, 30, 32, 34, 36, 38, 40] (zero-based). Set index 5 to 39, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[26, 28, 30, 32, 34, 36, 38, 40]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "5 ← 39"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [26, 28, 30, 32, 34, 36, 38, 40] (zero-based). Set index 5 to 39, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "189",
+                    "116",
+                    "150",
+                    "151"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Updated array [26, 28, 30, 32, 34, 39, 38, 40]. Positions 0 through 4 contain [26, 28, 30, 32, 34]; their sum is 150.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[26, 28, 30, 32, 34, 39, 38, 40]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "150"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-026",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [27, 29, 31, 33, 35, 37, 39, 41] (zero-based). Set index 1 to 33, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "165",
+        "202",
+        "132",
+        "169"
+      ],
+      "correct_index": 3,
+      "correct_answer": "169",
+      "explanation": "Updated array [27, 33, 31, 33, 35, 37, 39, 41]. Positions 1 through 5 contain [33, 31, 33, 35, 37]; their sum is 169.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[27, 29, 31, 33, 35, 37, 39, 41]"
+            },
+            {
+              "label": "Update",
+              "value": "1 ← 33"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[27, 29, 31, 33, 35, 37, 39, 41]"
+              },
+              {
+                "label": "Update",
+                "value": "1 ← 33"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [27, 33, 31, 33, 35, 37, 39, 41]. Positions 1 through 5 contain [33, 31, 33, 35, 37]; their sum is 169.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [27, 29, 31, 33, 35, 37, 39, 41] (zero-based). Set index 1 to 33, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[27, 29, 31, 33, 35, 37, 39, 41]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "1 ← 33"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [27, 29, 31, 33, 35, 37, 39, 41] (zero-based). Set index 1 to 33, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "165",
+                    "202",
+                    "132",
+                    "169"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Updated array [27, 33, 31, 33, 35, 37, 39, 41]. Positions 1 through 5 contain [33, 31, 33, 35, 37]; their sum is 169.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[27, 33, 31, 33, 35, 37, 39, 41]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "169"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-027",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [28, 30, 32, 34, 36, 38, 40, 42] (zero-based). Set index 2 to 37, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "185",
+        "180",
+        "222",
+        "145"
+      ],
+      "correct_index": 0,
+      "correct_answer": "185",
+      "explanation": "Updated array [28, 30, 37, 34, 36, 38, 40, 42]. Positions 2 through 6 contain [37, 34, 36, 38, 40]; their sum is 185.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[28, 30, 32, 34, 36, 38, 40, 42]"
+            },
+            {
+              "label": "Update",
+              "value": "2 ← 37"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[28, 30, 32, 34, 36, 38, 40, 42]"
+              },
+              {
+                "label": "Update",
+                "value": "2 ← 37"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [28, 30, 37, 34, 36, 38, 40, 42]. Positions 2 through 6 contain [37, 34, 36, 38, 40]; their sum is 185.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [28, 30, 32, 34, 36, 38, 40, 42] (zero-based). Set index 2 to 37, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[28, 30, 32, 34, 36, 38, 40, 42]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "2 ← 37"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [28, 30, 32, 34, 36, 38, 40, 42] (zero-based). Set index 2 to 37, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "185",
+                    "180",
+                    "222",
+                    "145"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Updated array [28, 30, 37, 34, 36, 38, 40, 42]. Positions 2 through 6 contain [37, 34, 36, 38, 40]; their sum is 185.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[28, 30, 37, 34, 36, 38, 40, 42]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "185"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-028",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [29, 31, 33, 35, 37, 39, 41, 43] (zero-based). Set index 3 to 41, then query the inclusive sum [0,4]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "165",
+        "171",
+        "212",
+        "134"
+      ],
+      "correct_index": 1,
+      "correct_answer": "171",
+      "explanation": "Updated array [29, 31, 33, 41, 37, 39, 41, 43]. Positions 0 through 4 contain [29, 31, 33, 41, 37]; their sum is 171.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[29, 31, 33, 35, 37, 39, 41, 43]"
+            },
+            {
+              "label": "Update",
+              "value": "3 ← 41"
+            },
+            {
+              "label": "Interval",
+              "value": "0..4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[29, 31, 33, 35, 37, 39, 41, 43]"
+              },
+              {
+                "label": "Update",
+                "value": "3 ← 41"
+              },
+              {
+                "label": "Interval",
+                "value": "0..4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [29, 31, 33, 41, 37, 39, 41, 43]. Positions 0 through 4 contain [29, 31, 33, 41, 37]; their sum is 171.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [29, 31, 33, 35, 37, 39, 41, 43] (zero-based). Set index 3 to 41, then query the inclusive sum [0,4]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[29, 31, 33, 35, 37, 39, 41, 43]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "3 ← 41"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "0..4"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [29, 31, 33, 35, 37, 39, 41, 43] (zero-based). Set index 3 to 41, then query the inclusive sum [0,4]. What is returned?",
+                  "options": [
+                    "165",
+                    "171",
+                    "212",
+                    "134"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Updated array [29, 31, 33, 41, 37, 39, 41, 43]. Positions 0 through 4 contain [29, 31, 33, 41, 37]; their sum is 171.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[29, 31, 33, 41, 37, 39, 41, 43]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "171"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-029",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [30, 32, 34, 36, 38, 40, 42, 44] (zero-based). Set index 4 to 41, then query the inclusive sum [1,5]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "180",
+        "224",
+        "183",
+        "143"
+      ],
+      "correct_index": 2,
+      "correct_answer": "183",
+      "explanation": "Updated array [30, 32, 34, 36, 41, 40, 42, 44]. Positions 1 through 5 contain [32, 34, 36, 41, 40]; their sum is 183.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[30, 32, 34, 36, 38, 40, 42, 44]"
+            },
+            {
+              "label": "Update",
+              "value": "4 ← 41"
+            },
+            {
+              "label": "Interval",
+              "value": "1..5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[30, 32, 34, 36, 38, 40, 42, 44]"
+              },
+              {
+                "label": "Update",
+                "value": "4 ← 41"
+              },
+              {
+                "label": "Interval",
+                "value": "1..5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [30, 32, 34, 36, 41, 40, 42, 44]. Positions 1 through 5 contain [32, 34, 36, 41, 40]; their sum is 183.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [30, 32, 34, 36, 38, 40, 42, 44] (zero-based). Set index 4 to 41, then query the inclusive sum [1,5]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[30, 32, 34, 36, 38, 40, 42, 44]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "4 ← 41"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "1..5"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [30, 32, 34, 36, 38, 40, 42, 44] (zero-based). Set index 4 to 41, then query the inclusive sum [1,5]. What is returned?",
+                  "options": [
+                    "180",
+                    "224",
+                    "183",
+                    "143"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Updated array [30, 32, 34, 36, 41, 40, 42, 44]. Positions 1 through 5 contain [32, 34, 36, 41, 40]; their sum is 183.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[30, 32, 34, 36, 41, 40, 42, 44]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "183"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-segment-tree-update-query-030",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "segment_tree",
+      "difficulty": "medium",
+      "question": "A sum segment tree stores [31, 33, 35, 37, 39, 41, 43, 45] (zero-based). Set index 5 to 45, then query the inclusive sum [2,6]. What is returned?",
+      "title": "Point update and interval sum",
+      "options": [
+        "195",
+        "244",
+        "156",
+        "199"
+      ],
+      "correct_index": 3,
+      "correct_answer": "199",
+      "explanation": "Updated array [31, 33, 35, 37, 39, 45, 43, 45]. Positions 2 through 6 contain [35, 37, 39, 45, 43]; their sum is 199.",
+      "hints": [
+        "Update the specified element once, then sum exactly the inclusive interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.segment_tree",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:segment-tree-update-query",
+      "proposed_lesson_id": "dsa.segment_tree.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.segment_tree",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original",
+              "value": "[31, 33, 35, 37, 39, 41, 43, 45]"
+            },
+            {
+              "label": "Update",
+              "value": "5 ← 45"
+            },
+            {
+              "label": "Interval",
+              "value": "2..6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update the specified element once, then sum exactly the inclusive interval.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "[31, 33, 35, 37, 39, 41, 43, 45]"
+              },
+              {
+                "label": "Update",
+                "value": "5 ← 45"
+              },
+              {
+                "label": "Interval",
+                "value": "2..6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Point update and interval sum",
+          "goal": "Updated array [31, 33, 35, 37, 39, 45, 43, 45]. Positions 2 through 6 contain [35, 37, 39, 45, 43]; their sum is 199.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A sum segment tree stores [31, 33, 35, 37, 39, 41, 43, 45] (zero-based). Set index 5 to 45, then query the inclusive sum [2,6]. What is returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original",
+                      "value": "[31, 33, 35, 37, 39, 41, 43, 45]"
+                    },
+                    {
+                      "label": "Update",
+                      "value": "5 ← 45"
+                    },
+                    {
+                      "label": "Interval",
+                      "value": "2..6"
+                    }
+                  ],
+                  "prompt": "A sum segment tree stores [31, 33, 35, 37, 39, 41, 43, 45] (zero-based). Set index 5 to 45, then query the inclusive sum [2,6]. What is returned?",
+                  "options": [
+                    "195",
+                    "244",
+                    "156",
+                    "199"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Updated array [31, 33, 35, 37, 39, 45, 43, 45]. Positions 2 through 6 contain [35, 37, 39, 45, 43]; their sum is 199.",
+                  "next_state": [
+                    {
+                      "label": "Updated",
+                      "value": "[31, 33, 35, 37, 39, 45, 43, 45]"
+                    },
+                    {
+                      "label": "Range sum",
+                      "value": "199"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
