@@ -1309,6 +1309,116 @@
       ],
       "correct_index": 1,
       "explanation": "The route through Y costs 5."
+    },
+    "dsa.coin_change.01": {
+      "kind": "formative_only",
+      "prompt": "Coins 1,4,5; amount 8. Minimum?",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "4+4 uses two coins."
+    },
+    "dsa.lcs.01": {
+      "kind": "formative_only",
+      "prompt": "LCS length for AXBY and ABY?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "ABY occurs in both in order."
+    },
+    "dsa.lis.01": {
+      "kind": "formative_only",
+      "prompt": "LIS length for [5,4,3,2]?",
+      "options": [
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "No later value is greater than an earlier value."
+    },
+    "dsa.knapsack_01.01": {
+      "kind": "formative_only",
+      "prompt": "Capacity 3, only one item of weight 1 and value 5. Maximum value?",
+      "options": [
+        "5",
+        "15",
+        "0"
+      ],
+      "correct_index": 0,
+      "explanation": "0/1 means this one item can be selected at most once."
+    },
+    "dsa.trie.ops.01": {
+      "kind": "formative_only",
+      "prompt": "Insert tea and team. Which statement is true?",
+      "options": [
+        "tea is not stored",
+        "tea and team are both stored",
+        "Only team is stored"
+      ],
+      "correct_index": 1,
+      "explanation": "Both terminal markers remain set."
+    },
+    "dsa.intervals.01": {
+      "kind": "formative_only",
+      "prompt": "Merge closed [2,10] and [4,6].",
+      "options": [
+        "[2,6]",
+        "[4,10]",
+        "[2,10]"
+      ],
+      "correct_index": 2,
+      "explanation": "The smaller interval is contained in the larger."
+    },
+    "dsa.sorting.merge.01": {
+      "kind": "formative_only",
+      "prompt": "Merge sort splits roughly in half and merges each level in O(n). Overall time?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)"
+      ],
+      "correct_index": 1,
+      "explanation": "There are logarithmically many levels with linear work per level."
+    },
+    "dsa.bit_manipulation.01": {
+      "kind": "formative_only",
+      "prompt": "For 5 (binary 101) and 3 (binary 011), XOR?",
+      "options": [
+        "6",
+        "7",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "101 XOR 011 = 110, or 6."
+    },
+    "dsa.edit_distance.01": {
+      "kind": "formative_only",
+      "prompt": "Transform 'ab' to 'acb' with these operations.",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 0,
+      "explanation": "Insert c between a and b."
+    },
+    "dsa.arrays.two_sum.01": {
+      "kind": "formative_only",
+      "prompt": "Sorted [2,4,6,9], target 5. Current outer sum 11. Which move is safe?",
+      "options": [
+        "Increase left",
+        "Decrease right",
+        "Return the outer pair"
+      ],
+      "correct_index": 1,
+      "explanation": "Even the smallest available left with this right is too large."
     }
   }
 }
