@@ -25,6 +25,10 @@
 /security/mfa
   Cache-Control: no-store
 
+/content/topics.json
+  Cache-Control: public, max-age=300, s-maxage=3600
+  Content-Type: application/json; charset=utf-8
+
 /content/manifest.json
   Cache-Control: no-store
   Content-Type: application/json; charset=utf-8
