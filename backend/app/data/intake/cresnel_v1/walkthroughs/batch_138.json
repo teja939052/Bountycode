@@ -1,0 +1,2809 @@
+{
+  "schema": 1,
+  "source_blob": "09357efcf5591fe39d2f1394aaee926f3b0ac8d7",
+  "source_batch": 138,
+  "family": "parametric:array-maximum-later-difference",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 2, 8, 1, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "10"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "2"
+              },
+              {
+                "label": "difference",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "2"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "1"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 3, 10, 2, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "11"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "3"
+              },
+              {
+                "label": "difference",
+                "value": "7"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "3"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "2"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 4, 12, 3, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "12"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "4"
+              },
+              {
+                "label": "difference",
+                "value": "8"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "4"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "3"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 5, 14, 4, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "13"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "5"
+              },
+              {
+                "label": "difference",
+                "value": "9"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "5"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "4"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 6, 16, 5, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "14"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "6"
+              },
+              {
+                "label": "difference",
+                "value": "10"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "6"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "5"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 7, 13, 6, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "15"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "7"
+              },
+              {
+                "label": "difference",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "7"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "6"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 8, 15, 7, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "16"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "8"
+              },
+              {
+                "label": "difference",
+                "value": "7"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "8"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "7"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 9, 17, 8, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "17"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "9"
+              },
+              {
+                "label": "difference",
+                "value": "8"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "9"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "8"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 10, 19, 9, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "18"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "10"
+              },
+              {
+                "label": "difference",
+                "value": "9"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "10"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "9"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 11, 21, 10, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "19"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "11"
+              },
+              {
+                "label": "difference",
+                "value": "10"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "11"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "10"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, 12, 18, 11, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "20"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "12"
+              },
+              {
+                "label": "difference",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "12"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "11"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "21, 13, 20, 12, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "21"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "13"
+              },
+              {
+                "label": "difference",
+                "value": "7"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "13"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "12"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "22, 14, 22, 13, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "22"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "14"
+              },
+              {
+                "label": "difference",
+                "value": "8"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "14"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "13"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "23, 15, 24, 14, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "23"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "15"
+              },
+              {
+                "label": "difference",
+                "value": "9"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "15"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "14"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "24, 16, 26, 15, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "24"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "26"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "16"
+              },
+              {
+                "label": "difference",
+                "value": "10"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "16"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "15"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "25, 17, 23, 16, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "25"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "17"
+              },
+              {
+                "label": "difference",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "17"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "16"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "26, 18, 25, 17, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "26"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "25"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "18"
+              },
+              {
+                "label": "difference",
+                "value": "7"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "18"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "17"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "27, 19, 27, 18, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "27"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "27"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "19"
+              },
+              {
+                "label": "difference",
+                "value": "8"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "19"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "18"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "28, 20, 29, 19, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "28"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "29"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "20"
+              },
+              {
+                "label": "difference",
+                "value": "9"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "20"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "19"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum later difference",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "29, 21, 31, 20, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "29"
+              },
+              {
+                "label": "difference",
+                "value": "-8"
+              },
+              {
+                "label": "best",
+                "value": "-8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "31"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "21"
+              },
+              {
+                "label": "difference",
+                "value": "10"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "21"
+              },
+              {
+                "label": "difference",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare against the smallest strictly earlier value.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "earlierMinimum",
+                "value": "20"
+              },
+              {
+                "label": "difference",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: A negative maximum is possible; the two indices must differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "At least two elements."
+        }
+      }
+    }
+  ]
+}
