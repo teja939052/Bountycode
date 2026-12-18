@@ -1133,6 +1133,182 @@
       ],
       "correct_index": 0,
       "explanation": "Refactoring preserves observable behavior."
+    },
+    "english.grammar.subject_verb.01": {
+      "kind": "formative_only",
+      "prompt": "The box of pencils ___ missing.",
+      "options": [
+        "is",
+        "are",
+        "have"
+      ],
+      "correct_index": 0,
+      "explanation": "Box is the singular subject."
+    },
+    "english.grammar.articles.01": {
+      "kind": "formative_only",
+      "prompt": "Choose: She gave ___ honest answer.",
+      "options": [
+        "a",
+        "an",
+        "many"
+      ],
+      "correct_index": 1,
+      "explanation": "Honest begins with a vowel sound."
+    },
+    "english.grammar.tenses.01": {
+      "kind": "formative_only",
+      "prompt": "Last Monday, she ___ the interview.",
+      "options": [
+        "attended",
+        "attends",
+        "will attend"
+      ],
+      "correct_index": 0,
+      "explanation": "Last Monday specifies a finished past period."
+    },
+    "english.para_jumbles.01": {
+      "kind": "formative_only",
+      "prompt": "A: Finally, it cooled. B: First, the kettle boiled. C: Next, the heat was switched off. Order?",
+      "options": [
+        "BCA",
+        "ACB",
+        "CAB"
+      ],
+      "correct_index": 0,
+      "explanation": "First, next, finally establish B-C-A."
+    },
+    "english.reading_comp.02": {
+      "kind": "formative_only",
+      "prompt": "A survey found 60 of 100 respondents use buses. Does this prove 60% of all residents use buses?",
+      "options": [
+        "Yes",
+        "No, representativeness is not established",
+        "Yes, if buses are cheap"
+      ],
+      "correct_index": 1,
+      "explanation": "The sample result alone does not establish population prevalence."
+    },
+    "english.email_etiquette.01": {
+      "kind": "formative_only",
+      "prompt": "Which closing is actionable and polite?",
+      "options": [
+        "Reply now",
+        "Please confirm your availability by Friday.",
+        "Whatever"
+      ],
+      "correct_index": 1,
+      "explanation": "It states a clear request and deadline politely."
+    },
+    "pseudocode.scope.01": {
+      "kind": "formative_only",
+      "prompt": "x←4; f(a) returns a×2; y←f(x). What remains x?",
+      "options": [
+        "4",
+        "8",
+        "2"
+      ],
+      "correct_index": 0,
+      "explanation": "Pass-by-value does not update x."
+    },
+    "pseudocode.recursive.01": {
+      "kind": "formative_only",
+      "prompt": "G(0)=1; G(n)=2×G(n−1) for n>0. G(3)?",
+      "options": [
+        "6",
+        "8",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Each return doubles; 1→2→4→8."
+    },
+    "pseudocode.precedence.01": {
+      "kind": "formative_only",
+      "prompt": "Evaluate 8−2×3 with the same rules.",
+      "options": [
+        "18",
+        "2",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "Multiply 2×3, then subtract from 8."
+    },
+    "pseudocode.off_by_one.01": {
+      "kind": "formative_only",
+      "prompt": "For a 5-element array, which condition visits every valid index starting at 0?",
+      "options": [
+        "i≤5",
+        "i<5",
+        "i<4"
+      ],
+      "correct_index": 1,
+      "explanation": "The valid indices are 0 through 4."
+    },
+    "pseudocode.accumulators.01": {
+      "kind": "formative_only",
+      "prompt": "For [3,6,9], sum and count values divisible by 3.",
+      "options": [
+        "18,3",
+        "3,18",
+        "9,3"
+      ],
+      "correct_index": 0,
+      "explanation": "All three are selected."
+    },
+    "dsa.union_find.01": {
+      "kind": "formative_only",
+      "prompt": "Five isolated nodes; union 0–1, 1–2, 0–2. Components?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Only two unions merge distinct components; five minus two is three."
+    },
+    "dsa.segment_tree.01": {
+      "kind": "formative_only",
+      "prompt": "Array [1,2,3,4], update index 2 to 8. Total?",
+      "options": [
+        "10",
+        "15",
+        "18"
+      ],
+      "correct_index": 1,
+      "explanation": "Replace 3 by 8, increasing the total by 5."
+    },
+    "dsa.fenwick_tree.01": {
+      "kind": "formative_only",
+      "prompt": "prefix(5)=20 and prefix(2)=7. Sum of positions 3..5?",
+      "options": [
+        "13",
+        "27",
+        "7"
+      ],
+      "correct_index": 0,
+      "explanation": "20−7=13."
+    },
+    "dsa.graph_topological.01": {
+      "kind": "formative_only",
+      "prompt": "Edges X→Y, Y→Z. Which ordering is valid?",
+      "options": [
+        "Z,Y,X",
+        "X,Z,Y",
+        "X,Y,Z"
+      ],
+      "correct_index": 2,
+      "explanation": "Every edge points forward in X,Y,Z."
+    },
+    "dsa.graph_dijkstra.01": {
+      "kind": "formative_only",
+      "prompt": "S→X=8, S→Y=3, Y→X=2. Shortest distance to X?",
+      "options": [
+        "8",
+        "5",
+        "11"
+      ],
+      "correct_index": 1,
+      "explanation": "The route through Y costs 5."
     }
   }
 }
