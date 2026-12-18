@@ -60,6 +60,7 @@ test("220 recent candidates have source-bound deterministic walkthroughs",()=>{
   assert.equal(out.release_status,"UNVERIFIED_UNPUBLISHED");
   assert.equal(out.source_blob,sha);
   assert.deepEqual(out,buildBatch(source,sha));
+  assert.deepEqual(out,JSON.parse(readFileSync(file("walkthroughs",n),"utf8")));
   families.add(out.family);
   for(const [i,item] of out.items.entries()){
    assert.ok(!ids.has(item.id));ids.add(item.id);
