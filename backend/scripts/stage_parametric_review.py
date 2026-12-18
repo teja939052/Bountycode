@@ -8,6 +8,7 @@ An existing populated bank is immutable; changes need an explicit migration.
 from __future__ import annotations
 
 import argparse
+import hashlib
 from collections import Counter
 import json
 import os
@@ -67,6 +68,35 @@ def stage_item(raw, family, source_name):
     return candidate
 
 
+def load_walkthroughs(path, source_bytes, batch, questions):
+    """Attach only exact-source-bound walkthrough drafts, not reviewed solutions."""
+    if not path.exists():
+        return {}
+    document = json.loads(path.read_text(encoding="utf-8"))
+    blob = hashlib.sha1(b"blob " + str(len(source_bytes)).encode() + b"\x00" + source_bytes).hexdigest()
+    if (document.get("schema") != 1 or document.get("source_blob") != blob
+            or document.get("source_batch") != batch["batch"]
+            or document.get("family") != batch["family"]
+            or document.get("release_status") != "UNVERIFIED_UNPUBLISHED"
+            or not isinstance(document.get("items"), list)):
+        raise ValueError("Walkthrough source binding mismatch")
+    by_id = {q["id"]: q for q in questions}
+    result = {}
+    for item in document["items"]:
+        qid = item["id"]
+        walkthrough = item["proposed_practice_walkthrough"]
+        if (qid not in by_id or qid in result or not isinstance(walkthrough, dict)
+                or walkthrough.get("version") != "practice-walkthrough-v1"
+                or walkthrough.get("review_status") != "UNVERIFIED"
+                or walkthrough.get("answer") != by_id[qid].get("correct_answer")
+                or not isinstance(walkthrough.get("frames"), list) or not walkthrough["frames"]):
+            raise ValueError("Invalid walkthrough item: " + str(qid))
+        result[qid] = walkthrough
+    if set(result) != set(by_id):
+        raise ValueError("Incomplete walkthrough batch")
+    return result
+
+
 def build_bank(directory=INTAKE):
     paths = [(int(m.group(1)), path) for path in Path(directory).glob("batch_*.json")
              if (m := BATCH_NAME.fullmatch(path.name))]
@@ -76,13 +106,17 @@ def build_bank(directory=INTAKE):
     seen_batches, seen_ids, seen_prompts = set(), set(), set()
     questions, rejected = [], []
     domain_counts, family_counts = Counter(), Counter()
+    walkthrough_count = 0
     for number, path in paths:
-        doc = json.loads(path.read_text(encoding="utf-8"))
+        source_bytes = path.read_bytes()
+        doc = json.loads(source_bytes)
         if (number in seen_batches or doc.get("schema_version") != 1
                 or doc.get("batch") != number or doc.get("release_status") != "UNVERIFIED_UNPUBLISHED"
                 or not isinstance(doc.get("questions"), list)):
             raise ValueError("Invalid or duplicate batch: " + path.name)
         seen_batches.add(number)
+        walkthrough_path = Path(directory).parent / "walkthroughs" / path.name
+        walkthroughs = load_walkthroughs(walkthrough_path, source_bytes, doc, doc["questions"])
         for raw in doc["questions"]:
             try:
                 q = stage_item(raw, doc.get("family"), path.name)
@@ -91,6 +125,10 @@ def build_bank(directory=INTAKE):
                     raise ValueError("Duplicate question ID or exact prompt")
                 seen_ids.add(q["id"])
                 seen_prompts.add(prompt_key)
+                if q["id"] in walkthroughs:
+                    q["proposed_practice_walkthrough"] = walkthroughs[q["id"]]
+                    q["origin"]["walkthrough_sha256"] = digest(walkthroughs[q["id"]])
+                    walkthrough_count += 1
                 questions.append(q)
                 domain_counts[q["skill_id"].split(".", 1)[0]] += 1
                 family_counts[q["family"]] += 1
@@ -100,6 +138,7 @@ def build_bank(directory=INTAKE):
     bank = {"schema_version": 1, "release_status": "UNVERIFIED_UNPUBLISHED", "questions": questions}
     report = {"batches": len(seen_batches), "candidates": len(questions), "rejected": rejected,
               "domains": dict(sorted(domain_counts.items())), "families": dict(sorted(family_counts.items())),
+              "walkthroughs": walkthrough_count, "missing_walkthroughs": len(questions) - walkthrough_count,
               "published": 0}
     return bank, report
 
