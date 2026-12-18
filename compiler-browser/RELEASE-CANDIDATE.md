@@ -25,6 +25,28 @@ occupy 10,105,545 and 2,360,737 bytes. Java JDK zip and core WASM occupy
 14,766,514 and 16,378,759 bytes in addition to TeaVM. File sizes are not
 observed network traffic.
 
+## 2026-12-18 staging follow-up
+
+PARTIALLY VERIFIED frontend 688f52ef, preview e86daa66, entry
+/assets/index-NFr33Pi2.js, same c4855715 runtime. An automatic deployment
+changed the alias during the first test. Discarded the mismatched Python
+sample and restored the preview. Use BOUNTYFORGE_EXPECT_ENTRY to fail closed.
+Landing requested zero runtime assets through load. Chromium public starters,
+two Run clicks per page, no observed compiler API requests. Times in ms.
+
+| Starter | Navigation until test could run | First click to output | Second click to output |
+| --- | ---: | ---: | ---: |
+| C immediate | 3537 | 31372 | 311 |
+| C++ immediate | 1915 | 36512 | 190 |
+| Python immediate | 2857 | 12765 | 7664 |
+| Java after preparation | 36293 | 10775 | 10969 |
+
+C and Java produced 42 then 43. Both sorting starters sorted 1 through 4.
+FAILED separate wait for C draft readiness after 245 seconds, cause unknown.
+The immediate runs above do not clear that failure. No latency percentiles
+from two clicks. Unknown cached body sizes are null. Vitest passed 473/473
+with two workers after default concurrency timed out, native Node 250/250.
+
 ## Previous split-worker candidate after d0fc3551
 
 Keep the reported split-worker gzip parallel runtime as the baseline. The changes in 723f1ea9 and bff96350 are frontend-only; do not rebuild Clang, Java or Python to test them. A new frontend staging deployment is required for workspace verification.
