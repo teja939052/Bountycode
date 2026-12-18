@@ -1,0 +1,3548 @@
+{
+  "schema_version": 1,
+  "batch": 217,
+  "family": "parametric:pseudo-value-parameter-return",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←3; FUNCTION F(p): p←p×2; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "3, 7",
+        "7, 7",
+        "6, 7",
+        "3, 6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3, 7",
+      "explanation": "Local p becomes 6, the return is 7, and caller x stays 3.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "3"
+            },
+            {
+              "label": "Local p",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "3"
+              },
+              {
+                "label": "Local p",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 6, the return is 7, and caller x stays 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←3; FUNCTION F(p): p←p×2; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←3; FUNCTION F(p): p←p×2; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "3, 7",
+                    "7, 7",
+                    "6, 7",
+                    "3, 6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Local p becomes 6, the return is 7, and caller x stays 3.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←4; FUNCTION F(p): p←p×3; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "14, 14",
+        "4, 14",
+        "12, 14",
+        "4, 12"
+      ],
+      "correct_index": 1,
+      "correct_answer": "4, 14",
+      "explanation": "Local p becomes 12, the return is 14, and caller x stays 4.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "4"
+            },
+            {
+              "label": "Local p",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "4"
+              },
+              {
+                "label": "Local p",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 12, the return is 14, and caller x stays 4.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←4; FUNCTION F(p): p←p×3; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←4; FUNCTION F(p): p←p×3; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "14, 14",
+                    "4, 14",
+                    "12, 14",
+                    "4, 12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Local p becomes 12, the return is 14, and caller x stays 4.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←5; FUNCTION F(p): p←p×4; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "23, 23",
+        "20, 23",
+        "5, 23",
+        "5, 20"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5, 23",
+      "explanation": "Local p becomes 20, the return is 23, and caller x stays 5.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "5"
+            },
+            {
+              "label": "Local p",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "5"
+              },
+              {
+                "label": "Local p",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 20, the return is 23, and caller x stays 5.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←5; FUNCTION F(p): p←p×4; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←5; FUNCTION F(p): p←p×4; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "23, 23",
+                    "20, 23",
+                    "5, 23",
+                    "5, 20"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Local p becomes 20, the return is 23, and caller x stays 5.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←6; FUNCTION F(p): p←p×5; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "34, 34",
+        "30, 34",
+        "6, 30",
+        "6, 34"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6, 34",
+      "explanation": "Local p becomes 30, the return is 34, and caller x stays 6.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "6"
+            },
+            {
+              "label": "Local p",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "6"
+              },
+              {
+                "label": "Local p",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 30, the return is 34, and caller x stays 6.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←6; FUNCTION F(p): p←p×5; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←6; FUNCTION F(p): p←p×5; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "34, 34",
+                    "30, 34",
+                    "6, 30",
+                    "6, 34"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Local p becomes 30, the return is 34, and caller x stays 6.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←7; FUNCTION F(p): p←p×6; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "7, 43",
+        "43, 43",
+        "42, 43",
+        "7, 42"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7, 43",
+      "explanation": "Local p becomes 42, the return is 43, and caller x stays 7.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "7"
+            },
+            {
+              "label": "Local p",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "7"
+              },
+              {
+                "label": "Local p",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 42, the return is 43, and caller x stays 7.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←7; FUNCTION F(p): p←p×6; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←7; FUNCTION F(p): p←p×6; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "7, 43",
+                    "43, 43",
+                    "42, 43",
+                    "7, 42"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Local p becomes 42, the return is 43, and caller x stays 7.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "43"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←8; FUNCTION F(p): p←p×2; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "18, 18",
+        "8, 18",
+        "16, 18",
+        "8, 16"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8, 18",
+      "explanation": "Local p becomes 16, the return is 18, and caller x stays 8.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "8"
+            },
+            {
+              "label": "Local p",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "8"
+              },
+              {
+                "label": "Local p",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 16, the return is 18, and caller x stays 8.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←8; FUNCTION F(p): p←p×2; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←8; FUNCTION F(p): p←p×2; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "18, 18",
+                    "8, 18",
+                    "16, 18",
+                    "8, 16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Local p becomes 16, the return is 18, and caller x stays 8.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←9; FUNCTION F(p): p←p×3; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "30, 30",
+        "27, 30",
+        "9, 30",
+        "9, 27"
+      ],
+      "correct_index": 2,
+      "correct_answer": "9, 30",
+      "explanation": "Local p becomes 27, the return is 30, and caller x stays 9.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "9"
+            },
+            {
+              "label": "Local p",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "9"
+              },
+              {
+                "label": "Local p",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 27, the return is 30, and caller x stays 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←9; FUNCTION F(p): p←p×3; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←9; FUNCTION F(p): p←p×3; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "30, 30",
+                    "27, 30",
+                    "9, 30",
+                    "9, 27"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Local p becomes 27, the return is 30, and caller x stays 9.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←10; FUNCTION F(p): p←p×4; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "44, 44",
+        "40, 44",
+        "10, 40",
+        "10, 44"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10, 44",
+      "explanation": "Local p becomes 40, the return is 44, and caller x stays 10.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "10"
+            },
+            {
+              "label": "Local p",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "10"
+              },
+              {
+                "label": "Local p",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 40, the return is 44, and caller x stays 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←10; FUNCTION F(p): p←p×4; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←10; FUNCTION F(p): p←p×4; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "44, 44",
+                    "40, 44",
+                    "10, 40",
+                    "10, 44"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Local p becomes 40, the return is 44, and caller x stays 10.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "44"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←11; FUNCTION F(p): p←p×5; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "11, 56",
+        "56, 56",
+        "55, 56",
+        "11, 55"
+      ],
+      "correct_index": 0,
+      "correct_answer": "11, 56",
+      "explanation": "Local p becomes 55, the return is 56, and caller x stays 11.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "11"
+            },
+            {
+              "label": "Local p",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "11"
+              },
+              {
+                "label": "Local p",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 55, the return is 56, and caller x stays 11.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←11; FUNCTION F(p): p←p×5; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←11; FUNCTION F(p): p←p×5; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "11, 56",
+                    "56, 56",
+                    "55, 56",
+                    "11, 55"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Local p becomes 55, the return is 56, and caller x stays 11.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "55"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "56"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "easy",
+      "question": "Pseudocode (integer parameters passed by value): x←12; FUNCTION F(p): p←p×6; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "74, 74",
+        "12, 74",
+        "72, 74",
+        "12, 72"
+      ],
+      "correct_index": 1,
+      "correct_answer": "12, 74",
+      "explanation": "Local p becomes 72, the return is 74, and caller x stays 12.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "12"
+            },
+            {
+              "label": "Local p",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "12"
+              },
+              {
+                "label": "Local p",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 72, the return is 74, and caller x stays 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←12; FUNCTION F(p): p←p×6; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←12; FUNCTION F(p): p←p×6; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "74, 74",
+                    "12, 74",
+                    "72, 74",
+                    "12, 72"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Local p becomes 72, the return is 74, and caller x stays 12.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "74"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←13; FUNCTION F(p): p←p×2; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "29, 29",
+        "26, 29",
+        "13, 29",
+        "13, 26"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13, 29",
+      "explanation": "Local p becomes 26, the return is 29, and caller x stays 13.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "13"
+            },
+            {
+              "label": "Local p",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "13"
+              },
+              {
+                "label": "Local p",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 26, the return is 29, and caller x stays 13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←13; FUNCTION F(p): p←p×2; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←13; FUNCTION F(p): p←p×2; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "29, 29",
+                    "26, 29",
+                    "13, 29",
+                    "13, 26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Local p becomes 26, the return is 29, and caller x stays 13.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←14; FUNCTION F(p): p←p×3; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "46, 46",
+        "42, 46",
+        "14, 42",
+        "14, 46"
+      ],
+      "correct_index": 3,
+      "correct_answer": "14, 46",
+      "explanation": "Local p becomes 42, the return is 46, and caller x stays 14.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "14"
+            },
+            {
+              "label": "Local p",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "14"
+              },
+              {
+                "label": "Local p",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 42, the return is 46, and caller x stays 14.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←14; FUNCTION F(p): p←p×3; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←14; FUNCTION F(p): p←p×3; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "46, 46",
+                    "42, 46",
+                    "14, 42",
+                    "14, 46"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Local p becomes 42, the return is 46, and caller x stays 14.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "46"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←15; FUNCTION F(p): p←p×4; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "15, 61",
+        "61, 61",
+        "60, 61",
+        "15, 60"
+      ],
+      "correct_index": 0,
+      "correct_answer": "15, 61",
+      "explanation": "Local p becomes 60, the return is 61, and caller x stays 15.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "15"
+            },
+            {
+              "label": "Local p",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "15"
+              },
+              {
+                "label": "Local p",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 60, the return is 61, and caller x stays 15.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←15; FUNCTION F(p): p←p×4; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←15; FUNCTION F(p): p←p×4; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "15, 61",
+                    "61, 61",
+                    "60, 61",
+                    "15, 60"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Local p becomes 60, the return is 61, and caller x stays 15.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "61"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←16; FUNCTION F(p): p←p×5; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "82, 82",
+        "16, 82",
+        "80, 82",
+        "16, 80"
+      ],
+      "correct_index": 1,
+      "correct_answer": "16, 82",
+      "explanation": "Local p becomes 80, the return is 82, and caller x stays 16.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "16"
+            },
+            {
+              "label": "Local p",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "16"
+              },
+              {
+                "label": "Local p",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 80, the return is 82, and caller x stays 16.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←16; FUNCTION F(p): p←p×5; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←16; FUNCTION F(p): p←p×5; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "82, 82",
+                    "16, 82",
+                    "80, 82",
+                    "16, 80"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Local p becomes 80, the return is 82, and caller x stays 16.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "80"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "82"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←17; FUNCTION F(p): p←p×6; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "105, 105",
+        "102, 105",
+        "17, 105",
+        "17, 102"
+      ],
+      "correct_index": 2,
+      "correct_answer": "17, 105",
+      "explanation": "Local p becomes 102, the return is 105, and caller x stays 17.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "17"
+            },
+            {
+              "label": "Local p",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "17"
+              },
+              {
+                "label": "Local p",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 102, the return is 105, and caller x stays 17.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←17; FUNCTION F(p): p←p×6; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←17; FUNCTION F(p): p←p×6; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "105, 105",
+                    "102, 105",
+                    "17, 105",
+                    "17, 102"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Local p becomes 102, the return is 105, and caller x stays 17.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "102"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "105"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←18; FUNCTION F(p): p←p×2; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "40, 40",
+        "36, 40",
+        "18, 36",
+        "18, 40"
+      ],
+      "correct_index": 3,
+      "correct_answer": "18, 40",
+      "explanation": "Local p becomes 36, the return is 40, and caller x stays 18.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "18"
+            },
+            {
+              "label": "Local p",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "18"
+              },
+              {
+                "label": "Local p",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 36, the return is 40, and caller x stays 18.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←18; FUNCTION F(p): p←p×2; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←18; FUNCTION F(p): p←p×2; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "40, 40",
+                    "36, 40",
+                    "18, 36",
+                    "18, 40"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Local p becomes 36, the return is 40, and caller x stays 18.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←19; FUNCTION F(p): p←p×3; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "19, 58",
+        "58, 58",
+        "57, 58",
+        "19, 57"
+      ],
+      "correct_index": 0,
+      "correct_answer": "19, 58",
+      "explanation": "Local p becomes 57, the return is 58, and caller x stays 19.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "19"
+            },
+            {
+              "label": "Local p",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "19"
+              },
+              {
+                "label": "Local p",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 57, the return is 58, and caller x stays 19.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←19; FUNCTION F(p): p←p×3; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←19; FUNCTION F(p): p←p×3; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "19, 58",
+                    "58, 58",
+                    "57, 58",
+                    "19, 57"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Local p becomes 57, the return is 58, and caller x stays 19.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "57"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "58"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←20; FUNCTION F(p): p←p×4; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "82, 82",
+        "20, 82",
+        "80, 82",
+        "20, 80"
+      ],
+      "correct_index": 1,
+      "correct_answer": "20, 82",
+      "explanation": "Local p becomes 80, the return is 82, and caller x stays 20.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "20"
+            },
+            {
+              "label": "Local p",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "20"
+              },
+              {
+                "label": "Local p",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 80, the return is 82, and caller x stays 20.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←20; FUNCTION F(p): p←p×4; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←20; FUNCTION F(p): p←p×4; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "82, 82",
+                    "20, 82",
+                    "80, 82",
+                    "20, 80"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Local p becomes 80, the return is 82, and caller x stays 20.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "80"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "82"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←21; FUNCTION F(p): p←p×5; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "108, 108",
+        "105, 108",
+        "21, 108",
+        "21, 105"
+      ],
+      "correct_index": 2,
+      "correct_answer": "21, 108",
+      "explanation": "Local p becomes 105, the return is 108, and caller x stays 21.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "21"
+            },
+            {
+              "label": "Local p",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "21"
+              },
+              {
+                "label": "Local p",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 105, the return is 108, and caller x stays 21.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←21; FUNCTION F(p): p←p×5; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←21; FUNCTION F(p): p←p×5; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "108, 108",
+                    "105, 108",
+                    "21, 108",
+                    "21, 105"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Local p becomes 105, the return is 108, and caller x stays 21.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "105"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "108"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←22; FUNCTION F(p): p←p×6; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "136, 136",
+        "132, 136",
+        "22, 132",
+        "22, 136"
+      ],
+      "correct_index": 3,
+      "correct_answer": "22, 136",
+      "explanation": "Local p becomes 132, the return is 136, and caller x stays 22.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "22"
+            },
+            {
+              "label": "Local p",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "22"
+              },
+              {
+                "label": "Local p",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 132, the return is 136, and caller x stays 22.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←22; FUNCTION F(p): p←p×6; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←22; FUNCTION F(p): p←p×6; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "136, 136",
+                    "132, 136",
+                    "22, 132",
+                    "22, 136"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Local p becomes 132, the return is 136, and caller x stays 22.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "132"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "136"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-021",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←23; FUNCTION F(p): p←p×2; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "23, 47",
+        "47, 47",
+        "46, 47",
+        "23, 46"
+      ],
+      "correct_index": 0,
+      "correct_answer": "23, 47",
+      "explanation": "Local p becomes 46, the return is 47, and caller x stays 23.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "23"
+            },
+            {
+              "label": "Local p",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "23"
+              },
+              {
+                "label": "Local p",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 46, the return is 47, and caller x stays 23.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←23; FUNCTION F(p): p←p×2; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←23; FUNCTION F(p): p←p×2; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "23, 47",
+                    "47, 47",
+                    "46, 47",
+                    "23, 46"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Local p becomes 46, the return is 47, and caller x stays 23.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-022",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←24; FUNCTION F(p): p←p×3; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "74, 74",
+        "24, 74",
+        "72, 74",
+        "24, 72"
+      ],
+      "correct_index": 1,
+      "correct_answer": "24, 74",
+      "explanation": "Local p becomes 72, the return is 74, and caller x stays 24.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "24"
+            },
+            {
+              "label": "Local p",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "24"
+              },
+              {
+                "label": "Local p",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 72, the return is 74, and caller x stays 24.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←24; FUNCTION F(p): p←p×3; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←24; FUNCTION F(p): p←p×3; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "74, 74",
+                    "24, 74",
+                    "72, 74",
+                    "24, 72"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Local p becomes 72, the return is 74, and caller x stays 24.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "74"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-023",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←25; FUNCTION F(p): p←p×4; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "103, 103",
+        "100, 103",
+        "25, 103",
+        "25, 100"
+      ],
+      "correct_index": 2,
+      "correct_answer": "25, 103",
+      "explanation": "Local p becomes 100, the return is 103, and caller x stays 25.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "25"
+            },
+            {
+              "label": "Local p",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "25"
+              },
+              {
+                "label": "Local p",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 100, the return is 103, and caller x stays 25.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←25; FUNCTION F(p): p←p×4; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←25; FUNCTION F(p): p←p×4; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "103, 103",
+                    "100, 103",
+                    "25, 103",
+                    "25, 100"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Local p becomes 100, the return is 103, and caller x stays 25.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "100"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "103"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-024",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←26; FUNCTION F(p): p←p×5; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "134, 134",
+        "130, 134",
+        "26, 130",
+        "26, 134"
+      ],
+      "correct_index": 3,
+      "correct_answer": "26, 134",
+      "explanation": "Local p becomes 130, the return is 134, and caller x stays 26.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "26"
+            },
+            {
+              "label": "Local p",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "26"
+              },
+              {
+                "label": "Local p",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 130, the return is 134, and caller x stays 26.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←26; FUNCTION F(p): p←p×5; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←26; FUNCTION F(p): p←p×5; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "134, 134",
+                    "130, 134",
+                    "26, 130",
+                    "26, 134"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Local p becomes 130, the return is 134, and caller x stays 26.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "26"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "130"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "134"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-025",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←27; FUNCTION F(p): p←p×6; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "27, 163",
+        "163, 163",
+        "162, 163",
+        "27, 162"
+      ],
+      "correct_index": 0,
+      "correct_answer": "27, 163",
+      "explanation": "Local p becomes 162, the return is 163, and caller x stays 27.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "27"
+            },
+            {
+              "label": "Local p",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "27"
+              },
+              {
+                "label": "Local p",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 162, the return is 163, and caller x stays 27.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←27; FUNCTION F(p): p←p×6; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←27; FUNCTION F(p): p←p×6; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "27, 163",
+                    "163, 163",
+                    "162, 163",
+                    "27, 162"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Local p becomes 162, the return is 163, and caller x stays 27.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "162"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "163"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-026",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←28; FUNCTION F(p): p←p×2; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "58, 58",
+        "28, 58",
+        "56, 58",
+        "28, 56"
+      ],
+      "correct_index": 1,
+      "correct_answer": "28, 58",
+      "explanation": "Local p becomes 56, the return is 58, and caller x stays 28.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "28"
+            },
+            {
+              "label": "Local p",
+              "value": "28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "28"
+              },
+              {
+                "label": "Local p",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 56, the return is 58, and caller x stays 28.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←28; FUNCTION F(p): p←p×2; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←28; FUNCTION F(p): p←p×2; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "58, 58",
+                    "28, 58",
+                    "56, 58",
+                    "28, 56"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Local p becomes 56, the return is 58, and caller x stays 28.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "28"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "56"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "58"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-027",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←29; FUNCTION F(p): p←p×3; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "90, 90",
+        "87, 90",
+        "29, 90",
+        "29, 87"
+      ],
+      "correct_index": 2,
+      "correct_answer": "29, 90",
+      "explanation": "Local p becomes 87, the return is 90, and caller x stays 29.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "29"
+            },
+            {
+              "label": "Local p",
+              "value": "29"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "29"
+              },
+              {
+                "label": "Local p",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 87, the return is 90, and caller x stays 29.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←29; FUNCTION F(p): p←p×3; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "29"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←29; FUNCTION F(p): p←p×3; RETURN p+3; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "90, 90",
+                    "87, 90",
+                    "29, 90",
+                    "29, 87"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Local p becomes 87, the return is 90, and caller x stays 29.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "29"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "87"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "90"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-028",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←30; FUNCTION F(p): p←p×4; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "124, 124",
+        "120, 124",
+        "30, 120",
+        "30, 124"
+      ],
+      "correct_index": 3,
+      "correct_answer": "30, 124",
+      "explanation": "Local p becomes 120, the return is 124, and caller x stays 30.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "30"
+            },
+            {
+              "label": "Local p",
+              "value": "30"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "30"
+              },
+              {
+                "label": "Local p",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 120, the return is 124, and caller x stays 30.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←30; FUNCTION F(p): p←p×4; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←30; FUNCTION F(p): p←p×4; RETURN p+4; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "124, 124",
+                    "120, 124",
+                    "30, 120",
+                    "30, 124"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Local p becomes 120, the return is 124, and caller x stays 30.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "120"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "124"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-029",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←31; FUNCTION F(p): p←p×5; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "31, 156",
+        "156, 156",
+        "155, 156",
+        "31, 155"
+      ],
+      "correct_index": 0,
+      "correct_answer": "31, 156",
+      "explanation": "Local p becomes 155, the return is 156, and caller x stays 31.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "31"
+            },
+            {
+              "label": "Local p",
+              "value": "31"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "31"
+              },
+              {
+                "label": "Local p",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 155, the return is 156, and caller x stays 31.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←31; FUNCTION F(p): p←p×5; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "31"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←31; FUNCTION F(p): p←p×5; RETURN p+1; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "31, 156",
+                    "156, 156",
+                    "155, 156",
+                    "31, 155"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Local p becomes 155, the return is 156, and caller x stays 31.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "155"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "156"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-value-parameter-return-030",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Pseudocode (integer parameters passed by value): x←32; FUNCTION F(p): p←p×6; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+      "title": "Trace value parameters and returned values",
+      "options": [
+        "194, 194",
+        "32, 194",
+        "192, 194",
+        "32, 192"
+      ],
+      "correct_index": 1,
+      "correct_answer": "32, 194",
+      "explanation": "Local p becomes 192, the return is 194, and caller x stays 32.",
+      "hints": [
+        "Keep the caller variable separate from the local parameter."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-value-parameter-return",
+      "proposed_lesson_id": "pseudocode.scope.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Caller x",
+              "value": "32"
+            },
+            {
+              "label": "Local p",
+              "value": "32"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Keep the caller variable separate from the local parameter.",
+            "cells": [
+              {
+                "label": "Caller x",
+                "value": "32"
+              },
+              {
+                "label": "Local p",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Trace value parameters and returned values",
+          "goal": "Local p becomes 192, the return is 194, and caller x stays 32.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode (integer parameters passed by value): x←32; FUNCTION F(p): p←p×6; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Caller x",
+                      "value": "32"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "32"
+                    }
+                  ],
+                  "prompt": "Pseudocode (integer parameters passed by value): x←32; FUNCTION F(p): p←p×6; RETURN p+2; y←F(x); PRINT x,y. What is printed?",
+                  "options": [
+                    "194, 194",
+                    "32, 194",
+                    "192, 194",
+                    "32, 192"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Local p becomes 192, the return is 194, and caller x stays 32.",
+                  "next_state": [
+                    {
+                      "label": "Caller x",
+                      "value": "32"
+                    },
+                    {
+                      "label": "Local p",
+                      "value": "192"
+                    },
+                    {
+                      "label": "Returned y",
+                      "value": "194"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
