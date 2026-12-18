@@ -123,6 +123,7 @@ def _read_file(directory,name,expected):
         if (_fingerprint(before)!=_fingerprint(after) or _fingerprint(after)!=_fingerprint(linked)
                 or len(content)!=expected.size or sha(bytes(content))!=expected.sha256):
             raise WorkspaceError("File integrity mismatch")
+        return bytes(content)
     finally:
         os.close(fd)
 
@@ -224,6 +225,27 @@ class CandidateWorkspace:
             result=Check("REVIEW_REQUIRED",self.receipt.sha256)
         self.last_check=result
         return result
+
+    def read_verified(self, path):
+        """Return one receipt-bound file without following workspace links."""
+        if self._root_fd is None or self._closed or type(path) is not str:
+            raise WorkspaceError("Workspace is not active")
+        expected = next((item for item in self.receipt.files if item.path == path), None)
+        if expected is None or self.verify().status != "WORKSPACE_INTACT":
+            raise WorkspaceError("File is not in the verified receipt")
+        current = os.dup(self._root_fd)
+        try:
+            parts = path.split("/")
+            for part in parts[:-1]:
+                child = os.open(part, DIR_FLAGS, dir_fd=current)
+                os.close(current)
+                current = child
+            content = _read_file(current, parts[-1], expected)
+        finally:
+            os.close(current)
+        if self.verify().status != "WORKSPACE_INTACT":
+            raise WorkspaceError("Workspace changed while reading")
+        return content
 
     def _cleanup(self):
         # Never remove a replacement at the original pathname. A renamed
