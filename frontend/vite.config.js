@@ -3,6 +3,17 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
 
+// The shared Pages command also builds production and unrelated previews.
+// Only this branch has permission to embed the corresponding runtime.
+if (process.env.CF_PAGES === "1" && process.env.CF_PAGES_BRANCH === "release/bountyforge-integration") {
+  Object.assign(process.env, {
+    VITE_BROWSER_COMPILER_ENABLED: "true",
+    VITE_BROWSER_COMPILER_ORIGIN: "https://fd4c0920.bountyforge-runtime.pages.dev",
+    VITE_BROWSER_JAVA_SPLIT_WORKERS: "true",
+    VITE_BROWSER_JAVA_PREWARM: "true",
+  });
+}
+
 export default defineConfig({
   plugins: [
     react(),
