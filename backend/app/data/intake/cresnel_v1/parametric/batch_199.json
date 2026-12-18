@@ -1,0 +1,2448 @@
+{
+  "schema_version": 1,
+  "batch": 199,
+  "family": "parametric:sql-two-key-order",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-sql-two-key-order-001",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "easy",
+      "question": "SQL table scores(id,score) has (10,45), (20,40), (30,45). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "30, 10, 20",
+        "10, 20, 30",
+        "10, 30, 20",
+        "20, 10, 30"
+      ],
+      "correct_index": 0,
+      "correct_answer": "30, 10, 20",
+      "explanation": "Score groups are descending; IDs in a tie are descending. The result is 30, 10, 20.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(10,45) (20,40) (30,45)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(10,45) (20,40) (30,45)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are descending. The result is 30, 10, 20.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (10,45), (20,40), (30,45). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(10,45) (20,40) (30,45)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (10,45), (20,40), (30,45). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+                  "options": [
+                    "30, 10, 20",
+                    "10, 20, 30",
+                    "10, 30, 20",
+                    "20, 10, 30"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Score groups are descending; IDs in a tie are descending. The result is 30, 10, 20.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "30, 10, 20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-002",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "easy",
+      "question": "SQL table scores(id,score) has (11,46), (21,41), (31,46). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "11, 21, 31",
+        "21, 31, 11",
+        "11, 31, 21",
+        "21, 11, 31"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21, 31, 11",
+      "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 21, 31, 11.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(11,46) (21,41) (31,46)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(11,46) (21,41) (31,46)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are descending. The result is 21, 31, 11.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (11,46), (21,41), (31,46). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(11,46) (21,41) (31,46)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (11,46), (21,41), (31,46). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+                  "options": [
+                    "11, 21, 31",
+                    "21, 31, 11",
+                    "11, 31, 21",
+                    "21, 11, 31"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 21, 31, 11.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "21, 31, 11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-003",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "easy",
+      "question": "SQL table scores(id,score) has (12,47), (22,42), (32,47). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "12, 22, 32",
+        "22, 12, 32",
+        "12, 32, 22",
+        "22, 32, 12"
+      ],
+      "correct_index": 2,
+      "correct_answer": "12, 32, 22",
+      "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 12, 32, 22.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(12,47) (22,42) (32,47)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(12,47) (22,42) (32,47)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are ascending. The result is 12, 32, 22.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (12,47), (22,42), (32,47). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(12,47) (22,42) (32,47)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (12,47), (22,42), (32,47). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+                  "options": [
+                    "12, 22, 32",
+                    "22, 12, 32",
+                    "12, 32, 22",
+                    "22, 32, 12"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 12, 32, 22.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "12, 32, 22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-004",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "easy",
+      "question": "SQL table scores(id,score) has (13,48), (23,43), (33,48). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "13, 23, 33",
+        "13, 33, 23",
+        "23, 33, 13",
+        "23, 13, 33"
+      ],
+      "correct_index": 3,
+      "correct_answer": "23, 13, 33",
+      "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 23, 13, 33.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(13,48) (23,43) (33,48)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(13,48) (23,43) (33,48)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are ascending. The result is 23, 13, 33.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (13,48), (23,43), (33,48). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(13,48) (23,43) (33,48)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (13,48), (23,43), (33,48). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+                  "options": [
+                    "13, 23, 33",
+                    "13, 33, 23",
+                    "23, 33, 13",
+                    "23, 13, 33"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 23, 13, 33.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "23, 13, 33"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-005",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "easy",
+      "question": "SQL table scores(id,score) has (14,49), (24,44), (34,49). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "34, 14, 24",
+        "14, 24, 34",
+        "14, 34, 24",
+        "24, 14, 34"
+      ],
+      "correct_index": 0,
+      "correct_answer": "34, 14, 24",
+      "explanation": "Score groups are descending; IDs in a tie are descending. The result is 34, 14, 24.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(14,49) (24,44) (34,49)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(14,49) (24,44) (34,49)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are descending. The result is 34, 14, 24.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (14,49), (24,44), (34,49). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(14,49) (24,44) (34,49)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (14,49), (24,44), (34,49). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+                  "options": [
+                    "34, 14, 24",
+                    "14, 24, 34",
+                    "14, 34, 24",
+                    "24, 14, 34"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Score groups are descending; IDs in a tie are descending. The result is 34, 14, 24.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "34, 14, 24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-006",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "easy",
+      "question": "SQL table scores(id,score) has (15,50), (25,45), (35,50). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "15, 25, 35",
+        "25, 35, 15",
+        "15, 35, 25",
+        "25, 15, 35"
+      ],
+      "correct_index": 1,
+      "correct_answer": "25, 35, 15",
+      "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 25, 35, 15.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(15,50) (25,45) (35,50)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(15,50) (25,45) (35,50)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are descending. The result is 25, 35, 15.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (15,50), (25,45), (35,50). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(15,50) (25,45) (35,50)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (15,50), (25,45), (35,50). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+                  "options": [
+                    "15, 25, 35",
+                    "25, 35, 15",
+                    "15, 35, 25",
+                    "25, 15, 35"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 25, 35, 15.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "25, 35, 15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-007",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "easy",
+      "question": "SQL table scores(id,score) has (16,51), (26,46), (36,51). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "16, 26, 36",
+        "26, 16, 36",
+        "16, 36, 26",
+        "26, 36, 16"
+      ],
+      "correct_index": 2,
+      "correct_answer": "16, 36, 26",
+      "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 16, 36, 26.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(16,51) (26,46) (36,51)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(16,51) (26,46) (36,51)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are ascending. The result is 16, 36, 26.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (16,51), (26,46), (36,51). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(16,51) (26,46) (36,51)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (16,51), (26,46), (36,51). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+                  "options": [
+                    "16, 26, 36",
+                    "26, 16, 36",
+                    "16, 36, 26",
+                    "26, 36, 16"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 16, 36, 26.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "16, 36, 26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-008",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (17,52), (27,47), (37,52). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "17, 27, 37",
+        "17, 37, 27",
+        "27, 37, 17",
+        "27, 17, 37"
+      ],
+      "correct_index": 3,
+      "correct_answer": "27, 17, 37",
+      "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 27, 17, 37.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(17,52) (27,47) (37,52)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(17,52) (27,47) (37,52)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are ascending. The result is 27, 17, 37.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (17,52), (27,47), (37,52). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(17,52) (27,47) (37,52)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (17,52), (27,47), (37,52). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+                  "options": [
+                    "17, 27, 37",
+                    "17, 37, 27",
+                    "27, 37, 17",
+                    "27, 17, 37"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 27, 17, 37.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "27, 17, 37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-009",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (18,53), (28,48), (38,53). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "38, 18, 28",
+        "18, 28, 38",
+        "18, 38, 28",
+        "28, 18, 38"
+      ],
+      "correct_index": 0,
+      "correct_answer": "38, 18, 28",
+      "explanation": "Score groups are descending; IDs in a tie are descending. The result is 38, 18, 28.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(18,53) (28,48) (38,53)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(18,53) (28,48) (38,53)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are descending. The result is 38, 18, 28.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (18,53), (28,48), (38,53). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(18,53) (28,48) (38,53)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (18,53), (28,48), (38,53). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+                  "options": [
+                    "38, 18, 28",
+                    "18, 28, 38",
+                    "18, 38, 28",
+                    "28, 18, 38"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Score groups are descending; IDs in a tie are descending. The result is 38, 18, 28.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "38, 18, 28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-010",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (19,54), (29,49), (39,54). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "19, 29, 39",
+        "29, 39, 19",
+        "19, 39, 29",
+        "29, 19, 39"
+      ],
+      "correct_index": 1,
+      "correct_answer": "29, 39, 19",
+      "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 29, 39, 19.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(19,54) (29,49) (39,54)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(19,54) (29,49) (39,54)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are descending. The result is 29, 39, 19.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (19,54), (29,49), (39,54). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(19,54) (29,49) (39,54)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (19,54), (29,49), (39,54). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+                  "options": [
+                    "19, 29, 39",
+                    "29, 39, 19",
+                    "19, 39, 29",
+                    "29, 19, 39"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 29, 39, 19.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "29, 39, 19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-011",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (20,55), (30,50), (40,55). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "20, 30, 40",
+        "30, 20, 40",
+        "20, 40, 30",
+        "30, 40, 20"
+      ],
+      "correct_index": 2,
+      "correct_answer": "20, 40, 30",
+      "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 20, 40, 30.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(20,55) (30,50) (40,55)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(20,55) (30,50) (40,55)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are ascending. The result is 20, 40, 30.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (20,55), (30,50), (40,55). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(20,55) (30,50) (40,55)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (20,55), (30,50), (40,55). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+                  "options": [
+                    "20, 30, 40",
+                    "30, 20, 40",
+                    "20, 40, 30",
+                    "30, 40, 20"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 20, 40, 30.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "20, 40, 30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-012",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (21,56), (31,51), (41,56). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "21, 31, 41",
+        "21, 41, 31",
+        "31, 41, 21",
+        "31, 21, 41"
+      ],
+      "correct_index": 3,
+      "correct_answer": "31, 21, 41",
+      "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 31, 21, 41.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(21,56) (31,51) (41,56)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(21,56) (31,51) (41,56)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are ascending. The result is 31, 21, 41.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (21,56), (31,51), (41,56). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(21,56) (31,51) (41,56)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (21,56), (31,51), (41,56). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+                  "options": [
+                    "21, 31, 41",
+                    "21, 41, 31",
+                    "31, 41, 21",
+                    "31, 21, 41"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 31, 21, 41.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "31, 21, 41"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-013",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (22,57), (32,52), (42,57). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "42, 22, 32",
+        "22, 32, 42",
+        "22, 42, 32",
+        "32, 22, 42"
+      ],
+      "correct_index": 0,
+      "correct_answer": "42, 22, 32",
+      "explanation": "Score groups are descending; IDs in a tie are descending. The result is 42, 22, 32.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(22,57) (32,52) (42,57)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(22,57) (32,52) (42,57)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are descending. The result is 42, 22, 32.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (22,57), (32,52), (42,57). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(22,57) (32,52) (42,57)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (22,57), (32,52), (42,57). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+                  "options": [
+                    "42, 22, 32",
+                    "22, 32, 42",
+                    "22, 42, 32",
+                    "32, 22, 42"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Score groups are descending; IDs in a tie are descending. The result is 42, 22, 32.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "42, 22, 32"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-014",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (23,58), (33,53), (43,58). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "23, 33, 43",
+        "33, 43, 23",
+        "23, 43, 33",
+        "33, 23, 43"
+      ],
+      "correct_index": 1,
+      "correct_answer": "33, 43, 23",
+      "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 33, 43, 23.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(23,58) (33,53) (43,58)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(23,58) (33,53) (43,58)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are descending. The result is 33, 43, 23.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (23,58), (33,53), (43,58). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(23,58) (33,53) (43,58)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (23,58), (33,53), (43,58). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+                  "options": [
+                    "23, 33, 43",
+                    "33, 43, 23",
+                    "23, 43, 33",
+                    "33, 23, 43"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 33, 43, 23.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "33, 43, 23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-015",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (24,59), (34,54), (44,59). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "24, 34, 44",
+        "34, 24, 44",
+        "24, 44, 34",
+        "34, 44, 24"
+      ],
+      "correct_index": 2,
+      "correct_answer": "24, 44, 34",
+      "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 24, 44, 34.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(24,59) (34,54) (44,59)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(24,59) (34,54) (44,59)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are ascending. The result is 24, 44, 34.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (24,59), (34,54), (44,59). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(24,59) (34,54) (44,59)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (24,59), (34,54), (44,59). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+                  "options": [
+                    "24, 34, 44",
+                    "34, 24, 44",
+                    "24, 44, 34",
+                    "34, 44, 24"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 24, 44, 34.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "24, 44, 34"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-016",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (25,60), (35,55), (45,60). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "25, 35, 45",
+        "25, 45, 35",
+        "35, 45, 25",
+        "35, 25, 45"
+      ],
+      "correct_index": 3,
+      "correct_answer": "35, 25, 45",
+      "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 35, 25, 45.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(25,60) (35,55) (45,60)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(25,60) (35,55) (45,60)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are ascending. The result is 35, 25, 45.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (25,60), (35,55), (45,60). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(25,60) (35,55) (45,60)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (25,60), (35,55), (45,60). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+                  "options": [
+                    "25, 35, 45",
+                    "25, 45, 35",
+                    "35, 45, 25",
+                    "35, 25, 45"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 35, 25, 45.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "35, 25, 45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-017",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (26,61), (36,56), (46,61). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "46, 26, 36",
+        "26, 36, 46",
+        "26, 46, 36",
+        "36, 26, 46"
+      ],
+      "correct_index": 0,
+      "correct_answer": "46, 26, 36",
+      "explanation": "Score groups are descending; IDs in a tie are descending. The result is 46, 26, 36.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(26,61) (36,56) (46,61)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(26,61) (36,56) (46,61)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are descending. The result is 46, 26, 36.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (26,61), (36,56), (46,61). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(26,61) (36,56) (46,61)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (26,61), (36,56), (46,61). SELECT id FROM scores ORDER BY score DESC, id DESC; ID sequence?",
+                  "options": [
+                    "46, 26, 36",
+                    "26, 36, 46",
+                    "26, 46, 36",
+                    "36, 26, 46"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Score groups are descending; IDs in a tie are descending. The result is 46, 26, 36.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "46, 26, 36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-018",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (27,62), (37,57), (47,62). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "27, 37, 47",
+        "37, 47, 27",
+        "27, 47, 37",
+        "37, 27, 47"
+      ],
+      "correct_index": 1,
+      "correct_answer": "37, 47, 27",
+      "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 37, 47, 27.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(27,62) (37,57) (47,62)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "DESC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(27,62) (37,57) (47,62)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are descending. The result is 37, 47, 27.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (27,62), (37,57), (47,62). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(27,62) (37,57) (47,62)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "DESC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (27,62), (37,57), (47,62). SELECT id FROM scores ORDER BY score ASC, id DESC; ID sequence?",
+                  "options": [
+                    "27, 37, 47",
+                    "37, 47, 27",
+                    "27, 47, 37",
+                    "37, 27, 47"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Score groups are ascending; IDs in a tie are descending. The result is 37, 47, 27.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "37, 47, 27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-019",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (28,63), (38,58), (48,63). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "28, 38, 48",
+        "38, 28, 48",
+        "28, 48, 38",
+        "38, 48, 28"
+      ],
+      "correct_index": 2,
+      "correct_answer": "28, 48, 38",
+      "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 28, 48, 38.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(28,63) (38,58) (48,63)"
+            },
+            {
+              "label": "Score",
+              "value": "DESC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(28,63) (38,58) (48,63)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are descending; IDs in a tie are ascending. The result is 28, 48, 38.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (28,63), (38,58), (48,63). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(28,63) (38,58) (48,63)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "DESC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (28,63), (38,58), (48,63). SELECT id FROM scores ORDER BY score DESC, id ASC; ID sequence?",
+                  "options": [
+                    "28, 38, 48",
+                    "38, 28, 48",
+                    "28, 48, 38",
+                    "38, 48, 28"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Score groups are descending; IDs in a tie are ascending. The result is 28, 48, 38.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "28, 48, 38"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-020",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "order_by_sorting",
+      "difficulty": "medium",
+      "question": "SQL table scores(id,score) has (29,64), (39,59), (49,64). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+      "title": "SQL sorting and tie-breaking",
+      "options": [
+        "29, 39, 49",
+        "29, 49, 39",
+        "39, 49, 29",
+        "39, 29, 49"
+      ],
+      "correct_index": 3,
+      "correct_answer": "39, 29, 49",
+      "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 39, 29, 49.",
+      "hints": [
+        "Sort scores first; resolve equal scores using the second key."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:sql-two-key-order",
+      "proposed_lesson_id": "sql.order_by.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Rows",
+              "value": "(29,64) (39,59) (49,64)"
+            },
+            {
+              "label": "Score",
+              "value": "ASC"
+            },
+            {
+              "label": "ID",
+              "value": "ASC"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(29,64) (39,59) (49,64)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "SQL sorting and tie-breaking",
+          "goal": "Score groups are ascending; IDs in a tie are ascending. The result is 39, 29, 49.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table scores(id,score) has (29,64), (39,59), (49,64). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "(29,64) (39,59) (49,64)"
+                    },
+                    {
+                      "label": "Score",
+                      "value": "ASC"
+                    },
+                    {
+                      "label": "ID",
+                      "value": "ASC"
+                    }
+                  ],
+                  "prompt": "SQL table scores(id,score) has (29,64), (39,59), (49,64). SELECT id FROM scores ORDER BY score ASC, id ASC; ID sequence?",
+                  "options": [
+                    "29, 39, 49",
+                    "29, 49, 39",
+                    "39, 49, 29",
+                    "39, 29, 49"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Score groups are ascending; IDs in a tie are ascending. The result is 39, 29, 49.",
+                  "next_state": [
+                    {
+                      "label": "Ordered IDs",
+                      "value": "39, 29, 49"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
