@@ -44,11 +44,16 @@ def practice_visuals(q, *, hints_used, answered):
             or any(not isinstance(h,str) or not h.strip() for h in authored)
             or any(h is not None and frame(h) is None for h in hints)):
         return None
-    solution = validate_lab(visual["solution"])
-    if solution is None:
-        return None
+    # A reviewed frame-only question may use the separate post-answer
+    # walkthrough contract. Do not invent a second interactive scenario.
+    # Malformed non-null labs still invalidate the visual bundle.
+    solution = None
+    if visual["solution"] is not None:
+        solution = validate_lab(visual["solution"])
+        if solution is None:
+            return None
     # No answer-bearing lab before a persisted accepted formative attempt.
     result={"neutral":neutral,"hints":[frame(h) if h is not None else None for h in hints[:max(0,hints_used)]]}
-    if answered is True:
+    if answered is True and solution is not None:
         result["solution"]=deepcopy(solution)
     return result
