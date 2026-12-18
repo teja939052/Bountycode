@@ -12,10 +12,10 @@ let browserCcPromise;
 let wasiPromise;
 const preparedNative = new Set();
 const CACHE_BUDGET_MS = 1000;
-const NATIVE_PREFETCH_SOURCE = {
-  c: "#include <stdio.h>\nint main(void) { return 0; }\n",
-  cpp: "#include <iostream>\nint main() { return 0; }\n"
-};
+function initializePython() {
+  return pyodidePromise ||= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
+    loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
+}
 function nativeFlags(language) {
   return language === "c"
     ? ["-std=c17", "-O0", "-Wl,--max-memory=67108864"]
@@ -42,7 +42,7 @@ async function installChunkedRuntimeFetch() {
   if (chunkRuntimePromise) return chunkRuntimePromise;
   originalFetch = globalThis.fetch.bind(globalThis);
   chunkRuntimePromise = (async () => {
-    const response = await originalFetch("./runtime-chunks.json", {cache: "no-store"});
+    const response = await originalFetch("./runtime-chunks.json", {cache: "no-store", signal:AbortSignal.timeout?.(30000)});
     if (!response.ok) throw new Error("Runtime chunk manifest unavailable");
     const manifest = await response.json();
     if (!manifest || ![1,2].includes(manifest.version) || manifest.max_chunk_bytes !== 16 * 1024 * 1024 || !Array.isArray(manifest.assets)) throw new Error("Invalid runtime chunk manifest");
@@ -116,9 +116,7 @@ async function installChunkedRuntimeFetch() {
         return new Response(cached, {status: 200, headers: {"Content-Type": asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream"}});
       }
       const loadChunk = async (chunk,index,signal) => {
-          const chunkResponse = await originalFetch(new URL("./" + chunk.path, self.location.href), {cache:"force-cache",signal});
-          if (!chunkResponse.ok) throw Error(`Runtime chunk ${index + 1} unavailable`);
-          let bytes = new Uint8Array(await chunkResponse.arrayBuffer());
+          let bytes = await readNativeChunk(new URL("./" + chunk.path, self.location.href),chunk.gzipSize ?? chunk.size,signal);
           if (chunk.gzipSize !== undefined) {
             if (bytes.length !== chunk.gzipSize || await digest(bytes) !== chunk.gzipSha256) throw Error("Compressed compiler chunk failed integrity verification");
             const {readSysroot} = await import("./vendor/browsercc/dist/bountyforge-sysroot.mjs");
@@ -158,24 +156,52 @@ async function installChunkedRuntimeFetch() {
   })();
   return chunkRuntimePromise;
 }
+// Bound inactivity, not the total time needed on slow connections.
+async function readNativeChunk(url, size, signal) {
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (signal?.aborted) abort();
+  signal?.addEventListener("abort",abort,{once:true});
+  let timer = setTimeout(abort,30000);
+  try {
+    const response = await originalFetch(url,{cache:"force-cache",signal:controller.signal});
+    if (!response.ok || !response.body) throw Error("Native chunk unavailable");
+    const reader = response.body.getReader();
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    while (true) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      if (offset + value.length > size) throw Error("Oversized native chunk");
+      bytes.set(value,offset);
+      offset += value.length;
+      clearTimeout(timer);
+      timer = setTimeout(abort,30000);
+    }
+    if (offset !== size) throw Error("Truncated native chunk");
+    return bytes;
+  } catch (error) {
+    abort();
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort",abort);
+  }
+}
 self.onmessage = async ({data:{type,language,code,stdin}}) => {
+  if (type === "prefetch" && language === "python") {
+    try { await initializePython(); send({type:"prefetch-ready", language}); }
+    catch { send({type:"prefetch-failed", language}); }
+    return;
+  }
   if (type === "prefetch" && (language === "c" || language === "cpp")) {
     try {
       if (preparedNative.has(language)) { send({type:"prefetch-ready",language}); return; }
       const started = performance.now();
-      await installChunkedRuntimeFetch();
       browserCcPromise ||= import("./vendor/browsercc/dist/index.js");
-      wasiPromise ||= import("./vendor/wasi/dist/index.js");
-      const [{compile}] = await Promise.all([browserCcPromise, wasiPromise]);
-      const probe = await compile({
-        source: NATIVE_PREFETCH_SOURCE[language],
-        fileName: language === "c" ? "main.c" : "main.cpp",
-        flags: nativeFlags(language),
-        compileOnly: true,
-        onStage: stage => send({type:"runtime-stage", language, stage, elapsedMs:Math.round(performance.now()-started)})
-      });
-      if (!(probe?.outputBytes instanceof Uint8Array) || probe.outputBytes.length < 8) throw new Error("Native compiler prewarm produced no program");
-      if (probe.profile && typeof probe.profile === "object") send({type:"runtime-profile", language, phases:probe.profile});
+      const [{prepareRuntime}] = await Promise.all([browserCcPromise, installChunkedRuntimeFetch()]);
+      const phases = await prepareRuntime(stage => send({type:"runtime-stage",language,stage,elapsedMs:Math.round(performance.now()-started)}));
+      send({type:"runtime-profile",language,phases});
       preparedNative.add(language);
       send({type:"prefetch-ready", language});
     } catch { send({type:"prefetch-failed", language}); }
@@ -206,10 +232,8 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
     send({type:"phase", phase:"initializing"});
     if (language === "python") {
       send({type:"phase", phase:"initializing"});
-      pyodidePromise ||= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
-        loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
       const initStart = performance.now();
-      const py = await pyodidePromise;
+      const py = await initializePython();
       profile.phases.runtimeInitializationMs = Math.round(performance.now() - initStart);
       send({type:"runtime-metrics", language, reused:false, initializationCount:1});
       const bytes = new TextEncoder().encode(stdin);
@@ -248,12 +272,12 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       stage("chunk-manifest:ready");
       profile.phases.chunkAndIntegrityMs = Math.round(performance.now() - chunkStart);
       send({type:"phase", phase:"compiling"});
-      const reused = Boolean(browserCcPromise && wasiPromise);
+      const reused = preparedNative.has(language);
       const moduleStart = performance.now();
       browserCcPromise ||= import("./vendor/browsercc/dist/index.js");
-      wasiPromise ||= import("./vendor/wasi/dist/index.js");
+      if (type !== "compile-only") wasiPromise ||= import("./vendor/wasi/dist/index.js");
       stage("modules:import");
-      const [{compile},{WASI,File,OpenFile,ConsoleStdout}] = await Promise.all([browserCcPromise, wasiPromise]);
+      const [{compile},{WASI,File,OpenFile,ConsoleStdout} = {}] = await Promise.all([browserCcPromise, wasiPromise]);
       stage("modules:ready");
       profile.phases.moduleInitializationMs = Math.round(performance.now() - moduleStart);
       send({type:"runtime-metrics", language, reused, initializationCount:reused ? 0 : 1});

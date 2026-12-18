@@ -3,6 +3,27 @@ import {createProgramCache,validProgram} from "./cc-program-cache.mjs";
 const protocol = "bountyforge-v1";
 let active = false;
 let worker;
+let sparePython;
+let spareExpiry;
+function dropSpare() {
+  clearTimeout(spareExpiry);
+  sparePython?.terminate();
+  sparePython = undefined;
+}
+// This interpreter receives no student program until consumed exactly once.
+function primePython() {
+  if (sparePython || document.hidden) return;
+  try {
+    const fresh = new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
+    sparePython = fresh;
+    const failed = () => { if (fresh === sparePython) dropSpare(); };
+    fresh.onerror = fresh.onmessageerror = failed;
+    fresh.onmessage = ({data}) => { if (data?.type === "prefetch-failed") failed(); };
+    spareExpiry = setTimeout(failed, 60000);
+    fresh.postMessage({type:"prefetch", language:"python"});
+  } catch { dropSpare(); }
+}
+addEventListener("visibilitychange", () => { if (document.hidden) dropSpare(); });
 let ccCompiler;
 let ccGuest;
 let ccCompilerLanguage;
@@ -25,7 +46,7 @@ function acquireCcCompiler(language) {
   ccCompilerRuns += 1;
   return ccCompiler;
 }
-function disposeRuntime(){active=false;discardCcCompiler();programs.clear();worker?.terminate();worker=undefined;}
+function disposeRuntime(){active=false;dropSpare();discardCcCompiler();programs.clear();worker?.terminate();worker=undefined;}
 addEventListener("pagehide",()=>disposeRuntime());
 function isAllowedParent(origin) {
   if (allowedParents.includes(origin)) return true;
@@ -44,7 +65,7 @@ addEventListener("message", (event) => {
     return;
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "hello") {
-    send(event.origin, {type:"ready",ccSplitWorkers:splitCc});
+    send(event.origin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:true});
     return;
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "prefetch" && ["c","cpp"].includes(m.language) && typeof m.id === "string") {
@@ -135,15 +156,23 @@ addEventListener("message", (event) => {
     if (finished) return;
     finished = true;
     clearTimeout(timer);
-    if (terminateWorker) { worker?.terminate(); worker = undefined; }
+    if (terminateWorker || m.language === "python") { worker?.terminate(); worker = undefined; }
     active = false;
     send(origin, {id:m.id, ...message});
+    if (m.language === "python" && m.prepareNext === true && message.result?.success) primePython();
   }
   try {
+    if (m.language === "python") {
+      worker?.terminate();
+      clearTimeout(spareExpiry);
+      worker = sparePython;
+      sparePython = undefined;
+    }
     if (!worker) worker = new Worker(new URL("./worker.mjs", import.meta.url), {type:"module"});
     send(origin, {id:m.id, type:"phase", phase:"initializing"});
     timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: browser runtime exceeded its deadline", exit_code:124, execution_time:240}}, true), 240000);
     worker.onmessage = ({data}) => {
+      if (finished) return;
       if (data?.type === "result" || data?.type === "unavailable") finish(data);
       else if (data?.type === "runtime-progress") send(origin, {id:m.id, ...data});
       else if (data?.type === "runtime-metrics") send(origin, {id:m.id, ...data});
@@ -156,7 +185,7 @@ addEventListener("message", (event) => {
         send(origin, {id:m.id, type:"phase", phase:"executing"});
       }
     };
-    worker.onerror = () => { worker = undefined; finish({type:"unavailable"}); };
+    worker.onerror = worker.onmessageerror = () => finish({type:"unavailable"},true);
     worker.postMessage({language:m.language, code:m.code, stdin:m.stdin});
   } catch { finish({type:"unavailable"}); }
 });
@@ -166,4 +195,4 @@ addEventListener("message", (event) => {
 // The parent sends hello retries, so a missing ancestor-origin hint remains
 // recoverable without weakening the allowlist.
 const ancestorOrigin = globalThis.location?.ancestorOrigins?.[0] || "";
-if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc});
+if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:true});

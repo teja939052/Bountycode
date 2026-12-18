@@ -60,8 +60,12 @@ const bountyForgeFetchSysroot = async (url, stage = () => {}) => {
                 cache.match(cacheKey),
                 new Promise(resolve => setTimeout(() => resolve(null), 800)),
             ]) : null;
-            if (cached?.ok && cached.headers.get("X-BountyForge-Verified-Transfer") === BOUNTYFORGE_SYSROOT.transferSha256)
-                return {response:cached, transferVerified:true, cached:true};
+            if (cached?.ok && cached.headers.get("X-BountyForge-Verified-Transfer") === BOUNTYFORGE_SYSROOT.transferSha256) {
+                const bytes = await Promise.race([cached.arrayBuffer(), new Promise(resolve => setTimeout(() => resolve(null), 1500))]);
+                if (bytes?.byteLength === BOUNTYFORGE_SYSROOT.transferBytes && await bountyForgeDigest(bytes) === BOUNTYFORGE_SYSROOT.transferSha256)
+                    return {response:new Response(bytes), transferVerified:true, cached:true};
+                stage("sysroot:cache-rejected");
+            }
         } catch {}
     }
     let response;
@@ -70,7 +74,7 @@ const bountyForgeFetchSysroot = async (url, stage = () => {}) => {
         const chunks = await Promise.all(BOUNTYFORGE_SYSROOT.chunks.map(async (chunk, index) => {
             if (!chunk || typeof chunk.file !== "string" || !Number.isSafeInteger(chunk.bytes) || chunk.bytes <= 0 || !/^[a-f0-9]{64}$/.test(chunk.sha256))
                 throw new Error("Invalid sysroot chunk descriptor");
-            const chunkResponse = await fetch(new URL(chunk.file, url).href, {integrity: "sha256-" + bountyForgeHexToBase64(chunk.sha256)});
+            const chunkResponse = await fetch(new URL(chunk.file, url).href, {integrity: "sha256-" + bountyForgeHexToBase64(chunk.sha256),signal:AbortSignal.timeout?.(60000)});
             if (!chunkResponse.ok) throw new Error("Sysroot chunk " + (index + 1) + " unavailable: " + chunkResponse.status);
             const bytes = new Uint8Array(await chunkResponse.arrayBuffer());
             if (bytes.byteLength !== chunk.bytes || await bountyForgeDigest(bytes) !== chunk.sha256)
@@ -336,6 +340,13 @@ const bountyForgeGetPch = async (runtime, fileName, flags, source, stage) => {
     if (bytes) stage(hit ? "pch:cache-hit" : "pch:ready");
     return bytes ? {bytes: bytes.slice(), source: candidate.source, hit} : null;
 };
+export async function prepareRuntime(stage) {
+    const serial = BOUNTYFORGE_SERIAL_INIT || conservativeNativeSchedule(globalThis.navigator);
+    stage(serial ? "startup:serial" : "startup:parallel");
+    const runtime = await bountyForgeRuntime(stage, serial);
+    stage("runtime:ready");
+    return {runtimePreparationMs:runtime.preparationMs, wasmModuleCacheHits:runtime.moduleCacheHits};
+}
 export async function compile({ source, fileName, flags, extraFiles, onStage, compileOnly = false, }) {
     const stage = name => { try { onStage?.(name); } catch {} };
     const serial = BOUNTYFORGE_SERIAL_INIT || conservativeNativeSchedule(globalThis.navigator);

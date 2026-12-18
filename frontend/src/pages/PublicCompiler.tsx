@@ -117,7 +117,11 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     // the compiler worker separate from each disposable execution worker.
     const canAutoPrepare = language === "c" || language === "cpp" ||
       (language === "java" && allowPrepare);
-    if (!canAutoPrepare || !browserCompilerEnabled(language) || !canBackgroundCompile()) return;
+    if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
+    if (!canBackgroundCompile()) {
+      setPrepareMessage("Automatic preparation deferred. Run code when ready.");
+      return;
+    }
     const controller = new AbortController();
     runtimePrepareRef.current = controller;
     setPreparing(true);
@@ -165,7 +169,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       precompileTimerRef.current = undefined;
       if (abortRef.current || !canBackgroundCompile()) {
         precompileRef.current = null;
-        setPrepareMessage("");
+        setPrepareMessage(abortRef.current ? "" : "Draft preparation deferred. Run code when ready.");
         return;
       }
       void precompileBrowserCode(language, code, controller.signal, ({loaded,total}) => {

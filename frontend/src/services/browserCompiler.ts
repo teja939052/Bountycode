@@ -66,7 +66,7 @@ function preconnectCompiler(origin: string) {
   preconnectedOrigin = origin;
 }
 // C and C++ share a trusted compiler and a language-keyed program cache.
-// Python is deliberately never pooled: its interpreter is guest-mutable.
+// Python can retain the frame only if the bridge guarantees single-use workers.
 export function compilerPoolKey(origin: string, language: BrowserLanguage): string {
   return origin + ":" + (language === "c" || language === "cpp" ? "native" : language);
 }
@@ -180,7 +180,8 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
         if (language === "java" && event.data.javaSplitWorkers !== true) { finish(new Error("Java preparation requires the split runtime.")); return; }
         sent = true;
         window.clearInterval(retry);
-        lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language}, origin);
+        lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language,
+          prepareNext:language === "java" && canBackgroundCompile()}, origin);
         return;
       }
       if (!sent || event.data.id !== id) return;
@@ -298,7 +299,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
-  const lease = await acquireFrame(origin, language, language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true"), signal, false);
+  const lease = await acquireFrame(origin, language, language !== "java" || import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true", signal, false);
   const {frame} = lease;
   return new Promise((resolve, reject) => {
     let sent = false;
@@ -310,6 +311,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let executionTimer: number | undefined;
     let executionPhaseStarted = false;
     let ccSplitWorkers = false;
+    let singleUsePython = false;
     const cleanup = (removeFrame = false) => {
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
       if (helloRetry !== undefined) clearInterval(helloRetry);
@@ -317,7 +319,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       if (executionTimer !== undefined) clearTimeout(executionTimer);
       window.removeEventListener("message", receive);
       signal?.removeEventListener("abort", cancel);
-      lease.release(removeFrame);
+      lease.release(removeFrame || (language === "python" && !singleUsePython));
     };
     const finish = (error?: Error, result?: PracticeResult) => {
       if (settled) return;
@@ -333,10 +335,12 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       if (message.type === "ready" && !sent) {
         sent = true;
         ccSplitWorkers = (language === "c" || language === "cpp") && message.ccSplitWorkers === true;
+        singleUsePython = language === "python" && message.pythonSingleUse === true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         if (helloRetry !== undefined) clearInterval(helloRetry);
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);
-        frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin }, origin);
+        frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin,
+          prepareNext: (singleUsePython || language === "java") && canBackgroundCompile() }, origin);
       } else if (sent && message.id === id && message.type === "result") {
         try { const result = normalizePracticeResult(message.result); onPhase?.(result.success ? "completed" : "failed"); finish(undefined, result); }
         catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }

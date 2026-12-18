@@ -7,6 +7,7 @@ import {dirname,join,resolve,sep} from "node:path";
 import assert from "node:assert/strict";
 import {patchBrowserCc} from "./browsercc-patch.mjs";
 import {splitSysrootTransfer} from "./sysroot-pack.mjs";
+import {prepareDisposable} from "./java/prepare-disposable.mjs";
 const [sourceArg,outArg]=process.argv.slice(2);
 if(!sourceArg||!outArg)throw Error("Usage: node repack-native-optimization.mjs VERIFIED_COMPRESSED_PACKAGE NEW_OUTPUT");
 const root=import.meta.dirname,source=realpathSync(sourceArg),out=resolve(outArg);
@@ -28,7 +29,8 @@ for(const name of ["clang.wasm","lld.wasm"]){
 const original=JSON.parse(readFileSync(join(source,"runtime-inventory.json"),"utf8"));
 const repackParents=(process.env.BOUNTYFORGE_REPACK_PARENTS||"").split(",").map(value=>value.trim()).filter(Boolean);
 for(const value of repackParents){const url=new URL(value);assert.equal(url.protocol,"https:");assert.equal(url.href,url.origin+"/");}
-const javaBridgeAsset=original.find(entry=>entry.path.startsWith("ristretto/assets/")&&entry.path.endsWith(".js")&&readFileSync(join(source,entry.path),"utf8").includes("javaSplitWorkers"));
+const javaHtml=readFileSync(join(source,"ristretto/bountyforge/index.html"),"utf8");
+const javaBridgeAsset=original.find(entry=>entry.path.startsWith("ristretto/assets/")&&entry.path.endsWith(".js")&&javaHtml.includes('"/'+entry.path+'"')&&readFileSync(join(source,entry.path),"utf8").includes("javaSplitWorkers"));
 assert.ok(javaBridgeAsset,"Could not locate the generated Java bridge bundle");
 const allowed=new Set(["bountyforge/frame.mjs","bountyforge/worker.mjs","bountyforge/native-stream.mjs",
  "bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs",
@@ -59,6 +61,13 @@ patchBrowserCc(cc,{refreshModuleHashes:hashes,sysrootDescriptor,enablePch:proces
 // remove only the eager broadcast and retain the request/response handshake.
 const javaBridgePath=join(out,javaBridgeAsset.path);
 let javaBridgeSource=readFileSync(javaBridgePath,"utf8");
+if(process.env.BOUNTYFORGE_JAVA_PREPARE_EMPTY==="true"){
+ const runner="ristretto/assets/runner.worker-obtgtqwn.js";
+ const prepared=prepareDisposable(javaBridgeSource,readFileSync(join(out,runner),"utf8"));
+ allowed.add(runner);
+ javaBridgeSource=prepared.bridge;
+ writeFileSync(join(out,runner),prepared.runner);
+}
 if(repackParents.length){
  const parentPattern=/var ([A-Za-z_$][\w$]*)=\[((?:`[^`]*`,?)*)\],r=\[\]/;
  const match=javaBridgeSource.match(parentPattern);
@@ -136,4 +145,4 @@ for(const entry of inventory)if(!originalPaths.has(entry.path))assert.ok(allowed
 writeFileSync(join(out,"runtime-inventory.json"),JSON.stringify(inventory,null,2),{flag:"wx"});
 verify("verify-package.mjs",out);
 verify("verify-native-transfer.mjs",out);
-console.log("PASS: native bridge refresh only; compiled toolchains, Java, Python and policy unchanged");
+console.log("PASS: verified bridge refresh, compiled toolchain binaries unchanged");

@@ -4,10 +4,23 @@ import assert from 'node:assert/strict';
 const [app, runtime] = process.argv.slice(2).map(url => new URL(url).origin);
 assert(app && runtime && app !== runtime);
 const browser = await chromium.launch({executablePath:process.env.BOUNTYFORGE_EXECUTABLE_PATH});
+const repeats = Number(process.env.BOUNTYFORGE_PUBLIC_RUNS || 2);
+const editDelay = Number(process.env.BOUNTYFORGE_EDIT_PAUSE_MS || 0);
+assert(Number.isInteger(repeats) && repeats >= 2 && repeats <= 100);
+assert(Number.isSafeInteger(editDelay) && editDelay >= 0 && editDelay <= 60000);
 const cases = { c:'42', cpp:'1 2 3 4', python:'[1, 2, 3, 4]', java:'42' };
 try {
   for (const lang of ['landing', ...(process.env.BOUNTYFORGE_LANGUAGES || 'c,cpp,python,java').split(',')]) {
     const page = await browser.newPage();
+    await page.addInitScript(origin => {
+      if (window !== top) return;
+      window.runtimeEvidence = [];
+      window.addEventListener('message', ({origin:sender,data}) => {
+        if (origin !== sender || data?.protocol !== 'bountyforge-v1') return;
+        const {type,phase,stage,loaded,total,phases} = data;
+        window.runtimeEvidence.push({type,phase,stage,loaded,total,phases,ms:Math.round(performance.now())});
+      });
+    },runtime);
     const entry = process.env.BOUNTYFORGE_EXPECT_ENTRY;
     let entrySeen = false;
     const transfers = [];
@@ -43,15 +56,22 @@ try {
       console.log({lang,signals,status:await status.allTextContents()});
       if (lang !== 'python' && process.env.BOUNTYFORGE_IMMEDIATE_RUN !== 'true') {
         try {
-          await status.filter({hasText:lang === 'java' ? /Java runtime ready/ : /draft ready/})
-            .first().waitFor({timeout:245000});
+          const outcome = status.filter({hasText:lang === 'java'
+            ? /Java runtime ready|deferred|failed/i : /draft ready|deferred|failed/i}).first();
+          await outcome.waitFor({timeout:245000});
+          const message = await outcome.innerText();
+          assert.doesNotMatch(message,/failed/i);
+          if (/deferred/i.test(message)) console.log({lang,preparation:"deferred",message});
         } catch (error) {
-          console.error({lang,assets,violations,status:await status.allTextContents()});
+          console.error({lang,assets,violations,status:await status.allTextContents(),events:await page.evaluate(()=>window.runtimeEvidence.slice(-8))});
           throw error;
         }
       }
-      const readyMs = Date.now() - start;
-      for (const input of ['41','42']) {
+      const beforeRunMs = Date.now() - start;
+      const timings = [];
+      for (let i=0;i<repeats;i++) {
+        if (i && editDelay) await page.waitForTimeout(editDelay);
+        const input = String(41+i);
         await page.locator('#compiler-stdin').fill(input);
         const t = Date.now();
         const from = transfers.length;
@@ -62,8 +82,14 @@ try {
         assert.equal(result, ['c','java'].includes(lang) ? String(Number(input)+1) : cases[lang]);
         const runMs = Date.now()-t;
         const bodies = await Promise.all(transfers.slice(from));
-        console.log({lang,input,readyMs,runMs,result,assets,bodies,violations});
+        timings.push(runMs);
+        const profile = await page.evaluate(()=>window.runtimeEvidence.filter(x=>x.phases).at(-1)?.phases);
+        console.log(JSON.stringify({lang,input,beforeRunMs,runMs,result,assets,bodies,violations,profile}));
       }
+      const warm = timings.slice(1).sort((a,b)=>a-b);
+      const percentile = p => warm[Math.ceil(p*warm.length)-1];
+      console.log(JSON.stringify({lang,editDelay,first:timings[0],warmSamples:warm.length,
+        p50:percentile(.5),p95:percentile(.95),max:warm.at(-1)}));
       assert(assets > 0);
     }
     assert.deepEqual(violations, []);

@@ -7,6 +7,9 @@ const entry = {size:good.length,sha256:createHash('sha256').update(good).digest(
 const base={entry,url:'https://runtime.example/asset',cacheBudgetMs:20,idleMs:25,totalMs:100};
 const hanging=()=>new Response(new ReadableStream({pull(){return new Promise(()=>{});}}));
 test('verified cache avoids network',async()=>{
+ // Load Node's Web Crypto thread pool before timing the 20 ms cache read.
+ // Keep the actual response, digest validation and no-network assertion real.
+ await crypto.subtle.digest("SHA-256",new Uint8Array());
  const r=await readVerifiedRuntimeAsset({...base,cachedResponse:new Response(good),fetchImpl:()=>assert.fail('network')});
  assert.equal(r.cached,true);assert.deepEqual(r.bytes,good);
 });
