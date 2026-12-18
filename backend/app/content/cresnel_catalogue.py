@@ -19,6 +19,10 @@ CHECKS = "golden_formative_checks.json"
 # vector package names a noncanonical umbrella skill. Keep the source hash
 # binding and require human approval of this mapping with the candidate.
 SKILL_CORRECTIONS = {
+    ("dsa.trie.ops.01", "372ec1b680bfd2cbf379aead08b689ed9f2168db", "dsa.foundations"): "dsa.tries",
+    ("dsa.sorting.merge.01", "9343a1c80a81f290b2bd962efb4496467f50b56b", "dsa.foundations"): "dsa.sorting_efficient",
+    ("dsa.arrays.two_sum.01", "96141697a2adb5a953316beaa9436f6324e63828", "dsa.foundations"): "dsa.two_pointers",
+    ("dsa.intervals.01", "bbbe35328518553a95dd759e17d7639bb2ead416", "dsa.graph"): "dsa.sorting",
     ("dsa.heap.ops.01", "7a1bb6209f24d30b9d6f056a55632ef5f5859f95", "dsa.foundations"): "dsa.heap",
     ("aptitude.mixtures.01", "6e36d80b52f59aed74a0976c959f34b8c5b78894", "aptitude.foundations"): "aptitude.mixtures_alligation",
     ("interview.problem_solving.01", "6c5a4af38d1a1d3ede5d69a8e677c4401b508de4", "technical_interviews"): "interview.problem_solving",
