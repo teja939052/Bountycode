@@ -1,0 +1,1089 @@
+{
+  "schema": 1,
+  "source_blob": "03c01aa353077b691af7c5ec4240b2e3be08f523",
+  "source_batch": 189,
+  "family": "parametric:java-finally-path",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-java-finally-path-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "E!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "12"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "12"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Division by zero throws before print; catch writes E, then finally writes !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "catch → finally"
+              },
+              {
+                "label": "Output",
+                "value": "E!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "15!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "15"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "15"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 15. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "15!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "9!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "18"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "18"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 9. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "9!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "7!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "21"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "21"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 7. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "7!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "E!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "24"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "24"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Division by zero throws before print; catch writes E, then finally writes !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "catch → finally"
+              },
+              {
+                "label": "Output",
+                "value": "E!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "27!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "27"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "27"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 27. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "27!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "15!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "30"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "30"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 15. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "15!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "11!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "33"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "33"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 11. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "11!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "E!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "36"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "36"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Division by zero throws before print; catch writes E, then finally writes !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "catch → finally"
+              },
+              {
+                "label": "Output",
+                "value": "E!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "39!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "39"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "39"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 39. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "39!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "21!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "42"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "42"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 21. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "21!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "15!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "45"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "45"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 15. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "15!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "E!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "48"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "48"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Division by zero throws before print; catch writes E, then finally writes !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "catch → finally"
+              },
+              {
+                "label": "Output",
+                "value": "E!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "51!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "51"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "51"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 51. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "51!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "27!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "54"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "54"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 27. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "27!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "19!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "57"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "57"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 19. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "19!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "E!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "60"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "60"
+              },
+              {
+                "label": "Divisor",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Division by zero throws before print; catch writes E, then finally writes !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "catch → finally"
+              },
+              {
+                "label": "Output",
+                "value": "E!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "63!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "63"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "63"
+              },
+              {
+                "label": "Divisor",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 63. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "63!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "33!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "66"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "66"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 33. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "33!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-finally-path-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Exception and finally execution",
+        "answer": "23!",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "69"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Identify whether integer division throws; then follow finally.",
+            "cells": [
+              {
+                "label": "Dividend",
+                "value": "69"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Integer division produces 23. The catch is skipped; finally appends !.",
+            "cells": [
+              {
+                "label": "Path",
+                "value": "try → finally"
+              },
+              {
+                "label": "Output",
+                "value": "23!"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}
