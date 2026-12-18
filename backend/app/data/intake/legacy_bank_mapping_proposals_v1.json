@@ -1,0 +1,5371 @@
+{
+  "schema": 1,
+  "status": "UNVERIFIED_MAPPING_PROPOSALS_ONLY",
+  "source_path": "backend/app/data/questions_bank.json",
+  "source_blob": "2e059ced13fa06134dfd26496635f9f68bf45778",
+  "source_records": 11776,
+  "source_unique_ids": 11776,
+  "source_unique_normalized_prompts": 11776,
+  "proposed_records": 7305,
+  "unmapped_records": 4471,
+  "rule_count": 183,
+  "counts_by_skill": {
+    "aptitude.averages": 142,
+    "aptitude.compound_interest": 3,
+    "aptitude.geometry_mensuration": 3,
+    "aptitude.marked_price_discounts": 3,
+    "aptitude.mixtures_alligation": 5,
+    "aptitude.number_systems": 3,
+    "aptitude.percentage_fundamentals": 53,
+    "aptitude.permutations_combinations": 138,
+    "aptitude.probability": 152,
+    "aptitude.profit_loss": 32,
+    "aptitude.ratio_proportion": 133,
+    "aptitude.simple_interest": 3,
+    "aptitude.speed_time_distance": 128,
+    "aptitude.time_work": 139,
+    "dsa.arrays": 869,
+    "dsa.backtracking": 8,
+    "dsa.bfs": 366,
+    "dsa.binary_search": 219,
+    "dsa.bit_manipulation": 4,
+    "dsa.dfs": 290,
+    "dsa.dp": 451,
+    "dsa.greedy": 151,
+    "dsa.hashing": 392,
+    "dsa.heap": 11,
+    "dsa.linked_list": 3,
+    "dsa.mathematical": 130,
+    "dsa.monotonic_stack": 144,
+    "dsa.prefix_sum": 391,
+    "dsa.queue": 3,
+    "dsa.recursion": 3,
+    "dsa.shortest_path": 43,
+    "dsa.sliding_window": 242,
+    "dsa.sorting": 12,
+    "dsa.sorting_basic": 135,
+    "dsa.stack": 173,
+    "dsa.topological_sort": 89,
+    "dsa.trees": 135,
+    "dsa.two_pointers": 336,
+    "dsa.union_find": 9,
+    "networking.http_https": 1,
+    "networking.tcp_ip_stack": 1,
+    "os.cpu_scheduling_algorithms": 4,
+    "os.deadlocks": 1,
+    "os.virtual_memory_paging": 1,
+    "reasoning.analogies": 68,
+    "reasoning.blood_relations": 111,
+    "reasoning.classification": 94,
+    "reasoning.clocks_calendars": 3,
+    "reasoning.coding_decoding": 105,
+    "reasoning.data_sufficiency": 3,
+    "reasoning.direction_sense": 152,
+    "reasoning.logical_puzzles": 4,
+    "reasoning.number_series": 221,
+    "reasoning.ordering_ranking": 2,
+    "reasoning.seating_arrangements": 5,
+    "reasoning.syllogisms": 6,
+    "sql.constraints": 2,
+    "sql.correlated_subqueries": 2,
+    "sql.full_outer_join": 2,
+    "sql.group_by_aggregation": 341,
+    "sql.having_filter": 2,
+    "sql.indexes": 2,
+    "sql.inner_join": 2,
+    "sql.left_join": 2,
+    "sql.normalization": 5,
+    "sql.order_by_sorting": 2,
+    "sql.queries": 149,
+    "sql.right_join": 2,
+    "sql.select_projection": 2,
+    "sql.self_join": 2,
+    "sql.subqueries": 2,
+    "sql.views": 1,
+    "sql.where_filtering": 306,
+    "verbal.grammar": 9,
+    "verbal.para_jumbles": 36,
+    "verbal.reading_comprehension": 43,
+    "verbal.sentence_correction": 63
+  },
+  "rules": [
+    {
+      "type": "aptitude",
+      "topic": "ages",
+      "subtopic": "ratio",
+      "records": 1,
+      "proposed_skill_id": "aptitude.ratio_proportion"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "averages",
+      "records": 139,
+      "proposed_skill_id": "aptitude.averages"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "compound interest",
+      "records": 3,
+      "proposed_skill_id": "aptitude.compound_interest"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "mensuration",
+      "records": 3,
+      "proposed_skill_id": "aptitude.geometry_mensuration"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "mixtures",
+      "records": 4,
+      "proposed_skill_id": "aptitude.mixtures_alligation"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "number systems",
+      "records": 3,
+      "proposed_skill_id": "aptitude.number_systems"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "percentages",
+      "records": 52,
+      "proposed_skill_id": "aptitude.percentage_fundamentals"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "permutations",
+      "records": 138,
+      "proposed_skill_id": "aptitude.permutations_combinations"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "probability",
+      "records": 150,
+      "proposed_skill_id": "aptitude.probability"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "profit loss",
+      "records": 32,
+      "proposed_skill_id": "aptitude.profit_loss"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "ratio",
+      "records": 127,
+      "proposed_skill_id": "aptitude.ratio_proportion"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "ratios",
+      "records": 4,
+      "proposed_skill_id": "aptitude.ratio_proportion"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "simple interest",
+      "records": 3,
+      "proposed_skill_id": "aptitude.simple_interest"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "speed distance",
+      "records": 120,
+      "proposed_skill_id": "aptitude.speed_time_distance"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "speed distance time",
+      "records": 4,
+      "proposed_skill_id": "aptitude.speed_time_distance"
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "time work",
+      "records": 139,
+      "proposed_skill_id": "aptitude.time_work"
+    },
+    {
+      "type": "aptitude",
+      "topic": "averages",
+      "subtopic": "averages",
+      "records": 3,
+      "proposed_skill_id": "aptitude.averages"
+    },
+    {
+      "type": "aptitude",
+      "topic": "mixture alligation",
+      "subtopic": "mixtures",
+      "records": 1,
+      "proposed_skill_id": "aptitude.mixtures_alligation"
+    },
+    {
+      "type": "aptitude",
+      "topic": "percentages",
+      "subtopic": "percentages",
+      "records": 1,
+      "proposed_skill_id": "aptitude.percentage_fundamentals"
+    },
+    {
+      "type": "aptitude",
+      "topic": "probability",
+      "subtopic": "probability",
+      "records": 2,
+      "proposed_skill_id": "aptitude.probability"
+    },
+    {
+      "type": "aptitude",
+      "topic": "profit loss",
+      "subtopic": "discount",
+      "records": 3,
+      "proposed_skill_id": "aptitude.marked_price_discounts"
+    },
+    {
+      "type": "aptitude",
+      "topic": "ratio proportion",
+      "subtopic": "ratio",
+      "records": 1,
+      "proposed_skill_id": "aptitude.ratio_proportion"
+    },
+    {
+      "type": "aptitude",
+      "topic": "time and distance",
+      "subtopic": "time and distance",
+      "records": 4,
+      "proposed_skill_id": "aptitude.speed_time_distance"
+    },
+    {
+      "type": "coding",
+      "topic": "array",
+      "subtopic": "binary search",
+      "records": 2,
+      "proposed_skill_id": "dsa.binary_search"
+    },
+    {
+      "type": "coding",
+      "topic": "array",
+      "subtopic": "greedy",
+      "records": 1,
+      "proposed_skill_id": "dsa.greedy"
+    },
+    {
+      "type": "coding",
+      "topic": "array",
+      "subtopic": "sorting",
+      "records": 3,
+      "proposed_skill_id": "dsa.sorting"
+    },
+    {
+      "type": "coding",
+      "topic": "array",
+      "subtopic": "two pointers",
+      "records": 6,
+      "proposed_skill_id": "dsa.two_pointers"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays hashing",
+      "subtopic": "hash map",
+      "records": 1,
+      "proposed_skill_id": "dsa.hashing"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays hashing",
+      "subtopic": "hashing",
+      "records": 3,
+      "proposed_skill_id": "dsa.hashing"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "binary search",
+      "records": 208,
+      "proposed_skill_id": "dsa.binary_search"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "filtering",
+      "records": 135,
+      "proposed_skill_id": "dsa.arrays"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "greedy",
+      "records": 5,
+      "proposed_skill_id": "dsa.greedy"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "hash map",
+      "records": 2,
+      "proposed_skill_id": "dsa.hashing"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "hashing",
+      "records": 258,
+      "proposed_skill_id": "dsa.hashing"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "heap",
+      "records": 1,
+      "proposed_skill_id": "dsa.heap"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "monotonic stack",
+      "records": 2,
+      "proposed_skill_id": "dsa.monotonic_stack"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "partition",
+      "records": 135,
+      "proposed_skill_id": "dsa.arrays"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "prefix sum",
+      "records": 390,
+      "proposed_skill_id": "dsa.prefix_sum"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "reversal",
+      "records": 134,
+      "proposed_skill_id": "dsa.arrays"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "running count",
+      "records": 128,
+      "proposed_skill_id": "dsa.arrays"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "scanning",
+      "records": 202,
+      "proposed_skill_id": "dsa.arrays"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "sliding window",
+      "records": 73,
+      "proposed_skill_id": "dsa.sliding_window"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "sorting",
+      "records": 2,
+      "proposed_skill_id": "dsa.sorting"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "two pointers",
+      "records": 281,
+      "proposed_skill_id": "dsa.two_pointers"
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "validation",
+      "records": 135,
+      "proposed_skill_id": "dsa.arrays"
+    },
+    {
+      "type": "coding",
+      "topic": "backtracking",
+      "subtopic": "stack",
+      "records": 1,
+      "proposed_skill_id": "dsa.stack"
+    },
+    {
+      "type": "coding",
+      "topic": "binary search",
+      "subtopic": "binary search",
+      "records": 3,
+      "proposed_skill_id": "dsa.binary_search"
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "bit manipulation",
+      "records": 2,
+      "proposed_skill_id": "dsa.bit_manipulation"
+    },
+    {
+      "type": "coding",
+      "topic": "design",
+      "subtopic": "binary search",
+      "records": 1,
+      "proposed_skill_id": "dsa.binary_search"
+    },
+    {
+      "type": "coding",
+      "topic": "design",
+      "subtopic": "heap",
+      "records": 2,
+      "proposed_skill_id": "dsa.heap"
+    },
+    {
+      "type": "coding",
+      "topic": "design",
+      "subtopic": "queue",
+      "records": 2,
+      "proposed_skill_id": "dsa.queue"
+    },
+    {
+      "type": "coding",
+      "topic": "design",
+      "subtopic": "stack",
+      "records": 2,
+      "proposed_skill_id": "dsa.stack"
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming on strings",
+      "subtopic": "2d dp",
+      "records": 3,
+      "proposed_skill_id": "dsa.dp"
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming patterns and problems",
+      "subtopic": "1d dp",
+      "records": 4,
+      "proposed_skill_id": "dsa.dp"
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "1d dp",
+      "records": 437,
+      "proposed_skill_id": "dsa.dp"
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "2d dp",
+      "records": 7,
+      "proposed_skill_id": "dsa.dp"
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "bfs",
+      "records": 1,
+      "proposed_skill_id": "dsa.bfs"
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "binary search",
+      "records": 1,
+      "proposed_skill_id": "dsa.binary_search"
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "prefix sum",
+      "records": 1,
+      "proposed_skill_id": "dsa.prefix_sum"
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "sorting",
+      "records": 1,
+      "proposed_skill_id": "dsa.sorting"
+    },
+    {
+      "type": "coding",
+      "topic": "graph",
+      "subtopic": "bfs",
+      "records": 1,
+      "proposed_skill_id": "dsa.bfs"
+    },
+    {
+      "type": "coding",
+      "topic": "graph",
+      "subtopic": "topological sort",
+      "records": 2,
+      "proposed_skill_id": "dsa.topological_sort"
+    },
+    {
+      "type": "coding",
+      "topic": "graph",
+      "subtopic": "union find",
+      "records": 4,
+      "proposed_skill_id": "dsa.union_find"
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "bfs",
+      "records": 275,
+      "proposed_skill_id": "dsa.bfs"
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "dfs",
+      "records": 108,
+      "proposed_skill_id": "dsa.dfs"
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "dijkstra",
+      "records": 9,
+      "proposed_skill_id": "dsa.shortest_path"
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "shortest path",
+      "records": 33,
+      "proposed_skill_id": "dsa.shortest_path"
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "topological sort",
+      "records": 87,
+      "proposed_skill_id": "dsa.topological_sort"
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "union find",
+      "records": 5,
+      "proposed_skill_id": "dsa.union_find"
+    },
+    {
+      "type": "coding",
+      "topic": "greedy",
+      "subtopic": "greedy",
+      "records": 2,
+      "proposed_skill_id": "dsa.greedy"
+    },
+    {
+      "type": "coding",
+      "topic": "greedy",
+      "subtopic": "intervals",
+      "records": 135,
+      "proposed_skill_id": "dsa.greedy"
+    },
+    {
+      "type": "coding",
+      "topic": "greedy",
+      "subtopic": "sorting",
+      "records": 1,
+      "proposed_skill_id": "dsa.sorting"
+    },
+    {
+      "type": "coding",
+      "topic": "hash table",
+      "subtopic": "greedy",
+      "records": 1,
+      "proposed_skill_id": "dsa.greedy"
+    },
+    {
+      "type": "coding",
+      "topic": "hash table",
+      "subtopic": "sorting",
+      "records": 1,
+      "proposed_skill_id": "dsa.sorting"
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "sorting",
+      "records": 2,
+      "proposed_skill_id": "dsa.sorting"
+    },
+    {
+      "type": "coding",
+      "topic": "heap",
+      "subtopic": "greedy",
+      "records": 2,
+      "proposed_skill_id": "dsa.greedy"
+    },
+    {
+      "type": "coding",
+      "topic": "heaps priority queue",
+      "subtopic": "heap",
+      "records": 3,
+      "proposed_skill_id": "dsa.heap"
+    },
+    {
+      "type": "coding",
+      "topic": "intervals",
+      "subtopic": "greedy",
+      "records": 1,
+      "proposed_skill_id": "dsa.greedy"
+    },
+    {
+      "type": "coding",
+      "topic": "intervals",
+      "subtopic": "heap",
+      "records": 2,
+      "proposed_skill_id": "dsa.heap"
+    },
+    {
+      "type": "coding",
+      "topic": "intervals",
+      "subtopic": "sorting",
+      "records": 1,
+      "proposed_skill_id": "dsa.sorting"
+    },
+    {
+      "type": "coding",
+      "topic": "linked list",
+      "subtopic": "two pointers",
+      "records": 4,
+      "proposed_skill_id": "dsa.two_pointers"
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "hash map",
+      "records": 1,
+      "proposed_skill_id": "dsa.hashing"
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "heap",
+      "records": 1,
+      "proposed_skill_id": "dsa.heap"
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "linked list",
+      "records": 3,
+      "proposed_skill_id": "dsa.linked_list"
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "two pointers",
+      "records": 4,
+      "proposed_skill_id": "dsa.two_pointers"
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "binary search",
+      "records": 2,
+      "proposed_skill_id": "dsa.binary_search"
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "bit manipulation",
+      "records": 2,
+      "proposed_skill_id": "dsa.bit_manipulation"
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "digits",
+      "records": 130,
+      "proposed_skill_id": "dsa.mathematical"
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "hash map",
+      "records": 1,
+      "proposed_skill_id": "dsa.hashing"
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "bfs",
+      "records": 1,
+      "proposed_skill_id": "dsa.bfs"
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "binary search",
+      "records": 1,
+      "proposed_skill_id": "dsa.binary_search"
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "dfs",
+      "records": 1,
+      "proposed_skill_id": "dsa.dfs"
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "dijkstra",
+      "records": 1,
+      "proposed_skill_id": "dsa.shortest_path"
+    },
+    {
+      "type": "coding",
+      "topic": "recursion backtracking",
+      "subtopic": "backtracking",
+      "records": 7,
+      "proposed_skill_id": "dsa.backtracking"
+    },
+    {
+      "type": "coding",
+      "topic": "sliding window",
+      "subtopic": "binary search",
+      "records": 1,
+      "proposed_skill_id": "dsa.binary_search"
+    },
+    {
+      "type": "coding",
+      "topic": "sorting",
+      "subtopic": "greedy",
+      "records": 2,
+      "proposed_skill_id": "dsa.greedy"
+    },
+    {
+      "type": "coding",
+      "topic": "sorting",
+      "subtopic": "selection",
+      "records": 135,
+      "proposed_skill_id": "dsa.sorting_basic"
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "monotonic stack",
+      "records": 140,
+      "proposed_skill_id": "dsa.monotonic_stack"
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "parsing",
+      "records": 162,
+      "proposed_skill_id": "dsa.stack"
+    },
+    {
+      "type": "coding",
+      "topic": "stacks queues",
+      "subtopic": "monotonic stack",
+      "records": 2,
+      "proposed_skill_id": "dsa.monotonic_stack"
+    },
+    {
+      "type": "coding",
+      "topic": "stacks queues",
+      "subtopic": "stack",
+      "records": 3,
+      "proposed_skill_id": "dsa.stack"
+    },
+    {
+      "type": "coding",
+      "topic": "stacks",
+      "subtopic": "stack",
+      "records": 1,
+      "proposed_skill_id": "dsa.stack"
+    },
+    {
+      "type": "coding",
+      "topic": "string",
+      "subtopic": "two pointers",
+      "records": 3,
+      "proposed_skill_id": "dsa.two_pointers"
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "greedy",
+      "records": 2,
+      "proposed_skill_id": "dsa.greedy"
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "hash map",
+      "records": 125,
+      "proposed_skill_id": "dsa.hashing"
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "hashing",
+      "records": 1,
+      "proposed_skill_id": "dsa.hashing"
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "sliding window",
+      "records": 169,
+      "proposed_skill_id": "dsa.sliding_window"
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "sorting",
+      "records": 1,
+      "proposed_skill_id": "dsa.sorting"
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "stack",
+      "records": 2,
+      "proposed_skill_id": "dsa.stack"
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "two pointers",
+      "records": 33,
+      "proposed_skill_id": "dsa.two_pointers"
+    },
+    {
+      "type": "coding",
+      "topic": "tree",
+      "subtopic": "bfs",
+      "records": 3,
+      "proposed_skill_id": "dsa.bfs"
+    },
+    {
+      "type": "coding",
+      "topic": "tree",
+      "subtopic": "dfs",
+      "records": 6,
+      "proposed_skill_id": "dsa.dfs"
+    },
+    {
+      "type": "coding",
+      "topic": "tree",
+      "subtopic": "stack",
+      "records": 1,
+      "proposed_skill_id": "dsa.stack"
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "bfs",
+      "records": 85,
+      "proposed_skill_id": "dsa.bfs"
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "dfs",
+      "records": 175,
+      "proposed_skill_id": "dsa.dfs"
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "recursion",
+      "records": 3,
+      "proposed_skill_id": "dsa.recursion"
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "traversal",
+      "records": 135,
+      "proposed_skill_id": "dsa.trees"
+    },
+    {
+      "type": "coding",
+      "topic": "trie",
+      "subtopic": "backtracking",
+      "records": 1,
+      "proposed_skill_id": "dsa.backtracking"
+    },
+    {
+      "type": "coding",
+      "topic": "two pointers",
+      "subtopic": "two pointers",
+      "records": 5,
+      "proposed_skill_id": "dsa.two_pointers"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "data structures",
+      "subtopic": "fifo",
+      "records": 1,
+      "proposed_skill_id": "dsa.queue"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "data structures",
+      "subtopic": "heap",
+      "records": 2,
+      "proposed_skill_id": "dsa.heap"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "data structures",
+      "subtopic": "stack lifo",
+      "records": 1,
+      "proposed_skill_id": "dsa.stack"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "databases",
+      "subtopic": "normalization",
+      "records": 2,
+      "proposed_skill_id": "sql.normalization"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "dbms",
+      "subtopic": "normalization",
+      "records": 1,
+      "proposed_skill_id": "sql.normalization"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "dbms",
+      "subtopic": "primary key",
+      "records": 2,
+      "proposed_skill_id": "sql.constraints"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "dbms",
+      "subtopic": "sql join",
+      "records": 1,
+      "proposed_skill_id": "sql.queries"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "networking",
+      "subtopic": "http status",
+      "records": 1,
+      "proposed_skill_id": "networking.http_https"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "networking",
+      "subtopic": "tcp ip layer",
+      "records": 1,
+      "proposed_skill_id": "networking.tcp_ip_stack"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "operating systems",
+      "subtopic": "scheduling",
+      "records": 2,
+      "proposed_skill_id": "os.cpu_scheduling_algorithms"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "os",
+      "subtopic": "deadlock condition",
+      "records": 1,
+      "proposed_skill_id": "os.deadlocks"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "os",
+      "subtopic": "scheduling",
+      "records": 2,
+      "proposed_skill_id": "os.cpu_scheduling_algorithms"
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "os",
+      "subtopic": "virtual memory",
+      "records": 1,
+      "proposed_skill_id": "os.virtual_memory_paging"
+    },
+    {
+      "type": "logical",
+      "topic": "calendar",
+      "subtopic": "day calculation",
+      "records": 1,
+      "proposed_skill_id": "reasoning.clocks_calendars"
+    },
+    {
+      "type": "logical",
+      "topic": "clock",
+      "subtopic": "angle",
+      "records": 2,
+      "proposed_skill_id": "reasoning.clocks_calendars"
+    },
+    {
+      "type": "logical",
+      "topic": "coding decoding",
+      "subtopic": "letter shift",
+      "records": 1,
+      "proposed_skill_id": "reasoning.coding_decoding"
+    },
+    {
+      "type": "logical",
+      "topic": "direction sense",
+      "subtopic": "direction",
+      "records": 1,
+      "proposed_skill_id": "reasoning.direction_sense"
+    },
+    {
+      "type": "logical",
+      "topic": "direction",
+      "subtopic": "turns",
+      "records": 1,
+      "proposed_skill_id": "reasoning.direction_sense"
+    },
+    {
+      "type": "logical",
+      "topic": "logical reasoning",
+      "subtopic": "blood relations",
+      "records": 4,
+      "proposed_skill_id": "reasoning.blood_relations"
+    },
+    {
+      "type": "logical",
+      "topic": "logical reasoning",
+      "subtopic": "coding decoding",
+      "records": 4,
+      "proposed_skill_id": "reasoning.coding_decoding"
+    },
+    {
+      "type": "logical",
+      "topic": "logical reasoning",
+      "subtopic": "data sufficiency",
+      "records": 3,
+      "proposed_skill_id": "reasoning.data_sufficiency"
+    },
+    {
+      "type": "logical",
+      "topic": "logical reasoning",
+      "subtopic": "direction sense",
+      "records": 3,
+      "proposed_skill_id": "reasoning.direction_sense"
+    },
+    {
+      "type": "logical",
+      "topic": "logical reasoning",
+      "subtopic": "puzzles",
+      "records": 4,
+      "proposed_skill_id": "reasoning.logical_puzzles"
+    },
+    {
+      "type": "logical",
+      "topic": "logical reasoning",
+      "subtopic": "seating arrangement",
+      "records": 4,
+      "proposed_skill_id": "reasoning.seating_arrangements"
+    },
+    {
+      "type": "logical",
+      "topic": "logical reasoning",
+      "subtopic": "series",
+      "records": 4,
+      "proposed_skill_id": "reasoning.number_series"
+    },
+    {
+      "type": "logical",
+      "topic": "logical reasoning",
+      "subtopic": "syllogisms",
+      "records": 4,
+      "proposed_skill_id": "reasoning.syllogisms"
+    },
+    {
+      "type": "logical",
+      "topic": "logical",
+      "subtopic": "analogy",
+      "records": 68,
+      "proposed_skill_id": "reasoning.analogies"
+    },
+    {
+      "type": "logical",
+      "topic": "logical",
+      "subtopic": "blood relation",
+      "records": 107,
+      "proposed_skill_id": "reasoning.blood_relations"
+    },
+    {
+      "type": "logical",
+      "topic": "logical",
+      "subtopic": "coding decoding",
+      "records": 100,
+      "proposed_skill_id": "reasoning.coding_decoding"
+    },
+    {
+      "type": "logical",
+      "topic": "logical",
+      "subtopic": "direction",
+      "records": 147,
+      "proposed_skill_id": "reasoning.direction_sense"
+    },
+    {
+      "type": "logical",
+      "topic": "logical",
+      "subtopic": "odd one out",
+      "records": 94,
+      "proposed_skill_id": "reasoning.classification"
+    },
+    {
+      "type": "logical",
+      "topic": "logical",
+      "subtopic": "series",
+      "records": 217,
+      "proposed_skill_id": "reasoning.number_series"
+    },
+    {
+      "type": "logical",
+      "topic": "ordering",
+      "subtopic": "ranking",
+      "records": 2,
+      "proposed_skill_id": "reasoning.ordering_ranking"
+    },
+    {
+      "type": "logical",
+      "topic": "seating",
+      "subtopic": "linear arrangement",
+      "records": 1,
+      "proposed_skill_id": "reasoning.seating_arrangements"
+    },
+    {
+      "type": "logical",
+      "topic": "syllogism",
+      "subtopic": "syllogism",
+      "records": 2,
+      "proposed_skill_id": "reasoning.syllogisms"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "aggregation",
+      "records": 339,
+      "proposed_skill_id": "sql.group_by_aggregation"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "basic select",
+      "records": 2,
+      "proposed_skill_id": "sql.select_projection"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "correlated subquery",
+      "records": 2,
+      "proposed_skill_id": "sql.correlated_subqueries"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "date filtering",
+      "records": 2,
+      "proposed_skill_id": "sql.where_filtering"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "full outer join",
+      "records": 2,
+      "proposed_skill_id": "sql.full_outer_join"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "group by",
+      "records": 2,
+      "proposed_skill_id": "sql.group_by_aggregation"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "group by having",
+      "records": 2,
+      "proposed_skill_id": "sql.having_filter"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "indexes",
+      "records": 2,
+      "proposed_skill_id": "sql.indexes"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "inner join",
+      "records": 2,
+      "proposed_skill_id": "sql.inner_join"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "joins",
+      "records": 148,
+      "proposed_skill_id": "sql.queries"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "left join",
+      "records": 2,
+      "proposed_skill_id": "sql.left_join"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "normalization",
+      "records": 2,
+      "proposed_skill_id": "sql.normalization"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "order by",
+      "records": 2,
+      "proposed_skill_id": "sql.order_by_sorting"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "right join",
+      "records": 2,
+      "proposed_skill_id": "sql.right_join"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "select where",
+      "records": 304,
+      "proposed_skill_id": "sql.where_filtering"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "self join",
+      "records": 2,
+      "proposed_skill_id": "sql.self_join"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "subquery where",
+      "records": 2,
+      "proposed_skill_id": "sql.subqueries"
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "views",
+      "records": 1,
+      "proposed_skill_id": "sql.views"
+    },
+    {
+      "type": "verbal",
+      "topic": "grammar",
+      "subtopic": "tense",
+      "records": 1,
+      "proposed_skill_id": "verbal.grammar"
+    },
+    {
+      "type": "verbal",
+      "topic": "preposition",
+      "subtopic": "grammar",
+      "records": 1,
+      "proposed_skill_id": "verbal.grammar"
+    },
+    {
+      "type": "verbal",
+      "topic": "sentence completion",
+      "subtopic": "grammar",
+      "records": 2,
+      "proposed_skill_id": "verbal.grammar"
+    },
+    {
+      "type": "verbal",
+      "topic": "sentence correction",
+      "subtopic": "grammar",
+      "records": 1,
+      "proposed_skill_id": "verbal.grammar"
+    },
+    {
+      "type": "verbal",
+      "topic": "sentence correction",
+      "subtopic": "subject verb agreement",
+      "records": 1,
+      "proposed_skill_id": "verbal.grammar"
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal ability",
+      "subtopic": "grammar",
+      "records": 3,
+      "proposed_skill_id": "verbal.grammar"
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal ability",
+      "subtopic": "reading comprehension",
+      "records": 3,
+      "proposed_skill_id": "verbal.reading_comprehension"
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal ability",
+      "subtopic": "sentence correction",
+      "records": 3,
+      "proposed_skill_id": "verbal.sentence_correction"
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal",
+      "subtopic": "error spotting",
+      "records": 60,
+      "proposed_skill_id": "verbal.sentence_correction"
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal",
+      "subtopic": "para jumbles",
+      "records": 36,
+      "proposed_skill_id": "verbal.para_jumbles"
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal",
+      "subtopic": "reading",
+      "records": 40,
+      "proposed_skill_id": "verbal.reading_comprehension"
+    }
+  ],
+  "unmapped_groups": [
+    {
+      "type": "coding",
+      "topic": "python basics",
+      "subtopic": "output prediction",
+      "records": 314
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "bit tricks",
+      "records": 123
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "number theory",
+      "records": 110
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "searching",
+      "records": 108
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "reversal",
+      "records": 105
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "frequency",
+      "records": 98
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "sets",
+      "records": 94
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "math trick",
+      "records": 93
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "counting",
+      "records": 90
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "lis",
+      "records": 81
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "primality",
+      "records": 77
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "simulation",
+      "records": 77
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "prefix",
+      "records": 69
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "palindrome",
+      "records": 69
+    },
+    {
+      "type": "coding",
+      "topic": "stacks queues",
+      "subtopic": "simulation",
+      "records": 68
+    },
+    {
+      "type": "coding",
+      "topic": "sorting",
+      "subtopic": "merge",
+      "records": 68
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "encoding",
+      "records": 67
+    },
+    {
+      "type": "coding",
+      "topic": "greedy",
+      "subtopic": "matching",
+      "records": 67
+    },
+    {
+      "type": "coding",
+      "topic": "greedy",
+      "subtopic": "reachability",
+      "records": 67
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "basics",
+      "records": 62
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "splitting",
+      "records": 61
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "interval dp",
+      "records": 60
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "bst",
+      "records": 60
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "lca",
+      "records": 57
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "pointer reversal",
+      "records": 56
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal",
+      "subtopic": "synonyms",
+      "records": 55
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "coloring",
+      "records": 54
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal",
+      "subtopic": "fill blanks",
+      "records": 54
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal",
+      "subtopic": "antonyms",
+      "records": 46
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "ddl",
+      "records": 40
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "cs fundamentals",
+      "subtopic": "operating systems",
+      "records": 36
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "cs fundamentals",
+      "subtopic": "dbms",
+      "records": 33
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "0 1 knapsack",
+      "records": 33
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "house robber",
+      "records": 32
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "string dp",
+      "records": 31
+    },
+    {
+      "type": "coding",
+      "topic": "heap",
+      "subtopic": "priority queue",
+      "records": 31
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "cs fundamentals",
+      "subtopic": "networking",
+      "records": 30
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "cs fundamentals",
+      "subtopic": "oop",
+      "records": 30
+    },
+    {
+      "type": "coding",
+      "topic": "arrays hashing",
+      "subtopic": "",
+      "records": 30
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "backend",
+      "records": 27
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "grid dp",
+      "records": 26
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "",
+      "records": 24
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "basic operations",
+      "records": 23
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "cs fundamentals",
+      "subtopic": "computer basics",
+      "records": 18
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "",
+      "records": 17
+    },
+    {
+      "type": "coding",
+      "topic": "binary trees traversals medium and hard problems",
+      "subtopic": "traversals",
+      "records": 16
+    },
+    {
+      "type": "coding",
+      "topic": "binary trees traversals medium and hard problems",
+      "subtopic": "hard problems",
+      "records": 16
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "",
+      "records": 16
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "frontend",
+      "records": 15
+    },
+    {
+      "type": "aptitude",
+      "topic": "quantitative aptitude",
+      "subtopic": "quantitative aptitude",
+      "records": 15
+    },
+    {
+      "type": "coding",
+      "topic": "binary search",
+      "subtopic": "",
+      "records": 14
+    },
+    {
+      "type": "coding",
+      "topic": "binary search 1d 2d arrays search space",
+      "subtopic": "bs on 2d arrays",
+      "records": 14
+    },
+    {
+      "type": "coding",
+      "topic": "binary trees traversals medium and hard problems",
+      "subtopic": "medium problems",
+      "records": 14
+    },
+    {
+      "type": "coding",
+      "topic": "linked list",
+      "subtopic": "",
+      "records": 14
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "react",
+      "records": 13
+    },
+    {
+      "type": "coding",
+      "topic": "solve problems on arrays easy medium hard",
+      "subtopic": "medium",
+      "records": 13
+    },
+    {
+      "type": "coding",
+      "topic": "solve problems on arrays easy medium hard",
+      "subtopic": "hard",
+      "records": 13
+    },
+    {
+      "type": "coding",
+      "topic": "learn the basics",
+      "subtopic": "things to know in c java python",
+      "records": 12
+    },
+    {
+      "type": "coding",
+      "topic": "learn the basics",
+      "subtopic": "build up logical thinking",
+      "records": 12
+    },
+    {
+      "type": "coding",
+      "topic": "solve problems on arrays easy medium hard",
+      "subtopic": "easy",
+      "records": 12
+    },
+    {
+      "type": "coding",
+      "topic": "binary search 1d 2d arrays search space",
+      "subtopic": "bs on answers",
+      "records": 12
+    },
+    {
+      "type": "coding",
+      "topic": "two pointers",
+      "subtopic": "",
+      "records": 12
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "bitwise operations",
+      "records": 11
+    },
+    {
+      "type": "coding",
+      "topic": "learn the basics",
+      "subtopic": "learn basic hashing",
+      "records": 11
+    },
+    {
+      "type": "coding",
+      "topic": "learn the basics",
+      "subtopic": "learn basic recursion",
+      "records": 11
+    },
+    {
+      "type": "coding",
+      "topic": "binary search 1d 2d arrays search space",
+      "subtopic": "bs on 1d arrays",
+      "records": 11
+    },
+    {
+      "type": "coding",
+      "topic": "graphs concepts problems",
+      "subtopic": "topo sort and problems",
+      "records": 11
+    },
+    {
+      "type": "coding",
+      "topic": "graphs concepts problems",
+      "subtopic": "minimumspanningtree disjoint set",
+      "records": 11
+    },
+    {
+      "type": "aptitude",
+      "topic": "logical reasoning",
+      "subtopic": "logical reasoning",
+      "records": 11
+    },
+    {
+      "type": "coding",
+      "topic": "sliding window",
+      "subtopic": "",
+      "records": 11
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "combinatorics",
+      "records": 10
+    },
+    {
+      "type": "cs",
+      "topic": "computer fundamentals",
+      "subtopic": "computer fundamentals",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "advanced",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "strings basic and medium",
+      "subtopic": "basic and easy string problems",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "hard string problems kmp rabin karp",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "learn the basics",
+      "subtopic": "know basic maths",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "learn the basics",
+      "subtopic": "learn stl collections",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "binary search trees concept and problems",
+      "subtopic": "concepts",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "binary search trees concept and problems",
+      "subtopic": "practice problems",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "graphs concepts problems",
+      "subtopic": "learning",
+      "records": 10
+    },
+    {
+      "type": "aptitude",
+      "topic": "verbal ability",
+      "subtopic": "verbal ability",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "programming",
+      "subtopic": "programming",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "heap priority queue",
+      "subtopic": "",
+      "records": 10
+    },
+    {
+      "type": "coding",
+      "topic": "recursion patternwise",
+      "subtopic": "trying out all combos hard",
+      "records": 9
+    },
+    {
+      "type": "coding",
+      "topic": "stack and queues learning pre in post fix monotonic stack implementation",
+      "subtopic": "prefix infix postfix conversion",
+      "records": 9
+    },
+    {
+      "type": "coding",
+      "topic": "graphs concepts problems",
+      "subtopic": "problems on bfs dfs",
+      "records": 9
+    },
+    {
+      "type": "coding",
+      "topic": "graphs concepts problems",
+      "subtopic": "shortest path algorithms",
+      "records": 9
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming 1d",
+      "subtopic": "dp",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "cycle detection",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming patterns and problems",
+      "subtopic": "dp on subsequences",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "learn linkedlist single ll double ll medium hard problems",
+      "subtopic": "learn doubly linkedlist",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "learn linkedlist single ll double ll medium hard problems",
+      "subtopic": "medium problems of dll",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "learn linkedlist single ll double ll medium hard problems",
+      "subtopic": "medium problems of ll",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "recursion patternwise",
+      "subtopic": "get a strong hold",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "recursion patternwise",
+      "subtopic": "subsequences pattern",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation concepts problems",
+      "subtopic": "interview problems",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "stack and queues learning pre in post fix monotonic stack implementation",
+      "subtopic": "learning",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "stack and queues learning pre in post fix monotonic stack implementation",
+      "subtopic": "monotonic stack queue",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "stack and queues learning pre in post fix monotonic stack implementation",
+      "subtopic": "implementation problems",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "graphs concepts problems",
+      "subtopic": "other algorithms",
+      "records": 8
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming patterns and problems",
+      "subtopic": "introduction to dp",
+      "records": 8
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "sql",
+      "records": 7
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "tree traversal",
+      "records": 7
+    },
+    {
+      "type": "coding",
+      "topic": "learn linkedlist single ll double ll medium hard problems",
+      "subtopic": "learn 1d linkedlist",
+      "records": 7
+    },
+    {
+      "type": "coding",
+      "topic": "learn linkedlist single ll double ll medium hard problems",
+      "subtopic": "hard problems of ll",
+      "records": 7
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation concepts problems",
+      "subtopic": "advanced maths",
+      "records": 7
+    },
+    {
+      "type": "coding",
+      "topic": "greedy algorithms easy medium hard",
+      "subtopic": "medium hard",
+      "records": 7
+    },
+    {
+      "type": "coding",
+      "topic": "greedy algorithms easy medium hard",
+      "subtopic": "easy problems",
+      "records": 7
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming patterns and problems",
+      "subtopic": "2d 3d dp and dp on grids",
+      "records": 7
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming patterns and problems",
+      "subtopic": "dp on strings",
+      "records": 7
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming patterns and problems",
+      "subtopic": "dp on squares",
+      "records": 7
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "security",
+      "records": 6
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "performance",
+      "records": 6
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "database",
+      "records": 6
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "substring",
+      "records": 6
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation concepts problems",
+      "subtopic": "learn bit manipulation",
+      "records": 6
+    },
+    {
+      "type": "coding",
+      "topic": "sliding window two pointer combined problems",
+      "subtopic": "medium problems",
+      "records": 6
+    },
+    {
+      "type": "coding",
+      "topic": "heaps learning medium hard problems",
+      "subtopic": "learning",
+      "records": 6
+    },
+    {
+      "type": "coding",
+      "topic": "heaps learning medium hard problems",
+      "subtopic": "medium problems",
+      "records": 6
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming patterns and problems",
+      "subtopic": "dp on stocks",
+      "records": 6
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "math",
+      "records": 5
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "testing",
+      "records": 5
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "pattern",
+      "records": 5
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "merge",
+      "records": 5
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "game theory",
+      "records": 5
+    },
+    {
+      "type": "coding",
+      "topic": "strings basic and medium",
+      "subtopic": "medium string problems",
+      "records": 5
+    },
+    {
+      "type": "coding",
+      "topic": "learn important sorting techniques",
+      "subtopic": "sorting i selection bubble insertion",
+      "records": 5
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming patterns and problems",
+      "subtopic": "mcm dp partition dp",
+      "records": 5
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming patterns and problems",
+      "subtopic": "dp on lis",
+      "records": 5
+    },
+    {
+      "type": "coding",
+      "topic": "tries",
+      "subtopic": "theory",
+      "records": 5
+    },
+    {
+      "type": "aptitude",
+      "topic": "analytical reasoning",
+      "subtopic": "analytical reasoning",
+      "records": 5
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "anagram",
+      "records": 4
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "scalability",
+      "records": 4
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "arrays",
+      "records": 4
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "javascript",
+      "records": 4
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "linear dp",
+      "records": 4
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "partition",
+      "records": 4
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "binary tree",
+      "records": 4
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "tree dp",
+      "records": 4
+    },
+    {
+      "type": "coding",
+      "topic": "learn important sorting techniques",
+      "subtopic": "sorting ii merge quick recursive",
+      "records": 4
+    },
+    {
+      "type": "coding",
+      "topic": "sliding window two pointer combined problems",
+      "subtopic": "hard problems",
+      "records": 4
+    },
+    {
+      "type": "coding",
+      "topic": "heaps learning medium hard problems",
+      "subtopic": "hard problems",
+      "records": 4
+    },
+    {
+      "type": "coding",
+      "topic": "tries",
+      "subtopic": "problems",
+      "records": 4
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal ability",
+      "subtopic": "synonyms",
+      "records": 4
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal ability",
+      "subtopic": "antonyms",
+      "records": 4
+    },
+    {
+      "type": "verbal",
+      "topic": "synonym",
+      "subtopic": "word meaning",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "counting",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "simulation",
+      "records": 3
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "nodejs",
+      "records": 3
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "python",
+      "records": 3
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "ci",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "math",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "xor",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "reverse",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "hash table",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "strings",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "recursion backtracking",
+      "subtopic": "",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "hash table",
+      "subtopic": "string",
+      "records": 3
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "boats streams",
+      "records": 3
+    },
+    {
+      "type": "aptitude",
+      "topic": "aptitude",
+      "subtopic": "geometry",
+      "records": 3
+    },
+    {
+      "type": "verbal",
+      "topic": "verbal ability",
+      "subtopic": "spelling",
+      "records": 3
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "dynamic programming",
+      "records": 2
+    },
+    {
+      "type": "verbal",
+      "topic": "antonym",
+      "subtopic": "opposite meaning",
+      "records": 2
+    },
+    {
+      "type": "aptitude",
+      "topic": "time work",
+      "subtopic": "pipes",
+      "records": 2
+    },
+    {
+      "type": "aptitude",
+      "topic": "probability",
+      "subtopic": "two dice",
+      "records": 2
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "networking",
+      "subtopic": "private ip",
+      "records": 2
+    },
+    {
+      "type": "aptitude",
+      "topic": "compound interest",
+      "subtopic": "ci vs si",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dp",
+      "subtopic": "climbing stairs",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dp",
+      "subtopic": "house robber",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dp",
+      "subtopic": "coin change",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "top k",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "longest consecutive",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "course schedule",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "merge sorted",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "search insert",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "rotate array",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "intersection ii",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "count primes",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "power of two",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "happy number",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "kth largest",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "strstr",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "ransom note",
+      "records": 2
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "os",
+      "subtopic": "memory",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "first last",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "third max",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "k closest",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "add binary",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "excel column",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "max avg subarray",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "contains dup ii",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "assign cookies",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "excel title",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "popcount",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "find difference",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "perfect square",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "next greatest letter",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "two city",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "merge alternately",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "gcd strings",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "backspace compare",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "majority ii",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "shuffle string",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "good pairs",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "jewels stones",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "sort by parity",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "fibonacci",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dp",
+      "subtopic": "min cost stairs",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "subarray sum k",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "sorted squares",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "reverse bits",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dp",
+      "subtopic": "lcs",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "distinct",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "null handling",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "cte",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "case statement",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "coalesce",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "window row number",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "running total",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "top n per group",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "complex join aggregation",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "recursive cte",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "duplicate detection",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "performance reasoning",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "string functions",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "second highest",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "nullif",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "string functions 2",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "group concat",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "except",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "interview performance",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "intersect",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "with clause filter",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "transaction isolation",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "lag lead",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "filtered aggregation",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "constraints",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "acid",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "schema design",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "query tuning",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "execution plan",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "partitioning",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "olap",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "star schema",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "data manipulation",
+      "records": 2
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "multiple joins",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "leadership",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "system design",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "database design",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "coding",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "oop",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "os",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "motivation",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "algorithms",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "ambiguity",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "api design",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "caching",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "ownership",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "amazon lp customer obsession",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "amazon lp bias for action",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "amazon lp deliver results",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "googleyness",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "system design chat",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "system design notification",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "concurrency",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "load balancing",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "influence",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "change management",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "prioritization",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "testing",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "expectations",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "mentoring",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "difficult people",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "data structures",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "data structures trees",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "relocation",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "system design rate limiter",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "design patterns",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "database indexing",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "rest api design",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "microservices patterns",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "system design ecommerce",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "performance optimization",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "authentication",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "team conflict",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "oauth",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "initiative",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "eventual consistency",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "monitoring",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "data modeling",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "remote work",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "technical debt",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "system design search",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "vision",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "data warehousing",
+      "records": 2
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "reliability",
+      "records": 2
+    },
+    {
+      "type": "logical",
+      "topic": "coding decoding",
+      "subtopic": "letter",
+      "records": 2
+    },
+    {
+      "type": "logical",
+      "topic": "blood relation",
+      "subtopic": "relation",
+      "records": 2
+    },
+    {
+      "type": "verbal",
+      "topic": "analogy",
+      "subtopic": "analogy",
+      "records": 2
+    },
+    {
+      "type": "verbal",
+      "topic": "idioms",
+      "subtopic": "idioms",
+      "records": 2
+    },
+    {
+      "type": "verbal",
+      "topic": "spelling",
+      "subtopic": "spelling",
+      "records": 2
+    },
+    {
+      "type": "verbal",
+      "topic": "one word",
+      "subtopic": "vocabulary",
+      "records": 2
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "networking",
+      "subtopic": "protocol",
+      "records": 2
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "oops",
+      "subtopic": "encapsulation",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "two sum",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "cycle",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "window",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "url shortener",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "rate limiter",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "notification service",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "chat system",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "payment system",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "job queue",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "analytics",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "social feed",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "rate limiter distributed",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "distributed cache",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "inventory",
+      "records": 2
+    },
+    {
+      "type": "system design",
+      "topic": "system design",
+      "subtopic": "distributed cache write",
+      "records": 2
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "api design",
+      "records": 2
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "websocket",
+      "records": 2
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "graphql",
+      "records": 2
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "kubernetes",
+      "records": 2
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "sql aggregation",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "kadane",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "sliding minimum",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "kadane s algorithm",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "hash set",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "binary search",
+      "subtopic": "classic",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "binary search",
+      "subtopic": "rotated array",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "two pointers",
+      "subtopic": "greedy two pointer",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "sliding window",
+      "subtopic": "frequency counter",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "bfs multi source",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming 1d",
+      "subtopic": "fibonacci style dp",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dp on subsequences",
+      "subtopic": "unbounded knapsack",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming 2d",
+      "subtopic": "grid dp",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dp on subsequences",
+      "subtopic": "0 1 knapsack",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "greedy",
+      "subtopic": "counting",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "math number theory",
+      "subtopic": "integer overflow",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "math number theory",
+      "subtopic": "digit reversal",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "expand around center",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "intervals",
+      "subtopic": "merge",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "knapsack",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "compression",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "backtracking",
+      "subtopic": "classic backtracking",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "backtracking",
+      "subtopic": "backtracking with dedup",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "graph",
+      "subtopic": "bfs dfs",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "bst property",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "trie",
+      "subtopic": "design",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "simulation",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "inorder",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "distinct",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "backtracking",
+      "subtopic": "strings",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "dfs bfs",
+      "records": 2
+    },
+    {
+      "type": "aptitude",
+      "topic": "permutation and combination",
+      "subtopic": "permutation and combination",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "tries",
+      "subtopic": "",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "house robber variant",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "sliding window",
+      "subtopic": "fixed window",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "state machine",
+      "records": 2
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "dynamic programming",
+      "records": 2
+    },
+    {
+      "type": "aptitude",
+      "topic": "percentages",
+      "subtopic": "successive percentage change",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "time work",
+      "subtopic": "work rate",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "profit loss",
+      "subtopic": "profit percentage",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "ratio proportion",
+      "subtopic": "partnership",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "speed distance time",
+      "subtopic": "average speed",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "series",
+      "subtopic": "difference pattern",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "simple interest",
+      "subtopic": "si formula",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "averages",
+      "subtopic": "weighted average",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "compound interest",
+      "subtopic": "ci formula",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "probability",
+      "subtopic": "basic probability",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "geometry",
+      "subtopic": "rectangle perimeter",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "math",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "conditionals",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "number system",
+      "subtopic": "lcm",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "number system",
+      "subtopic": "hcf",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "percentages",
+      "subtopic": "reverse percentage",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "percentages",
+      "subtopic": "population growth",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "time work",
+      "subtopic": "efficiency ratio",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "ratio proportion",
+      "subtopic": "direct proportion",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "mixture alligation",
+      "subtopic": "alligation",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "speed distance time",
+      "subtopic": "relative speed opposite",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "speed distance time",
+      "subtopic": "boat current",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "average",
+      "subtopic": "new member changes average",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "simple interest",
+      "subtopic": "find rate",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "compound interest",
+      "subtopic": "half yearly",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "complexity",
+      "subtopic": "binary search o",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "complexity",
+      "subtopic": "hash lookup",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "oops",
+      "subtopic": "polymorphism",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "oops",
+      "subtopic": "inheritance",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "blood relations",
+      "subtopic": "single relation",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "syllogism",
+      "subtopic": "venn",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "analogy",
+      "subtopic": "word pair",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "sentence completion",
+      "subtopic": "cloze",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "ratios",
+      "subtopic": "share",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "percentages",
+      "subtopic": "marks",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "time speed",
+      "subtopic": "catch up",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "profit loss",
+      "subtopic": "cost price find",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "mixtures",
+      "subtopic": "replace",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "average speed",
+      "subtopic": "two equal halves",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "number series",
+      "subtopic": "geometric",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "perimeter area",
+      "subtopic": "circle",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "ratio time",
+      "subtopic": "work ratio",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "sorting",
+      "subtopic": "best case",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "os",
+      "subtopic": "threads vs processes",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "dbms",
+      "subtopic": "index",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "networking",
+      "subtopic": "udp",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "number puzzles",
+      "subtopic": "operation pattern",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "analogy numbers",
+      "subtopic": "square relationship",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "cubes",
+      "subtopic": "visible faces",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "spelling",
+      "subtopic": "correct word",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "one word",
+      "subtopic": "single word",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "percentages",
+      "subtopic": "successive",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "time work",
+      "subtopic": "efficiency",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "networking",
+      "subtopic": "tcp",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "data structures",
+      "subtopic": "bst",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "blood relation",
+      "subtopic": "family",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "ratio",
+      "subtopic": "proportion",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "compound interest",
+      "subtopic": "annual",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "os",
+      "subtopic": "deadlock",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "dbms",
+      "subtopic": "acid",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "networking",
+      "subtopic": "http methods",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "series",
+      "subtopic": "number pattern",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "grammar",
+      "subtopic": "preposition",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "simple interest",
+      "subtopic": "annual",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "time distance",
+      "subtopic": "speed convert",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "averages",
+      "subtopic": "mean",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "dbms",
+      "subtopic": "joins",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "networking",
+      "subtopic": "ports",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "data structures",
+      "subtopic": "queue",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "direction",
+      "subtopic": "displacement",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "idioms",
+      "subtopic": "weather",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "percentages",
+      "subtopic": "basic",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "ages",
+      "subtopic": "linear",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "data structures",
+      "subtopic": "hashmap",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "os",
+      "subtopic": "paging",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "data structures",
+      "subtopic": "complexity",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "series",
+      "subtopic": "multiply",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "grammar",
+      "subtopic": "perfect continuous",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "numbers",
+      "subtopic": "sum natural",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "profit loss",
+      "subtopic": "gain",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "os",
+      "subtopic": "system call",
+      "records": 1
+    },
+    {
+      "type": "cs fundamentals",
+      "topic": "dbms",
+      "subtopic": "having",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "series",
+      "subtopic": "letter pattern",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "synonyms",
+      "subtopic": "obstinate",
+      "records": 1
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "window rank",
+      "records": 1
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "dense rank",
+      "records": 1
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "stored procedures",
+      "records": 1
+    },
+    {
+      "type": "sql",
+      "topic": "sql",
+      "subtopic": "security",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "conflict resolution",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "failure",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "networking",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "strengths weaknesses",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "teamwork",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "growth",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "stakeholder management",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "architecture",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "messaging",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "career goals",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "questions to ask",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "distributed systems",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "security",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "security owasp",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "ci cd",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "devops",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "situational",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "cloud",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "stress management",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "ethical decision",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "agile",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "git",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "team fit",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "feedback",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "data structures graphs",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "notice period",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "resume gaps",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "presentation",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "work life balance",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "leaving current job",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "conflict management",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "message queues",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "api gateway",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "team culture",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "adaptability",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "criticism",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "salary negotiation",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "circuit breaker",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "garbage collection",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "behavioral",
+      "subtopic": "diversity",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "code review",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "technical",
+      "subtopic": "legacy systems",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "references",
+      "records": 1
+    },
+    {
+      "type": "interview",
+      "topic": "hr",
+      "subtopic": "start date",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "calendar",
+      "subtopic": "weekday",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "probability",
+      "subtopic": "cards",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "number system",
+      "subtopic": "divisibility",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "speed distance time",
+      "subtopic": "speed",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "compound interest",
+      "subtopic": "interest",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "averages",
+      "subtopic": "average",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "seating",
+      "subtopic": "arrangement",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "set relations",
+      "subtopic": "venn",
+      "records": 1
+    },
+    {
+      "type": "logical",
+      "topic": "odd one out",
+      "subtopic": "numbers",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "antonym",
+      "subtopic": "vocabulary",
+      "records": 1
+    },
+    {
+      "type": "verbal",
+      "topic": "synonym",
+      "subtopic": "vocabulary",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "membership",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "prefix",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "consecutive",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "hashing",
+      "subtopic": "frequency",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "binary search",
+      "subtopic": "insertion",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "arrays",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "binary search",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "lists",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "async",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "dynamic programming",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "data structures",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "concurrency",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "typescript",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "validation",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "git",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "scheduling",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "go",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "rust",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "docker",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "state",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "accessibility",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "observability",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "pwa",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "build",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "sql null",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "sql joins",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "javascript closures",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "javascript async",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "javascript state",
+      "records": 1
+    },
+    {
+      "type": "debugging",
+      "topic": "debugging",
+      "subtopic": "javascript types",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "sliding window",
+      "subtopic": "hash table",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "binary search",
+      "subtopic": "interactive",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "reverse vowels",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "string",
+      "subtopic": "math",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming 1d",
+      "subtopic": "greedy dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming 1d",
+      "subtopic": "kadane",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays hashing",
+      "subtopic": "math",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "strings",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "math number theory",
+      "subtopic": "math",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays hashing",
+      "subtopic": "boyer moore",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "xor math",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays hashing",
+      "subtopic": "prefix suffix",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "bfs dfs",
+      "subtopic": "graph grid",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "prefix suffix",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "intervals",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "patience sorting",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "prefix suffix products",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "two pointers",
+      "subtopic": "two pointer",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "two pointers",
+      "subtopic": "sorting two pointer",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "sliding window",
+      "subtopic": "hash set",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "sliding window",
+      "subtopic": "monotonic deque",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "heaps priority queue",
+      "subtopic": "frequency heap",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "topological sort kahn",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming 1d",
+      "subtopic": "lis",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "dp bit",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "bit extraction",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "frequency count",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "dfs bfs",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dp",
+      "subtopic": "lis",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "intervals",
+      "subtopic": "sort merge",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "backtracking",
+      "subtopic": "backtracking with repetition",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "meeting rooms",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "graph",
+      "subtopic": "dfs bfs",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "peak element",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "dynamic programming",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "classic dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "sequence dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "dedup",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "group anagrams",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "state machine dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "binary search",
+      "subtopic": "boundaries",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "find min rotated",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "divide conquer",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "remove duplicates",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "summary ranges",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "grid",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "monotonic",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "place flowers",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "math",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dp",
+      "subtopic": "arithmetic slices",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "tree",
+      "subtopic": "dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "array",
+      "subtopic": "dynamic programming",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "prefix suffix dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "lis count",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "hash table",
+      "subtopic": "geometry",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "digit dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "expression parsing",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "valid parentheses",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "daily temperatures",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "product except self",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "linked list",
+      "subtopic": "reverse",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "max depth",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "invert tree",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "max product three",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "linked list",
+      "subtopic": "palindrome list",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "linked list",
+      "subtopic": "middle list",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "level order",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "symmetric",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "validate bst",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "sort colors",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "sorted to bst",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "reverse string",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "longest palindrome",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "defang ip",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "math",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "scan",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "encode",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "ones",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "binary search",
+      "subtopic": "mountain",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays hashing",
+      "subtopic": "array reverse",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "two pointers",
+      "subtopic": "dutch national flag",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "tree",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "in place manipulation",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "flags",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "simulation",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "math",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "fast power",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "design",
+      "subtopic": "hash map list",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "dp sliding window",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "design",
+      "subtopic": "two heaps",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "greedy dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "coding challenges",
+      "subtopic": "symmetric tree",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "bellman ford",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "rob dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "coding challenges",
+      "subtopic": "merge two lists",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "coding challenges",
+      "subtopic": "best time to buy sell",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "iteration",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "fast slow",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "heap",
+      "subtopic": "dual heap",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "dfs memo",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "fast slow pointers",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "backtracking",
+      "subtopic": "n queens",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "length prefix",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "expand center",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "transform",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "bit manipulation",
+      "subtopic": "bitwise",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "matrix",
+      "subtopic": "hash set",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "fast slow",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "eulerian path",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "minimum spanning tree",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "coin dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "dp",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "arrays",
+      "subtopic": "carry",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "sorting",
+      "subtopic": "strings",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "trees",
+      "subtopic": "hash table",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "graphs",
+      "subtopic": "hash table",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "linked lists",
+      "subtopic": "divide and conquer",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "strings",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "strings",
+      "subtopic": "recursion backtracking",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "stack",
+      "subtopic": "hash table",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "math",
+      "subtopic": "enumeration",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "bfs",
+      "subtopic": "hash table",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "dynamic programming",
+      "subtopic": "sort lis",
+      "records": 1
+    },
+    {
+      "type": "coding",
+      "topic": "sorting",
+      "subtopic": "simple sorting",
+      "records": 1
+    },
+    {
+      "type": "aptitude",
+      "topic": "time and work",
+      "subtopic": "time and work",
+      "records": 1
+    }
+  ],
+  "limitations": [
+    "Topic labels are provisional evidence, not verified question relevance.",
+    "Exact source blob binding; review each mapping and source item before promotion.",
+    "No answer keys, runtime authority, company attribution or publication changes."
+  ]
+}
