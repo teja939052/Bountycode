@@ -1,8 +1,48 @@
 # Browser release evidence, 2026-12-17
 
-Production remains blocked. The baseline frontend is c28d1fdb on the authorized
-release-bountyforge-integrat.bountycode.pages.dev alias. Keep that deployment
-and c4855715.bountyforge-runtime.pages.dev together for rollback. Restore the
+## 2026-12-18 release branch 7f3d8118 — production blocked
+
+Runtime `https://fd4c0920.bountyforge-runtime.pages.dev`, inventory
+`ba878d33a6fb3f04f6a94e8c2cb3d35a7fb1c432ab8cded98d582a66bd9743fd`.
+All 106 local inventory hashes and sizes passed and the remote inventory
+digest matched. Repack the verified v4c package into a new directory with
+`BOUNTYFORGE_JAVA_PREPARE_EMPTY`, `BOUNTYFORGE_BROWSERCC_LLD_LIB_ONLY`
+and `BOUNTYFORGE_BROWSERCC_PCH` set to true. No binary rebuild required.
+The empty-engine adapter requires the exact hashed Java loader and runner.
+It does not support arbitrary new upstream output. The student worker is
+always discarded after one use. To roll back, restore both the previous
+frontend and its pinned runtime on the authorized alias, then verify the
+entry and run public-run.mjs. This rollback remains untested.
+
+| Status | Evidence from local dec18-*.json reports against that inventory |
+| --- | --- |
+| VERIFIED | Chromium awake 22/22, Edge 22/22, Firefox 22/22, warm 20/20, functions 14/14, Java resource limits 5/5 |
+| FAILED | Initial Chromium run interrupted during standby. WebKit 19/22 with two Java execution timeouts and one expected cache hit lost after timeout. |
+| PARTIALLY VERIFIED | WebKit isolation and compile-once sequence passed 4/4 alone. Under contention still unresolved. |
+| BLOCKED | Preview auth/me returned 503 Backend origin is not configured. Official grading, reward persistence and real Android/iPhone journeys remain unverified. |
+| NOT TESTED | Capacity under simultaneous assessments, production rollback and deployment |
+
+Runtime warm suite, single observations in ms for C / C++ respectively:
+cold session 6497 / 9115, changed stdin 78 / 95, edited source 520 / 1338,
+after infinite loop 96 / 119. Distinct from navigation-to-ready and Run clicks.
+Public harness on manual preview 6b9b64a1, actual authorized alias, three
+back-to-back repeats per language, p50 / sample maximum in ms:
+C 178 / 182, C++ 307 / 334, Python 5564 / 5571, Java 9652 / 9659.
+With an explicit 10 s pause on automatic build 290956d7, one Python repeat
+took 261 ms and one Java repeat took 8711 ms. These are not controlled
+comparisons. Timings exclude the pause. The landing page made zero requests
+to the pinned runtime through load. Injecting a stalled Clang request with
+check-public-recovery.mjs reported failure after 30578 ms, then an explicit
+Run returned 42 from retained input 41. The prior 245 s timeout cause remains
+unproven. Physical device behavior cannot be inferred from these measurements.
+
+## Historical baseline
+
+Production remains blocked. The current integration frontend is commit 7f3d8118
+on the authorized release-bountyforge-integrat.bountycode.pages.dev alias.
+Its deployed immutable preview is 290956d7 and it uses
+fd4c0920.bountyforge-runtime.pages.dev. Keep that pair together for rollback.
+Restore the
 previous preview branch deployment and rerun staging-handshake.mjs and
 public-run.mjs before accepting rollback. Rollback has not been exercised.
 
