@@ -473,7 +473,7 @@ async def onboarding_status(
 ):
     auth_service = PostgresAuthService(session)
     db_user = await auth_service.get_user_by_id(UUID(user["id"]))
-    onboarding = db_user.onboarding if db_user else {}
+    onboarding = (db_user.onboarding or {}) if db_user else {}
     return {
         "completed": onboarding.get("completed", False),
         "class": onboarding.get("class"),
@@ -499,6 +499,8 @@ async def onboarding_complete(
         "completed_at": datetime.now(timezone.utc).isoformat(),
     }
     await auth_service.update_onboarding(UUID(user["id"]), onboarding)
+    # Confirm completion only after the merged profile is durably committed.
+    await session.commit()
 
     # Beta funnel: track onboarding completion
     try:
