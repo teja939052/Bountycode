@@ -1,0 +1,2108 @@
+{
+  "schema_version": 1,
+  "batch": 233,
+  "family": "parametric:python-local-global-scope",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-param-python-local-global-scope-001",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 11\ndef f():\n    x = 11 + 2\n    return x * 3\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "13 39",
+        "11 13",
+        "11 39",
+        "39 39"
+      ],
+      "correct_index": 2,
+      "correct_answer": "11 39",
+      "explanation": "The function binds local x=13, returns 39, and never assigns the global x. The output is 11 39.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "11"
+            },
+            {
+              "label": "Local addition",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "11"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-002",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 12\ndef f():\n    x = 12 + 3\n    return x * 4\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "15 60",
+        "12 15",
+        "60 60",
+        "12 60"
+      ],
+      "correct_index": 3,
+      "correct_answer": "12 60",
+      "explanation": "The function binds local x=15, returns 60, and never assigns the global x. The output is 12 60.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "12"
+            },
+            {
+              "label": "Local addition",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "12"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-003",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 13\ndef f():\n    x = 13 + 4\n    return x * 5\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "13 85",
+        "17 85",
+        "13 17",
+        "85 85"
+      ],
+      "correct_index": 0,
+      "correct_answer": "13 85",
+      "explanation": "The function binds local x=17, returns 85, and never assigns the global x. The output is 13 85.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "13"
+            },
+            {
+              "label": "Local addition",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "13"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-004",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 14\ndef f():\n    x = 14 + 5\n    return x * 6\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "19 114",
+        "14 114",
+        "14 19",
+        "114 114"
+      ],
+      "correct_index": 1,
+      "correct_answer": "14 114",
+      "explanation": "The function binds local x=19, returns 114, and never assigns the global x. The output is 14 114.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "14"
+            },
+            {
+              "label": "Local addition",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "14"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-005",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 15\ndef f():\n    x = 15 + 6\n    return x * 3\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "21 63",
+        "15 21",
+        "15 63",
+        "63 63"
+      ],
+      "correct_index": 2,
+      "correct_answer": "15 63",
+      "explanation": "The function binds local x=21, returns 63, and never assigns the global x. The output is 15 63.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "15"
+            },
+            {
+              "label": "Local addition",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "15"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-006",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 16\ndef f():\n    x = 16 + 2\n    return x * 4\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "18 72",
+        "16 18",
+        "72 72",
+        "16 72"
+      ],
+      "correct_index": 3,
+      "correct_answer": "16 72",
+      "explanation": "The function binds local x=18, returns 72, and never assigns the global x. The output is 16 72.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "16"
+            },
+            {
+              "label": "Local addition",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "16"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-007",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 17\ndef f():\n    x = 17 + 3\n    return x * 5\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "17 100",
+        "20 100",
+        "17 20",
+        "100 100"
+      ],
+      "correct_index": 0,
+      "correct_answer": "17 100",
+      "explanation": "The function binds local x=20, returns 100, and never assigns the global x. The output is 17 100.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "17"
+            },
+            {
+              "label": "Local addition",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "17"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-008",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 18\ndef f():\n    x = 18 + 4\n    return x * 6\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "22 132",
+        "18 132",
+        "18 22",
+        "132 132"
+      ],
+      "correct_index": 1,
+      "correct_answer": "18 132",
+      "explanation": "The function binds local x=22, returns 132, and never assigns the global x. The output is 18 132.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "18"
+            },
+            {
+              "label": "Local addition",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "18"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-009",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 19\ndef f():\n    x = 19 + 5\n    return x * 3\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "24 72",
+        "19 24",
+        "19 72",
+        "72 72"
+      ],
+      "correct_index": 2,
+      "correct_answer": "19 72",
+      "explanation": "The function binds local x=24, returns 72, and never assigns the global x. The output is 19 72.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "19"
+            },
+            {
+              "label": "Local addition",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "19"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-010",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python:\nx = 20\ndef f():\n    x = 20 + 6\n    return x * 4\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "26 104",
+        "20 26",
+        "104 104",
+        "20 104"
+      ],
+      "correct_index": 3,
+      "correct_answer": "20 104",
+      "explanation": "The function binds local x=26, returns 104, and never assigns the global x. The output is 20 104.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "20"
+            },
+            {
+              "label": "Local addition",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "20"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-011",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 21\ndef f():\n    x = 21 + 2\n    return x * 5\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "21 115",
+        "23 115",
+        "21 23",
+        "115 115"
+      ],
+      "correct_index": 0,
+      "correct_answer": "21 115",
+      "explanation": "The function binds local x=23, returns 115, and never assigns the global x. The output is 21 115.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "21"
+            },
+            {
+              "label": "Local addition",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "21"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-012",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 22\ndef f():\n    x = 22 + 3\n    return x * 6\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "25 150",
+        "22 150",
+        "22 25",
+        "150 150"
+      ],
+      "correct_index": 1,
+      "correct_answer": "22 150",
+      "explanation": "The function binds local x=25, returns 150, and never assigns the global x. The output is 22 150.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "22"
+            },
+            {
+              "label": "Local addition",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "22"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-013",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 23\ndef f():\n    x = 23 + 4\n    return x * 3\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "27 81",
+        "23 27",
+        "23 81",
+        "81 81"
+      ],
+      "correct_index": 2,
+      "correct_answer": "23 81",
+      "explanation": "The function binds local x=27, returns 81, and never assigns the global x. The output is 23 81.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "23"
+            },
+            {
+              "label": "Local addition",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "23"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-014",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 24\ndef f():\n    x = 24 + 5\n    return x * 4\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "29 116",
+        "24 29",
+        "116 116",
+        "24 116"
+      ],
+      "correct_index": 3,
+      "correct_answer": "24 116",
+      "explanation": "The function binds local x=29, returns 116, and never assigns the global x. The output is 24 116.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "24"
+            },
+            {
+              "label": "Local addition",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "24"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-015",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 25\ndef f():\n    x = 25 + 6\n    return x * 5\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "25 155",
+        "31 155",
+        "25 31",
+        "155 155"
+      ],
+      "correct_index": 0,
+      "correct_answer": "25 155",
+      "explanation": "The function binds local x=31, returns 155, and never assigns the global x. The output is 25 155.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "25"
+            },
+            {
+              "label": "Local addition",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "25"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-016",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 26\ndef f():\n    x = 26 + 2\n    return x * 6\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "28 168",
+        "26 168",
+        "26 28",
+        "168 168"
+      ],
+      "correct_index": 1,
+      "correct_answer": "26 168",
+      "explanation": "The function binds local x=28, returns 168, and never assigns the global x. The output is 26 168.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "26"
+            },
+            {
+              "label": "Local addition",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "26"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-017",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 27\ndef f():\n    x = 27 + 3\n    return x * 3\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "30 90",
+        "27 30",
+        "27 90",
+        "90 90"
+      ],
+      "correct_index": 2,
+      "correct_answer": "27 90",
+      "explanation": "The function binds local x=30, returns 90, and never assigns the global x. The output is 27 90.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "27"
+            },
+            {
+              "label": "Local addition",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "27"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-018",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 28\ndef f():\n    x = 28 + 4\n    return x * 4\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "32 128",
+        "28 32",
+        "128 128",
+        "28 128"
+      ],
+      "correct_index": 3,
+      "correct_answer": "28 128",
+      "explanation": "The function binds local x=32, returns 128, and never assigns the global x. The output is 28 128.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "28"
+            },
+            {
+              "label": "Local addition",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "28"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-019",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 29\ndef f():\n    x = 29 + 5\n    return x * 5\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "29 170",
+        "34 170",
+        "29 34",
+        "170 170"
+      ],
+      "correct_index": 0,
+      "correct_answer": "29 170",
+      "explanation": "The function binds local x=34, returns 170, and never assigns the global x. The output is 29 170.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "29"
+            },
+            {
+              "label": "Local addition",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "29"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-020",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 30\ndef f():\n    x = 30 + 6\n    return x * 6\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "36 216",
+        "30 216",
+        "30 36",
+        "216 216"
+      ],
+      "correct_index": 1,
+      "correct_answer": "30 216",
+      "explanation": "The function binds local x=36, returns 216, and never assigns the global x. The output is 30 216.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "30"
+            },
+            {
+              "label": "Local addition",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "30"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-021",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 31\ndef f():\n    x = 31 + 2\n    return x * 3\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "33 99",
+        "31 33",
+        "31 99",
+        "99 99"
+      ],
+      "correct_index": 2,
+      "correct_answer": "31 99",
+      "explanation": "The function binds local x=33, returns 99, and never assigns the global x. The output is 31 99.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "31"
+            },
+            {
+              "label": "Local addition",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "31"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-022",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 32\ndef f():\n    x = 32 + 3\n    return x * 4\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "35 140",
+        "32 35",
+        "140 140",
+        "32 140"
+      ],
+      "correct_index": 3,
+      "correct_answer": "32 140",
+      "explanation": "The function binds local x=35, returns 140, and never assigns the global x. The output is 32 140.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "32"
+            },
+            {
+              "label": "Local addition",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "32"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-023",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 33\ndef f():\n    x = 33 + 4\n    return x * 5\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "33 185",
+        "37 185",
+        "33 37",
+        "185 185"
+      ],
+      "correct_index": 0,
+      "correct_answer": "33 185",
+      "explanation": "The function binds local x=37, returns 185, and never assigns the global x. The output is 33 185.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "33"
+            },
+            {
+              "label": "Local addition",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "33"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-024",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 34\ndef f():\n    x = 34 + 5\n    return x * 6\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "39 234",
+        "34 234",
+        "34 39",
+        "234 234"
+      ],
+      "correct_index": 1,
+      "correct_answer": "34 234",
+      "explanation": "The function binds local x=39, returns 234, and never assigns the global x. The output is 34 234.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "34"
+            },
+            {
+              "label": "Local addition",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "34"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-025",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 35\ndef f():\n    x = 35 + 6\n    return x * 3\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "41 123",
+        "35 41",
+        "35 123",
+        "123 123"
+      ],
+      "correct_index": 2,
+      "correct_answer": "35 123",
+      "explanation": "The function binds local x=41, returns 123, and never assigns the global x. The output is 35 123.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "35"
+            },
+            {
+              "label": "Local addition",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "35"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-026",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 36\ndef f():\n    x = 36 + 2\n    return x * 4\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "38 152",
+        "36 38",
+        "152 152",
+        "36 152"
+      ],
+      "correct_index": 3,
+      "correct_answer": "36 152",
+      "explanation": "The function binds local x=38, returns 152, and never assigns the global x. The output is 36 152.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "36"
+            },
+            {
+              "label": "Local addition",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "36"
+              },
+              {
+                "label": "Local addition",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-027",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 37\ndef f():\n    x = 37 + 3\n    return x * 5\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "37 200",
+        "40 200",
+        "37 40",
+        "200 200"
+      ],
+      "correct_index": 0,
+      "correct_answer": "37 200",
+      "explanation": "The function binds local x=40, returns 200, and never assigns the global x. The output is 37 200.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "37"
+            },
+            {
+              "label": "Local addition",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "37"
+              },
+              {
+                "label": "Local addition",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-028",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 38\ndef f():\n    x = 38 + 4\n    return x * 6\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "42 252",
+        "38 252",
+        "38 42",
+        "252 252"
+      ],
+      "correct_index": 1,
+      "correct_answer": "38 252",
+      "explanation": "The function binds local x=42, returns 252, and never assigns the global x. The output is 38 252.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "38"
+            },
+            {
+              "label": "Local addition",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "38"
+              },
+              {
+                "label": "Local addition",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-029",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 39\ndef f():\n    x = 39 + 5\n    return x * 3\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "44 132",
+        "39 44",
+        "39 132",
+        "132 132"
+      ],
+      "correct_index": 2,
+      "correct_answer": "39 132",
+      "explanation": "The function binds local x=44, returns 132, and never assigns the global x. The output is 39 132.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "39"
+            },
+            {
+              "label": "Local addition",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "39"
+              },
+              {
+                "label": "Local addition",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    },
+    {
+      "id": "bc-param-python-local-global-scope-030",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "scope",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python:\nx = 40\ndef f():\n    x = 40 + 6\n    return x * 4\ny = f()\nprint(x, y)\nWhat is printed?",
+      "title": "Python local variable and return",
+      "options": [
+        "46 184",
+        "40 46",
+        "184 184",
+        "40 184"
+      ],
+      "correct_index": 3,
+      "correct_answer": "40 184",
+      "explanation": "The function binds local x=46, returns 184, and never assigns the global x. The output is 40 184.",
+      "hints": [
+        "Separate the function's local x from the module-level x."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-local-global-scope",
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given state",
+          "cells": [
+            {
+              "label": "Global x",
+              "value": "40"
+            },
+            {
+              "label": "Local addition",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Separate the function's local x from the module-level x.",
+            "cells": [
+              {
+                "label": "Global x",
+                "value": "40"
+              },
+              {
+                "label": "Local addition",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "solution": null
+      }
+    }
+  ]
+}
