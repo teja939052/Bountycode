@@ -935,6 +935,204 @@
       ],
       "correct_index": 1,
       "explanation": "Only customers 5 and 6 have no matching order."
+    },
+    "aptitude.discounts.01": {
+      "kind": "formative_only",
+      "prompt": "On ₹500, a 10% discount followed by a 20% discount leaves?",
+      "options": [
+        "₹350",
+        "₹360",
+        "₹400"
+      ],
+      "correct_index": 1,
+      "explanation": "500 × 0.9 × 0.8 = 360."
+    },
+    "aptitude.simple_interest.advanced.01": {
+      "kind": "formative_only",
+      "prompt": "₹8,000 earns ₹480 at 8% simple interest. How long?",
+      "options": [
+        "6 months",
+        "9 months",
+        "12 months"
+      ],
+      "correct_index": 1,
+      "explanation": "480/(8000 × 0.08)=0.75 years."
+    },
+    "aptitude.pipes_cisterns.01": {
+      "kind": "formative_only",
+      "prompt": "An inlet fills in 8 hours; an outlet empties in 24 hours. Net filling time?",
+      "options": [
+        "12 hours",
+        "16 hours",
+        "32 hours"
+      ],
+      "correct_index": 0,
+      "explanation": "1/8 − 1/24 = 1/12."
+    },
+    "aptitude.trains_boats.01": {
+      "kind": "formative_only",
+      "prompt": "A 150 m train at 54 km/h crosses a 150 m platform. Time?",
+      "options": [
+        "10 s",
+        "20 s",
+        "30 s"
+      ],
+      "correct_index": 1,
+      "explanation": "54 km/h=15 m/s; 300/15=20."
+    },
+    "aptitude.permutations.01": {
+      "kind": "formative_only",
+      "prompt": "From 6 people, select a captain and vice captain. How many ways?",
+      "options": [
+        "15",
+        "30",
+        "36"
+      ],
+      "correct_index": 1,
+      "explanation": "6 × 5 = 30."
+    },
+    "aptitude.combinations.01": {
+      "kind": "formative_only",
+      "prompt": "Choose two of eight books, order irrelevant. How many sets?",
+      "options": [
+        "56",
+        "28",
+        "16"
+      ],
+      "correct_index": 1,
+      "explanation": "8 × 7 / 2 = 28."
+    },
+    "aptitude.geometry.mensuration.01": {
+      "kind": "formative_only",
+      "prompt": "A 10 m by 6 m rectangle doubles both dimensions. New area?",
+      "options": [
+        "120 m²",
+        "240 m²",
+        "60 m²"
+      ],
+      "correct_index": 1,
+      "explanation": "20 × 12 = 240."
+    },
+    "aptitude.data_interpretation.01": {
+      "kind": "formative_only",
+      "prompt": "Group A has 8 of 10 passes, group B has 18 of 30. Overall rate?",
+      "options": [
+        "70%",
+        "65%",
+        "60%"
+      ],
+      "correct_index": 1,
+      "explanation": "26/40 = 65%."
+    },
+    "reasoning.seating.linear.02": {
+      "kind": "formative_only",
+      "prompt": "Four seats. P at 4, Q immediately left of P, R at 1. Who sits at 2 if S is the remaining person?",
+      "options": [
+        "Q",
+        "S",
+        "R"
+      ],
+      "correct_index": 1,
+      "explanation": "R=1, S=2, Q=3, P=4."
+    },
+    "reasoning.coding_decoding.01": {
+      "kind": "formative_only",
+      "prompt": "Encode YZA using a shift of +2 with wrap.",
+      "options": [
+        "ABC",
+        "ZAB",
+        "CDE"
+      ],
+      "correct_index": 0,
+      "explanation": "Y→A, Z→B, A→C."
+    },
+    "reasoning.ordering.01": {
+      "kind": "formative_only",
+      "prompt": "In a line of 40, a person is 13th from the left. Rank from right?",
+      "options": [
+        "27",
+        "28",
+        "29"
+      ],
+      "correct_index": 1,
+      "explanation": "40−13+1=28."
+    },
+    "reasoning.constraint_satisfaction.01": {
+      "kind": "formative_only",
+      "prompt": "Three tasks A,B,C occupy slots 1–3. B is after A, C is slot 2. Which task is slot 3?",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 1,
+      "explanation": "A must be 1 and B must be 3."
+    },
+    "os.page_replacement_fifo.01": {
+      "kind": "formative_only",
+      "prompt": "Two empty frames, FIFO references 4,5,4,6,5. Faults?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 0,
+      "explanation": "4,5,6 fault; repeated 4 and final 5 hit."
+    },
+    "os.page_replacement_lru.01": {
+      "kind": "formative_only",
+      "prompt": "Two frames with references 7,8,7,9,8 using LRU. Faults?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "7,8,9,8 fault; the second 7 hits."
+    },
+    "networking.load_balancing.01": {
+      "kind": "formative_only",
+      "prompt": "Two servers X,Y; start at X, strict alternation. Request 11 goes where?",
+      "options": [
+        "X",
+        "Y",
+        "Both"
+      ],
+      "correct_index": 0,
+      "explanation": "Odd requests go to X."
+    },
+    "networking.cdn.01": {
+      "kind": "formative_only",
+      "prompt": "400 requests, 60 origin misses, all others hits. Hit percentage?",
+      "options": [
+        "15%",
+        "85%",
+        "90%"
+      ],
+      "correct_index": 1,
+      "explanation": "340/400 = 85%."
+    },
+    "software_engineering.testing_integration.01": {
+      "kind": "formative_only",
+      "prompt": "A frontend mock uses old API field names while the backend returns new ones. Which test targets the real contract?",
+      "options": [
+        "Contract/integration test",
+        "Font test",
+        "Single pure function test"
+      ],
+      "correct_index": 0,
+      "explanation": "It verifies the actual shared request/response shape."
+    },
+    "software_engineering.tdd.01": {
+      "kind": "formative_only",
+      "prompt": "After green, you simplify internals without changing observable behavior. What must remain true?",
+      "options": [
+        "Existing tests pass",
+        "All tests are removed",
+        "Expected outputs are changed"
+      ],
+      "correct_index": 0,
+      "explanation": "Refactoring preserves observable behavior."
     }
   }
 }
