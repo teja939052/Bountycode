@@ -1,0 +1,1989 @@
+{
+  "schema": 1,
+  "source_blob": "d09d2e154a803aad32af892e1bf42c4209605328",
+  "source_batch": 224,
+  "family": "parametric:fenwick-inclusive-range",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[2, 5, 8, 11, 14, 17, 20]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[2, 5, 8, 11, 14, 17, 20]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=26; prefix(1)=2. Difference 24.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "26"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "2"
+              },
+              {
+                "label": "Range sum",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[3, 6, 9, 12, 15, 18, 21]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[3, 6, 9, 12, 15, 18, 21]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=45; prefix(2)=9. Difference 36.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "45"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "9"
+              },
+              {
+                "label": "Range sum",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "48",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[4, 7, 10, 13, 16, 19, 22]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[4, 7, 10, 13, 16, 19, 22]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=69; prefix(3)=21. Difference 48.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "69"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "21"
+              },
+              {
+                "label": "Range sum",
+                "value": "48"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[5, 8, 11, 14, 17, 20, 23]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[5, 8, 11, 14, 17, 20, 23]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=38; prefix(1)=5. Difference 33.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "38"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "5"
+              },
+              {
+                "label": "Range sum",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[6, 9, 12, 15, 18, 21, 24]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[6, 9, 12, 15, 18, 21, 24]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=60; prefix(2)=15. Difference 45.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "60"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "15"
+              },
+              {
+                "label": "Range sum",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "57",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[7, 10, 13, 16, 19, 22, 25]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[7, 10, 13, 16, 19, 22, 25]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=87; prefix(3)=30. Difference 57.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "87"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "30"
+              },
+              {
+                "label": "Range sum",
+                "value": "57"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "42",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[8, 11, 14, 17, 20, 23, 26]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[8, 11, 14, 17, 20, 23, 26]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=50; prefix(1)=8. Difference 42.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "50"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "8"
+              },
+              {
+                "label": "Range sum",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "54",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[9, 12, 15, 18, 21, 24, 27]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[9, 12, 15, 18, 21, 24, 27]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=75; prefix(2)=21. Difference 54.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "75"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "21"
+              },
+              {
+                "label": "Range sum",
+                "value": "54"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "66",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[10, 13, 16, 19, 22, 25, 28]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[10, 13, 16, 19, 22, 25, 28]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=105; prefix(3)=39. Difference 66.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "105"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "39"
+              },
+              {
+                "label": "Range sum",
+                "value": "66"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "51",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[11, 14, 17, 20, 23, 26, 29]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[11, 14, 17, 20, 23, 26, 29]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=62; prefix(1)=11. Difference 51.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "62"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "11"
+              },
+              {
+                "label": "Range sum",
+                "value": "51"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "63",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[12, 15, 18, 21, 24, 27, 30]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[12, 15, 18, 21, 24, 27, 30]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=90; prefix(2)=27. Difference 63.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "90"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "27"
+              },
+              {
+                "label": "Range sum",
+                "value": "63"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "75",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[13, 16, 19, 22, 25, 28, 31]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[13, 16, 19, 22, 25, 28, 31]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=123; prefix(3)=48. Difference 75.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "123"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "48"
+              },
+              {
+                "label": "Range sum",
+                "value": "75"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "60",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[14, 17, 20, 23, 26, 29, 32]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[14, 17, 20, 23, 26, 29, 32]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=74; prefix(1)=14. Difference 60.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "74"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "14"
+              },
+              {
+                "label": "Range sum",
+                "value": "60"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "72",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[15, 18, 21, 24, 27, 30, 33]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[15, 18, 21, 24, 27, 30, 33]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=105; prefix(2)=33. Difference 72.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "105"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "33"
+              },
+              {
+                "label": "Range sum",
+                "value": "72"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "84",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[16, 19, 22, 25, 28, 31, 34]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[16, 19, 22, 25, 28, 31, 34]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=141; prefix(3)=57. Difference 84.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "141"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "57"
+              },
+              {
+                "label": "Range sum",
+                "value": "84"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "69",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[17, 20, 23, 26, 29, 32, 35]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[17, 20, 23, 26, 29, 32, 35]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=86; prefix(1)=17. Difference 69.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "86"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "17"
+              },
+              {
+                "label": "Range sum",
+                "value": "69"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "81",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[18, 21, 24, 27, 30, 33, 36]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[18, 21, 24, 27, 30, 33, 36]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=120; prefix(2)=39. Difference 81.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "120"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "39"
+              },
+              {
+                "label": "Range sum",
+                "value": "81"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "93",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[19, 22, 25, 28, 31, 34, 37]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[19, 22, 25, 28, 31, 34, 37]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=159; prefix(3)=66. Difference 93.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "159"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "66"
+              },
+              {
+                "label": "Range sum",
+                "value": "93"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "78",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[20, 23, 26, 29, 32, 35, 38]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[20, 23, 26, 29, 32, 35, 38]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=98; prefix(1)=20. Difference 78.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "98"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "20"
+              },
+              {
+                "label": "Range sum",
+                "value": "78"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "90",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[21, 24, 27, 30, 33, 36, 39]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[21, 24, 27, 30, 33, 36, 39]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=135; prefix(2)=45. Difference 90.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "135"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "45"
+              },
+              {
+                "label": "Range sum",
+                "value": "90"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "102",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[22, 25, 28, 31, 34, 37, 40]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[22, 25, 28, 31, 34, 37, 40]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=177; prefix(3)=75. Difference 102.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "177"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "75"
+              },
+              {
+                "label": "Range sum",
+                "value": "102"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "87",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[23, 26, 29, 32, 35, 38, 41]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[23, 26, 29, 32, 35, 38, 41]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=110; prefix(1)=23. Difference 87.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "110"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "23"
+              },
+              {
+                "label": "Range sum",
+                "value": "87"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "99",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[24, 27, 30, 33, 36, 39, 42]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[24, 27, 30, 33, 36, 39, 42]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=150; prefix(2)=51. Difference 99.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "150"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "51"
+              },
+              {
+                "label": "Range sum",
+                "value": "99"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "111",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[25, 28, 31, 34, 37, 40, 43]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[25, 28, 31, 34, 37, 40, 43]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=195; prefix(3)=84. Difference 111.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "195"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "84"
+              },
+              {
+                "label": "Range sum",
+                "value": "111"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "96",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[26, 29, 32, 35, 38, 41, 44]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[26, 29, 32, 35, 38, 41, 44]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=122; prefix(1)=26. Difference 96.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "122"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "26"
+              },
+              {
+                "label": "Range sum",
+                "value": "96"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "108",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[27, 30, 33, 36, 39, 42, 45]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[27, 30, 33, 36, 39, 42, 45]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=165; prefix(2)=57. Difference 108.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "165"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "57"
+              },
+              {
+                "label": "Range sum",
+                "value": "108"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "120",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[28, 31, 34, 37, 40, 43, 46]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[28, 31, 34, 37, 40, 43, 46]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=213; prefix(3)=93. Difference 120.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "213"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "93"
+              },
+              {
+                "label": "Range sum",
+                "value": "120"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "105",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[29, 32, 35, 38, 41, 44, 47]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[29, 32, 35, 38, 41, 44, 47]"
+              },
+              {
+                "label": "Left",
+                "value": "2"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(4)=134; prefix(1)=29. Difference 105.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "134"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "29"
+              },
+              {
+                "label": "Range sum",
+                "value": "105"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "117",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[30, 33, 36, 39, 42, 45, 48]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[30, 33, 36, 39, 42, 45, 48]"
+              },
+              {
+                "label": "Left",
+                "value": "3"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(5)=180; prefix(2)=63. Difference 117.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "180"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "63"
+              },
+              {
+                "label": "Range sum",
+                "value": "117"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-fenwick-inclusive-range-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Range sum from Fenwick prefixes",
+        "answer": "129",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[31, 34, 37, 40, 43, 46, 49]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "An inclusive range subtracts the prefix ending just before its left endpoint.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[31, 34, 37, 40, 43, 46, 49]"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "prefix(6)=231; prefix(3)=102. Difference 129.",
+            "cells": [
+              {
+                "label": "Right prefix",
+                "value": "231"
+              },
+              {
+                "label": "Before-left prefix",
+                "value": "102"
+              },
+              {
+                "label": "Range sum",
+                "value": "129"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}
