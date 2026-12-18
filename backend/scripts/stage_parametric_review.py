@@ -149,7 +149,9 @@ def build_bank(directory=INTAKE):
             if (isinstance(hints, list) and len(hints) == len(candidate["hints"])
                     and all(h is None or frame(h) is not None for h in hints)):
                 visual_review["valid_hint_frames"] += 1
-            if validate_lab(draft.get("solution")) is not None:
+            if "solution" in draft and draft["solution"] is None:
+                visual_review["frame_only_drafts"] += 1
+            elif validate_lab(draft.get("solution")) is not None:
                 visual_review["valid_guided_labs"] += 1
             else:
                 visual_review["guided_lab_needs_revision"] += 1
