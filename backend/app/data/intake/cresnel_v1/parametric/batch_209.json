@@ -1,0 +1,3788 @@
+{
+  "schema_version": 1,
+  "batch": 209,
+  "family": "parametric:linear-row-adjacency",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-linear-row-adjacency-001",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "5 seats are numbered left to right. A, B, C, D, E each occupy one seat. A is at position 1; B is immediately right of A; C is at position 5. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "correct_answer": "A",
+      "explanation": "A occupies 1, B occupies 2, and C occupies 5. Thus seat 1 contains A; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "5"
+            },
+            {
+              "label": "A",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "B right of A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "A",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "B right of A"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "A occupies 1, B occupies 2, and C occupies 5. Thus seat 1 contains A; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "5 seats are numbered left to right. A, B, C, D, E each occupy one seat. A is at position 1; B is immediately right of A; C is at position 5. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "5"
+                    },
+                    {
+                      "label": "A",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "B right of A"
+                    }
+                  ],
+                  "prompt": "5 seats are numbered left to right. A, B, C, D, E each occupy one seat. A is at position 1; B is immediately right of A; C is at position 5. Who must occupy seat 1?",
+                  "options": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A occupies 1, B occupies 2, and C occupies 5. Thus seat 1 contains A; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:A, 2:B, 5:C"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-002",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "6 seats are numbered left to right. B, C, D, E, F, G each occupy one seat. B is at position 6; C is immediately left of B; D is at position 1. Who must occupy seat 5?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "correct_index": 1,
+      "correct_answer": "C",
+      "explanation": "B occupies 6, C occupies 5, and D occupies 1. Thus seat 5 contains C; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "6"
+            },
+            {
+              "label": "B",
+              "value": "6"
+            },
+            {
+              "label": "Neighbor",
+              "value": "C left of B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "B",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "C left of B"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "B occupies 6, C occupies 5, and D occupies 1. Thus seat 5 contains C; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "6 seats are numbered left to right. B, C, D, E, F, G each occupy one seat. B is at position 6; C is immediately left of B; D is at position 1. Who must occupy seat 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "6"
+                    },
+                    {
+                      "label": "B",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "C left of B"
+                    }
+                  ],
+                  "prompt": "6 seats are numbered left to right. B, C, D, E, F, G each occupy one seat. B is at position 6; C is immediately left of B; D is at position 1. Who must occupy seat 5?",
+                  "options": [
+                    "B",
+                    "C",
+                    "D",
+                    "E"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B occupies 6, C occupies 5, and D occupies 1. Thus seat 5 contains C; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "6:B, 5:C, 1:D"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-003",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "7 seats are numbered left to right. C, D, E, F, G, H, I each occupy one seat. C is at position 1; D is immediately right of C; E is at position 7. Who must occupy seat 7?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "correct_index": 2,
+      "correct_answer": "E",
+      "explanation": "C occupies 1, D occupies 2, and E occupies 7. Thus seat 7 contains E; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "7"
+            },
+            {
+              "label": "C",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "D right of C"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "C",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "D right of C"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "C occupies 1, D occupies 2, and E occupies 7. Thus seat 7 contains E; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "7 seats are numbered left to right. C, D, E, F, G, H, I each occupy one seat. C is at position 1; D is immediately right of C; E is at position 7. Who must occupy seat 7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "7"
+                    },
+                    {
+                      "label": "C",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "D right of C"
+                    }
+                  ],
+                  "prompt": "7 seats are numbered left to right. C, D, E, F, G, H, I each occupy one seat. C is at position 1; D is immediately right of C; E is at position 7. Who must occupy seat 7?",
+                  "options": [
+                    "C",
+                    "D",
+                    "E",
+                    "F"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "C occupies 1, D occupies 2, and E occupies 7. Thus seat 7 contains E; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:C, 2:D, 7:E"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "E"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-004",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "8 seats are numbered left to right. D, E, F, G, H, I, J, K each occupy one seat. D is at position 8; E is immediately left of D; F is at position 1. Who must occupy seat 8?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "E",
+        "F",
+        "G",
+        "D"
+      ],
+      "correct_index": 3,
+      "correct_answer": "D",
+      "explanation": "D occupies 8, E occupies 7, and F occupies 1. Thus seat 8 contains D; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "8"
+            },
+            {
+              "label": "D",
+              "value": "8"
+            },
+            {
+              "label": "Neighbor",
+              "value": "E left of D"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "D",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "E left of D"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "D occupies 8, E occupies 7, and F occupies 1. Thus seat 8 contains D; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "8 seats are numbered left to right. D, E, F, G, H, I, J, K each occupy one seat. D is at position 8; E is immediately left of D; F is at position 1. Who must occupy seat 8?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "8"
+                    },
+                    {
+                      "label": "D",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "E left of D"
+                    }
+                  ],
+                  "prompt": "8 seats are numbered left to right. D, E, F, G, H, I, J, K each occupy one seat. D is at position 8; E is immediately left of D; F is at position 1. Who must occupy seat 8?",
+                  "options": [
+                    "E",
+                    "F",
+                    "G",
+                    "D"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "D occupies 8, E occupies 7, and F occupies 1. Thus seat 8 contains D; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "8:D, 7:E, 1:F"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "D"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-005",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "5 seats are numbered left to right. E, F, G, H, I each occupy one seat. E is at position 1; F is immediately right of E; G is at position 5. Who must occupy seat 2?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "F",
+        "E",
+        "G",
+        "H"
+      ],
+      "correct_index": 0,
+      "correct_answer": "F",
+      "explanation": "E occupies 1, F occupies 2, and G occupies 5. Thus seat 2 contains F; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "5"
+            },
+            {
+              "label": "E",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "F right of E"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "E",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "F right of E"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "E occupies 1, F occupies 2, and G occupies 5. Thus seat 2 contains F; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "5 seats are numbered left to right. E, F, G, H, I each occupy one seat. E is at position 1; F is immediately right of E; G is at position 5. Who must occupy seat 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "5"
+                    },
+                    {
+                      "label": "E",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "F right of E"
+                    }
+                  ],
+                  "prompt": "5 seats are numbered left to right. E, F, G, H, I each occupy one seat. E is at position 1; F is immediately right of E; G is at position 5. Who must occupy seat 2?",
+                  "options": [
+                    "F",
+                    "E",
+                    "G",
+                    "H"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "E occupies 1, F occupies 2, and G occupies 5. Thus seat 2 contains F; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:E, 2:F, 5:G"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "F"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-006",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "6 seats are numbered left to right. F, G, H, I, J, K each occupy one seat. F is at position 6; G is immediately left of F; H is at position 1. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "F",
+        "H",
+        "G",
+        "I"
+      ],
+      "correct_index": 1,
+      "correct_answer": "H",
+      "explanation": "F occupies 6, G occupies 5, and H occupies 1. Thus seat 1 contains H; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "6"
+            },
+            {
+              "label": "F",
+              "value": "6"
+            },
+            {
+              "label": "Neighbor",
+              "value": "G left of F"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "F",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "G left of F"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "F occupies 6, G occupies 5, and H occupies 1. Thus seat 1 contains H; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "6 seats are numbered left to right. F, G, H, I, J, K each occupy one seat. F is at position 6; G is immediately left of F; H is at position 1. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "6"
+                    },
+                    {
+                      "label": "F",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "G left of F"
+                    }
+                  ],
+                  "prompt": "6 seats are numbered left to right. F, G, H, I, J, K each occupy one seat. F is at position 6; G is immediately left of F; H is at position 1. Who must occupy seat 1?",
+                  "options": [
+                    "F",
+                    "H",
+                    "G",
+                    "I"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "F occupies 6, G occupies 5, and H occupies 1. Thus seat 1 contains H; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "6:F, 5:G, 1:H"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "H"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-007",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "7 seats are numbered left to right. G, H, I, J, K, L, M each occupy one seat. G is at position 1; H is immediately right of G; I is at position 7. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "H",
+        "I",
+        "G",
+        "J"
+      ],
+      "correct_index": 2,
+      "correct_answer": "G",
+      "explanation": "G occupies 1, H occupies 2, and I occupies 7. Thus seat 1 contains G; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "7"
+            },
+            {
+              "label": "G",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "H right of G"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "G",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "H right of G"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "G occupies 1, H occupies 2, and I occupies 7. Thus seat 1 contains G; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "7 seats are numbered left to right. G, H, I, J, K, L, M each occupy one seat. G is at position 1; H is immediately right of G; I is at position 7. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "7"
+                    },
+                    {
+                      "label": "G",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "H right of G"
+                    }
+                  ],
+                  "prompt": "7 seats are numbered left to right. G, H, I, J, K, L, M each occupy one seat. G is at position 1; H is immediately right of G; I is at position 7. Who must occupy seat 1?",
+                  "options": [
+                    "H",
+                    "I",
+                    "G",
+                    "J"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "G occupies 1, H occupies 2, and I occupies 7. Thus seat 1 contains G; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:G, 2:H, 7:I"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "G"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-008",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "8 seats are numbered left to right. H, I, J, K, L, M, N, O each occupy one seat. H is at position 8; I is immediately left of H; J is at position 1. Who must occupy seat 7?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "H",
+        "J",
+        "K",
+        "I"
+      ],
+      "correct_index": 3,
+      "correct_answer": "I",
+      "explanation": "H occupies 8, I occupies 7, and J occupies 1. Thus seat 7 contains I; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "8"
+            },
+            {
+              "label": "H",
+              "value": "8"
+            },
+            {
+              "label": "Neighbor",
+              "value": "I left of H"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "H",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "I left of H"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "H occupies 8, I occupies 7, and J occupies 1. Thus seat 7 contains I; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "8 seats are numbered left to right. H, I, J, K, L, M, N, O each occupy one seat. H is at position 8; I is immediately left of H; J is at position 1. Who must occupy seat 7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "8"
+                    },
+                    {
+                      "label": "H",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "I left of H"
+                    }
+                  ],
+                  "prompt": "8 seats are numbered left to right. H, I, J, K, L, M, N, O each occupy one seat. H is at position 8; I is immediately left of H; J is at position 1. Who must occupy seat 7?",
+                  "options": [
+                    "H",
+                    "J",
+                    "K",
+                    "I"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "H occupies 8, I occupies 7, and J occupies 1. Thus seat 7 contains I; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "8:H, 7:I, 1:J"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "I"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-009",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "5 seats are numbered left to right. I, J, K, L, M each occupy one seat. I is at position 1; J is immediately right of I; K is at position 5. Who must occupy seat 5?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "K",
+        "I",
+        "J",
+        "L"
+      ],
+      "correct_index": 0,
+      "correct_answer": "K",
+      "explanation": "I occupies 1, J occupies 2, and K occupies 5. Thus seat 5 contains K; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "5"
+            },
+            {
+              "label": "I",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "J right of I"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "I",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "J right of I"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "I occupies 1, J occupies 2, and K occupies 5. Thus seat 5 contains K; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "5 seats are numbered left to right. I, J, K, L, M each occupy one seat. I is at position 1; J is immediately right of I; K is at position 5. Who must occupy seat 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "5"
+                    },
+                    {
+                      "label": "I",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "J right of I"
+                    }
+                  ],
+                  "prompt": "5 seats are numbered left to right. I, J, K, L, M each occupy one seat. I is at position 1; J is immediately right of I; K is at position 5. Who must occupy seat 5?",
+                  "options": [
+                    "K",
+                    "I",
+                    "J",
+                    "L"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "I occupies 1, J occupies 2, and K occupies 5. Thus seat 5 contains K; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:I, 2:J, 5:K"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "K"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-010",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "easy",
+      "question": "6 seats are numbered left to right. J, K, L, M, N, O each occupy one seat. J is at position 6; K is immediately left of J; L is at position 1. Who must occupy seat 6?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "K",
+        "J",
+        "L",
+        "M"
+      ],
+      "correct_index": 1,
+      "correct_answer": "J",
+      "explanation": "J occupies 6, K occupies 5, and L occupies 1. Thus seat 6 contains J; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "6"
+            },
+            {
+              "label": "J",
+              "value": "6"
+            },
+            {
+              "label": "Neighbor",
+              "value": "K left of J"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "J",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "K left of J"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "J occupies 6, K occupies 5, and L occupies 1. Thus seat 6 contains J; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "6 seats are numbered left to right. J, K, L, M, N, O each occupy one seat. J is at position 6; K is immediately left of J; L is at position 1. Who must occupy seat 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "6"
+                    },
+                    {
+                      "label": "J",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "K left of J"
+                    }
+                  ],
+                  "prompt": "6 seats are numbered left to right. J, K, L, M, N, O each occupy one seat. J is at position 6; K is immediately left of J; L is at position 1. Who must occupy seat 6?",
+                  "options": [
+                    "K",
+                    "J",
+                    "L",
+                    "M"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "J occupies 6, K occupies 5, and L occupies 1. Thus seat 6 contains J; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "6:J, 5:K, 1:L"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "J"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-011",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "7 seats are numbered left to right. K, L, M, N, O, P, Q each occupy one seat. K is at position 1; L is immediately right of K; M is at position 7. Who must occupy seat 2?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "K",
+        "M",
+        "L",
+        "N"
+      ],
+      "correct_index": 2,
+      "correct_answer": "L",
+      "explanation": "K occupies 1, L occupies 2, and M occupies 7. Thus seat 2 contains L; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "7"
+            },
+            {
+              "label": "K",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "L right of K"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "K",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "L right of K"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "K occupies 1, L occupies 2, and M occupies 7. Thus seat 2 contains L; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "7 seats are numbered left to right. K, L, M, N, O, P, Q each occupy one seat. K is at position 1; L is immediately right of K; M is at position 7. Who must occupy seat 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "7"
+                    },
+                    {
+                      "label": "K",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "L right of K"
+                    }
+                  ],
+                  "prompt": "7 seats are numbered left to right. K, L, M, N, O, P, Q each occupy one seat. K is at position 1; L is immediately right of K; M is at position 7. Who must occupy seat 2?",
+                  "options": [
+                    "K",
+                    "M",
+                    "L",
+                    "N"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "K occupies 1, L occupies 2, and M occupies 7. Thus seat 2 contains L; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:K, 2:L, 7:M"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "L"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-012",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "8 seats are numbered left to right. L, M, N, O, P, Q, R, S each occupy one seat. L is at position 8; M is immediately left of L; N is at position 1. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "L",
+        "M",
+        "O",
+        "N"
+      ],
+      "correct_index": 3,
+      "correct_answer": "N",
+      "explanation": "L occupies 8, M occupies 7, and N occupies 1. Thus seat 1 contains N; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "8"
+            },
+            {
+              "label": "L",
+              "value": "8"
+            },
+            {
+              "label": "Neighbor",
+              "value": "M left of L"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "L",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "M left of L"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "L occupies 8, M occupies 7, and N occupies 1. Thus seat 1 contains N; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "8 seats are numbered left to right. L, M, N, O, P, Q, R, S each occupy one seat. L is at position 8; M is immediately left of L; N is at position 1. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "8"
+                    },
+                    {
+                      "label": "L",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "M left of L"
+                    }
+                  ],
+                  "prompt": "8 seats are numbered left to right. L, M, N, O, P, Q, R, S each occupy one seat. L is at position 8; M is immediately left of L; N is at position 1. Who must occupy seat 1?",
+                  "options": [
+                    "L",
+                    "M",
+                    "O",
+                    "N"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "L occupies 8, M occupies 7, and N occupies 1. Thus seat 1 contains N; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "8:L, 7:M, 1:N"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "N"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-013",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "5 seats are numbered left to right. M, N, O, P, Q each occupy one seat. M is at position 1; N is immediately right of M; O is at position 5. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      "correct_index": 0,
+      "correct_answer": "M",
+      "explanation": "M occupies 1, N occupies 2, and O occupies 5. Thus seat 1 contains M; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "5"
+            },
+            {
+              "label": "M",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "N right of M"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "M",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "N right of M"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "M occupies 1, N occupies 2, and O occupies 5. Thus seat 1 contains M; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "5 seats are numbered left to right. M, N, O, P, Q each occupy one seat. M is at position 1; N is immediately right of M; O is at position 5. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "5"
+                    },
+                    {
+                      "label": "M",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "N right of M"
+                    }
+                  ],
+                  "prompt": "5 seats are numbered left to right. M, N, O, P, Q each occupy one seat. M is at position 1; N is immediately right of M; O is at position 5. Who must occupy seat 1?",
+                  "options": [
+                    "M",
+                    "N",
+                    "O",
+                    "P"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "M occupies 1, N occupies 2, and O occupies 5. Thus seat 1 contains M; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:M, 2:N, 5:O"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "M"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-014",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "6 seats are numbered left to right. N, O, P, Q, R, S each occupy one seat. N is at position 6; O is immediately left of N; P is at position 1. Who must occupy seat 5?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "correct_index": 1,
+      "correct_answer": "O",
+      "explanation": "N occupies 6, O occupies 5, and P occupies 1. Thus seat 5 contains O; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "6"
+            },
+            {
+              "label": "N",
+              "value": "6"
+            },
+            {
+              "label": "Neighbor",
+              "value": "O left of N"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "N",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "O left of N"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "N occupies 6, O occupies 5, and P occupies 1. Thus seat 5 contains O; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "6 seats are numbered left to right. N, O, P, Q, R, S each occupy one seat. N is at position 6; O is immediately left of N; P is at position 1. Who must occupy seat 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "6"
+                    },
+                    {
+                      "label": "N",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "O left of N"
+                    }
+                  ],
+                  "prompt": "6 seats are numbered left to right. N, O, P, Q, R, S each occupy one seat. N is at position 6; O is immediately left of N; P is at position 1. Who must occupy seat 5?",
+                  "options": [
+                    "N",
+                    "O",
+                    "P",
+                    "Q"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "N occupies 6, O occupies 5, and P occupies 1. Thus seat 5 contains O; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "6:N, 5:O, 1:P"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "O"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-015",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "7 seats are numbered left to right. O, P, Q, R, S, T, U each occupy one seat. O is at position 1; P is immediately right of O; Q is at position 7. Who must occupy seat 7?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "O",
+        "P",
+        "Q",
+        "R"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Q",
+      "explanation": "O occupies 1, P occupies 2, and Q occupies 7. Thus seat 7 contains Q; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "7"
+            },
+            {
+              "label": "O",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "P right of O"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "O",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "P right of O"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "O occupies 1, P occupies 2, and Q occupies 7. Thus seat 7 contains Q; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "7 seats are numbered left to right. O, P, Q, R, S, T, U each occupy one seat. O is at position 1; P is immediately right of O; Q is at position 7. Who must occupy seat 7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "7"
+                    },
+                    {
+                      "label": "O",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "P right of O"
+                    }
+                  ],
+                  "prompt": "7 seats are numbered left to right. O, P, Q, R, S, T, U each occupy one seat. O is at position 1; P is immediately right of O; Q is at position 7. Who must occupy seat 7?",
+                  "options": [
+                    "O",
+                    "P",
+                    "Q",
+                    "R"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "O occupies 1, P occupies 2, and Q occupies 7. Thus seat 7 contains Q; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:O, 2:P, 7:Q"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "Q"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-016",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "8 seats are numbered left to right. A, B, C, D, E, F, G, H each occupy one seat. A is at position 8; B is immediately left of A; C is at position 1. Who must occupy seat 8?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "B",
+        "C",
+        "D",
+        "A"
+      ],
+      "correct_index": 3,
+      "correct_answer": "A",
+      "explanation": "A occupies 8, B occupies 7, and C occupies 1. Thus seat 8 contains A; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "8"
+            },
+            {
+              "label": "A",
+              "value": "8"
+            },
+            {
+              "label": "Neighbor",
+              "value": "B left of A"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "A",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "B left of A"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "A occupies 8, B occupies 7, and C occupies 1. Thus seat 8 contains A; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "8 seats are numbered left to right. A, B, C, D, E, F, G, H each occupy one seat. A is at position 8; B is immediately left of A; C is at position 1. Who must occupy seat 8?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "8"
+                    },
+                    {
+                      "label": "A",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "B left of A"
+                    }
+                  ],
+                  "prompt": "8 seats are numbered left to right. A, B, C, D, E, F, G, H each occupy one seat. A is at position 8; B is immediately left of A; C is at position 1. Who must occupy seat 8?",
+                  "options": [
+                    "B",
+                    "C",
+                    "D",
+                    "A"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A occupies 8, B occupies 7, and C occupies 1. Thus seat 8 contains A; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "8:A, 7:B, 1:C"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "A"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-017",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "5 seats are numbered left to right. B, C, D, E, F each occupy one seat. B is at position 1; C is immediately right of B; D is at position 5. Who must occupy seat 2?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "C",
+        "B",
+        "D",
+        "E"
+      ],
+      "correct_index": 0,
+      "correct_answer": "C",
+      "explanation": "B occupies 1, C occupies 2, and D occupies 5. Thus seat 2 contains C; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "5"
+            },
+            {
+              "label": "B",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "C right of B"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "B",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "C right of B"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "B occupies 1, C occupies 2, and D occupies 5. Thus seat 2 contains C; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "5 seats are numbered left to right. B, C, D, E, F each occupy one seat. B is at position 1; C is immediately right of B; D is at position 5. Who must occupy seat 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "5"
+                    },
+                    {
+                      "label": "B",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "C right of B"
+                    }
+                  ],
+                  "prompt": "5 seats are numbered left to right. B, C, D, E, F each occupy one seat. B is at position 1; C is immediately right of B; D is at position 5. Who must occupy seat 2?",
+                  "options": [
+                    "C",
+                    "B",
+                    "D",
+                    "E"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B occupies 1, C occupies 2, and D occupies 5. Thus seat 2 contains C; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:B, 2:C, 5:D"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-018",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "6 seats are numbered left to right. C, D, E, F, G, H each occupy one seat. C is at position 6; D is immediately left of C; E is at position 1. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "C",
+        "E",
+        "D",
+        "F"
+      ],
+      "correct_index": 1,
+      "correct_answer": "E",
+      "explanation": "C occupies 6, D occupies 5, and E occupies 1. Thus seat 1 contains E; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "6"
+            },
+            {
+              "label": "C",
+              "value": "6"
+            },
+            {
+              "label": "Neighbor",
+              "value": "D left of C"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "C",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "D left of C"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "C occupies 6, D occupies 5, and E occupies 1. Thus seat 1 contains E; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "6 seats are numbered left to right. C, D, E, F, G, H each occupy one seat. C is at position 6; D is immediately left of C; E is at position 1. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "6"
+                    },
+                    {
+                      "label": "C",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "D left of C"
+                    }
+                  ],
+                  "prompt": "6 seats are numbered left to right. C, D, E, F, G, H each occupy one seat. C is at position 6; D is immediately left of C; E is at position 1. Who must occupy seat 1?",
+                  "options": [
+                    "C",
+                    "E",
+                    "D",
+                    "F"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "C occupies 6, D occupies 5, and E occupies 1. Thus seat 1 contains E; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "6:C, 5:D, 1:E"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "E"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-019",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "7 seats are numbered left to right. D, E, F, G, H, I, J each occupy one seat. D is at position 1; E is immediately right of D; F is at position 7. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "E",
+        "F",
+        "D",
+        "G"
+      ],
+      "correct_index": 2,
+      "correct_answer": "D",
+      "explanation": "D occupies 1, E occupies 2, and F occupies 7. Thus seat 1 contains D; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "7"
+            },
+            {
+              "label": "D",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "E right of D"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "D",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "E right of D"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "D occupies 1, E occupies 2, and F occupies 7. Thus seat 1 contains D; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "7 seats are numbered left to right. D, E, F, G, H, I, J each occupy one seat. D is at position 1; E is immediately right of D; F is at position 7. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "7"
+                    },
+                    {
+                      "label": "D",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "E right of D"
+                    }
+                  ],
+                  "prompt": "7 seats are numbered left to right. D, E, F, G, H, I, J each occupy one seat. D is at position 1; E is immediately right of D; F is at position 7. Who must occupy seat 1?",
+                  "options": [
+                    "E",
+                    "F",
+                    "D",
+                    "G"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "D occupies 1, E occupies 2, and F occupies 7. Thus seat 1 contains D; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:D, 2:E, 7:F"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "D"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-020",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "8 seats are numbered left to right. E, F, G, H, I, J, K, L each occupy one seat. E is at position 8; F is immediately left of E; G is at position 1. Who must occupy seat 7?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "E",
+        "G",
+        "H",
+        "F"
+      ],
+      "correct_index": 3,
+      "correct_answer": "F",
+      "explanation": "E occupies 8, F occupies 7, and G occupies 1. Thus seat 7 contains F; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "8"
+            },
+            {
+              "label": "E",
+              "value": "8"
+            },
+            {
+              "label": "Neighbor",
+              "value": "F left of E"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "E",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "F left of E"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "E occupies 8, F occupies 7, and G occupies 1. Thus seat 7 contains F; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "8 seats are numbered left to right. E, F, G, H, I, J, K, L each occupy one seat. E is at position 8; F is immediately left of E; G is at position 1. Who must occupy seat 7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "8"
+                    },
+                    {
+                      "label": "E",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "F left of E"
+                    }
+                  ],
+                  "prompt": "8 seats are numbered left to right. E, F, G, H, I, J, K, L each occupy one seat. E is at position 8; F is immediately left of E; G is at position 1. Who must occupy seat 7?",
+                  "options": [
+                    "E",
+                    "G",
+                    "H",
+                    "F"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "E occupies 8, F occupies 7, and G occupies 1. Thus seat 7 contains F; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "8:E, 7:F, 1:G"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "F"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-021",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "5 seats are numbered left to right. F, G, H, I, J each occupy one seat. F is at position 1; G is immediately right of F; H is at position 5. Who must occupy seat 5?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "H",
+        "F",
+        "G",
+        "I"
+      ],
+      "correct_index": 0,
+      "correct_answer": "H",
+      "explanation": "F occupies 1, G occupies 2, and H occupies 5. Thus seat 5 contains H; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "5"
+            },
+            {
+              "label": "F",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "G right of F"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "F",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "G right of F"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "F occupies 1, G occupies 2, and H occupies 5. Thus seat 5 contains H; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "5 seats are numbered left to right. F, G, H, I, J each occupy one seat. F is at position 1; G is immediately right of F; H is at position 5. Who must occupy seat 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "5"
+                    },
+                    {
+                      "label": "F",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "G right of F"
+                    }
+                  ],
+                  "prompt": "5 seats are numbered left to right. F, G, H, I, J each occupy one seat. F is at position 1; G is immediately right of F; H is at position 5. Who must occupy seat 5?",
+                  "options": [
+                    "H",
+                    "F",
+                    "G",
+                    "I"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "F occupies 1, G occupies 2, and H occupies 5. Thus seat 5 contains H; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:F, 2:G, 5:H"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "H"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-022",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "6 seats are numbered left to right. G, H, I, J, K, L each occupy one seat. G is at position 6; H is immediately left of G; I is at position 1. Who must occupy seat 6?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "H",
+        "G",
+        "I",
+        "J"
+      ],
+      "correct_index": 1,
+      "correct_answer": "G",
+      "explanation": "G occupies 6, H occupies 5, and I occupies 1. Thus seat 6 contains G; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "6"
+            },
+            {
+              "label": "G",
+              "value": "6"
+            },
+            {
+              "label": "Neighbor",
+              "value": "H left of G"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "G",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "H left of G"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "G occupies 6, H occupies 5, and I occupies 1. Thus seat 6 contains G; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "6 seats are numbered left to right. G, H, I, J, K, L each occupy one seat. G is at position 6; H is immediately left of G; I is at position 1. Who must occupy seat 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "6"
+                    },
+                    {
+                      "label": "G",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "H left of G"
+                    }
+                  ],
+                  "prompt": "6 seats are numbered left to right. G, H, I, J, K, L each occupy one seat. G is at position 6; H is immediately left of G; I is at position 1. Who must occupy seat 6?",
+                  "options": [
+                    "H",
+                    "G",
+                    "I",
+                    "J"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "G occupies 6, H occupies 5, and I occupies 1. Thus seat 6 contains G; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "6:G, 5:H, 1:I"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "G"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-023",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "7 seats are numbered left to right. H, I, J, K, L, M, N each occupy one seat. H is at position 1; I is immediately right of H; J is at position 7. Who must occupy seat 2?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "H",
+        "J",
+        "I",
+        "K"
+      ],
+      "correct_index": 2,
+      "correct_answer": "I",
+      "explanation": "H occupies 1, I occupies 2, and J occupies 7. Thus seat 2 contains I; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "7"
+            },
+            {
+              "label": "H",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "I right of H"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "H",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "I right of H"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "H occupies 1, I occupies 2, and J occupies 7. Thus seat 2 contains I; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "7 seats are numbered left to right. H, I, J, K, L, M, N each occupy one seat. H is at position 1; I is immediately right of H; J is at position 7. Who must occupy seat 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "7"
+                    },
+                    {
+                      "label": "H",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "I right of H"
+                    }
+                  ],
+                  "prompt": "7 seats are numbered left to right. H, I, J, K, L, M, N each occupy one seat. H is at position 1; I is immediately right of H; J is at position 7. Who must occupy seat 2?",
+                  "options": [
+                    "H",
+                    "J",
+                    "I",
+                    "K"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "H occupies 1, I occupies 2, and J occupies 7. Thus seat 2 contains I; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:H, 2:I, 7:J"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "I"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-024",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "8 seats are numbered left to right. I, J, K, L, M, N, O, P each occupy one seat. I is at position 8; J is immediately left of I; K is at position 1. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "I",
+        "J",
+        "L",
+        "K"
+      ],
+      "correct_index": 3,
+      "correct_answer": "K",
+      "explanation": "I occupies 8, J occupies 7, and K occupies 1. Thus seat 1 contains K; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "8"
+            },
+            {
+              "label": "I",
+              "value": "8"
+            },
+            {
+              "label": "Neighbor",
+              "value": "J left of I"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "I",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "J left of I"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "I occupies 8, J occupies 7, and K occupies 1. Thus seat 1 contains K; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "8 seats are numbered left to right. I, J, K, L, M, N, O, P each occupy one seat. I is at position 8; J is immediately left of I; K is at position 1. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "8"
+                    },
+                    {
+                      "label": "I",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "J left of I"
+                    }
+                  ],
+                  "prompt": "8 seats are numbered left to right. I, J, K, L, M, N, O, P each occupy one seat. I is at position 8; J is immediately left of I; K is at position 1. Who must occupy seat 1?",
+                  "options": [
+                    "I",
+                    "J",
+                    "L",
+                    "K"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "I occupies 8, J occupies 7, and K occupies 1. Thus seat 1 contains K; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "8:I, 7:J, 1:K"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "K"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-025",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "5 seats are numbered left to right. J, K, L, M, N each occupy one seat. J is at position 1; K is immediately right of J; L is at position 5. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "J",
+        "K",
+        "L",
+        "M"
+      ],
+      "correct_index": 0,
+      "correct_answer": "J",
+      "explanation": "J occupies 1, K occupies 2, and L occupies 5. Thus seat 1 contains J; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "5"
+            },
+            {
+              "label": "J",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "K right of J"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "J",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "K right of J"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "J occupies 1, K occupies 2, and L occupies 5. Thus seat 1 contains J; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "5 seats are numbered left to right. J, K, L, M, N each occupy one seat. J is at position 1; K is immediately right of J; L is at position 5. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "5"
+                    },
+                    {
+                      "label": "J",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "K right of J"
+                    }
+                  ],
+                  "prompt": "5 seats are numbered left to right. J, K, L, M, N each occupy one seat. J is at position 1; K is immediately right of J; L is at position 5. Who must occupy seat 1?",
+                  "options": [
+                    "J",
+                    "K",
+                    "L",
+                    "M"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "J occupies 1, K occupies 2, and L occupies 5. Thus seat 1 contains J; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:J, 2:K, 5:L"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "J"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-026",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "6 seats are numbered left to right. K, L, M, N, O, P each occupy one seat. K is at position 6; L is immediately left of K; M is at position 1. Who must occupy seat 5?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "K",
+        "L",
+        "M",
+        "N"
+      ],
+      "correct_index": 1,
+      "correct_answer": "L",
+      "explanation": "K occupies 6, L occupies 5, and M occupies 1. Thus seat 5 contains L; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "6"
+            },
+            {
+              "label": "K",
+              "value": "6"
+            },
+            {
+              "label": "Neighbor",
+              "value": "L left of K"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "K",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "L left of K"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "K occupies 6, L occupies 5, and M occupies 1. Thus seat 5 contains L; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "6 seats are numbered left to right. K, L, M, N, O, P each occupy one seat. K is at position 6; L is immediately left of K; M is at position 1. Who must occupy seat 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "6"
+                    },
+                    {
+                      "label": "K",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "L left of K"
+                    }
+                  ],
+                  "prompt": "6 seats are numbered left to right. K, L, M, N, O, P each occupy one seat. K is at position 6; L is immediately left of K; M is at position 1. Who must occupy seat 5?",
+                  "options": [
+                    "K",
+                    "L",
+                    "M",
+                    "N"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "K occupies 6, L occupies 5, and M occupies 1. Thus seat 5 contains L; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "6:K, 5:L, 1:M"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "L"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-027",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "7 seats are numbered left to right. L, M, N, O, P, Q, R each occupy one seat. L is at position 1; M is immediately right of L; N is at position 7. Who must occupy seat 7?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "L",
+        "M",
+        "N",
+        "O"
+      ],
+      "correct_index": 2,
+      "correct_answer": "N",
+      "explanation": "L occupies 1, M occupies 2, and N occupies 7. Thus seat 7 contains N; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "7"
+            },
+            {
+              "label": "L",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "M right of L"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "7"
+              },
+              {
+                "label": "L",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "M right of L"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "L occupies 1, M occupies 2, and N occupies 7. Thus seat 7 contains N; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "7 seats are numbered left to right. L, M, N, O, P, Q, R each occupy one seat. L is at position 1; M is immediately right of L; N is at position 7. Who must occupy seat 7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "7"
+                    },
+                    {
+                      "label": "L",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "M right of L"
+                    }
+                  ],
+                  "prompt": "7 seats are numbered left to right. L, M, N, O, P, Q, R each occupy one seat. L is at position 1; M is immediately right of L; N is at position 7. Who must occupy seat 7?",
+                  "options": [
+                    "L",
+                    "M",
+                    "N",
+                    "O"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "L occupies 1, M occupies 2, and N occupies 7. Thus seat 7 contains N; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:L, 2:M, 7:N"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "N"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-028",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "8 seats are numbered left to right. M, N, O, P, Q, R, S, T each occupy one seat. M is at position 8; N is immediately left of M; O is at position 1. Who must occupy seat 8?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "N",
+        "O",
+        "P",
+        "M"
+      ],
+      "correct_index": 3,
+      "correct_answer": "M",
+      "explanation": "M occupies 8, N occupies 7, and O occupies 1. Thus seat 8 contains M; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "8"
+            },
+            {
+              "label": "M",
+              "value": "8"
+            },
+            {
+              "label": "Neighbor",
+              "value": "N left of M"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "8"
+              },
+              {
+                "label": "M",
+                "value": "8"
+              },
+              {
+                "label": "Neighbor",
+                "value": "N left of M"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "M occupies 8, N occupies 7, and O occupies 1. Thus seat 8 contains M; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "8 seats are numbered left to right. M, N, O, P, Q, R, S, T each occupy one seat. M is at position 8; N is immediately left of M; O is at position 1. Who must occupy seat 8?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "8"
+                    },
+                    {
+                      "label": "M",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "N left of M"
+                    }
+                  ],
+                  "prompt": "8 seats are numbered left to right. M, N, O, P, Q, R, S, T each occupy one seat. M is at position 8; N is immediately left of M; O is at position 1. Who must occupy seat 8?",
+                  "options": [
+                    "N",
+                    "O",
+                    "P",
+                    "M"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "M occupies 8, N occupies 7, and O occupies 1. Thus seat 8 contains M; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "8:M, 7:N, 1:O"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "M"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-029",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "5 seats are numbered left to right. N, O, P, Q, R each occupy one seat. N is at position 1; O is immediately right of N; P is at position 5. Who must occupy seat 2?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "O",
+        "N",
+        "P",
+        "Q"
+      ],
+      "correct_index": 0,
+      "correct_answer": "O",
+      "explanation": "N occupies 1, O occupies 2, and P occupies 5. Thus seat 2 contains O; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "5"
+            },
+            {
+              "label": "N",
+              "value": "1"
+            },
+            {
+              "label": "Neighbor",
+              "value": "O right of N"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "5"
+              },
+              {
+                "label": "N",
+                "value": "1"
+              },
+              {
+                "label": "Neighbor",
+                "value": "O right of N"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "N occupies 1, O occupies 2, and P occupies 5. Thus seat 2 contains O; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "5 seats are numbered left to right. N, O, P, Q, R each occupy one seat. N is at position 1; O is immediately right of N; P is at position 5. Who must occupy seat 2?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "5"
+                    },
+                    {
+                      "label": "N",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "O right of N"
+                    }
+                  ],
+                  "prompt": "5 seats are numbered left to right. N, O, P, Q, R each occupy one seat. N is at position 1; O is immediately right of N; P is at position 5. Who must occupy seat 2?",
+                  "options": [
+                    "O",
+                    "N",
+                    "P",
+                    "Q"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "N occupies 1, O occupies 2, and P occupies 5. Thus seat 2 contains O; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "1:N, 2:O, 5:P"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "O"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-linear-row-adjacency-030",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "seating_arrangements",
+      "difficulty": "medium",
+      "question": "6 seats are numbered left to right. O, P, Q, R, S, T each occupy one seat. O is at position 6; P is immediately left of O; Q is at position 1. Who must occupy seat 1?",
+      "title": "Linear seating with fixed constraints",
+      "options": [
+        "O",
+        "Q",
+        "P",
+        "R"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Q",
+      "explanation": "O occupies 6, P occupies 5, and Q occupies 1. Thus seat 1 contains Q; the other seats need not be uniquely determined.",
+      "hints": [
+        "Translate each fixed or immediate-neighbor clue into a numbered seat."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.seating_arrangements",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:linear-row-adjacency",
+      "proposed_lesson_id": "reasoning.seating.linear.02",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.seating_arrangements",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Seats",
+              "value": "6"
+            },
+            {
+              "label": "O",
+              "value": "6"
+            },
+            {
+              "label": "Neighbor",
+              "value": "P left of O"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Translate each fixed or immediate-neighbor clue into a numbered seat.",
+            "cells": [
+              {
+                "label": "Seats",
+                "value": "6"
+              },
+              {
+                "label": "O",
+                "value": "6"
+              },
+              {
+                "label": "Neighbor",
+                "value": "P left of O"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Linear seating with fixed constraints",
+          "goal": "O occupies 6, P occupies 5, and Q occupies 1. Thus seat 1 contains Q; the other seats need not be uniquely determined.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "6 seats are numbered left to right. O, P, Q, R, S, T each occupy one seat. O is at position 6; P is immediately left of O; Q is at position 1. Who must occupy seat 1?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Seats",
+                      "value": "6"
+                    },
+                    {
+                      "label": "O",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Neighbor",
+                      "value": "P left of O"
+                    }
+                  ],
+                  "prompt": "6 seats are numbered left to right. O, P, Q, R, S, T each occupy one seat. O is at position 6; P is immediately left of O; Q is at position 1. Who must occupy seat 1?",
+                  "options": [
+                    "O",
+                    "Q",
+                    "P",
+                    "R"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "O occupies 6, P occupies 5, and Q occupies 1. Thus seat 1 contains Q; the other seats need not be uniquely determined.",
+                  "next_state": [
+                    {
+                      "label": "Fixed seats",
+                      "value": "6:O, 5:P, 1:Q"
+                    },
+                    {
+                      "label": "Requested",
+                      "value": "Q"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
