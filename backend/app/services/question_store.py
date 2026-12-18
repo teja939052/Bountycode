@@ -180,35 +180,62 @@ def _planner_projection(q):
     return dto
 
 
+_PLANNER_METADATA = (
+    "question_id", "trust_status", "serving_status", "is_active", "content_bank",
+    "content_version", "content_hash", "canonical_skill_id", "estimated_minutes",
+)
+
+
+class _UnavailablePlannerSource(Exception):
+    """Do not memoize transient source read or validation failures."""
+
+
+@lru_cache(maxsize=16384)
+def _immutable_planner_projection(key):
+    # Every key is derived from current release metadata, never from a client.
+    # A changed hash, version, skill, duration or release status cannot reuse it.
+    metadata = dict(zip(_PLANNER_METADATA, key))
+    raw = get_source_question(metadata["content_bank"], metadata["question_id"])
+    if raw is None:
+        raise _UnavailablePlannerSource()
+    q = resolve_release(raw, metadata)
+    if q is None:
+        raise _UnavailablePlannerSource()
+    if (q.get("format") != "single" or "cognitive_protocol" in q
+            or "cognitive_check" in q or q.get("assessment_only") is True):
+        return None
+    return _planner_projection(q)
+
+
 def _resolve_planner_rows(metadata_rows):
-    """Resolve immutable sources away from the asyncio request loop."""
+    """Fresh release authority plus bounded, hash-keyed source projections."""
     result = []
     for metadata in metadata_rows:
         if not is_canonical(metadata.get("canonical_skill_id") or ""):
             continue
-        raw = get_source_question(metadata["content_bank"], metadata["question_id"])
-        if raw is None:
+        if (metadata.get("trust_status") != "TRUSTED"
+                or metadata.get("serving_status") != "PUBLISHED"
+                or metadata.get("is_active") is not True):
             continue
-        q = resolve_release(raw, metadata)
-        if (q is not None and q.get("format") == "single"
-                and "cognitive_protocol" not in q and "cognitive_check" not in q
-                and q.get("assessment_only") is not True):
-            result.append(_planner_projection(q))
+        try:
+            projection = _immutable_planner_projection(tuple(metadata[k] for k in _PLANNER_METADATA))
+        except (_UnavailablePlannerSource, KeyError):
+            continue
+        if projection is not None:
+            # Cached dictionaries must never be mutable through a consumer.
+            result.append(deepcopy(projection))
     return result
 
 
 async def planner_catalog(*, session=None):
-    """Read fresh release metadata, then build only the fields scheduling needs.
-
-    No cross-request cache of trust, publication, or learner state.
-    The same hash-bound resolver used by student question retrieval remains authoritative.
-    """
+    """Read live release eligibility; reuse only immutable validated metadata."""
     if session is None:
         async with get_session_factory()() as owned:
             return await planner_catalog(session=owned)
-    rows = (await session.execute(
-        _release_query().order_by(QuestionMetadata.question_id)
-    )).scalars().all()
+    stmt = _release_query().with_only_columns(
+        *(getattr(QuestionMetadata, field) for field in _PLANNER_METADATA)
+    ).order_by(QuestionMetadata.question_id)
+    rows = (await session.execute(stmt)).all()
     metadata_rows = [_metadata(row) for row in rows]
     return await asyncio.to_thread(_resolve_planner_rows, metadata_rows)
 
