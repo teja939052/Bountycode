@@ -169,7 +169,7 @@ def validate_projection(item):
         raise ValueError("Invalid public identity")
 
 
-def pack(items, output):
+def pack(items, output, *, topic_index=None):
     """Pure packaging. Caller supplies reviewed public projections only."""
     if len(items) > MAX_ITEMS or output.exists():
         raise ValueError("Output must be new and within file budget")
@@ -205,6 +205,19 @@ def pack(items, output):
         if len(manifest_raw) > MAX_BYTES:
             raise ValueError("Manifest too large")
         (stage/"manifest.json").write_bytes(manifest_raw)
+        if topic_index is not None:
+            # The same canonical taxonomy used by Today must accompany every CDN build.
+            from scripts.export_topic_index import build_index
+            if topic_index != build_index():
+                raise ValueError("Public topic index differs from canonical taxonomy")
+            topic_raw = encode(topic_index)
+            if len(topic_raw) > MAX_BYTES:
+                raise ValueError("Topic index exceeds content budget")
+            (stage/"topics.json").write_bytes(topic_raw)
+        # Cloudflare Pages Free has a 20,000-file site budget. Keep headroom
+        # for application bundles and other public assets.
+        if sum(1 for path in stage.rglob("*") if path.is_file()) > 18000:
+            raise ValueError("Public content exceeds reserved Pages file budget")
         stage.rename(output)
     return manifest
 
@@ -253,7 +266,8 @@ def main():
     args=parser.parse_args()
     rows=approved_rows(json.loads(APPROVALS.read_text(encoding="utf-8")))
     items=asyncio.run(collect(rows)) if rows else []
-    print(json.dumps(pack(items,args.output)))
+    from scripts.export_topic_index import build_index
+    print(json.dumps(pack(items,args.output,topic_index=build_index())))
 
 if __name__=="__main__":
     main()
