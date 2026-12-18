@@ -55,6 +55,12 @@ ROWS = [
     ["cn", "cn.tcp_boundary_probe", "networking.tcp_ip_stack", "TCP preserves ordered bytes, not application send boundaries.", "Draw writes arriving in a single read.", "Can two TCP writes arrive in one application read?", "Yes", "No", "Only with UDP", "Can one TCP write require multiple reads?", "Yes", "No", "Only with UDP", "Can one TCP read return only part of an application message?", "Yes", "No", "Only with UDP"],
     ["oop", "oop.dispatch_probe", "coding.polymorphism", "Java overridden instance methods use runtime receiver type.", "Trace declared and actual types.", "Java: Animal a=new Dog(); Dog overrides speak(). Which speak runs?", "Dog", "Animal", "Neither", "Java: Shape s=new Circle(); Circle overrides draw(). Which draw runs?", "Circle", "Shape", "Neither", "Java: Vehicle v=new Car(); Car overrides start(). Which start runs?", "Car", "Vehicle", "Neither"],
     ["interview", "interview.nested_count_probe", "technical_interview.complexity_explanation", "Two full independent n-iteration loops multiply counts.", "Count iterations for n=2 and n=3.", "Two nested loops each run n times. Body count?", "n squared", "2n", "n", "For n=5, two full nested n-loops. Body count?", "25", "10", "5", "Compare every ordered pair from n elements, constant work per pair. Complexity?", "O(n^2)", "O(n)", "O(log n)"],
+    ["java","java.string_immutable_probe","java.classes_objects_java","String methods return a value; ignoring the result does not mutate the original String.","Follow the original reference and the returned reference separately.","String s=\"red\"; s.concat(\"!\"); What is s?","red","red!","!","String t=\"AB\"; t.toLowerCase(); What is t?","AB","ab","null","String a=\"go\"; String b=a; a=a.concat(\"al\"); What is b?","go","goal","al"],
+    ["python","python.mutable_default_probe","coding.parameters","A mutable default is evaluated when the function is defined and reused when omitted.","Draw the persistent default list and a separately supplied list.","def f(x,a=[]): a.append(x); return a. Call f(3), then f(5). Second result?","[3, 5]","[5]","[3]","def g(a=[]): a.append(1); return len(a). Call g() three times. Third result?","3","1","0","def f(x,a=[]): a.append(x); return a. Call f(2), f(4,[9]), f(6). Last result?","[2, 6]","[6]","[2, 4, 6]"],
+    ["dsa","dsa.lower_bound_keep_mid_probe","dsa.boundary_search","A half-open lower_bound keeps mid as a candidate when a[mid] is at least target.","Trace lo, hi and candidate mid with a duplicate run.","Lower_bound uses [lo,hi). If a[mid] equals target, what update keeps the first possible answer?","hi=mid","return mid","hi=mid-1","Sorted [1,2,2,2,9]. What index is lower_bound(2)?","1","2","4","Sorted [5,5,7]. Find the first index at least 6.","2","1","3"],
+    ["os","os.fifo_hit_recency_probe","os.virtual_memory_paging","FIFO hits do not refresh insertion order; LRU hits do refresh recency.","Draw two queues, insertion age and access age.","FIFO two empty frames, references 1,2,1,3. Which page is evicted?","1","2","3","FIFO resident pages 4 then 5 in load order. Hit 4, then miss on 6. Which page leaves?","4","5","6","LRU two empty frames, accesses 7,8,7,9. Which page leaves?","8","7","9"],
+    ["aptitude","aptitude.net_rate_probe","aptitude.pipes_cisterns","Combine signed rates, rather than adding or subtracting completion times.","Convert each time into fraction of a tank per hour.","Inlet fills in 4 h; leak empties in 8 h. Net fill time?","8 h","4 h","12 h","An inlet adds 12 L/min and a leak removes 3 L/min. Net rate?","9 L/min","15 L/min","4 L/min","A 60 L tank receives 10 L/min and loses 4 L/min. Time to fill?","10 min","6 min","15 min"],
+    ["sql","sql.exists_outer_rows_probe","sql.exists_clause","EXISTS is a Boolean predicate on each outer row and does not multiply matching rows.","Mark each outer row yes/no against the inner matches.","Customers 1,2. Orders for 1 twice. How many customer rows pass correlated EXISTS?","1","2","3","Three distinct outer customers all have two matching orders. How many rows pass SELECT c.id WHERE EXISTS matching orders?","3","6","2","Customers 1,2,3,4; orders for 2 and 2 and 4. How many pass NOT EXISTS?","2","3","1"], 
 ]
 
 MODELS = {}
@@ -87,6 +93,12 @@ _REPAIR_ROWS = [
     ["cn.tcp_boundary_probe","A sender writes two messages to a TCP socket. Can the receiver get both in a single read?","Yes","No","Only with UDP"],
     ["oop.dispatch_probe","Java: Parent p=new Child(); Child overrides run(). Which run executes?","Child","Parent","Neither"],
     ["interview.nested_count_probe","Two nested loops each execute four times per outer iteration (outer runs four times). Total body executions?","16","8","4"],
+    ["java.string_immutable_probe","String x=\"cat\"; String y=x.replace('c','b'); What is x?","cat","bat","b"],
+    ["python.mutable_default_probe","def g(x,a=[]): a.append(x); return a. g(8), g(9). Second result?","[8, 9]","[9]","[8]"],
+    ["dsa.lower_bound_keep_mid_probe","For [0,4,4,8], lo=0, hi=4, mid=2, target=4. Which half-open interval is next?","[0,2)","[0,1)","[3,4)"],
+    ["os.fifo_hit_recency_probe","FIFO loads A then B. Access A again, then load C into full cache. Which is oldest by insertion?","A","B","C"],
+    ["aptitude.net_rate_probe","Inlet fills in 3 h; outlet empties in 6 h. Net fill time?","6 h","3 h","9 h"],
+    ["sql.exists_outer_rows_probe","Customers 5,6; matching orders 5,5,5. Which customer passes EXISTS?","5 only","5 three times","6 only"], 
 ]
 REPAIR_PROBES = {code: Probe(f"{code}.v1.repair", prompt, correct, wrong, other, "repair")
                  for code, prompt, correct, wrong, other in _REPAIR_ROWS}
@@ -111,6 +123,12 @@ _RETENTION_ROWS = [
     ["cn.tcp_boundary_probe","TCP sends a continuous stream. Does each socket read necessarily correspond to exactly one send?","No","Yes","Only for small messages"],
     ["oop.dispatch_probe","Java: Account a=new SavingsAccount(); SavingsAccount overrides fee(). Which fee runs?","SavingsAccount","Account","Neither"],
     ["interview.nested_count_probe","For an array of n elements, an algorithm performs a constant operation for every pair of indices i,j independently. Complexity?","O(n^2)","O(n)","O(log n)"],
+    ["java.string_immutable_probe","String s=\"tea\"; s.trim(); s.concat(\"cup\"); What is s?","tea","teacup","cup"],
+    ["python.mutable_default_probe","def g(a=[]): a.append(0); return len(a). Two omitted calls, then g([]), then g(). Last length?","3","1","4"],
+    ["dsa.lower_bound_keep_mid_probe","For [2,2,3,7], lower_bound(2) is?","0","1","2"],
+    ["os.fifo_hit_recency_probe","FIFO two frames, loads 2 then 3, accesses 2, misses on 4. Which old page remains?","3","2","4"],
+    ["aptitude.net_rate_probe","Two inlets fill in 12 h each. Both run together from empty. Fill time?","6 h","24 h","12 h"],
+    ["sql.exists_outer_rows_probe","Customers A,B,C; orders for A and A and C. IDs passing EXISTS in sorted order?","A,C","A,A,C","B"], 
 ]
 RETENTION_PROBES = {code: Probe(f"{code}.v1.retention", prompt, correct, wrong, other, "retention")
                     for code, prompt, correct, wrong, other in _RETENTION_ROWS}
