@@ -39,7 +39,7 @@ from app.content.curriculum_quarantine import is_servable
 from app.content.lesson_access import lesson_available, lesson_skill_id
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.services.skill_taxonomy import is_canonical, all_canonical_ids, graph_skill_id
-from app.services.question_store import find as released_questions
+from app.services.question_store import planner_catalog as released_questions
 from app.services.released_assessment import catalog as assessment_catalog
 from app.models.learning import Skill, LearningSession, ReviewCard, RepairMission
 from app.services.learning_continuity import completed_checks, CHECK_VERSION, adaptive_difficulty, prioritize_checks
@@ -308,8 +308,14 @@ class DailyPlanner:
         forecast_excluded = snapshot.get("forecast_excluded", frozenset())
         from app.services.study_horizon import scope_skills
         scope = scope_skills(preferences) if general_deadline is not None or preferences.get("preparation_goal") else None
-        records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded
-                   and (scope is None or r.skill_id in scope)]
+        indexed = snapshot.get("records_by_skill")
+        if scope is not None and indexed is not None:
+            # Keep the original catalog order for deterministic tie-breaking.
+            scoped = sorted((entry for sid in scope for entry in indexed.get(sid, ())), key=lambda entry: entry[0])
+            records = [r for _, r in scoped if r.action_id not in forecast_excluded]
+        else:
+            records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded
+                       and (scope is None or r.skill_id in scope)]
         # Repairs are live obligations, not speculative future curriculum.
         if target_date == datetime.now(ZoneInfo("Asia/Kolkata")).date():
             for step in snapshot.get("repair_steps", ()):
@@ -445,7 +451,7 @@ class DailyPlanner:
             ))
 
 
-        records = self._build_catalog_records(skills, preferences=preferences)
+        records = await asyncio.to_thread(self._build_catalog_records, skills, preferences=preferences)
         # One release snapshot per request, not per forecast day. Only installed skills can collect evidence.
         async with get_session_factory()() as session:
             skill_names = {str(sid): name for sid, name in (await session.execute(
@@ -482,8 +488,11 @@ class DailyPlanner:
         except (OSError, ValueError, TypeError, KeyError):
             logger.exception("Authorized reference inventory unavailable")
             reference_inventory = {}
+        records_by_skill = {}
+        for position, record in enumerate(records):
+            records_by_skill.setdefault(record.skill_id, []).append((position, record))
         logger.info("planner.snapshot duration_ms=%.2f records=%d reference_records=%d", (time.perf_counter()-started)*1000, len(records), len(reference_inventory))
-        return {"reference_inventory": reference_inventory, "reference_history": reference_history, "onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
+        return {"reference_inventory": reference_inventory, "reference_history": reference_history, "onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "records_by_skill": records_by_skill, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
