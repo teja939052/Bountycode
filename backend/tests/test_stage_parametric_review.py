@@ -1,8 +1,9 @@
 """Bulk staging remains a draft-only operation, even with valid answer keys."""
+import hashlib
 import json
 import pytest
 
-from scripts.stage_parametric_review import build_bank, stage_item, write_initial_bank
+from scripts.stage_parametric_review import build_bank, stage_item, write_initial_bank, load_walkthroughs
 from app.services.question_release import digest, resolve_release
 
 
@@ -61,3 +62,24 @@ def test_duplicate_intake_detected_and_existing_bank_immutable(tmp_path):
     assert not write_initial_bank(path, bank)
     with pytest.raises(ValueError):
         write_initial_bank(path, {**bank, "questions": [question("new")]})
+
+
+def test_walkthrough_requires_matching_source_and_answer(tmp_path):
+    raw = question()
+    batch = {"batch": 1, "family": raw["family"]}
+    source = json.dumps(raw).encode()
+    blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\x00" + source).hexdigest()
+    document = {"schema": 1, "source_blob": blob, "source_batch": 1,
+                "family": raw["family"], "release_status": "UNVERIFIED_UNPUBLISHED",
+                "items": [{"id": raw["id"], "proposed_practice_walkthrough": {
+                    "version": "practice-walkthrough-v1", "review_status": "UNVERIFIED",
+                    "answer": "5", "frames": [{"caption": "Add the operands."}]}}]}
+    path = tmp_path / "batch_01.json"
+    path.write_text(json.dumps(document))
+    assert load_walkthroughs(path, source, batch, [raw])[raw["id"]]["answer"] == "5"
+    with pytest.raises(ValueError, match="source binding"):
+        load_walkthroughs(path, source + b" ", batch, [raw])
+    document["items"][0]["proposed_practice_walkthrough"]["answer"] = "6"
+    path.write_text(json.dumps(document))
+    with pytest.raises(ValueError, match="Invalid walkthrough"):
+        load_walkthroughs(path, source, batch, [raw])
