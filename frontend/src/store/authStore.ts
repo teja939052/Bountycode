@@ -101,5 +101,23 @@ const useAuthStore = create<AuthState>((set) => ({
   },
 }));
 
+/** Bind multi-request onboarding to the session that initiated it. */
+export function captureOnboardingSession(){
+  const epoch=authEpoch;
+  const userId=useAuthStore.getState().user?.id;
+  if(!userId)throw Error("Sign in before saving your learning profile.");
+  function assertCurrent(){
+    if(epoch!==authEpoch||useAuthStore.getState().user?.id!==userId)
+      throw Error("Session changed; sign in again before continuing.");
+  }
+  function confirm(){
+    assertCurrent();
+    useAuthStore.setState(state=>({
+      user:state.user?{...state.user,onboarding_completed:true}:null,
+    }));
+  }
+  return {assertCurrent,confirm};
+}
+
 export default useAuthStore;
 export { useAuthStore };
