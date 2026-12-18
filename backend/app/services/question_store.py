@@ -6,6 +6,7 @@ are checked against PostgreSQL on every read. No legacy trust promotion.
 from __future__ import annotations
 
 import json
+import asyncio
 import logging
 from pathlib import Path
 from functools import lru_cache
@@ -165,6 +166,51 @@ async def find(query=None, *, session=None):
         if q is not None and "cognitive_protocol" not in q and "cognitive_check" not in q and q.get("assessment_only") is not True and _matches(q, query):
             result.append(public_question(q))
     return result
+
+
+def _planner_projection(q):
+    """Compact planner/company index; no prompt, options, hints or grading data."""
+    dto = {key: q[key] for key in (
+        "id", "version", "format", "difficulty", "skill_id", "estimated_minutes",
+        "language"
+    ) if key in q}
+    title = q.get("title")
+    dto["title"] = title if isinstance(title, str) and title.strip() else q["question"][:120]
+    dto["companies"] = list(q.get("companies", []))
+    return dto
+
+
+def _resolve_planner_rows(metadata_rows):
+    """Resolve immutable sources away from the asyncio request loop."""
+    result = []
+    for metadata in metadata_rows:
+        if not is_canonical(metadata.get("canonical_skill_id") or ""):
+            continue
+        raw = get_source_question(metadata["content_bank"], metadata["question_id"])
+        if raw is None:
+            continue
+        q = resolve_release(raw, metadata)
+        if (q is not None and q.get("format") == "single"
+                and "cognitive_protocol" not in q and "cognitive_check" not in q
+                and q.get("assessment_only") is not True):
+            result.append(_planner_projection(q))
+    return result
+
+
+async def planner_catalog(*, session=None):
+    """Read fresh release metadata, then build only the fields scheduling needs.
+
+    No cross-request cache of trust, publication, or learner state.
+    The same hash-bound resolver used by student question retrieval remains authoritative.
+    """
+    if session is None:
+        async with get_session_factory()() as owned:
+            return await planner_catalog(session=owned)
+    rows = (await session.execute(
+        _release_query().order_by(QuestionMetadata.question_id)
+    )).scalars().all()
+    metadata_rows = [_metadata(row) for row in rows]
+    return await asyncio.to_thread(_resolve_planner_rows, metadata_rows)
 
 
 async def reserved_assessment_items(session, skill_id=None):
