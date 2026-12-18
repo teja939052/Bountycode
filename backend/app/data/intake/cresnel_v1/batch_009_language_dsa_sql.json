@@ -73,7 +73,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "Trace s → \"cat\". The uppercase result is not assigned to s."
+          "Check whether the return value of toUpperCase is assigned to s."
         ],
         "explanation": "The reference s still points to the original text.",
         "scored": false
@@ -159,7 +159,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "Follow ab → abc → bc. Index 0 names the first character."
+          "Write indices above the string after the insertion, then remove the selected character."
         ],
         "explanation": "append adds c, then index 0 removes a.",
         "scored": false
@@ -245,7 +245,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "Trace the mapping {tea:2} → {tea:5}; the number of keys stays one."
+          "Track one cell for each distinct map key."
         ],
         "explanation": "The second put replaces the first mapping.",
         "scored": false
@@ -331,7 +331,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "The division throws before print; catch prints error; finally prints !."
+          "Determine which statement throws before considering the cleanup block."
         ],
         "explanation": "The matching handler executes, followed by finally.",
         "scored": false
@@ -417,7 +417,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "Draw indices 0–4 above the values. Move from 1 to 3, then stop before 4."
+          "List the indices starting at 1 with a step of 2; exclude the stop."
         ],
         "explanation": "The selected indices are 1 and 3.",
         "scored": false
@@ -495,7 +495,7 @@
         }
       ],
       "formative_prediction": {
-        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "prompt": "What is the second printed list?",
         "options": [
           "[2]",
           "[1, 2]",
@@ -503,7 +503,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "The first call appends 1 to the default list; the second appends 2 to that same list."
+          "Ask whether the omitted list argument is recreated or reused on the second call."
         ],
         "explanation": "Both calls omit the list argument and share the same default.",
         "scored": false
@@ -589,7 +589,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "Compare membership of 1, 2, 3, 4. Only 2 and 3 satisfy both tests."
+          "Test membership in both sets for each distinct value."
         ],
         "explanation": "Only 2 and 3 belong to both.",
         "scored": false
@@ -667,7 +667,7 @@
         }
       ],
       "formative_prediction": {
-        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "prompt": "Which numbers are printed, in order?",
         "options": [
           "1, 3",
           "1, 3, 5",
@@ -675,7 +675,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "1 prints; 2 skips; 3 prints; 4 exits; 5 is never visited."
+          "Mark the loop iteration where execution skips printing, then the iteration where it exits."
         ],
         "explanation": "2 skips printing and 4 ends the loop.",
         "scored": false
@@ -761,7 +761,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "Write the index row 0,1,2,3 over 3,5,7,9; read index 3."
+          "Write zero-based indices above the four elements."
         ],
         "explanation": "Index 3 is within bounds and stores 9.",
         "scored": false
@@ -847,7 +847,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "Box a and Box b have separate int members; update only b.value."
+          "Identify which object receives the assignment."
         ],
         "explanation": "The int member is copied by value.",
         "scored": false
@@ -925,7 +925,7 @@
         }
       ],
       "formative_prediction": {
-        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "prompt": "What two integers are printed, in order?",
         "options": [
           "4 4",
           "3 1",
@@ -933,7 +933,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "The initial keys are 1,4. Insert 2 to obtain 1,2,4."
+          "Remove duplicate keys and consider the default ascending comparator."
         ],
         "explanation": "The distinct keys are 1,2,4 in ascending order.",
         "scored": false
@@ -1019,7 +1019,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "The interval changes [0,5) → [0,2) → [0,1) → [1,1). Return 1."
+          "Seek the first index satisfying the predicate, not just any equal item."
         ],
         "explanation": "The first 3 is at index 1.",
         "scored": false
@@ -1105,7 +1105,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "Push indices 0 and 1. At index 2, pop both and assign 3. Later 2 cannot resolve index 2."
+          "At each new value, resolve only earlier indices with a strictly smaller value."
         ],
         "explanation": "Both 2 and 1 first see a greater value of 3.",
         "scored": false
@@ -1190,7 +1190,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "Place B and C in the score-90 group, then A. The name criterion orders B before C."
+          "Group equal scores before applying the name ordering."
         ],
         "explanation": "B and C tie on score, so ascending name puts B first.",
         "scored": false
@@ -1274,7 +1274,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "Customer 1 has matches, 2 has none, 3 has one. With ORDER BY c.id the result is 1,3."
+          "For each customer, ask whether at least one order matches; do not count the matching rows."
         ],
         "explanation": "Each outer customer is returned once if a match exists.",
         "scored": false
