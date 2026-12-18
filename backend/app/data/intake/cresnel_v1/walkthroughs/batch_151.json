@@ -1,0 +1,1809 @@
+{
+  "schema": 1,
+  "source_blob": "a4c85c15ec4ef96b4837d0e8fd0d8d81405101cb",
+  "source_batch": 151,
+  "family": "parametric:tree-root-to-leaf-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "1"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "2"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "1, 4, 3"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "1, 4, 1"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "1, 2, 6"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "2"
+              },
+              {
+                "label": "Left",
+                "value": "5"
+              },
+              {
+                "label": "Right",
+                "value": "3"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "2, 5, 3"
+              },
+              {
+                "label": "sum",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "2, 5, 1"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "2, 3, 6"
+              },
+              {
+                "label": "sum",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "3"
+              },
+              {
+                "label": "Left",
+                "value": "6"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "3, 6, 3"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "3, 6, 1"
+              },
+              {
+                "label": "sum",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "3, 4, 6"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "4"
+              },
+              {
+                "label": "Left",
+                "value": "7"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "4, 7, 3"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "4, 7, 1"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "4, 5, 6"
+              },
+              {
+                "label": "sum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "5"
+              },
+              {
+                "label": "Left",
+                "value": "8"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "5, 8, 3"
+              },
+              {
+                "label": "sum",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "5, 8, 1"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "5, 6, 6"
+              },
+              {
+                "label": "sum",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "6"
+              },
+              {
+                "label": "Left",
+                "value": "9"
+              },
+              {
+                "label": "Right",
+                "value": "7"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "6, 9, 3"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "6, 9, 1"
+              },
+              {
+                "label": "sum",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "6, 7, 6"
+              },
+              {
+                "label": "sum",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "7"
+              },
+              {
+                "label": "Left",
+                "value": "10"
+              },
+              {
+                "label": "Right",
+                "value": "8"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "7, 10, 3"
+              },
+              {
+                "label": "sum",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "7, 10, 1"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "7, 8, 6"
+              },
+              {
+                "label": "sum",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "8"
+              },
+              {
+                "label": "Left",
+                "value": "11"
+              },
+              {
+                "label": "Right",
+                "value": "9"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "8, 11, 3"
+              },
+              {
+                "label": "sum",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "8, 11, 1"
+              },
+              {
+                "label": "sum",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "8, 9, 6"
+              },
+              {
+                "label": "sum",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "9"
+              },
+              {
+                "label": "Left",
+                "value": "12"
+              },
+              {
+                "label": "Right",
+                "value": "10"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "9, 12, 3"
+              },
+              {
+                "label": "sum",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "9, 12, 1"
+              },
+              {
+                "label": "sum",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "9, 10, 6"
+              },
+              {
+                "label": "sum",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "10"
+              },
+              {
+                "label": "Left",
+                "value": "13"
+              },
+              {
+                "label": "Right",
+                "value": "11"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "10, 13, 3"
+              },
+              {
+                "label": "sum",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "10, 13, 1"
+              },
+              {
+                "label": "sum",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "10, 11, 6"
+              },
+              {
+                "label": "sum",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "11"
+              },
+              {
+                "label": "Left",
+                "value": "14"
+              },
+              {
+                "label": "Right",
+                "value": "12"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "11, 14, 3"
+              },
+              {
+                "label": "sum",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "11, 14, 1"
+              },
+              {
+                "label": "sum",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "11, 12, 6"
+              },
+              {
+                "label": "sum",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "12"
+              },
+              {
+                "label": "Left",
+                "value": "15"
+              },
+              {
+                "label": "Right",
+                "value": "13"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "12, 15, 3"
+              },
+              {
+                "label": "sum",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "12, 15, 1"
+              },
+              {
+                "label": "sum",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "12, 13, 6"
+              },
+              {
+                "label": "sum",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "13"
+              },
+              {
+                "label": "Left",
+                "value": "16"
+              },
+              {
+                "label": "Right",
+                "value": "14"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "13, 16, 3"
+              },
+              {
+                "label": "sum",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "13, 16, 1"
+              },
+              {
+                "label": "sum",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "13, 14, 6"
+              },
+              {
+                "label": "sum",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "14"
+              },
+              {
+                "label": "Left",
+                "value": "17"
+              },
+              {
+                "label": "Right",
+                "value": "15"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "14, 17, 3"
+              },
+              {
+                "label": "sum",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "14, 17, 1"
+              },
+              {
+                "label": "sum",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "14, 15, 6"
+              },
+              {
+                "label": "sum",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "15"
+              },
+              {
+                "label": "Left",
+                "value": "18"
+              },
+              {
+                "label": "Right",
+                "value": "16"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "15, 18, 3"
+              },
+              {
+                "label": "sum",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "15, 18, 1"
+              },
+              {
+                "label": "sum",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "15, 16, 6"
+              },
+              {
+                "label": "sum",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "39",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "16"
+              },
+              {
+                "label": "Left",
+                "value": "19"
+              },
+              {
+                "label": "Right",
+                "value": "17"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "16, 19, 3"
+              },
+              {
+                "label": "sum",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "16, 19, 1"
+              },
+              {
+                "label": "sum",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "16, 17, 6"
+              },
+              {
+                "label": "sum",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "41",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "17"
+              },
+              {
+                "label": "Left",
+                "value": "20"
+              },
+              {
+                "label": "Right",
+                "value": "18"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "17, 20, 3"
+              },
+              {
+                "label": "sum",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "17, 20, 1"
+              },
+              {
+                "label": "sum",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "17, 18, 6"
+              },
+              {
+                "label": "sum",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "41"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "43",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "18"
+              },
+              {
+                "label": "Left",
+                "value": "21"
+              },
+              {
+                "label": "Right",
+                "value": "19"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "18, 21, 3"
+              },
+              {
+                "label": "sum",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "18, 21, 1"
+              },
+              {
+                "label": "sum",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "18, 19, 6"
+              },
+              {
+                "label": "sum",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "43"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "19"
+              },
+              {
+                "label": "Left",
+                "value": "22"
+              },
+              {
+                "label": "Right",
+                "value": "20"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "19, 22, 3"
+              },
+              {
+                "label": "sum",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "19, 22, 1"
+              },
+              {
+                "label": "sum",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "19, 20, 6"
+              },
+              {
+                "label": "sum",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through tree root to leaf sum",
+        "answer": "47",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "20"
+              },
+              {
+                "label": "Left",
+                "value": "23"
+              },
+              {
+                "label": "Right",
+                "value": "21"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "20, 23, 3"
+              },
+              {
+                "label": "sum",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "20, 23, 1"
+              },
+              {
+                "label": "sum",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sum one complete root-to-leaf path.",
+            "cells": [
+              {
+                "label": "path",
+                "value": "20, 21, 6"
+              },
+              {
+                "label": "sum",
+                "value": "47"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An internal node cannot terminate a root-to-leaf path.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(h)",
+          "assumptions": "DFS on a tree with height h."
+        }
+      }
+    }
+  ]
+}
