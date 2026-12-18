@@ -40,3 +40,23 @@ def test_rejects_arbitrary_frame_keys_and_misaligned_hints():
     q=item()
     q["practice_visuals"]["hints"]=[]
     assert practice_visuals(q,hints_used=0,answered=False) is None
+
+
+def test_reviewed_frame_only_visuals_keep_answer_material_private():
+    q = item()
+    q["practice_visuals"]["solution"] = None
+    before = practice_visuals(q, hints_used=0, answered=False)
+    assert before == {"neutral": q["practice_visuals"]["neutral"], "hints": []}
+    after = practice_visuals(q, hints_used=1, answered=True)
+    assert len(after["hints"]) == 1
+    assert "solution" not in after
+    after["neutral"]["cells"][0]["value"] = "mutated"
+    assert q["practice_visuals"]["neutral"]["cells"][0]["value"] == "1"
+
+
+def test_non_null_invalid_lab_still_fails_closed():
+    q = item()
+    q["practice_visuals"]["solution"]["scenarios"].pop()
+    assert practice_visuals(q, hints_used=0, answered=False) is None
+    q["practice_visuals"]["solution"] = {}
+    assert practice_visuals(q, hints_used=2, answered=True) is None
