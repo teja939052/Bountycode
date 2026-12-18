@@ -4,3 +4,5 @@ export function answerDoubt(facts:GuideFact[],question:string,kind?:string):{sta
 export function guideFocus(context:unknown,localFeedback?:boolean|null):{mode:string;text:string};
 export function routeWindow(titles:string[],current:number):{index:number;total:number;progress:number;previous:string|null;current:string;next:string|null}|null;
 export function routeMotion(previous:number,current:number,total:number):{direction:"still"|"forward"|"backward";animate:boolean};
+
+export function practiceContextFacts(view:unknown):GuideFact[];

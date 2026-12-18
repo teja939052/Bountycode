@@ -31,7 +31,7 @@ export function answerDoubt(facts,question,kind="search"){
    found=ranked[0]?.f;
   }
  }
- if(!found)return {status:"unavailable",message:"I couldn't match that doubt to the visible lesson material. Try a specific term from this step, or use the concept or example option.",fact_ids:[]};
+ if(!found)return {status:"unavailable",message:"I couldn't match that doubt to the visible study material. Try a specific term from this step, or use the concept or example option.",fact_ids:[]};
  return {status:"authored_reference",message:found.text,fact_ids:[found.id],label:found.label};
 }
 export function guideFocus(context,localFeedback){
@@ -52,4 +52,22 @@ export function routeMotion(previous,current,total){
  if(!Number.isInteger(previous)||!Number.isInteger(current)||!Number.isInteger(total)||total<1||previous<0||previous>=total||current<0||current>=total)return {direction:"still",animate:false};
  const delta=current-previous;
  return {direction:delta===1?"forward":delta===-1?"backward":"still",animate:Math.abs(delta)===1};
+}
+
+// Use only the confirmed formative DTO. Never inspect arbitrary source or hidden keys.
+export function practiceContextFacts(view){
+ if(!view||view.mode!=="formative"||!view.question||typeof view.question.prompt!=="string")return [];
+ const accepted=view.result?.status==="accepted";
+ const facts=contextFacts({},accepted?view.result.feedback:undefined,view.hints);
+ const add=(id,label,value)=>{if(typeof value==="string"&&value.trim())facts.push({id,label,text:value.trim().slice(0,4000)})};
+ add("concept","Current question",view.question.prompt);
+ if(!view.result){
+  add("example","Visible problem context",view.question.context);
+  add("tip","Visible problem illustration",view.visuals?.neutral?.caption);
+ }
+ if(accepted){
+  add("tip","Displayed choice feedback",view.review?.option_feedback);
+  add("example","Displayed correct choice",view.review?.correct?.text);
+ }
+ return facts;
 }

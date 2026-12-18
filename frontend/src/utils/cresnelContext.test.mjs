@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {contextFacts,answerDoubt,guideFocus,routeWindow,routeMotion} from "./cresnelContext.mjs";
+import {contextFacts,answerDoubt,guideFocus,routeWindow,routeMotion,practiceContextFacts} from "./cresnelContext.mjs";
 test("private answer fields and unrevealed hints never enter contextual facts",()=>{
  const facts=contextFacts({content:"A loop checks its condition.",example:"for x in values",correct_index:2,expected_output:"secret",explanation:"secret",hints:["secret"]});
  assert.deepEqual(facts.map(f=>f.id),["concept","example"]);
@@ -45,4 +45,21 @@ test("revealed hints are queryable without exposing remaining hints",()=>{
  assert.equal(answerDoubt(facts,"","hint").message,"Check the last valid index.");
  assert.equal(answerDoubt(facts,"hidden sentinel").status,"unavailable");
  assert.equal(JSON.stringify(facts).includes("hidden sentinel"),false);
+});
+
+test("practice guide exposes only confirmed formative facts",()=>{
+ const view={mode:"formative",question:{prompt:"Count loop iterations",context:"Read the bound",correct_answer:"PRIVATE"},hints:["Check termination"],hidden_hints:["PRIVATE"],review:{correct:{text:"PRIVATE"},option_feedback:"PRIVATE"},result:null};
+ const before=practiceContextFacts(view);
+ assert.equal(JSON.stringify(before).includes("PRIVATE"),false);
+ assert.equal(answerDoubt(before,"","hint").message,"Check termination");
+ assert.equal(answerDoubt(before,"","concept").message,"Count loop iterations");
+ const rejected=practiceContextFacts({...view,result:{status:"rejected",feedback:"PRIVATE"}});
+ assert.equal(JSON.stringify(rejected).includes("PRIVATE"),false);
+ const done=practiceContextFacts({...view,result:{status:"accepted",feedback:"Compare the final bound."},review:{correct:{text:"Three"},option_feedback:"The last condition fails."}});
+ assert.equal(answerDoubt(done,"","feedback").message,"Compare the final bound.");
+ assert.equal(answerDoubt(done,"","example").message,"Three");
+ assert.ok(done.some(f=>f.text==="The last condition fails."));
+ assert.ok(!done.some(f=>f.text==="Read the bound"));
+ assert.deepEqual(practiceContextFacts({...view,mode:"assessment"}),[]);
+ assert.deepEqual(practiceContextFacts({prompt:"Public preview"}),[]);
 });
