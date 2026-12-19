@@ -101,7 +101,11 @@ def _repair_context(row):
 def _check_context(row):
     basis = (row.simulation_states or {}).get("cognitive_check_basis")
     kind = (basis or {}).get("mapping", {}).get("kind")
-    return {"check_kind":kind} if kind in {"acquisition","transfer","retention"} else {}
+    result = {"check_kind":kind} if kind in {"acquisition","transfer","retention"} else {}
+    scope = (row.simulation_states or {}).get("lesson_scope")
+    if isinstance(scope, dict) and isinstance(scope.get("slug"), str) and isinstance(scope.get("version"), str):
+        result.update(concept_lesson_id=scope["slug"], concept_lesson_version=scope["version"])
+    return result
 
 
 def _view(row, q):
