@@ -10,6 +10,7 @@ import {experimentKind} from '../components/learning/conceptModels.mjs';
 import {transferAllowed} from '../components/learning/transferPracticeModel';
 import {transferBindingFor} from '../components/learning/transferBindings';
 import {matchesLearningBinding} from '../components/learning/learningBindingIdentity';
+import {recoveredSimulationIdentity} from '../components/learning/foundation-labs/recoveredSimulationIdentities';
 import {contrastAllowed} from '../components/learning/contrastModel';
 import {contrastBindingFor} from '../components/learning/contrastBindings';
 import {eliminationBindingFor} from '../components/learning/eliminationBindings';
@@ -58,6 +59,7 @@ import { DynamicLessonPage, PageType } from "../components/learning/DynamicLesso
 
 const RecoveredTransferLab=lazy(()=>import("../components/learning/TransferPracticeLab"));
 const RecoveredTopicExperiment=lazy(()=>import("../components/learning/TopicExperiment"));
+const RecoveredSimulationSlot=lazy(()=>import("../components/learning/foundation-labs/RecoveredSimulationSlot"));
 
 const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 const CresnelReview = lazy(() => import("../components/learning/CresnelReview"));
@@ -902,7 +904,7 @@ export default function LessonPlayer() {
             return binding&&transferAllowed(import.meta.env.VITE_ENABLE_TRANSFER_PRACTICE!=="false",phase,lesson,step,binding)
               ? <Suspense fallback={<p role="status">Opening transfer activity…</p>}><RecoveredTransferLab key={lessonSlug+":"+step.step_id+":"+lesson.version} mode={binding.mode}/></Suspense> : null;
           })()}
-          {currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&(experimentKind(lessonSlug,lesson.skill_id)?<Suspense fallback={<p role="status">Opening experiment…</p>}><RecoveredTopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/></Suspense>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/> )}
+          {phase==="learn"&&currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&(step.step_type==="explain"&&matchesLearningBinding(lesson,recoveredSimulationIdentity(lessonSlug))?<Suspense fallback={<p role="status">Opening subject simulation…</p>}><RecoveredSimulationSlot key={lessonSlug} lessonSlug={lessonSlug} lesson={lesson} preferredLanguage={preferredLanguage}/></Suspense>:experimentKind(lessonSlug,lesson.skill_id)?<Suspense fallback={<p role="status">Opening experiment…</p>}><RecoveredTopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/></Suspense>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
           {GoldenCTLab && !lesson.cresnel_theme && searchParams.get("golden")==="1" && currentStep===0 && lesson.skill_id && <Suspense fallback={<p>Loading formative developer preview…</p>}><GoldenCTLab key={lessonSlug} skill={lesson.skill_id} lesson={lesson.slug || lesson.id}/></Suspense>}
 
           {step.example && (
