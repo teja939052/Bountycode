@@ -9,6 +9,15 @@ import ConceptExperiment from '../components/learning/ConceptExperiment';
 import {experimentKind} from '../components/learning/conceptModels.mjs';
 import {transferAllowed} from '../components/learning/transferPracticeModel';
 import {transferBindingFor} from '../components/learning/transferBindings';
+import {matchesLearningBinding} from '../components/learning/learningBindingIdentity';
+import {contrastAllowed} from '../components/learning/contrastModel';
+import {contrastBindingFor} from '../components/learning/contrastBindings';
+import {eliminationBindingFor} from '../components/learning/eliminationBindings';
+import {eliminationAllowed} from '../components/learning/eliminationModel';
+import {reasoningBindingFor} from '../components/learning/reasoningBindings';
+import {workspaceAllowed} from '../components/learning/reasoningWorkspaceModel';
+import EliminationWorkspace from '../components/learning/EliminationWorkspace';
+import ReasoningWorkspace from '../components/learning/ReasoningWorkspace';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
 import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
@@ -919,7 +928,7 @@ export default function LessonPlayer() {
           {currentStep===0 && searchParams.get("cresnel_review")==="1" && <Suspense fallback={<p role="status">Loading Cresnel review…</p>}><CresnelReview key={lessonSlug} lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           {step.cresnel_lab && <Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           <CresnelDoubts key={lessonSlug+":"+currentStep} lessonSlug={lessonSlug} title={step.title} facts={contextFacts(step,showExplanation?answerResult?.explanation:undefined,revealHints(step.hints,hintsRevealed))} feedback={answerResult?.correct}/>
-          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
+          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (
             <pre className="mb-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#101820] p-4 text-sm leading-6 text-slate-100">
