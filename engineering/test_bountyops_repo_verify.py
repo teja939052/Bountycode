@@ -8,6 +8,7 @@ from dataclasses import replace
 from unittest.mock import patch
 
 from bountyops_authority import canonical
+from bountyops_check_catalog import TrustedCheckCatalog
 from bountyops_repository import FilePolicy, Repository
 from bountyops_repo_verify import RepositoryStaticVerifier, MAX_AGE, _lex_check
 from bountyops_workspace import CandidateWorkspace, WorkspaceError
@@ -78,8 +79,62 @@ class StaticRepositoryVerificationTests(unittest.TestCase):
                              [("src/app.js", "ecma-lex"), ("src/math.py", "python-ast"),
                               ("src/style.css", "css-lex"), ("src/view.ts", "ecma-lex")])
             self.assertEqual(report["candidate_sha256"], candidate.sha256)
+            self.assertEqual(report["commit"], self.commit)
             self.assertEqual(report["receipt_sha256"], workspace.receipt.sha256)
+            self.assertEqual(report["catalog_sha256"], TrustedCheckCatalog().sha256)
             self.assertEqual(report["scope"], "static_syntax_and_workspace_integrity_only")
+
+    def test_catalog_manifest_is_complete_and_candidate_bound(self):
+        candidate = self.candidate()
+        with self.workspace(candidate) as workspace:
+            bundle = self.verifier.verify(workspace, candidate, issued_at=100)
+            self.assertEqual(bundle.manifest["required_checks"],
+                             list(TrustedCheckCatalog().check_ids))
+            self.assertEqual(bundle.manifest["candidate_sha256"], candidate.sha256)
+            self.assertEqual(bundle.manifest["commit"], self.commit)
+            self.assertEqual(bundle.manifest["receipt_sha256"], workspace.receipt.sha256)
+
+    def test_behavioral_checks_explicitly_unavailable_and_release_blocked(self):
+        candidate = self.candidate()
+        with self.workspace(candidate) as workspace:
+            bundle = self.verifier.verify(workspace, candidate, issued_at=100)
+            report = json.loads(bundle.report)
+            behavioral = [x for x in report["catalog_results"]
+                          if x["check_id"].startswith("behavior.")]
+            self.assertEqual({x["status"] for x in behavioral}, {"UNSUPPORTED"})
+            self.assertEqual(bundle.status, "STATIC_ACCEPTED")
+            self.assertEqual(bundle.evidence.status, "BLOCKED")
+            self.assertFalse(bundle.release_authorized)
+
+    def test_tampered_catalog_manifest_blocks_static_evaluation(self):
+        candidate = self.candidate()
+        with self.workspace(candidate) as workspace:
+            bundle = self.verifier.verify(workspace, candidate, issued_at=100)
+            manifest = dict(bundle.manifest, candidate_sha256="0" * 64)
+            altered = replace(bundle, manifest=manifest)
+            self.assertEqual(self.verifier.evaluate(workspace, candidate, altered, now=100),
+                             "BLOCKED")
+
+    def test_tampered_catalog_evidence_blocks_static_evaluation(self):
+        candidate = self.candidate()
+        with self.workspace(candidate) as workspace:
+            bundle = self.verifier.verify(workspace, candidate, issued_at=100)
+            evidence = replace(bundle.evidence, mac="0" * 64)
+            altered = replace(bundle, evidence=evidence)
+            self.assertEqual(self.verifier.evaluate(workspace, candidate, altered, now=100),
+                             "BLOCKED")
+
+    def test_different_catalog_policy_blocks_static_evaluation(self):
+        candidate = self.candidate()
+        with self.workspace(candidate) as workspace:
+            bundle = self.verifier.verify(workspace, candidate, issued_at=100)
+            other = TrustedCheckCatalog(tuple(
+                x for x in [TrustedCheckCatalog().definition(i)
+                            for i in TrustedCheckCatalog().check_ids]
+                if x.check_id != "static.css.lex"
+            ))
+            self.assertEqual(RepositoryStaticVerifier(KEY, other).evaluate(
+                workspace, candidate, bundle, now=100), "BLOCKED")
 
     def test_python_syntax_error_blocks(self):
         candidate = self.candidate({"src/math.py": "def twice(:\n    pass\n"})

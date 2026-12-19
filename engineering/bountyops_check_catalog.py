@@ -92,16 +92,19 @@ class TrustedCheckCatalog:
         except (KeyError, TypeError):
             raise CatalogError("Unknown check identifier") from None
 
-    def validate_manifest(self, manifest, *, commit, receipt_sha256):
+    def validate_manifest(self, manifest, *, commit, candidate_sha256, receipt_sha256):
         if type(manifest) is not dict or set(manifest) != {
-            "schema", "catalog_sha256", "commit", "receipt_sha256", "required_checks"
+            "schema", "catalog_sha256", "commit", "candidate_sha256",
+            "receipt_sha256", "required_checks"
         }:
             raise ManifestError("Invalid manifest fields")
         if (manifest["schema"] != SCHEMA or type(manifest["schema"]) is not int
                 or manifest["catalog_sha256"] != self.sha256
                 or manifest["commit"] != commit
+                or manifest["candidate_sha256"] != candidate_sha256
                 or manifest["receipt_sha256"] != receipt_sha256
                 or not HEX40.fullmatch(commit or "")
+                or not HEX64.fullmatch(candidate_sha256 or "")
                 or not HEX64.fullmatch(receipt_sha256 or "")):
             raise ManifestError("Manifest identity mismatch")
         required = manifest["required_checks"]
@@ -110,20 +113,23 @@ class TrustedCheckCatalog:
         if any(type(x) is not str for x in required) or len(required) != len(set(required)):
             raise ManifestError("Duplicate or malformed required check")
         for check_id in required:
-            definition = self.definition(check_id)
-            if not definition.enabled:
-                raise ManifestError("Required check is not enabled")
+            self.definition(check_id)
+        if tuple(required) != self.check_ids:
+            raise ManifestError("Manifest must contain the complete catalog inventory")
         return tuple(required)
 
-    def manifest(self, *, commit, receipt_sha256, required_checks):
+    def manifest(self, *, commit, candidate_sha256, receipt_sha256, required_checks=None):
+        checks = self.check_ids if required_checks is None else tuple(required_checks)
         value = {
             "schema": SCHEMA,
             "catalog_sha256": self.sha256,
             "commit": commit,
+            "candidate_sha256": candidate_sha256,
             "receipt_sha256": receipt_sha256,
-            "required_checks": list(required_checks),
+            "required_checks": list(checks),
         }
-        self.validate_manifest(value, commit=commit, receipt_sha256=receipt_sha256)
+        self.validate_manifest(value, commit=commit, candidate_sha256=candidate_sha256,
+                               receipt_sha256=receipt_sha256)
         return value
 
 
@@ -148,9 +154,10 @@ class EvidenceManifestAuthority:
     def _mac(self, report):
         return hmac.new(self._key, report, hashlib.sha256).hexdigest()
 
-    def issue(self, manifest, results, *, commit, receipt_sha256):
+    def issue(self, manifest, results, *, commit, candidate_sha256, receipt_sha256):
         required = self.catalog.validate_manifest(
-            manifest, commit=commit, receipt_sha256=receipt_sha256
+            manifest, commit=commit, candidate_sha256=candidate_sha256,
+            receipt_sha256=receipt_sha256
         )
         if type(results) is not list:
             raise EvidenceError("Results must be a list")
@@ -185,6 +192,7 @@ class EvidenceManifestAuthority:
             "schema": SCHEMA,
             "catalog_sha256": self.catalog.sha256,
             "commit": commit,
+            "candidate_sha256": candidate_sha256,
             "receipt_sha256": receipt_sha256,
             "manifest_sha256": digest(canonical(manifest)),
             "results": normalized,
@@ -193,24 +201,27 @@ class EvidenceManifestAuthority:
         })
         return EvidenceBundle(report, self._mac(report), overall, False)
 
-    def evaluate(self, bundle, manifest, *, commit, receipt_sha256):
+    def inspect(self, bundle, manifest, *, commit, candidate_sha256, receipt_sha256):
+        """Return an authenticated report, including valid BLOCKED reports."""
         try:
             if (type(bundle) is not EvidenceBundle or bundle.release_authorized
                     or bundle.status not in {"PASS", "BLOCKED"}
                     or not hmac.compare_digest(self._mac(bundle.report), bundle.mac)):
                 raise EvidenceError("Invalid evidence authentication")
             required = self.catalog.validate_manifest(
-                manifest, commit=commit, receipt_sha256=receipt_sha256
+                manifest, commit=commit, candidate_sha256=candidate_sha256,
+                receipt_sha256=receipt_sha256
             )
             report = json.loads(bundle.report.decode("ascii"))
             expected_fields = {
-                "schema", "catalog_sha256", "commit", "receipt_sha256",
+                "schema", "catalog_sha256", "commit", "candidate_sha256", "receipt_sha256",
                 "manifest_sha256", "results", "status", "release_authorized"
             }
             if (type(report) is not dict or set(report) != expected_fields
                     or report["schema"] != SCHEMA or type(report["schema"]) is not int
                     or report["catalog_sha256"] != self.catalog.sha256
                     or report["commit"] != commit
+                    or report["candidate_sha256"] != candidate_sha256
                     or report["receipt_sha256"] != receipt_sha256
                     or report["manifest_sha256"] != digest(canonical(manifest))
                     or report["release_authorized"] is not False
@@ -237,6 +248,12 @@ class EvidenceManifestAuthority:
             expected_status = "PASS" if all(x["status"] == "PASS" for x in results) else "BLOCKED"
             if expected_status != report["status"]:
                 raise EvidenceError("Overall status mismatch")
-            return expected_status
+            return report
         except (ValueError, TypeError, KeyError, UnicodeError, AttributeError):
-            return "BLOCKED"
+            return None
+
+    def evaluate(self, bundle, manifest, *, commit, candidate_sha256, receipt_sha256):
+        report = self.inspect(bundle, manifest, commit=commit,
+                              candidate_sha256=candidate_sha256,
+                              receipt_sha256=receipt_sha256)
+        return report["status"] if report is not None else "BLOCKED"
