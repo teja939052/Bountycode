@@ -102,6 +102,7 @@ type Step = {
 
 
 type LessonContent = {
+  version?: string;
   cresnel_theme?: string;
   language?: string;
   teaching_mode?: "concise_explanation" | "worked_example" | "interactive_lab" | null;
