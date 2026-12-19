@@ -1156,9 +1156,10 @@ export default function LessonPlayer() {
           )}
 
           {(["interactive", "practice", "debug_choice", "api_scenario"].includes(step.step_type)) &&
-            step.options && (
-              <div className="space-y-2 mb-4">
-                {step.options.map((opt, idx) => {
+            step.options && (() => {
+              const options=step.options;
+              const optionsView=(<div className="space-y-2 mb-4">
+                {options.map((opt, idx) => {
                   const isSelected = selectedAnswer === idx;
                   const isCorrect = answerResult?.correctIndex === idx;
                   let cls =
@@ -1197,8 +1198,16 @@ export default function LessonPlayer() {
                     </button>
                   );
                 })}
-              </div>
-            )}
+              </div>);
+              if(lesson.cresnel_theme)return optionsView;
+              const elimination=eliminationBindingFor(lessonSlug);
+              if(elimination&&matchesLearningBinding(lesson,elimination)&&eliminationAllowed(import.meta.env.VITE_ENABLE_ELIMINATION_WORKSPACE!=="false",phase,step.step_type,options.length))
+                return <EliminationWorkspace key={lessonSlug+":"+lesson.version+":"+(step.step_id??currentStep)+":"+JSON.stringify(options)} mode={elimination.mode} options={options} submitted={showExplanation&&!!answerResult} selectedIndex={selectedAnswer} correct={answerResult?.correct??null} saving={saving}>{optionsView}</EliminationWorkspace>;
+              const binding=reasoningBindingFor(lessonSlug);
+              return binding&&matchesLearningBinding(lesson,binding)&&workspaceAllowed(import.meta.env.VITE_ENABLE_REASONING_WORKSPACE!=="false",step.step_type,phase,options.length)
+                ? <ReasoningWorkspace key={lessonSlug+":"+lesson.version+":"+(step.step_id??currentStep)+":"+JSON.stringify(options)} mode={binding.mode} submitted={showExplanation&&!!answerResult} correct={answerResult?.correct??null}>{optionsView}</ReasoningWorkspace>
+                : optionsView;
+            })()}
 
             {step.step_id && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string) && step.content && (
               <LessonExplanation key={lessonSlug + ":" + step.step_id} lessonId={lessonSlug} stepId={step.step_id} content={step.content} example={step.example} reason={step.tip}/>
