@@ -1,6 +1,7 @@
 """Read-only scheduling signals. Never grade, grant mastery, close repairs or write SRS."""
 from collections import defaultdict
-from datetime import timedelta
+from dataclasses import replace
+from datetime import datetime
 from zoneinfo import ZoneInfo
 from app.services.preparation_schedule import ExistingMission
 from app.services.cognitive_evidence import repair_events
@@ -14,6 +15,7 @@ def completed_checks(rows, day):
     """Account each owned, accepted completed check once, even when its inventory is exhausted."""
     totals = defaultdict(int)
     seen = set()
+    attempts = set()
     repair_totals = defaultdict(int)
     for row in rows:
         if row.state == "cognitive_repair_protocol":
@@ -21,19 +23,35 @@ def completed_checks(rows, day):
                 key = ('repair',step['encounter'])
                 if key in seen or step['timestamp'].astimezone(ZONE).date()!=day:
                     continue
+                attempt = step.get("attempt_id") if step["role"] == "retest" else None
+                if attempt is not None and attempt in attempts:
+                    continue
                 seen.add(key)
+                if attempt is not None:
+                    attempts.add(attempt)
                 target = totals if step['role']=='retest' else repair_totals
                 target[step['skill']] += step['estimated_minutes']
             continue
-        if row.id in seen or row.state != "independent_assessment" or not row.completed or row.completed_at is None:
+        key = ("assessment", row.id)
+        if (key in seen or row.state != "independent_assessment" or row.completed is not True
+                or not isinstance(row.completed_at, datetime) or row.completed_at.utcoffset() is None
+                or not isinstance(row.lesson_id, str) or not row.lesson_id.startswith("released-assessment:")):
             continue
         if row.completed_at.astimezone(ZONE).date() != day:
             continue
-        result = (row.step_results or {}).get("result") or {}
-        skill = (row.simulation_states or {}).get("skill_id")
-        if not isinstance(skill, str) or not skill or result.get("status") != "accepted" or type(result.get("correct")) is not bool or not result.get("attempt_id"):
+        state, steps = row.simulation_states, row.step_results
+        if not isinstance(state, dict) or not isinstance(steps, dict):
             continue
-        seen.add(row.id)
+        result = steps.get("result")
+        skill = state.get("skill_id")
+        if not isinstance(result, dict) or not isinstance(skill, str) or not skill.strip():
+            continue
+        attempt = result.get("attempt_id")
+        if (result.get("status") != "accepted" or type(result.get("correct")) is not bool
+                or not isinstance(attempt, str) or not attempt.strip() or attempt in attempts):
+            continue
+        seen.add(key)
+        attempts.add(attempt)
         totals[skill] += CHECK_MINUTES
     return tuple(ExistingMission("assessment_"+skill, "assessment", "assessment:"+skill,
         skill.split(".", 1)[0], skill, "completed", minutes)
@@ -45,7 +63,7 @@ def completed_checks(rows, day):
 
 def retention_priority(due_at, day):
     """Bounded urgency for due skill-level review cards, not a forgetting probability."""
-    if due_at is None or due_at.utcoffset() is None:
+    if not isinstance(due_at, datetime) or due_at.utcoffset() is None:
         return 0.0
     overdue = (day - due_at.astimezone(ZONE).date()).days
     return min(1.0, .8 + .04 * overdue) if overdue >= 0 else 0.0
@@ -76,3 +94,25 @@ def adaptive_difficulty(base_fit, difficulty, evidence):
     fit = max(.35, 1.0 - .25 * abs(rank-desired))
     weight = min(.8, count / (count + 6))
     return max(0., min(1., (1-weight)*base_fit + weight*fit))
+
+
+def without_competing_checks(records, *, remaining):
+    """Suppress generic checks only when an actionable repair is in this plan.
+
+    Keep actual retention checks and other skills. Forecast days without live
+    repair records retain ordinary assessments; no evidence is written here.
+    """
+    repairing = {r.skill_id for r in records if r.kind == "repair" and r.available and r.minutes <= remaining}
+    return [r for r in records if not (r.kind == "assessment" and r.skill_id in repairing and r.retention_urgency <= 0)]
+
+
+def prioritize_checks(records, *, due_by_skill, repair_skills, day, remaining):
+    """Apply actual due-review urgency before resolving repair competition."""
+    prioritized = []
+    for record in records:
+        if record.kind == "assessment":
+            due, repair = check_priority(record.skill_id, due_by_skill, repair_skills, day)
+            record = replace(record, retention_urgency=max(due, record.retention_urgency),
+                             repair_urgency=repair)
+        prioritized.append(record)
+    return without_competing_checks(prioritized, remaining=remaining)

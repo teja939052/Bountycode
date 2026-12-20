@@ -1,318 +1,86 @@
-import { useState, useCallback, useEffect, useRef } from "react";
-import {
-  Play,
-  Pause,
-  SkipForward,
-  SkipBack,
-  Code2,
-  Zap,
-  Timer,
-  Layers,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-import { compilerApi } from "../../services/api/coding";
-import { Card } from "../design-system/Card";
-import { Button } from "../design-system/Button";
+import {useEffect,useRef,useState} from "react";
+import {compilerApi} from "../../services/api/coding";
+import {browserCompilerEnabled,runBrowserCode} from "../../services/browserCompiler";
+import {buildPythonTraceProgram,parsePythonTrace} from "../../utils/pythonTraceHarness.mjs";
+import {normalizeTrace, type NormalizedTrace} from "../../utils/tracePresentation.mjs";
+import VisualState from "./VisualState";
+import SnapshotChanges from "./SnapshotChanges";
+import TraceControls from "./TraceControls";
+import DiagnosticHints from "./DiagnosticHints";
+import {clampCursor, changedCells} from "../../utils/learningTimeline.mjs";
+import GuideCreature from "./GuideCreature";
+import "./cresnelReview.css";
 
-interface TraceStep {
-  step: number;
-  line: number;
-  action: string;
-  variables: Record<string, string>;
-  explanation?: string;
+type Props={code:string;language?:string;stdin?:string;className?:string;providedTrace?:unknown};
+export default function CodeTracer(props:Props){
+ // Remount synchronously when the source/input identity changes. An older
+ // async response or playback cursor must never appear against new source.
+ const identity=JSON.stringify([props.code,props.language??"python",props.stdin??""]);
+ return <TraceSession key={identity} {...props}/>;
 }
-
-interface TraceResult {
-  algorithm: string;
-  steps: TraceStep[];
-  output?: string;
-  time_complexity?: string;
-  space_complexity?: string;
-  key_insights?: string[];
-  source?: string;
-}
-
-interface CodeTracerProps {
-  code: string;
-  language?: string;
-  stdin?: string;
-  className?: string;
-}
-
-export default function CodeTracer({ code, language = "python", stdin = "", className = "" }: CodeTracerProps) {
-  const [trace, setTrace] = useState<TraceResult | null>(null);
-  const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const [isRunning, setIsRunning] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [speed,setSpeed]=useState(2);
-  const animationRef = useRef<number>(0);
-
-  const generateTrace = useCallback(async () => {
-    clearTimeout(animationRef.current);
-    setIsRunning(false);
-    setIsLoading(true);
-    try {
-      const result = await compilerApi.traceCode({ code, language, stdin });
-      setTrace({
-        algorithm: "Code Trace",
-        steps: (result.trace || []).map((step: string, idx: number) => ({
-          step: idx + 1,
-          line: 0, // String trace events have no reliable source-line mapping.
-          action: step,
-          variables: {},
-        })),
-        output: result.output,
-        key_insights: result.errors?.length ? result.errors : ["Trace completed successfully"],
-        source: "ast_trace",
-      } as TraceResult);
-      setCurrentStepIndex(0);
-    } catch (e: any) {
-      setTrace({
-        algorithm: "Unknown",
-        steps: [],
-        output: "",
-        key_insights: ["Trace generation failed: " + (e?.detail || e?.message || "Unknown error")],
-        source: "error",
-      } as TraceResult);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [code, language, stdin]);
-
-  useEffect(() => {
-    generateTrace();
-    return () => clearTimeout(animationRef.current);
-  }, [generateTrace]);
-
-  const currentStep = trace?.steps?.[currentStepIndex] || null;
-  const totalSteps = trace?.steps.length || 0;
-  const progressPct = totalSteps > 0 ? Math.round(((currentStepIndex + 1) / totalSteps) * 100) : 0;
-
-  const playAnimation = useCallback(() => {
-    if (!trace || isRunning || !trace.steps.length) return;
-    setIsRunning(true);
-    let i = currentStepIndex;
-    const tick = () => {
-      if (i < trace.steps.length - 1) {
-        i++;
-        setCurrentStepIndex(i);
-        animationRef.current = window.setTimeout(() => tick(), 800/speed) as unknown as number;
-      } else {
-        setIsRunning(false);
-      }
-    };
-    tick();
-  }, [trace, currentStepIndex, isRunning, speed]);
-
-  const goToStep = (index: number) => {
-    if (index >= 0 && index < totalSteps) {
-      setCurrentStepIndex(index);
-    }
-  };
-
-  const lineNumbers = code.split("\n").map((_, i) => i + 1);
-  const currentLine = currentStep?.line || 0;
-
-  return (
-    <div className={`${className} w-full`}>
-      <div className="flex items-center justify-between mb-4 px-2">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-ocean flex items-center justify-center">
-            <Code2 size={16} className="text-white" />
-          </div>
-          <div>
-            <h3 className="font-bold text-text-primary">Code Execution Trace</h3>
-            <p className="text-xs text-text-muted capitalize">
-              {language} • {trace?.algorithm || "Analyzing..."}
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <Badge variant={trace?.source === "ast_trace" ? "success" : "default"}>
-            {trace?.source === "ast_trace" ? "Recorded trace events" : "Trace unavailable"}
-          </Badge>
-          <button type="button" onClick={()=>{if(isRunning){clearTimeout(animationRef.current);setIsRunning(false)}else playAnimation()}} disabled={!totalSteps||isLoading} className="rounded border px-2 py-1 text-sm">{isRunning?"Pause":"Play"}</button><select aria-label="Trace speed" disabled={isRunning} className="rounded border p-1 text-xs" value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[0.5,1,1.5,2].map(n=><option key={n} value={n}>{n}×</option>)}</select><button
-            onClick={generateTrace}
-            className="text-xs font-mono text-primary hover:text-primary-dark transition-colors"
-          >
-            Re-run
-          </button>
-        </div>
-      </div>
-
-      {isLoading && (
-        <div className="flex items-center justify-center py-12">
-          <div className="flex flex-col items-center gap-3">
-            <div className="w-10 h-10 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
-            <p className="text-text-muted text-sm">Generating execution trace...</p>
-          </div>
-        </div>
-      )}
-
-      {trace && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7">
-            <Card variant="dark" padding="none" radius="lg" className="overflow-hidden shadow-card-hover">
-              <div className="bg-[#0d1117] border-b border-white/5 px-4 py-2 flex items-center justify-between">
-                <span className="text-xs font-mono text-text-muted">{language}</span>
-                <div className="flex items-center gap-1">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: i === 1 ? "#ff5f56" : i === 2 ? "#ffbd2e" : "#27c93f" }} />
-                  ))}
-                </div>
-              </div>
-              <div className="relative overflow-x-auto">
-                <div className="flex min-w-full">
-                  <div className="w-14 shrink-0 bg-[#0d1117] border-r border-white/5">
-                    {lineNumbers.map((ln) => (
-                      <div
-                        key={ln}
-                        className={`w-full h-[24px] text-[11px] font-mono flex items-center justify-end pr-4 ${ln === currentLine ? "text-cyber-green font-bold bg-[rgba(34,197,94,0.1)]" : "text-brand-muted"}`}
-                      >
-                        {ln}
-                      </div>
-                    ))}
-                  </div>
-                  <div className="min-w-full p-4 font-mono text-sm leading-6 text-[#c9d1d9]">
-                    {code.split("\n").map((line, idx) => {
-                      const lineNum = idx + 1;
-                      const isCurrent = lineNum === currentLine;
-                      return (
-                        <div key={idx} className="flex items-start" style={{ backgroundColor: isCurrent ? "rgba(34, 197, 94, 0.08)" : "transparent" }}>
-                          <span className="inline-block w-14 shrink-0 pr-4 text-[11px] font-mono text-brand-muted select-none">{lineNum}</span>
-                          <span className="block break-whitespace">{line.replace(/ /g, "\u00A0")}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  {currentLine > 0 && (
-                    <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-primary to-ocean pointer-events-none" style={{ top: `${(currentLine - 1) * 24 + 50}px` }} />
-                  )}
-                </div>
-              </div>
-              <div className="bg-[#0d1117] border-t border-white/5 px-4 py-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-6 h-6 rounded flex items-center justify-center bg-cyber-green/20 text-cyber-green text-xs font-bold">▶</div>
-                    <span className="text-sm font-medium text-text-primary">{currentLine>0?`Line ${currentLine}`:`Event ${currentStepIndex+1}`} • {currentStep?.action || "No trace event"}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-1/2 bg-white/10 rounded-full h-1.5 overflow-hidden">
-                      <div className="h-full bg-cyber-green transition-all duration-300" style={{ width: `${progressPct}%` }} />
-                    </div>
-                    <span className="text-[10px] font-mono text-text-muted">{progressPct}%</span>
-                  </div>
-                </div>
-              </div>
-            </Card>
-          </div>
-
-          <div className="lg:col-span-5 space-y-6">
-            <Card variant="default" padding="md" radius="lg">
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="font-bold text-text-primary text-sm">Step {currentStepIndex + 1} / {totalSteps}</h4>
-                <div className="flex items-center gap-1">
-                  <Zap size={14} className="text-primary" />
-                  <span className="text-[10px] font-mono text-text-muted uppercase">{trace.source}</span>
-                </div>
-              </div>
-              <div className="mb-3">
-                <p className="text-text-secondary text-sm leading-relaxed">{currentStep?.action || ""}</p>
-              </div>
-              {currentStep?.explanation && (
-                <div className="bg-blue-50/50 border border-blue-100 rounded-lg p-3 mb-3">
-                  <p className="text-xs text-blue-800 leading-relaxed">{currentStep.explanation}</p>
-                </div>
-              )}
-              <div className="mb-4">
-                <h5 className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-2">Variable State</h5>
-                {currentStep?.variables && Object.keys(currentStep.variables).length > 0 ? (
-                  <div className="space-y-1">
-                    {Object.entries(currentStep.variables).map(([name, value]) => (
-                      <div key={name} className="flex items-center justify-between p-2 rounded bg-[#0d1117] border border-white/5 text-xs font-mono">
-                        <span className="text-text-primary">{name}</span>
-                        <span className="text-cyber-green">{value}</span>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-4">
-                    <span className="text-xs text-brand-muted">No variables in scope</span>
-                  </div>
-                )}
-              </div>
-              <div className="flex items-center justify-between pt-4 border-t border-border/40">
-                <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="sm" onClick={() => goToStep(0)} disabled={currentStepIndex === 0 || isRunning}>
-                    <SkipBack size={14} /> First
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={() => goToStep(Math.max(0, currentStepIndex - 1))} disabled={currentStepIndex === 0 || isRunning}>
-                    <ChevronLeft size={14} /> Prev
-                  </Button>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="sm" onClick={() => goToStep(Math.min(totalSteps - 1, currentStepIndex + 1))} disabled={currentStepIndex >= totalSteps - 1 || isRunning}>
-                    Next <ChevronRight size={14} />
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={() => goToStep(totalSteps - 1)} disabled={currentStepIndex >= totalSteps - 1 || isRunning}>
-                    Last <SkipForward size={14} />
-                  </Button>
-                </div>
-              </div>
-            </Card>
-
-            <Card variant="outlined" padding="md" radius="lg" className="border-primary/40">
-              <h4 className="font-bold text-text-primary text-sm mb-3 flex items-center gap-2">
-                <Timer size={14} className="text-primary" /> Output & Complexity
-              </h4>
-              <div className="space-y-3">
-                <div className="bg-[#0d1117] rounded-lg p-3 border border-white/5">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-mono text-text-muted">Output</span>
-                    <span className="text-[10px] font-mono text-text-muted">{trace.steps.length} steps</span>
-                  </div>
-                  <pre className="text-[10px] font-mono text-[#4ade80] overflow-x-auto">{trace.output || "(no output)"}</pre>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-lg bg-surface-2 border border-border/40">
-                    <span className="text-[10px] font-mono text-text-muted block mb-1">Time Complexity</span>
-                    <span className="text-sm font-bold text-text-primary">{trace.time_complexity || "Not reported"}</span>
-                  </div>
-                  <div className="p-3 rounded-lg bg-surface-2 border border-border/40">
-                    <span className="text-[10px] font-mono text-text-muted block mb-1">Space Complexity</span>
-                    <span className="text-sm font-bold text-text-primary">{trace.space_complexity || "Not reported"}</span>
-                  </div>
-                </div>
-              </div>
-            </Card>
-
-            {trace.key_insights && trace.key_insights.length > 0 && (
-              <Card variant="glass" padding="md" radius="lg">
-                <h4 className="font-bold text-text-primary text-sm mb-3 flex items-center gap-2">
-                  <Layers size={14} className="text-ocean" /> Key Insights
-                </h4>
-                <ul className="space-y-2">
-                  {trace.key_insights.map((insight, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs text-text-secondary leading-relaxed">
-                      <span className="mt-0.5 text-primary">▹</span>
-                      {insight}
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            )}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function Badge({ variant = "default", children }: { variant?: "default" | "success"; children: React.ReactNode }) {
-  const styles: Record<string, string> = {
-    default: "px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-surface-2 border border-border/40 text-text-muted",
-    success: "px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#22C55E]/10 border border-[#22C55E]/20 text-[#22C55E]",
-  };
-  return <span className={styles[variant]}>{children}</span>;
+function TraceSession({code,language="python",stdin="",className="",providedTrace}:Props){
+ const [trace,setTrace]=useState<NormalizedTrace|null>(null),[index,setIndex]=useState(0),[busy,setBusy]=useState(false);
+ const [playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1.5);
+ const epoch=useRef(0),localTrace=useRef<AbortController|null>(null);
+ useEffect(()=>()=>localTrace.current?.abort(),[]);
+ const lines=code.split("\n");
+ useEffect(()=>{
+  localTrace.current?.abort();localTrace.current=null;
+  epoch.current++;setTrace(providedTrace===undefined?null:normalizeTrace(providedTrace,code.split("\n").length));setIndex(0);setPlaying(false);setBusy(false);
+  return()=>{epoch.current++};
+ },[code,language,stdin,providedTrace]);
+ async function requestTrace(){
+  const run=++epoch.current;
+  setTrace(null);setIndex(0);setPlaying(false);setBusy(true);
+  try{
+   const raw=await compilerApi.analyzeSource({code,language});
+   if(epoch.current===run)setTrace(normalizeTrace(raw,code.split("\n").length));
+  }catch(e){
+   if(epoch.current===run)setTrace({kind:"unavailable",source:"unavailable",steps:[],output:null,message:e instanceof Error?e.message:"Trace unavailable."});
+  }finally{if(epoch.current===run)setBusy(false)}
+ }
+ async function observePython(){
+  if(busy||localTrace.current||language!=="python"||!browserCompilerEnabled(language))return;
+  const run=++epoch.current,controller=new AbortController();localTrace.current=controller;
+  setTrace(null);setIndex(0);setPlaying(false);setBusy(true);
+  try{
+   const nonce=crypto.randomUUID().replaceAll("-","");
+   const result=await runBrowserCode("python",buildPythonTraceProgram(code,nonce),stdin,controller.signal);
+   if(epoch.current===run)setTrace(normalizeTrace(parsePythonTrace(result,nonce,lines.length),lines.length));
+  }catch(e){
+   if(epoch.current===run)setTrace({kind:"unavailable",source:"unavailable",steps:[],output:null,message:e instanceof Error?e.message:"Instrumented browser run unavailable."});
+  }finally{if(localTrace.current===controller)localTrace.current=null;if(epoch.current===run)setBusy(false)}
+ }
+ const steps=trace?.steps??[],step=steps[index],last=index>=steps.length-1;
+ const previous=index>0?steps[index-1]:undefined;
+ const comparable=trace?.kind==="recorded"&&previous&&step&&previous.cells.length>0&&step.cells.length>0;
+ const cells=comparable?changedCells(previous.cells,step.cells):step?.cells??[];
+ useEffect(()=>{
+  if(!playing||!steps.length)return;
+  if(last){setPlaying(false);return;}
+  const timer=setTimeout(()=>setIndex(i=>i+1),1000/speed);
+  return()=>clearTimeout(timer);
+ },[playing,index,last,speed,steps.length]);
+ const move=(i:number)=>{setPlaying(false);setIndex(clampCursor(i,steps.length));};
+ return <section className={className+" cresnel-review"} aria-label="Source and trace review">
+  <header><p className="cr-kicker">CRESNEL · CODE ANALYSIS</p><h2>Understand the program</h2><p>{language.toUpperCase()} · {trace?.kind==="recorded"?"Recorded execution":trace?.kind==="observed"?"Instrumented browser observation":trace?.kind==="illustrative"?"Illustrative analysis":trace?.kind==="static"?(trace.source==="static_lexical"?"Lexical source landmarks":"Static AST structure"):"Trace availability"}</p></header>
+  {busy?<p role="status">{localTrace.current?"Running instrumented browser observation…":"Inspecting source…"}</p>:<p role="status">{trace?.message??"Request source analysis when you are ready. Runtime variable tracing requires an isolated runtime."}</p>}
+  <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+   <pre className="cr-code max-h-[30rem] overflow-auto"><code>{lines.map((line,i)=><span key={i} className="block whitespace-pre" aria-current={(step?.line??trace?.diagnostic?.line)===i+1?"step":undefined} style={(step?.line??trace?.diagnostic?.line)===i+1?{background:"var(--cr-line,#c9bbd4)"}:undefined}><span className="mr-3 opacity-60">{i+1}</span>{line||" "}</span>)}</code></pre>
+   {step&&<div className="min-w-0 space-y-3"><p className="text-sm">{trace?.kind==="observed"?"Observed event":trace?.kind==="illustrative"?"Suggested event":trace?.kind==="static"?(trace.source==="static_lexical"?"Source token":"Source statement"):"Recorded event"} {index+1} / {steps.length}{step.line?" · line "+step.line:""}</p>
+    <div className="cr-narration"><GuideCreature state={playing?"speaking":"thinking"}/><div><strong>{step.action}</strong>{step.explanation!==step.action&&<p>{step.explanation}</p>}</div></div>
+    {step.structure&&<div className="rounded border p-3 text-sm space-y-1"><strong>Lexical structure</strong><p>{step.structure.parentKind===null?"Top-level statement":`Inside ${step.structure.parentKind} at line ${step.structure.parentLine}`} · depth {step.structure.depth}</p><p>Source span: line {step.line}{step.structure.endLine!==step.line?`–${step.structure.endLine}`:""}. This is source nesting, not a runtime call stack.</p></div>}
+    {step.cells.length?<VisualState cells={cells} layout="relation" label={trace?.kind==="recorded"?"Recorded variable state":trace?.kind==="observed"?"Observed local values":"Illustrative variable state"}/>:<p className="cr-note">No runtime variable values are available for this item.</p>}
+    {comparable&&<SnapshotChanges before={previous.cells} after={step.cells} recorded/>}
+   </div>}
+  </div>
+  {trace?.diagnostic&&<><p role="alert" className="cr-note">Syntax{trace.diagnostic.line?" · line "+trace.diagnostic.line:""}: {trace.diagnostic.message}</p><DiagnosticHints key={trace.diagnostic.line+":"+trace.diagnostic.message} kind="syntax"/></>}
+  <TraceControls index={index} length={steps.length} playing={playing} speed={speed} onSpeed={setSpeed} onMove={move} onReset={()=>move(0)} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setIndex(0);setPlaying(true)}}}/>
+  {trace?.truncated&&<p className="cr-note">This trace is truncated; additional events or statements may not be shown.</p>}
+  {trace?.guestError&&<p role="alert">Guest ended with {trace.guestError}. The observed events may be partial.</p>}
+  {trace?.guestStderr&&<pre className="cr-note whitespace-pre-wrap">{trace.guestStderr}</pre>}
+  {(trace?.kind==="recorded"||trace?.kind==="observed")&&trace.output!==null&&<div className="cr-result"><strong>{trace.kind==="observed"?"Instrumented run output":"Reported runtime output"}</strong><pre>{trace.output||"(empty)"}</pre></div>}
+  {language==="python"&&browserCompilerEnabled(language)&&<div className="space-y-2"><p className="cr-note">Optional: run the current source in the isolated browser with line instrumentation. Captures up to 80 events and five local values per event; instrumentation can alter behavior and is not used for grading.</p><button type="button" disabled={busy||!code.trim()} onClick={()=>void observePython()}>Observe Python execution</button>{busy&&localTrace.current&&<button type="button" onClick={()=>localTrace.current?.abort()}>Stop observation</button>}</div>}
+  {providedTrace===undefined&&<button type="button" disabled={busy||!code.trim()} onClick={()=>void requestTrace()}>{trace?"Inspect source again":"Inspect source"}</button>}
+ </section>
 }

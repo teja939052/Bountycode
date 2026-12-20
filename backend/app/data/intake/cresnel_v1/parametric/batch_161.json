@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 161,
+  "family": "parametric:dp-coin-combinations-two-denoms",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 4?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 4?",
+                  "options": [
+                    "2",
+                    "4",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 5?",
+                  "options": [
+                    "5",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 5?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "5",
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 5?",
+                  "options": [
+                    "5",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 6?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 6?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "6"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 6?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "6"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 7?",
+                  "options": [
+                    "4",
+                    "3",
+                    "7",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 7?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "4",
+        "3",
+        "7",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 7?",
+                  "options": [
+                    "4",
+                    "3",
+                    "7",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 8?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 8?",
+                  "options": [
+                    "3",
+                    "8",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 8?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "3",
+        "8",
+        "1",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 8?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 8?",
+                  "options": [
+                    "3",
+                    "8",
+                    "1",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 9?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 9?",
+                  "options": [
+                    "9",
+                    "1",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 9?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "9",
+        "1",
+        "5",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 9?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 9?",
+                  "options": [
+                    "9",
+                    "1",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 10?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 10?",
+                  "options": [
+                    "1",
+                    "5",
+                    "4",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 10?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "1",
+        "5",
+        "4",
+        "10"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 10?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 10?",
+                  "options": [
+                    "1",
+                    "5",
+                    "4",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 11?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 11?",
+                  "options": [
+                    "5",
+                    "4",
+                    "11",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 11?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "5",
+        "4",
+        "11",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "4",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 11?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 11?",
+                  "options": [
+                    "5",
+                    "4",
+                    "11",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 12?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 12?",
+                  "options": [
+                    "5",
+                    "12",
+                    "1",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 12?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "5",
+        "12",
+        "1",
+        "6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "5",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 12?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 12?",
+                  "options": [
+                    "5",
+                    "12",
+                    "1",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 13?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 13?",
+                  "options": [
+                    "13",
+                    "1",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 13?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "13",
+        "1",
+        "6",
+        "5"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 13?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 13?",
+                  "options": [
+                    "13",
+                    "1",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 14?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 14?",
+                  "options": [
+                    "1",
+                    "6",
+                    "5",
+                    "14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 14?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "1",
+        "6",
+        "5",
+        "14"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 14?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 14?",
+                  "options": [
+                    "1",
+                    "6",
+                    "5",
+                    "14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 15?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 15?",
+                  "options": [
+                    "7",
+                    "6",
+                    "15",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 15?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "7",
+        "6",
+        "15",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "6",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 15?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 15?",
+                  "options": [
+                    "7",
+                    "6",
+                    "15",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 16?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 16?",
+                  "options": [
+                    "6",
+                    "16",
+                    "1",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 16?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "6",
+        "16",
+        "1",
+        "7"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 16?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 16?",
+                  "options": [
+                    "6",
+                    "16",
+                    "1",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 17?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 17?",
+                  "options": [
+                    "17",
+                    "1",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 17?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "17",
+        "1",
+        "7",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 17?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 17?",
+                  "options": [
+                    "17",
+                    "1",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 18?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 18?",
+                  "options": [
+                    "1",
+                    "8",
+                    "7",
+                    "18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 18?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "1",
+        "8",
+        "7",
+        "18"
+      ],
+      "correct_index": 2,
+      "correct_answer": "7",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 18?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 18?",
+                  "options": [
+                    "1",
+                    "8",
+                    "7",
+                    "18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 19?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 19?",
+                  "options": [
+                    "8",
+                    "7",
+                    "19",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 19?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "8",
+        "7",
+        "19",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 19?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 19?",
+                  "options": [
+                    "8",
+                    "7",
+                    "19",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 20?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 20?",
+                  "options": [
+                    "7",
+                    "20",
+                    "1",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 20?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "7",
+        "20",
+        "1",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 20?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 20?",
+                  "options": [
+                    "7",
+                    "20",
+                    "1",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 21?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 21?",
+                  "options": [
+                    "21",
+                    "1",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 21?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "21",
+        "1",
+        "9",
+        "8"
+      ],
+      "correct_index": 3,
+      "correct_answer": "8",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 21?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 21?",
+                  "options": [
+                    "21",
+                    "1",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 22?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 22?",
+                  "options": [
+                    "1",
+                    "9",
+                    "8",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 22?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "1",
+        "9",
+        "8",
+        "22"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 22?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 22?",
+                  "options": [
+                    "1",
+                    "9",
+                    "8",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 23?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 23?",
+                  "options": [
+                    "9",
+                    "8",
+                    "23",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dp-coin-combinations-two-denoms-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "question": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 23?",
+      "title": "dp coin combinations two denoms",
+      "options": [
+        "9",
+        "8",
+        "23",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8",
+      "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+      "hints": [
+        "Process coin types outside the amount loop."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:dp-coin-combinations-two-denoms",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Coins",
+              "value": "1, 3"
+            },
+            {
+              "label": "Amount",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Process coin types outside the amount loop.",
+            "cells": [
+              {
+                "label": "Coins",
+                "value": "1, 3"
+              },
+              {
+                "label": "Amount",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore dp coin combinations two denoms",
+          "goal": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 23?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 23?",
+                  "options": [
+                    "9",
+                    "8",
+                    "23",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Coins",
+                      "value": "1, 3"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Unlimited coins of denominations 1 and 3. How many unordered combinations sum to 4?",
+                  "options": [
+                    "2",
+                    "4",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every choice of the number of 3-coins determines exactly one count of 1-coins.",
+                  "next_state": [
+                    {
+                      "label": "Ways",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

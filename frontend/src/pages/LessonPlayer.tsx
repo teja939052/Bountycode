@@ -1,5 +1,24 @@
+import GuideCreature from "../components/learning/GuideCreature";
+import CresnelRoute from "../components/learning/CresnelRoute";
+import CresnelDoubts from "../components/learning/CresnelDoubts";
+import {contextFacts} from "../utils/cresnelContext.mjs";
+import {publicContent} from "../utils/publicContent.mjs";
+import "../components/learning/cresnelReview.css";
 import LessonMilestone from '../components/learning/LessonMilestone';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
+import {experimentKind} from '../components/learning/conceptModels.mjs';
+import {transferAllowed} from '../components/learning/transferPracticeModel';
+import {transferBindingFor} from '../components/learning/transferBindings';
+import {matchesLearningBinding} from '../components/learning/learningBindingIdentity';
+import {recoveredSimulationIdentity} from '../components/learning/foundation-labs/recoveredSimulationIdentities';
+import {contrastAllowed} from '../components/learning/contrastModel';
+import {contrastBindingFor} from '../components/learning/contrastBindings';
+import {eliminationBindingFor} from '../components/learning/eliminationBindings';
+import {eliminationAllowed} from '../components/learning/eliminationModel';
+import {reasoningBindingFor} from '../components/learning/reasoningBindings';
+import {workspaceAllowed} from '../components/learning/reasoningWorkspaceModel';
+import EliminationWorkspace from '../components/learning/EliminationWorkspace';
+import ReasoningWorkspace from '../components/learning/ReasoningWorkspace';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
 import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
@@ -20,10 +39,8 @@ import {
   ChevronDown,
   Play,
   RotateCcw,
-  Layers,
   Rocket,
 } from "lucide-react";
-import { compilerApi } from "../services/api/coding";
 import api from "../services/api";
 import {requestWithRetry} from "../services/api/request";
 import type {StudyProfile} from "../components/learning/experience/contracts";
@@ -35,14 +52,25 @@ import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
 import CodeTracer from "../components/learning/CodeTracer";
+import {revealHints} from "../utils/learningTimeline.mjs";
 import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBuilder, MemoryDiagram, AlgorithmDesigner } from "../components/learning";
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
+const RecoveredTransferLab=lazy(()=>import("../components/learning/TransferPracticeLab"));
+const RecoveredTopicExperiment=lazy(()=>import("../components/learning/TopicExperiment"));
+const RecoveredSimulationSlot=lazy(()=>import("../components/learning/foundation-labs/RecoveredSimulationSlot"));
+
+const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
+const CresnelReview = lazy(() => import("../components/learning/CresnelReview"));
+const NotebookProgram = lazy(() => import("../components/learning/NotebookProgram"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
+const GoldenCTLab = import.meta.env.DEV ? lazy(() => import("../components/learning/golden/GoldenCTLab")) : null;
 
 type Step = {
   step_id?: string;
+  cresnel_phase?: string;
+  cresnel_lab?: boolean;
   step_number: number;
   step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario" | "ct_interactive";
   title: string;
@@ -75,6 +103,8 @@ type Step = {
 
 
 type LessonContent = {
+  version?: string;
+  cresnel_theme?: string;
   language?: string;
   teaching_mode?: "concise_explanation" | "worked_example" | "interactive_lab" | null;
   id: string;
@@ -147,6 +177,7 @@ export default function LessonPlayer() {
 
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [lesson, setLesson] = useState<LessonContent | null>(null);
+  const [publicPreview, setPublicPreview] = useState<{slug:string;title:string;objective:string}|null>(null);
   const [loading, setLoading] = useState(true);
   const [currentStep, setCurrentStep] = useState(0);
   const [phase, setPhase] = useState<"learn" | "assessment">("learn");
@@ -174,27 +205,12 @@ export default function LessonPlayer() {
   const lessonStartedAt = useRef<number>(Date.now());
   const progressLoaded = useRef(false);
   const [resumedFromStep, setResumedFromStep] = useState(false);
-  const [traceResult, setTraceResult] = useState<any>(null);
-  const [isGeneratingTrace, setIsGeneratingTrace] = useState(false);
-
-  const generateTrace = useCallback(async () => {
-    if (!codeDraft.trim()) return;
-    setIsGeneratingTrace(true);
-    try {
-      const result = await compilerApi.traceCode({ code: codeDraft, language: "python", stdin: "" });
-      setTraceResult(result);
-    } catch (e: any) {
-      setTraceResult({ error: e?.detail || "Trace generation failed", steps: [] });
-    } finally {
-      setIsGeneratingTrace(false);
-    }
-  }, [codeDraft]);
-
   useEffect(() => {
     let cancelled = false;
     progressLoaded.current = false;
     setLoading(true);
     setLesson(null);
+    setPublicPreview(null);
     lessonStartedAt.current = Date.now();
     setCurrentStep(0);
     setResumedFromStep(false);
@@ -214,6 +230,13 @@ export default function LessonPlayer() {
     setCodeDraft("");
     setCodeLabResult(null);
     setHintsRevealed(0);
+
+    // The approved public projection is read-only and never becomes a gradable lesson.
+    void publicContent.get("lesson", lessonSlug).then(payload => {
+      if (!cancelled && typeof payload?.title === "string" && payload.title.trim() && typeof payload?.objective === "string" && payload.objective.trim()) {
+        setPublicPreview({slug:lessonSlug,title:payload.title,objective:payload.objective});
+      }
+    }).catch(() => {});
 
     api.lessons.get(lessonSlug)
       .then((lessonResponse: any) => {
@@ -486,9 +509,15 @@ export default function LessonPlayer() {
     }, [lesson]);
 
   if (loading) {
+    const preview = publicPreview?.slug === lessonSlug ? publicPreview : null;
     return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-sky" />
+      <div className="mx-auto max-w-2xl space-y-4 px-4 py-10">
+        <p role="status" className="flex items-center gap-2 text-sm text-text-secondary"><Loader2 aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none text-brand-sky" /> Opening lesson…</p>
+        {preview && <section aria-label="Public lesson preview" className="space-y-3 rounded-2xl border border-slate-200 p-5">
+          <p className="text-xs text-text-secondary">Read-only public preview · awaiting server confirmation</p>
+          <h1 className="text-2xl font-semibold break-words">{preview.title}</h1>
+          <p className="whitespace-pre-wrap break-words">{preview.objective}</p>
+        </section>}
       </div>
     );
   }
@@ -542,6 +571,8 @@ export default function LessonPlayer() {
             {completionData?.passed && lesson.next_lesson_slug && !trackId ? (
               <Link
                 to={`/learn/lesson/${lesson.next_lesson_slug}`}
+                onFocus={() => void publicContent.prefetch("lesson", lesson.next_lesson_slug)}
+                onPointerEnter={event => {if(event.pointerType === "mouse") void publicContent.prefetch("lesson", lesson.next_lesson_slug)}}
                 className="inline-flex items-center gap-2 rounded-xl bg-brand-sky px-4 py-2 text-sm font-semibold text-white hover:bg-brand-sky/90"
               >
                 {lesson.next_lesson_title || "Next lesson"} <ChevronRight size={15} />
@@ -754,6 +785,8 @@ export default function LessonPlayer() {
         </div>
       </div>
 
+      <CresnelRoute titles={lesson.steps.map(s=>s.title)} current={currentStep}/>
+
       <details className="mb-4 rounded-xl border border-emerald-200 bg-white p-3">
         <summary className="cursor-pointer text-sm font-medium text-emerald-800">Lesson context · {learningMode.label}</summary>
         <p className="mt-1 text-sm leading-6 text-text-primary">{learningMode.description}</p>
@@ -863,12 +896,18 @@ export default function LessonPlayer() {
             )}
           </div>
 
-          {step.content && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
+          {step.content && (step.cresnel_phase ? <section className="cresnel-review" data-blossom={lesson.cresnel_theme}><div className="cr-narration">{step.cresnel_lab?<span aria-hidden="true"/>:<GuideCreature state={step.cresnel_phase==="predict"?"thinking":"speaking"}/>}<div><p className="cr-kicker">CRESNEL · {step.cresnel_phase.toUpperCase()}</p><p className="whitespace-pre-wrap">{step.content}</p></div></div></section> : ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
 
-          {currentStep===0&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
+          {!lesson.cresnel_theme&&(() => {
+            const binding=transferBindingFor(lessonSlug);
+            return binding&&transferAllowed(import.meta.env.VITE_ENABLE_TRANSFER_PRACTICE!=="false",phase,lesson,step,binding)
+              ? <Suspense fallback={<p role="status">Opening transfer activity…</p>}><RecoveredTransferLab key={lessonSlug+":"+step.step_id+":"+lesson.version} mode={binding.mode}/></Suspense> : null;
+          })()}
+          {phase==="learn"&&currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&(step.step_type==="explain"&&matchesLearningBinding(lesson,recoveredSimulationIdentity(lessonSlug))?<Suspense fallback={<p role="status">Opening subject simulation…</p>}><RecoveredSimulationSlot key={lessonSlug} lessonSlug={lessonSlug} lesson={lesson} preferredLanguage={preferredLanguage}/></Suspense>:experimentKind(lessonSlug,lesson.skill_id)?<Suspense fallback={<p role="status">Opening experiment…</p>}><RecoveredTopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/></Suspense>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
+          {GoldenCTLab && !lesson.cresnel_theme && searchParams.get("golden")==="1" && currentStep===0 && lesson.skill_id && <Suspense fallback={<p>Loading formative developer preview…</p>}><GoldenCTLab key={lessonSlug} skill={lesson.skill_id} lesson={lesson.slug || lesson.id}/></Suspense>}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
@@ -890,12 +929,15 @@ export default function LessonPlayer() {
             </div>
           )}
 
-          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
+          {currentStep===0 && searchParams.get("cresnel_review")==="1" && <Suspense fallback={<p role="status">Loading Cresnel review…</p>}><CresnelReview key={lessonSlug} lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          {step.cresnel_lab && <Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          <CresnelDoubts key={lessonSlug+":"+currentStep} lessonSlug={lessonSlug} title={step.title} facts={contextFacts(step,showExplanation?answerResult?.explanation:undefined,revealHints(step.hints,hintsRevealed))} feedback={answerResult?.correct}/>
+          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (
-            <pre className="mb-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#101820] p-4 text-sm leading-6 text-slate-100">
-              <code>{step.code}</code>
-            </pre>
+            step.cresnel_phase === "transfer" && ["c", "cpp", "python", "java"].includes(step.language || "") ?
+              <Suspense fallback={<p role="status">Opening notebook…</p>}><NotebookProgram key={lessonSlug + ":" + currentStep} source={step.code} language={step.language || "python"}/></Suspense> :
+              <pre className="mb-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#101820] p-4 text-sm leading-6 text-slate-100"><code>{step.code}</code></pre>
           )}
 
           {step.formula && (
@@ -921,7 +963,7 @@ export default function LessonPlayer() {
                 {hintsRevealed >= step.hints.length ? "All hints revealed" : `Reveal hint ${hintsRevealed + 1} of ${step.hints.length}`}
               </button>
               {hintsRevealed > 0 && (
-                <p className="mt-2 text-xs leading-relaxed text-text-secondary">{step.hints[hintsRevealed - 1]}</p>
+                <ol className="mt-2 list-decimal space-y-2 pl-5 text-xs leading-relaxed text-text-secondary">{revealHints(step.hints,hintsRevealed).map((hint,i)=><li key={i}>{hint}</li>)}</ol>
               )}
             </div>
           )}
@@ -1030,36 +1072,7 @@ export default function LessonPlayer() {
                   <p className="mt-2 text-[11px] text-text-secondary">The expected output stays hidden; use the feedback and hints to revise your code.</p>
                 </div>
               )}
-              {codeDraft.trim() && (
-                <div className="mt-4">
-                  <button
-                    type="button"
-                    onClick={generateTrace}
-                    disabled={isGeneratingTrace}
-                    className="w-full flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-semibold text-brand-sky hover:bg-slate-100 transition-colors"
-                  >
-                    {isGeneratingTrace ? (
-                      <Loader2 size={12} className="animate-spin" />
-                    ) : (
-                      <Layers size={12} />
-                    )}
-                    Visual Execution Trace
-                  </button>
-                  {traceResult && (
-                    <div className="mt-3 rounded-xl border border-slate-200 bg-[#0d1117] text-slate-100 overflow-hidden">
-                      <div className="bg-[#161b22] text-slate-100 border-b border-white/10 px-4 py-2 flex items-center justify-between">
-                        <span className="text-xs font-mono text-text-muted">Step-by-step execution</span>
-                        <span className="text-[10px] font-mono text-text-muted">{traceResult.steps?.length ?? 0} steps</span>
-                      </div>
-                      <CodeTracer
-                        code={codeDraft}
-                        language="python"
-                        className="mt-0"
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
+              {codeDraft.trim() && <CodeTracer key={lessonSlug+":"+currentStep} code={codeDraft} language="javascript" className="mt-4"/>}
             </div>
           )}
 
@@ -1147,9 +1160,10 @@ export default function LessonPlayer() {
           )}
 
           {(["interactive", "practice", "debug_choice", "api_scenario"].includes(step.step_type)) &&
-            step.options && (
-              <div className="space-y-2 mb-4">
-                {step.options.map((opt, idx) => {
+            step.options && (() => {
+              const options=step.options;
+              const optionsView=(<div className="space-y-2 mb-4">
+                {options.map((opt, idx) => {
                   const isSelected = selectedAnswer === idx;
                   const isCorrect = answerResult?.correctIndex === idx;
                   let cls =
@@ -1188,8 +1202,16 @@ export default function LessonPlayer() {
                     </button>
                   );
                 })}
-              </div>
-            )}
+              </div>);
+              if(lesson.cresnel_theme)return optionsView;
+              const elimination=eliminationBindingFor(lessonSlug);
+              if(elimination&&matchesLearningBinding(lesson,elimination)&&eliminationAllowed(import.meta.env.VITE_ENABLE_ELIMINATION_WORKSPACE!=="false",phase,step.step_type,options.length))
+                return <EliminationWorkspace key={lessonSlug+":"+lesson.version+":"+(step.step_id??currentStep)+":"+JSON.stringify(options)} mode={elimination.mode} options={options} submitted={showExplanation&&!!answerResult} selectedIndex={selectedAnswer} correct={answerResult?.correct??null} saving={saving}>{optionsView}</EliminationWorkspace>;
+              const binding=reasoningBindingFor(lessonSlug);
+              return binding&&matchesLearningBinding(lesson,binding)&&workspaceAllowed(import.meta.env.VITE_ENABLE_REASONING_WORKSPACE!=="false",step.step_type,phase,options.length)
+                ? <ReasoningWorkspace key={lessonSlug+":"+lesson.version+":"+(step.step_id??currentStep)+":"+JSON.stringify(options)} mode={binding.mode} submitted={showExplanation&&!!answerResult} correct={answerResult?.correct??null}>{optionsView}</ReasoningWorkspace>
+                : optionsView;
+            })()}
 
             {step.step_id && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string) && step.content && (
               <LessonExplanation key={lessonSlug + ":" + step.step_id} lessonId={lessonSlug} stepId={step.step_id} content={step.content} example={step.example} reason={step.tip}/>
@@ -1312,7 +1334,7 @@ export default function LessonPlayer() {
                 )}
                 {step.component_id === "code_tracer" && (
                   <div className="space-y-3">
-                    <CodeTracer code={step.code ?? ""} language="python" className="mt-0" />
+                    <CodeTracer code={step.code ?? ""} language={step.language || "python"} className="mt-0" />
                     <Button
                       variant="outline"
                       size="sm"

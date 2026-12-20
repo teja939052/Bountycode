@@ -1,0 +1,1769 @@
+{
+  "schema": 1,
+  "source_blob": "f16ca979966f103af09d913af87978a38edb8c43",
+  "source_batch": 51,
+  "family": "parametric:letter-shift",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-letter-shift-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "BC",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "AB"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "A"
+              },
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "1"
+              },
+              {
+                "label": "encoded",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "B"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "2"
+              },
+              {
+                "label": "encoded",
+                "value": "BC"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "BC"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "DE",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "BC"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "B"
+              },
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "3"
+              },
+              {
+                "label": "encoded",
+                "value": "D"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "C"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "4"
+              },
+              {
+                "label": "encoded",
+                "value": "DE"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "DE"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "FG",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "CD"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "C"
+              },
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "5"
+              },
+              {
+                "label": "encoded",
+                "value": "F"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "D"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "6"
+              },
+              {
+                "label": "encoded",
+                "value": "FG"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "FG"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "EF",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "DE"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "D"
+              },
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "4"
+              },
+              {
+                "label": "encoded",
+                "value": "E"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "E"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "5"
+              },
+              {
+                "label": "encoded",
+                "value": "EF"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "EF"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "GH",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "EF"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "E"
+              },
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "6"
+              },
+              {
+                "label": "encoded",
+                "value": "G"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "F"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "7"
+              },
+              {
+                "label": "encoded",
+                "value": "GH"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "GH"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "IJ",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "FG"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "F"
+              },
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "8"
+              },
+              {
+                "label": "encoded",
+                "value": "I"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "G"
+              },
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "9"
+              },
+              {
+                "label": "encoded",
+                "value": "IJ"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "IJ"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "HI",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "GH"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "G"
+              },
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "7"
+              },
+              {
+                "label": "encoded",
+                "value": "H"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "H"
+              },
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "8"
+              },
+              {
+                "label": "encoded",
+                "value": "HI"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "HI"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "JK",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "HI"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "H"
+              },
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "9"
+              },
+              {
+                "label": "encoded",
+                "value": "J"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "I"
+              },
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "10"
+              },
+              {
+                "label": "encoded",
+                "value": "JK"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "JK"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "LM",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "IJ"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "I"
+              },
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "11"
+              },
+              {
+                "label": "encoded",
+                "value": "L"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "J"
+              },
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "12"
+              },
+              {
+                "label": "encoded",
+                "value": "LM"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "LM"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "KL",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "JK"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "J"
+              },
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "10"
+              },
+              {
+                "label": "encoded",
+                "value": "K"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "K"
+              },
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "11"
+              },
+              {
+                "label": "encoded",
+                "value": "KL"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "KL"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "MN",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "KL"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "K"
+              },
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "12"
+              },
+              {
+                "label": "encoded",
+                "value": "M"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "L"
+              },
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "13"
+              },
+              {
+                "label": "encoded",
+                "value": "MN"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "MN"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "OP",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "LM"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "L"
+              },
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "14"
+              },
+              {
+                "label": "encoded",
+                "value": "O"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "M"
+              },
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "15"
+              },
+              {
+                "label": "encoded",
+                "value": "OP"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "OP"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "NO",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "MN"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "M"
+              },
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "13"
+              },
+              {
+                "label": "encoded",
+                "value": "N"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "N"
+              },
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "14"
+              },
+              {
+                "label": "encoded",
+                "value": "NO"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "NO"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "PQ",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "NO"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "N"
+              },
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "15"
+              },
+              {
+                "label": "encoded",
+                "value": "P"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "O"
+              },
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "16"
+              },
+              {
+                "label": "encoded",
+                "value": "PQ"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "PQ"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "RS",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "OP"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "O"
+              },
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "17"
+              },
+              {
+                "label": "encoded",
+                "value": "R"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "P"
+              },
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "18"
+              },
+              {
+                "label": "encoded",
+                "value": "RS"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "RS"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "QR",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "PQ"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "P"
+              },
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "16"
+              },
+              {
+                "label": "encoded",
+                "value": "Q"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "Q"
+              },
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "17"
+              },
+              {
+                "label": "encoded",
+                "value": "QR"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "QR"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "ST",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "QR"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "Q"
+              },
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "18"
+              },
+              {
+                "label": "encoded",
+                "value": "S"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "R"
+              },
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "19"
+              },
+              {
+                "label": "encoded",
+                "value": "ST"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "ST"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "UV",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "RS"
+              },
+              {
+                "label": "Shift",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "R"
+              },
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "20"
+              },
+              {
+                "label": "encoded",
+                "value": "U"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "S"
+              },
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "shift",
+                "value": "3"
+              },
+              {
+                "label": "newIndex",
+                "value": "21"
+              },
+              {
+                "label": "encoded",
+                "value": "UV"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "UV"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "TU",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "ST"
+              },
+              {
+                "label": "Shift",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "S"
+              },
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "19"
+              },
+              {
+                "label": "encoded",
+                "value": "T"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "T"
+              },
+              {
+                "label": "index",
+                "value": "19"
+              },
+              {
+                "label": "shift",
+                "value": "1"
+              },
+              {
+                "label": "newIndex",
+                "value": "20"
+              },
+              {
+                "label": "encoded",
+                "value": "TU"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "TU"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-letter-shift-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through letter shift",
+        "answer": "VW",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "TU"
+              },
+              {
+                "label": "Shift",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "T"
+              },
+              {
+                "label": "index",
+                "value": "19"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "21"
+              },
+              {
+                "label": "encoded",
+                "value": "V"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Shift this letter by the given number of alphabet positions.",
+            "cells": [
+              {
+                "label": "letter",
+                "value": "U"
+              },
+              {
+                "label": "index",
+                "value": "20"
+              },
+              {
+                "label": "shift",
+                "value": "2"
+              },
+              {
+                "label": "newIndex",
+                "value": "22"
+              },
+              {
+                "label": "encoded",
+                "value": "VW"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For a cyclic alphabet shift, positions beyond Z wrap to A; preserve character order.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "VW"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

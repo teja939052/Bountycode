@@ -1,0 +1,2548 @@
+{
+  "schema_version": 1,
+  "batch": 188,
+  "family": "parametric:java-map-replacement-return",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-java-map-replacement-return-001",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 3); m.put(\"b\", 21); Integer previous = m.put(\"a\", 10); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "10",
+        "3",
+        "21",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "Before the final put, a maps to 3. After it, a maps to 10; previous is 3.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "3"
+            },
+            {
+              "label": "b",
+              "value": "21"
+            },
+            {
+              "label": "New a",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "New a",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 3. After it, a maps to 10; previous is 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 3); m.put(\"b\", 21); Integer previous = m.put(\"a\", 10); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "3"
+                    },
+                    {
+                      "label": "b",
+                      "value": "21"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 3); m.put(\"b\", 21); Integer previous = m.put(\"a\", 10); What is previous?",
+                  "options": [
+                    "10",
+                    "3",
+                    "21",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Before the final put, a maps to 3. After it, a maps to 10; previous is 3.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-002",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 4); m.put(\"b\", 23); Integer previous = m.put(\"a\", 11); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "4",
+        "23",
+        "11",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "11",
+      "explanation": "Before the final put, a maps to 4. After it, a maps to 11; previous is 4.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "4"
+            },
+            {
+              "label": "b",
+              "value": "23"
+            },
+            {
+              "label": "New a",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "23"
+              },
+              {
+                "label": "New a",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 4. After it, a maps to 11; previous is 4.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 4); m.put(\"b\", 23); Integer previous = m.put(\"a\", 11); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "4"
+                    },
+                    {
+                      "label": "b",
+                      "value": "23"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 4); m.put(\"b\", 23); Integer previous = m.put(\"a\", 11); What is m.get(\"a\")?",
+                  "options": [
+                    "4",
+                    "23",
+                    "11",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Before the final put, a maps to 4. After it, a maps to 11; previous is 4.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-003",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 5); m.put(\"b\", 25); Integer previous = m.put(\"a\", 12); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "12",
+        "25",
+        "2",
+        "5"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5",
+      "explanation": "Before the final put, a maps to 5. After it, a maps to 12; previous is 5.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "5"
+            },
+            {
+              "label": "b",
+              "value": "25"
+            },
+            {
+              "label": "New a",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "25"
+              },
+              {
+                "label": "New a",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 5. After it, a maps to 12; previous is 5.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 5); m.put(\"b\", 25); Integer previous = m.put(\"a\", 12); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "5"
+                    },
+                    {
+                      "label": "b",
+                      "value": "25"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 5); m.put(\"b\", 25); Integer previous = m.put(\"a\", 12); What is previous?",
+                  "options": [
+                    "12",
+                    "25",
+                    "2",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Before the final put, a maps to 5. After it, a maps to 12; previous is 5.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-004",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 6); m.put(\"b\", 27); Integer previous = m.put(\"a\", 13); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "13",
+        "6",
+        "27",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "13",
+      "explanation": "Before the final put, a maps to 6. After it, a maps to 13; previous is 6.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "6"
+            },
+            {
+              "label": "b",
+              "value": "27"
+            },
+            {
+              "label": "New a",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "27"
+              },
+              {
+                "label": "New a",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 6. After it, a maps to 13; previous is 6.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 6); m.put(\"b\", 27); Integer previous = m.put(\"a\", 13); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "6"
+                    },
+                    {
+                      "label": "b",
+                      "value": "27"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 6); m.put(\"b\", 27); Integer previous = m.put(\"a\", 13); What is m.get(\"a\")?",
+                  "options": [
+                    "13",
+                    "6",
+                    "27",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Before the final put, a maps to 6. After it, a maps to 13; previous is 6.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-005",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 7); m.put(\"b\", 29); Integer previous = m.put(\"a\", 14); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "14",
+        "7",
+        "29",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7",
+      "explanation": "Before the final put, a maps to 7. After it, a maps to 14; previous is 7.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "7"
+            },
+            {
+              "label": "b",
+              "value": "29"
+            },
+            {
+              "label": "New a",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "29"
+              },
+              {
+                "label": "New a",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 7. After it, a maps to 14; previous is 7.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 7); m.put(\"b\", 29); Integer previous = m.put(\"a\", 14); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "7"
+                    },
+                    {
+                      "label": "b",
+                      "value": "29"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 7); m.put(\"b\", 29); Integer previous = m.put(\"a\", 14); What is previous?",
+                  "options": [
+                    "14",
+                    "7",
+                    "29",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Before the final put, a maps to 7. After it, a maps to 14; previous is 7.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-006",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 8); m.put(\"b\", 31); Integer previous = m.put(\"a\", 15); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "8",
+        "31",
+        "15",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "15",
+      "explanation": "Before the final put, a maps to 8. After it, a maps to 15; previous is 8.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "8"
+            },
+            {
+              "label": "b",
+              "value": "31"
+            },
+            {
+              "label": "New a",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "31"
+              },
+              {
+                "label": "New a",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 8. After it, a maps to 15; previous is 8.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 8); m.put(\"b\", 31); Integer previous = m.put(\"a\", 15); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "8"
+                    },
+                    {
+                      "label": "b",
+                      "value": "31"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 8); m.put(\"b\", 31); Integer previous = m.put(\"a\", 15); What is m.get(\"a\")?",
+                  "options": [
+                    "8",
+                    "31",
+                    "15",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Before the final put, a maps to 8. After it, a maps to 15; previous is 8.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-007",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "easy",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 9); m.put(\"b\", 33); Integer previous = m.put(\"a\", 16); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "16",
+        "33",
+        "2",
+        "9"
+      ],
+      "correct_index": 3,
+      "correct_answer": "9",
+      "explanation": "Before the final put, a maps to 9. After it, a maps to 16; previous is 9.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "9"
+            },
+            {
+              "label": "b",
+              "value": "33"
+            },
+            {
+              "label": "New a",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "33"
+              },
+              {
+                "label": "New a",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 9. After it, a maps to 16; previous is 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 9); m.put(\"b\", 33); Integer previous = m.put(\"a\", 16); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "9"
+                    },
+                    {
+                      "label": "b",
+                      "value": "33"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 9); m.put(\"b\", 33); Integer previous = m.put(\"a\", 16); What is previous?",
+                  "options": [
+                    "16",
+                    "33",
+                    "2",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Before the final put, a maps to 9. After it, a maps to 16; previous is 9.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-008",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 10); m.put(\"b\", 35); Integer previous = m.put(\"a\", 17); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "17",
+        "10",
+        "35",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "17",
+      "explanation": "Before the final put, a maps to 10. After it, a maps to 17; previous is 10.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "10"
+            },
+            {
+              "label": "b",
+              "value": "35"
+            },
+            {
+              "label": "New a",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "35"
+              },
+              {
+                "label": "New a",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 10. After it, a maps to 17; previous is 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 10); m.put(\"b\", 35); Integer previous = m.put(\"a\", 17); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "10"
+                    },
+                    {
+                      "label": "b",
+                      "value": "35"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 10); m.put(\"b\", 35); Integer previous = m.put(\"a\", 17); What is m.get(\"a\")?",
+                  "options": [
+                    "17",
+                    "10",
+                    "35",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Before the final put, a maps to 10. After it, a maps to 17; previous is 10.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-009",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 11); m.put(\"b\", 37); Integer previous = m.put(\"a\", 18); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "18",
+        "11",
+        "37",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "11",
+      "explanation": "Before the final put, a maps to 11. After it, a maps to 18; previous is 11.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "11"
+            },
+            {
+              "label": "b",
+              "value": "37"
+            },
+            {
+              "label": "New a",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "37"
+              },
+              {
+                "label": "New a",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 11. After it, a maps to 18; previous is 11.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 11); m.put(\"b\", 37); Integer previous = m.put(\"a\", 18); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "11"
+                    },
+                    {
+                      "label": "b",
+                      "value": "37"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 11); m.put(\"b\", 37); Integer previous = m.put(\"a\", 18); What is previous?",
+                  "options": [
+                    "18",
+                    "11",
+                    "37",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Before the final put, a maps to 11. After it, a maps to 18; previous is 11.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-010",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 12); m.put(\"b\", 39); Integer previous = m.put(\"a\", 19); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "12",
+        "39",
+        "19",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "19",
+      "explanation": "Before the final put, a maps to 12. After it, a maps to 19; previous is 12.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "12"
+            },
+            {
+              "label": "b",
+              "value": "39"
+            },
+            {
+              "label": "New a",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "39"
+              },
+              {
+                "label": "New a",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 12. After it, a maps to 19; previous is 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 12); m.put(\"b\", 39); Integer previous = m.put(\"a\", 19); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "12"
+                    },
+                    {
+                      "label": "b",
+                      "value": "39"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 12); m.put(\"b\", 39); Integer previous = m.put(\"a\", 19); What is m.get(\"a\")?",
+                  "options": [
+                    "12",
+                    "39",
+                    "19",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Before the final put, a maps to 12. After it, a maps to 19; previous is 12.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-011",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 13); m.put(\"b\", 41); Integer previous = m.put(\"a\", 20); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "20",
+        "41",
+        "2",
+        "13"
+      ],
+      "correct_index": 3,
+      "correct_answer": "13",
+      "explanation": "Before the final put, a maps to 13. After it, a maps to 20; previous is 13.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "13"
+            },
+            {
+              "label": "b",
+              "value": "41"
+            },
+            {
+              "label": "New a",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "41"
+              },
+              {
+                "label": "New a",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 13. After it, a maps to 20; previous is 13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 13); m.put(\"b\", 41); Integer previous = m.put(\"a\", 20); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "13"
+                    },
+                    {
+                      "label": "b",
+                      "value": "41"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 13); m.put(\"b\", 41); Integer previous = m.put(\"a\", 20); What is previous?",
+                  "options": [
+                    "20",
+                    "41",
+                    "2",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Before the final put, a maps to 13. After it, a maps to 20; previous is 13.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-012",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 14); m.put(\"b\", 43); Integer previous = m.put(\"a\", 21); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "21",
+        "14",
+        "43",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "21",
+      "explanation": "Before the final put, a maps to 14. After it, a maps to 21; previous is 14.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "14"
+            },
+            {
+              "label": "b",
+              "value": "43"
+            },
+            {
+              "label": "New a",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "43"
+              },
+              {
+                "label": "New a",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 14. After it, a maps to 21; previous is 14.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 14); m.put(\"b\", 43); Integer previous = m.put(\"a\", 21); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "14"
+                    },
+                    {
+                      "label": "b",
+                      "value": "43"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 14); m.put(\"b\", 43); Integer previous = m.put(\"a\", 21); What is m.get(\"a\")?",
+                  "options": [
+                    "21",
+                    "14",
+                    "43",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Before the final put, a maps to 14. After it, a maps to 21; previous is 14.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-013",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 15); m.put(\"b\", 45); Integer previous = m.put(\"a\", 22); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "22",
+        "15",
+        "45",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "15",
+      "explanation": "Before the final put, a maps to 15. After it, a maps to 22; previous is 15.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "15"
+            },
+            {
+              "label": "b",
+              "value": "45"
+            },
+            {
+              "label": "New a",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "45"
+              },
+              {
+                "label": "New a",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 15. After it, a maps to 22; previous is 15.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 15); m.put(\"b\", 45); Integer previous = m.put(\"a\", 22); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "15"
+                    },
+                    {
+                      "label": "b",
+                      "value": "45"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 15); m.put(\"b\", 45); Integer previous = m.put(\"a\", 22); What is previous?",
+                  "options": [
+                    "22",
+                    "15",
+                    "45",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Before the final put, a maps to 15. After it, a maps to 22; previous is 15.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-014",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 16); m.put(\"b\", 47); Integer previous = m.put(\"a\", 23); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "16",
+        "47",
+        "23",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "23",
+      "explanation": "Before the final put, a maps to 16. After it, a maps to 23; previous is 16.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "16"
+            },
+            {
+              "label": "b",
+              "value": "47"
+            },
+            {
+              "label": "New a",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "47"
+              },
+              {
+                "label": "New a",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 16. After it, a maps to 23; previous is 16.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 16); m.put(\"b\", 47); Integer previous = m.put(\"a\", 23); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "16"
+                    },
+                    {
+                      "label": "b",
+                      "value": "47"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 16); m.put(\"b\", 47); Integer previous = m.put(\"a\", 23); What is m.get(\"a\")?",
+                  "options": [
+                    "16",
+                    "47",
+                    "23",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Before the final put, a maps to 16. After it, a maps to 23; previous is 16.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-015",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 17); m.put(\"b\", 49); Integer previous = m.put(\"a\", 24); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "24",
+        "49",
+        "2",
+        "17"
+      ],
+      "correct_index": 3,
+      "correct_answer": "17",
+      "explanation": "Before the final put, a maps to 17. After it, a maps to 24; previous is 17.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "17"
+            },
+            {
+              "label": "b",
+              "value": "49"
+            },
+            {
+              "label": "New a",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "49"
+              },
+              {
+                "label": "New a",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 17. After it, a maps to 24; previous is 17.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 17); m.put(\"b\", 49); Integer previous = m.put(\"a\", 24); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "17"
+                    },
+                    {
+                      "label": "b",
+                      "value": "49"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 17); m.put(\"b\", 49); Integer previous = m.put(\"a\", 24); What is previous?",
+                  "options": [
+                    "24",
+                    "49",
+                    "2",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Before the final put, a maps to 17. After it, a maps to 24; previous is 17.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-016",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 18); m.put(\"b\", 51); Integer previous = m.put(\"a\", 25); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "25",
+        "18",
+        "51",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "25",
+      "explanation": "Before the final put, a maps to 18. After it, a maps to 25; previous is 18.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "18"
+            },
+            {
+              "label": "b",
+              "value": "51"
+            },
+            {
+              "label": "New a",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "51"
+              },
+              {
+                "label": "New a",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 18. After it, a maps to 25; previous is 18.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 18); m.put(\"b\", 51); Integer previous = m.put(\"a\", 25); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "18"
+                    },
+                    {
+                      "label": "b",
+                      "value": "51"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 18); m.put(\"b\", 51); Integer previous = m.put(\"a\", 25); What is m.get(\"a\")?",
+                  "options": [
+                    "25",
+                    "18",
+                    "51",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Before the final put, a maps to 18. After it, a maps to 25; previous is 18.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-017",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 19); m.put(\"b\", 53); Integer previous = m.put(\"a\", 26); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "26",
+        "19",
+        "53",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "19",
+      "explanation": "Before the final put, a maps to 19. After it, a maps to 26; previous is 19.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "19"
+            },
+            {
+              "label": "b",
+              "value": "53"
+            },
+            {
+              "label": "New a",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "53"
+              },
+              {
+                "label": "New a",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 19. After it, a maps to 26; previous is 19.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 19); m.put(\"b\", 53); Integer previous = m.put(\"a\", 26); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "19"
+                    },
+                    {
+                      "label": "b",
+                      "value": "53"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 19); m.put(\"b\", 53); Integer previous = m.put(\"a\", 26); What is previous?",
+                  "options": [
+                    "26",
+                    "19",
+                    "53",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Before the final put, a maps to 19. After it, a maps to 26; previous is 19.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-018",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 20); m.put(\"b\", 55); Integer previous = m.put(\"a\", 27); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "20",
+        "55",
+        "27",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "27",
+      "explanation": "Before the final put, a maps to 20. After it, a maps to 27; previous is 20.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "20"
+            },
+            {
+              "label": "b",
+              "value": "55"
+            },
+            {
+              "label": "New a",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "55"
+              },
+              {
+                "label": "New a",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 20. After it, a maps to 27; previous is 20.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 20); m.put(\"b\", 55); Integer previous = m.put(\"a\", 27); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "20"
+                    },
+                    {
+                      "label": "b",
+                      "value": "55"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 20); m.put(\"b\", 55); Integer previous = m.put(\"a\", 27); What is m.get(\"a\")?",
+                  "options": [
+                    "20",
+                    "55",
+                    "27",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Before the final put, a maps to 20. After it, a maps to 27; previous is 20.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-019",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 21); m.put(\"b\", 57); Integer previous = m.put(\"a\", 28); What is previous?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "28",
+        "57",
+        "2",
+        "21"
+      ],
+      "correct_index": 3,
+      "correct_answer": "21",
+      "explanation": "Before the final put, a maps to 21. After it, a maps to 28; previous is 21.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "21"
+            },
+            {
+              "label": "b",
+              "value": "57"
+            },
+            {
+              "label": "New a",
+              "value": "28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "57"
+              },
+              {
+                "label": "New a",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 21. After it, a maps to 28; previous is 21.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 21); m.put(\"b\", 57); Integer previous = m.put(\"a\", 28); What is previous?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "21"
+                    },
+                    {
+                      "label": "b",
+                      "value": "57"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 21); m.put(\"b\", 57); Integer previous = m.put(\"a\", 28); What is previous?",
+                  "options": [
+                    "28",
+                    "57",
+                    "2",
+                    "21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Before the final put, a maps to 21. After it, a maps to 28; previous is 21.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-020",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "collections_framework",
+      "language": "java",
+      "difficulty": "medium",
+      "question": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 22); m.put(\"b\", 59); Integer previous = m.put(\"a\", 29); What is m.get(\"a\")?",
+      "title": "HashMap replacement return value",
+      "options": [
+        "29",
+        "22",
+        "59",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "29",
+      "explanation": "Before the final put, a maps to 22. After it, a maps to 29; previous is 22.",
+      "hints": [
+        "put returns the previous value and replaces the mapping."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:java-map-replacement-return",
+      "proposed_lesson_id": "java.collections.hashmap.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "a",
+              "value": "22"
+            },
+            {
+              "label": "b",
+              "value": "59"
+            },
+            {
+              "label": "New a",
+              "value": "29"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "59"
+              },
+              {
+                "label": "New a",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "HashMap replacement return value",
+          "goal": "Before the final put, a maps to 22. After it, a maps to 29; previous is 22.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 22); m.put(\"b\", 59); Integer previous = m.put(\"a\", 29); What is m.get(\"a\")?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "22"
+                    },
+                    {
+                      "label": "b",
+                      "value": "59"
+                    },
+                    {
+                      "label": "New a",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "Java: HashMap<String,Integer> m = new HashMap<>(); m.put(\"a\", 22); m.put(\"b\", 59); Integer previous = m.put(\"a\", 29); What is m.get(\"a\")?",
+                  "options": [
+                    "29",
+                    "22",
+                    "59",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Before the final put, a maps to 22. After it, a maps to 29; previous is 22.",
+                  "next_state": [
+                    {
+                      "label": "Previous",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Current a",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

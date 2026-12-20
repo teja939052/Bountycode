@@ -1,0 +1,3088 @@
+{
+  "schema_version": 1,
+  "batch": 130,
+  "family": "parametric:pseudo-inclusive-boundary-fix",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<3, incrementing by one. Change to j≤3. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<3, incrementing by one. Change to j≤3. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<3, incrementing by one. Change to j≤3. Corrected iteration count?",
+                  "options": [
+                    "3",
+                    "2",
+                    "4",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<4, incrementing by one. Change to j≤4. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<4, incrementing by one. Change to j≤4. Corrected iteration count?",
+                  "options": [
+                    "2",
+                    "4",
+                    "5",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<4, incrementing by one. Change to j≤4. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<4, incrementing by one. Change to j≤4. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<4, incrementing by one. Change to j≤4. Corrected iteration count?",
+                  "options": [
+                    "2",
+                    "4",
+                    "5",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<5, incrementing by one. Change to j≤5. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<5, incrementing by one. Change to j≤5. Corrected iteration count?",
+                  "options": [
+                    "6",
+                    "7",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<5, incrementing by one. Change to j≤5. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<5, incrementing by one. Change to j≤5. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<5, incrementing by one. Change to j≤5. Corrected iteration count?",
+                  "options": [
+                    "6",
+                    "7",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<6, incrementing by one. Change to j≤6. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<6, incrementing by one. Change to j≤6. Corrected iteration count?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<6, incrementing by one. Change to j≤6. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<6, incrementing by one. Change to j≤6. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<6, incrementing by one. Change to j≤6. Corrected iteration count?",
+                  "options": [
+                    "7",
+                    "5",
+                    "4",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<7, incrementing by one. Change to j≤7. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<7, incrementing by one. Change to j≤7. Corrected iteration count?",
+                  "options": [
+                    "7",
+                    "6",
+                    "8",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<7, incrementing by one. Change to j≤7. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "9"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<7, incrementing by one. Change to j≤7. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<7, incrementing by one. Change to j≤7. Corrected iteration count?",
+                  "options": [
+                    "7",
+                    "6",
+                    "8",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<8, incrementing by one. Change to j≤8. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<8, incrementing by one. Change to j≤8. Corrected iteration count?",
+                  "options": [
+                    "6",
+                    "8",
+                    "9",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<8, incrementing by one. Change to j≤8. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "7"
+      ],
+      "correct_index": 3,
+      "correct_answer": "7",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<8, incrementing by one. Change to j≤8. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<8, incrementing by one. Change to j≤8. Corrected iteration count?",
+                  "options": [
+                    "6",
+                    "8",
+                    "9",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<9, incrementing by one. Change to j≤9. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<9, incrementing by one. Change to j≤9. Corrected iteration count?",
+                  "options": [
+                    "10",
+                    "11",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<9, incrementing by one. Change to j≤9. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "10",
+        "11",
+        "9",
+        "8"
+      ],
+      "correct_index": 2,
+      "correct_answer": "9",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<9, incrementing by one. Change to j≤9. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<9, incrementing by one. Change to j≤9. Corrected iteration count?",
+                  "options": [
+                    "10",
+                    "11",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<10, incrementing by one. Change to j≤10. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<10, incrementing by one. Change to j≤10. Corrected iteration count?",
+                  "options": [
+                    "11",
+                    "9",
+                    "8",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<10, incrementing by one. Change to j≤10. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "11",
+        "9",
+        "8",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<10, incrementing by one. Change to j≤10. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<10, incrementing by one. Change to j≤10. Corrected iteration count?",
+                  "options": [
+                    "11",
+                    "9",
+                    "8",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<11, incrementing by one. Change to j≤11. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<11, incrementing by one. Change to j≤11. Corrected iteration count?",
+                  "options": [
+                    "11",
+                    "10",
+                    "12",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<11, incrementing by one. Change to j≤11. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "11",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<11, incrementing by one. Change to j≤11. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<11, incrementing by one. Change to j≤11. Corrected iteration count?",
+                  "options": [
+                    "11",
+                    "10",
+                    "12",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<12, incrementing by one. Change to j≤12. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<12, incrementing by one. Change to j≤12. Corrected iteration count?",
+                  "options": [
+                    "10",
+                    "12",
+                    "13",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<12, incrementing by one. Change to j≤12. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "10",
+        "12",
+        "13",
+        "11"
+      ],
+      "correct_index": 3,
+      "correct_answer": "11",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<12, incrementing by one. Change to j≤12. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<12, incrementing by one. Change to j≤12. Corrected iteration count?",
+                  "options": [
+                    "10",
+                    "12",
+                    "13",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<13, incrementing by one. Change to j≤13. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<13, incrementing by one. Change to j≤13. Corrected iteration count?",
+                  "options": [
+                    "14",
+                    "15",
+                    "13",
+                    "12"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<13, incrementing by one. Change to j≤13. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "14",
+        "15",
+        "13",
+        "12"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<13, incrementing by one. Change to j≤13. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<13, incrementing by one. Change to j≤13. Corrected iteration count?",
+                  "options": [
+                    "14",
+                    "15",
+                    "13",
+                    "12"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<14, incrementing by one. Change to j≤14. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<14, incrementing by one. Change to j≤14. Corrected iteration count?",
+                  "options": [
+                    "15",
+                    "13",
+                    "12",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<14, incrementing by one. Change to j≤14. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "15",
+        "13",
+        "12",
+        "14"
+      ],
+      "correct_index": 1,
+      "correct_answer": "13",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<14, incrementing by one. Change to j≤14. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<14, incrementing by one. Change to j≤14. Corrected iteration count?",
+                  "options": [
+                    "15",
+                    "13",
+                    "12",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<15, incrementing by one. Change to j≤15. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<15, incrementing by one. Change to j≤15. Corrected iteration count?",
+                  "options": [
+                    "15",
+                    "14",
+                    "16",
+                    "17"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<15, incrementing by one. Change to j≤15. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "15",
+        "14",
+        "16",
+        "17"
+      ],
+      "correct_index": 0,
+      "correct_answer": "15",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<15, incrementing by one. Change to j≤15. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<15, incrementing by one. Change to j≤15. Corrected iteration count?",
+                  "options": [
+                    "15",
+                    "14",
+                    "16",
+                    "17"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<16, incrementing by one. Change to j≤16. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<16, incrementing by one. Change to j≤16. Corrected iteration count?",
+                  "options": [
+                    "14",
+                    "16",
+                    "17",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<16, incrementing by one. Change to j≤16. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "14",
+        "16",
+        "17",
+        "15"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<16, incrementing by one. Change to j≤16. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<16, incrementing by one. Change to j≤16. Corrected iteration count?",
+                  "options": [
+                    "14",
+                    "16",
+                    "17",
+                    "15"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<17, incrementing by one. Change to j≤17. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<17, incrementing by one. Change to j≤17. Corrected iteration count?",
+                  "options": [
+                    "18",
+                    "19",
+                    "17",
+                    "16"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<17, incrementing by one. Change to j≤17. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "18",
+        "19",
+        "17",
+        "16"
+      ],
+      "correct_index": 2,
+      "correct_answer": "17",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<17, incrementing by one. Change to j≤17. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<17, incrementing by one. Change to j≤17. Corrected iteration count?",
+                  "options": [
+                    "18",
+                    "19",
+                    "17",
+                    "16"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<18, incrementing by one. Change to j≤18. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<18, incrementing by one. Change to j≤18. Corrected iteration count?",
+                  "options": [
+                    "19",
+                    "17",
+                    "16",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<18, incrementing by one. Change to j≤18. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "19",
+        "17",
+        "16",
+        "18"
+      ],
+      "correct_index": 1,
+      "correct_answer": "17",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<18, incrementing by one. Change to j≤18. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<18, incrementing by one. Change to j≤18. Corrected iteration count?",
+                  "options": [
+                    "19",
+                    "17",
+                    "16",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<19, incrementing by one. Change to j≤19. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<19, incrementing by one. Change to j≤19. Corrected iteration count?",
+                  "options": [
+                    "19",
+                    "18",
+                    "20",
+                    "21"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<19, incrementing by one. Change to j≤19. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "19",
+        "18",
+        "20",
+        "21"
+      ],
+      "correct_index": 0,
+      "correct_answer": "19",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<19, incrementing by one. Change to j≤19. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<19, incrementing by one. Change to j≤19. Corrected iteration count?",
+                  "options": [
+                    "19",
+                    "18",
+                    "20",
+                    "21"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<20, incrementing by one. Change to j≤20. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<20, incrementing by one. Change to j≤20. Corrected iteration count?",
+                  "options": [
+                    "18",
+                    "20",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<20, incrementing by one. Change to j≤20. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "18",
+        "20",
+        "21",
+        "19"
+      ],
+      "correct_index": 3,
+      "correct_answer": "19",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<20, incrementing by one. Change to j≤20. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<20, incrementing by one. Change to j≤20. Corrected iteration count?",
+                  "options": [
+                    "18",
+                    "20",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<21, incrementing by one. Change to j≤21. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<21, incrementing by one. Change to j≤21. Corrected iteration count?",
+                  "options": [
+                    "22",
+                    "23",
+                    "21",
+                    "20"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=1 and runs while j<21, incrementing by one. Change to j≤21. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "22",
+        "23",
+        "21",
+        "20"
+      ],
+      "correct_index": 2,
+      "correct_answer": "21",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "End",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "End",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=1 and runs while j<21, incrementing by one. Change to j≤21. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<21, incrementing by one. Change to j≤21. Corrected iteration count?",
+                  "options": [
+                    "22",
+                    "23",
+                    "21",
+                    "20"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=2 and runs while j<22, incrementing by one. Change to j≤22. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<22, incrementing by one. Change to j≤22. Corrected iteration count?",
+                  "options": [
+                    "23",
+                    "21",
+                    "20",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-inclusive-boundary-fix-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "off_by_one_detection",
+      "difficulty": "medium",
+      "question": "Loop starts j=2 and runs while j<22, incrementing by one. Change to j≤22. Corrected iteration count?",
+      "title": "pseudo inclusive boundary fix",
+      "options": [
+        "23",
+        "21",
+        "20",
+        "22"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21",
+      "explanation": "Inclusive count is last minus first plus one.",
+      "hints": [
+        "Include the endpoint."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-inclusive-boundary-fix",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "2"
+            },
+            {
+              "label": "End",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Include the endpoint.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "2"
+              },
+              {
+                "label": "End",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo inclusive boundary fix",
+          "goal": "Inclusive count is last minus first plus one.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Loop starts j=2 and runs while j<22, incrementing by one. Change to j≤22. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "2"
+                    },
+                    {
+                      "label": "End",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Loop starts j=2 and runs while j<22, incrementing by one. Change to j≤22. Corrected iteration count?",
+                  "options": [
+                    "23",
+                    "21",
+                    "20",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Loop starts j=1 and runs while j<3, incrementing by one. Change to j≤3. Corrected iteration count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "End",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Loop starts j=1 and runs while j<3, incrementing by one. Change to j≤3. Corrected iteration count?",
+                  "options": [
+                    "3",
+                    "2",
+                    "4",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Inclusive count is last minus first plus one.",
+                  "next_state": [
+                    {
+                      "label": "Original",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Corrected",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

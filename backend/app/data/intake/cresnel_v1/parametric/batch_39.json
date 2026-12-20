@@ -1,0 +1,3088 @@
+{
+  "schema_version": 1,
+  "batch": 39,
+  "family": "parametric:discount-amount",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-discount-amount-001",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 200 has a 5% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "190",
+        "10",
+        "210",
+        "200"
+      ],
+      "correct_index": 0,
+      "correct_answer": "190",
+      "explanation": "Pay the remaining 95% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "200"
+            },
+            {
+              "label": "Discount %",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "200"
+              },
+              {
+                "label": "Discount %",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 95% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 200 has a 5% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "200"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A marked price of 200 has a 5% discount. What price is payable?",
+                  "options": [
+                    "190",
+                    "10",
+                    "210",
+                    "200"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 95% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "190"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 400 has a 10% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "400"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A marked price of 400 has a 10% discount. What price is payable?",
+                  "options": [
+                    "40",
+                    "440",
+                    "370",
+                    "360"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 90% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "360"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-002",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 400 has a 10% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "40",
+        "440",
+        "370",
+        "360"
+      ],
+      "correct_index": 3,
+      "correct_answer": "360",
+      "explanation": "Pay the remaining 90% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "400"
+            },
+            {
+              "label": "Discount %",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "400"
+              },
+              {
+                "label": "Discount %",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 90% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 400 has a 10% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "400"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A marked price of 400 has a 10% discount. What price is payable?",
+                  "options": [
+                    "40",
+                    "440",
+                    "370",
+                    "360"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 90% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "360"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 600 has a 15% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "600"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A marked price of 600 has a 15% discount. What price is payable?",
+                  "options": [
+                    "690",
+                    "520",
+                    "510",
+                    "90"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 85% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "510"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-003",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 600 has a 15% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "690",
+        "520",
+        "510",
+        "90"
+      ],
+      "correct_index": 2,
+      "correct_answer": "510",
+      "explanation": "Pay the remaining 85% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "600"
+            },
+            {
+              "label": "Discount %",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "600"
+              },
+              {
+                "label": "Discount %",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 85% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 600 has a 15% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "600"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A marked price of 600 has a 15% discount. What price is payable?",
+                  "options": [
+                    "690",
+                    "520",
+                    "510",
+                    "90"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 85% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "510"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 800 has a 20% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "800"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A marked price of 800 has a 20% discount. What price is payable?",
+                  "options": [
+                    "650",
+                    "640",
+                    "160",
+                    "960"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 80% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "160"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "640"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-004",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 800 has a 20% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "650",
+        "640",
+        "160",
+        "960"
+      ],
+      "correct_index": 1,
+      "correct_answer": "640",
+      "explanation": "Pay the remaining 80% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "800"
+            },
+            {
+              "label": "Discount %",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "800"
+              },
+              {
+                "label": "Discount %",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 80% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 800 has a 20% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "800"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A marked price of 800 has a 20% discount. What price is payable?",
+                  "options": [
+                    "650",
+                    "640",
+                    "160",
+                    "960"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 80% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "160"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "640"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 1000 has a 25% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1000"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A marked price of 1000 has a 25% discount. What price is payable?",
+                  "options": [
+                    "750",
+                    "250",
+                    "1250",
+                    "760"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 75% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "250"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "750"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-005",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 1000 has a 25% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "750",
+        "250",
+        "1250",
+        "760"
+      ],
+      "correct_index": 0,
+      "correct_answer": "750",
+      "explanation": "Pay the remaining 75% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "1000"
+            },
+            {
+              "label": "Discount %",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1000"
+              },
+              {
+                "label": "Discount %",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 75% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 1000 has a 25% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1000"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A marked price of 1000 has a 25% discount. What price is payable?",
+                  "options": [
+                    "750",
+                    "250",
+                    "1250",
+                    "760"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 75% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "250"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "750"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 1200 has a 30% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1200"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "A marked price of 1200 has a 30% discount. What price is payable?",
+                  "options": [
+                    "360",
+                    "1560",
+                    "850",
+                    "840"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 70% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "360"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "840"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-006",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 1200 has a 30% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "360",
+        "1560",
+        "850",
+        "840"
+      ],
+      "correct_index": 3,
+      "correct_answer": "840",
+      "explanation": "Pay the remaining 70% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "1200"
+            },
+            {
+              "label": "Discount %",
+              "value": "30"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1200"
+              },
+              {
+                "label": "Discount %",
+                "value": "30"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 70% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 1200 has a 30% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1200"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "A marked price of 1200 has a 30% discount. What price is payable?",
+                  "options": [
+                    "360",
+                    "1560",
+                    "850",
+                    "840"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 70% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "360"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "840"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 1400 has a 35% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1400"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "35"
+                    }
+                  ],
+                  "prompt": "A marked price of 1400 has a 35% discount. What price is payable?",
+                  "options": [
+                    "1890",
+                    "920",
+                    "910",
+                    "490"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 65% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "490"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "910"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-007",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 1400 has a 35% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "1890",
+        "920",
+        "910",
+        "490"
+      ],
+      "correct_index": 2,
+      "correct_answer": "910",
+      "explanation": "Pay the remaining 65% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "1400"
+            },
+            {
+              "label": "Discount %",
+              "value": "35"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1400"
+              },
+              {
+                "label": "Discount %",
+                "value": "35"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 65% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 1400 has a 35% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1400"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "35"
+                    }
+                  ],
+                  "prompt": "A marked price of 1400 has a 35% discount. What price is payable?",
+                  "options": [
+                    "1890",
+                    "920",
+                    "910",
+                    "490"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 65% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "490"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "910"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 1600 has a 40% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1600"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "40"
+                    }
+                  ],
+                  "prompt": "A marked price of 1600 has a 40% discount. What price is payable?",
+                  "options": [
+                    "970",
+                    "960",
+                    "640",
+                    "2240"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 60% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "640"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "960"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-008",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 1600 has a 40% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "970",
+        "960",
+        "640",
+        "2240"
+      ],
+      "correct_index": 1,
+      "correct_answer": "960",
+      "explanation": "Pay the remaining 60% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "1600"
+            },
+            {
+              "label": "Discount %",
+              "value": "40"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1600"
+              },
+              {
+                "label": "Discount %",
+                "value": "40"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 60% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 1600 has a 40% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1600"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "40"
+                    }
+                  ],
+                  "prompt": "A marked price of 1600 has a 40% discount. What price is payable?",
+                  "options": [
+                    "970",
+                    "960",
+                    "640",
+                    "2240"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 60% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "640"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "960"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 1800 has a 5% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1800"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A marked price of 1800 has a 5% discount. What price is payable?",
+                  "options": [
+                    "1710",
+                    "90",
+                    "1890",
+                    "1720"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 95% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1710"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-009",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 1800 has a 5% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "1710",
+        "90",
+        "1890",
+        "1720"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1710",
+      "explanation": "Pay the remaining 95% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "1800"
+            },
+            {
+              "label": "Discount %",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1800"
+              },
+              {
+                "label": "Discount %",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 95% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 1800 has a 5% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "1800"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A marked price of 1800 has a 5% discount. What price is payable?",
+                  "options": [
+                    "1710",
+                    "90",
+                    "1890",
+                    "1720"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 95% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1710"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 2000 has a 10% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2000"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A marked price of 2000 has a 10% discount. What price is payable?",
+                  "options": [
+                    "200",
+                    "2200",
+                    "1810",
+                    "1800"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 90% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "200"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1800"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-010",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 2000 has a 10% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "200",
+        "2200",
+        "1810",
+        "1800"
+      ],
+      "correct_index": 3,
+      "correct_answer": "1800",
+      "explanation": "Pay the remaining 90% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "2000"
+            },
+            {
+              "label": "Discount %",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2000"
+              },
+              {
+                "label": "Discount %",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 90% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 2000 has a 10% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2000"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A marked price of 2000 has a 10% discount. What price is payable?",
+                  "options": [
+                    "200",
+                    "2200",
+                    "1810",
+                    "1800"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 90% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "200"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1800"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 2200 has a 15% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2200"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A marked price of 2200 has a 15% discount. What price is payable?",
+                  "options": [
+                    "2530",
+                    "1880",
+                    "1870",
+                    "330"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 85% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "330"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1870"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-011",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 2200 has a 15% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "2530",
+        "1880",
+        "1870",
+        "330"
+      ],
+      "correct_index": 2,
+      "correct_answer": "1870",
+      "explanation": "Pay the remaining 85% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "2200"
+            },
+            {
+              "label": "Discount %",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2200"
+              },
+              {
+                "label": "Discount %",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 85% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 2200 has a 15% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2200"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A marked price of 2200 has a 15% discount. What price is payable?",
+                  "options": [
+                    "2530",
+                    "1880",
+                    "1870",
+                    "330"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 85% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "330"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1870"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 2400 has a 20% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2400"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A marked price of 2400 has a 20% discount. What price is payable?",
+                  "options": [
+                    "1930",
+                    "1920",
+                    "480",
+                    "2880"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 80% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "480"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1920"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-012",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 2400 has a 20% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "1930",
+        "1920",
+        "480",
+        "2880"
+      ],
+      "correct_index": 1,
+      "correct_answer": "1920",
+      "explanation": "Pay the remaining 80% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "2400"
+            },
+            {
+              "label": "Discount %",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2400"
+              },
+              {
+                "label": "Discount %",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 80% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 2400 has a 20% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2400"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A marked price of 2400 has a 20% discount. What price is payable?",
+                  "options": [
+                    "1930",
+                    "1920",
+                    "480",
+                    "2880"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 80% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "480"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1920"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 2600 has a 25% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2600"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A marked price of 2600 has a 25% discount. What price is payable?",
+                  "options": [
+                    "1950",
+                    "650",
+                    "3250",
+                    "1960"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 75% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "650"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1950"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-013",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 2600 has a 25% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "1950",
+        "650",
+        "3250",
+        "1960"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1950",
+      "explanation": "Pay the remaining 75% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "2600"
+            },
+            {
+              "label": "Discount %",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2600"
+              },
+              {
+                "label": "Discount %",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 75% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 2600 has a 25% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2600"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "A marked price of 2600 has a 25% discount. What price is payable?",
+                  "options": [
+                    "1950",
+                    "650",
+                    "3250",
+                    "1960"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 75% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "650"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1950"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 2800 has a 30% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2800"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "A marked price of 2800 has a 30% discount. What price is payable?",
+                  "options": [
+                    "840",
+                    "3640",
+                    "1970",
+                    "1960"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 70% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "840"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1960"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-014",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 2800 has a 30% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "840",
+        "3640",
+        "1970",
+        "1960"
+      ],
+      "correct_index": 3,
+      "correct_answer": "1960",
+      "explanation": "Pay the remaining 70% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "2800"
+            },
+            {
+              "label": "Discount %",
+              "value": "30"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2800"
+              },
+              {
+                "label": "Discount %",
+                "value": "30"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 70% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 2800 has a 30% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "2800"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "A marked price of 2800 has a 30% discount. What price is payable?",
+                  "options": [
+                    "840",
+                    "3640",
+                    "1970",
+                    "1960"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 70% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "840"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1960"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 3000 has a 35% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3000"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "35"
+                    }
+                  ],
+                  "prompt": "A marked price of 3000 has a 35% discount. What price is payable?",
+                  "options": [
+                    "4050",
+                    "1960",
+                    "1950",
+                    "1050"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 65% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "1050"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1950"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-015",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 3000 has a 35% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "4050",
+        "1960",
+        "1950",
+        "1050"
+      ],
+      "correct_index": 2,
+      "correct_answer": "1950",
+      "explanation": "Pay the remaining 65% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "3000"
+            },
+            {
+              "label": "Discount %",
+              "value": "35"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3000"
+              },
+              {
+                "label": "Discount %",
+                "value": "35"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 65% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 3000 has a 35% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3000"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "35"
+                    }
+                  ],
+                  "prompt": "A marked price of 3000 has a 35% discount. What price is payable?",
+                  "options": [
+                    "4050",
+                    "1960",
+                    "1950",
+                    "1050"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 65% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "1050"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1950"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 3200 has a 40% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3200"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "40"
+                    }
+                  ],
+                  "prompt": "A marked price of 3200 has a 40% discount. What price is payable?",
+                  "options": [
+                    "1930",
+                    "1920",
+                    "1280",
+                    "4480"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 60% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "1280"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1920"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-016",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 3200 has a 40% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "1930",
+        "1920",
+        "1280",
+        "4480"
+      ],
+      "correct_index": 1,
+      "correct_answer": "1920",
+      "explanation": "Pay the remaining 60% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "3200"
+            },
+            {
+              "label": "Discount %",
+              "value": "40"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3200"
+              },
+              {
+                "label": "Discount %",
+                "value": "40"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 60% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 3200 has a 40% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3200"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "40"
+                    }
+                  ],
+                  "prompt": "A marked price of 3200 has a 40% discount. What price is payable?",
+                  "options": [
+                    "1930",
+                    "1920",
+                    "1280",
+                    "4480"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 60% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "1280"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "1920"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 3400 has a 5% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3400"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A marked price of 3400 has a 5% discount. What price is payable?",
+                  "options": [
+                    "3230",
+                    "170",
+                    "3570",
+                    "3240"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 95% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "170"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "3230"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-017",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 3400 has a 5% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "3230",
+        "170",
+        "3570",
+        "3240"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3230",
+      "explanation": "Pay the remaining 95% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "3400"
+            },
+            {
+              "label": "Discount %",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3400"
+              },
+              {
+                "label": "Discount %",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 95% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 3400 has a 5% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3400"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A marked price of 3400 has a 5% discount. What price is payable?",
+                  "options": [
+                    "3230",
+                    "170",
+                    "3570",
+                    "3240"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 95% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "170"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "3230"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 3600 has a 10% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3600"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A marked price of 3600 has a 10% discount. What price is payable?",
+                  "options": [
+                    "360",
+                    "3960",
+                    "3250",
+                    "3240"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 90% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "360"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "3240"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-018",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 3600 has a 10% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "360",
+        "3960",
+        "3250",
+        "3240"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3240",
+      "explanation": "Pay the remaining 90% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "3600"
+            },
+            {
+              "label": "Discount %",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3600"
+              },
+              {
+                "label": "Discount %",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 90% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 3600 has a 10% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3600"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A marked price of 3600 has a 10% discount. What price is payable?",
+                  "options": [
+                    "360",
+                    "3960",
+                    "3250",
+                    "3240"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Pay the remaining 90% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "360"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "3240"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 3800 has a 15% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3800"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A marked price of 3800 has a 15% discount. What price is payable?",
+                  "options": [
+                    "4370",
+                    "3240",
+                    "3230",
+                    "570"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 85% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "570"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "3230"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-019",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 3800 has a 15% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "4370",
+        "3240",
+        "3230",
+        "570"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3230",
+      "explanation": "Pay the remaining 85% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "3800"
+            },
+            {
+              "label": "Discount %",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3800"
+              },
+              {
+                "label": "Discount %",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 85% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 3800 has a 15% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "3800"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A marked price of 3800 has a 15% discount. What price is payable?",
+                  "options": [
+                    "4370",
+                    "3240",
+                    "3230",
+                    "570"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Pay the remaining 85% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "570"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "3230"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 4000 has a 20% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "4000"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A marked price of 4000 has a 20% discount. What price is payable?",
+                  "options": [
+                    "3210",
+                    "3200",
+                    "800",
+                    "4800"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 80% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "800"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "3200"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-020",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "marked_price_discounts",
+      "difficulty": "easy",
+      "question": "A marked price of 4000 has a 20% discount. What price is payable?",
+      "title": "discount amount",
+      "options": [
+        "3210",
+        "3200",
+        "800",
+        "4800"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3200",
+      "explanation": "Pay the remaining 80% of the marked price.",
+      "hints": [
+        "Subtract the discount from the marked price."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:discount-amount",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Marked price",
+              "value": "4000"
+            },
+            {
+              "label": "Discount %",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount from the marked price.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "4000"
+              },
+              {
+                "label": "Discount %",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore discount amount",
+          "goal": "Pay the remaining 80% of the marked price.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A marked price of 4000 has a 20% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "4000"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A marked price of 4000 has a 20% discount. What price is payable?",
+                  "options": [
+                    "3210",
+                    "3200",
+                    "800",
+                    "4800"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Pay the remaining 80% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "800"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "3200"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A marked price of 200 has a 5% discount. What price is payable?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Marked price",
+                      "value": "200"
+                    },
+                    {
+                      "label": "Discount %",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A marked price of 200 has a 5% discount. What price is payable?",
+                  "options": [
+                    "190",
+                    "10",
+                    "210",
+                    "200"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Pay the remaining 95% of the marked price.",
+                  "next_state": [
+                    {
+                      "label": "Discount",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Payable",
+                      "value": "190"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

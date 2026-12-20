@@ -1,0 +1,1289 @@
+{
+  "schema": 1,
+  "source_blob": "115e684fe3bcd6a8679978c8a6e8f7c9e3bd77ab",
+  "source_batch": 2,
+  "family": "parametric:pointer-write",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pointer-write-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "23"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "25"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "27"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "29"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "31"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "33"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "35"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "37"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "39",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "39"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "41",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "41"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "41"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "43",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "43"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "43"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "45"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "47",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "47"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "49",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "49"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "49"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "51",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "51"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "51"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "53",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "53"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "53"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pointer write",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "p stores the address of x.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Dereference p and write to the pointed-to object.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "55"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Dereferencing an invalid pointer is not a valid write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

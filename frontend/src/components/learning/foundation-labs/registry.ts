@@ -1,4 +1,11 @@
 import type {Demo} from "./contracts";
+import {goldenLabs,goldenBindings} from "./goldenLabs";
+import {programmingLabs,programmingBindings} from "./programmingLabs";
+import {dsaStoryLabs,dsaStoryBindings} from "./dsaStoryLabs";
+import {placementStoryLabs,placementStoryBindings} from "./placementStoryLabs";
+import {coreCsStoryLabs,coreCsStoryBindings} from "./coreCsStoryLabs";
+import {curriculumDepthLabs,curriculumDepthBindings} from "./curriculumDepthLabs";
+import {applicationDepthLabs,applicationDepthBindings} from "./applicationDepthLabs";
 import {variables} from "./variables";
 import {branching} from "./branching";
 import {loops} from "./loops";
@@ -22,17 +29,20 @@ import {cMemoryLabs} from "./cMemoryLabs";
 import {pythonObjectLabs} from "./pythonObjectLabs";
 import {patternClosureLabs,patternClosureBindings} from "./patternClosureLabs";
 import {morePatternLabs,morePatternBindings} from "./patternClosureLabsMore";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs,...morePatternLabs].map(d=>[d.id,d]));
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs,...morePatternLabs,...goldenLabs,...programmingLabs,...dsaStoryLabs,...placementStoryLabs,...coreCsStoryLabs,...curriculumDepthLabs,...applicationDepthLabs].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  ...patternClosureBindings,
  ...morePatternBindings,
+ ...goldenBindings,
  "c.fundamentals.intro.01":"variables","c_fundamentals_01":"variables",
  "c.control_flow.if_else.01":"branching","python.control_flow.if_else.01":"branching",
  "c.loops.for.02":"loops","c.arrays.declaration.02":"arrays","python.collections.lists.01":"arrays",
  "c.functions.intro.02":"functions","cpp.functions.intro.01":"functions",
  "quant_percentages":"percentages","quant_percentages_01":"percentages",
  "dsa_binary_search_01":"binary-search",
+ "dsa.binary_search.01":"binary-search",
+ "aptitude.percentage.successive.01":"percentages",
  "searching_basics":"linear-search",
  "sorting_basics":"bubble-sort","arrays_basics":"arrays",
  "stacks_queues":"stack-queue","recursion_basics":"recursion","hashing_basics":"hashing",
@@ -70,5 +80,11 @@ const bySlug:Readonly<Record<string,string>>={
  "kinetic.cn.008.v1":"cidr-subnet","kinetic.sql.004.v1":"sql-null","kinetic.sql.008.v1":"sql-having",
  "kinetic.git_se.002.v1":"git-staging","kinetic.verbal.001.v1":"subject-agreement","kinetic.dsa.007.v1":"difference-array",
  "kinetic.dsa.prereq.31.v2":"stack-queue",
+ ...programmingBindings,
+ ...dsaStoryBindings,
+ ...placementStoryBindings,
+ ...coreCsStoryBindings,
+ ...curriculumDepthBindings,
+ ...applicationDepthBindings,
 };
 export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;

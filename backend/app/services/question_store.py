@@ -6,6 +6,7 @@ are checked against PostgreSQL on every read. No legacy trust promotion.
 from __future__ import annotations
 
 import json
+import asyncio
 import logging
 from pathlib import Path
 from functools import lru_cache
@@ -167,6 +168,78 @@ async def find(query=None, *, session=None):
     return result
 
 
+def _planner_projection(q):
+    """Compact planner/company index; no prompt, options, hints or grading data."""
+    dto = {key: q[key] for key in (
+        "id", "version", "format", "difficulty", "skill_id", "estimated_minutes",
+        "language"
+    ) if key in q}
+    title = q.get("title")
+    dto["title"] = title if isinstance(title, str) and title.strip() else q["question"][:120]
+    dto["companies"] = list(q.get("companies", []))
+    return dto
+
+
+_PLANNER_METADATA = (
+    "question_id", "trust_status", "serving_status", "is_active", "content_bank",
+    "content_version", "content_hash", "canonical_skill_id", "estimated_minutes",
+)
+
+
+class _UnavailablePlannerSource(Exception):
+    """Do not memoize transient source read or validation failures."""
+
+
+@lru_cache(maxsize=16384)
+def _immutable_planner_projection(key):
+    # Every key is derived from current release metadata, never from a client.
+    # A changed hash, version, skill, duration or release status cannot reuse it.
+    metadata = dict(zip(_PLANNER_METADATA, key))
+    raw = get_source_question(metadata["content_bank"], metadata["question_id"])
+    if raw is None:
+        raise _UnavailablePlannerSource()
+    q = resolve_release(raw, metadata)
+    if q is None:
+        raise _UnavailablePlannerSource()
+    if (q.get("format") != "single" or "cognitive_protocol" in q
+            or "cognitive_check" in q or q.get("assessment_only") is True):
+        return None
+    return _planner_projection(q)
+
+
+def _resolve_planner_rows(metadata_rows):
+    """Fresh release authority plus bounded, hash-keyed source projections."""
+    result = []
+    for metadata in metadata_rows:
+        if not is_canonical(metadata.get("canonical_skill_id") or ""):
+            continue
+        if (metadata.get("trust_status") != "TRUSTED"
+                or metadata.get("serving_status") != "PUBLISHED"
+                or metadata.get("is_active") is not True):
+            continue
+        try:
+            projection = _immutable_planner_projection(tuple(metadata[k] for k in _PLANNER_METADATA))
+        except (_UnavailablePlannerSource, KeyError):
+            continue
+        if projection is not None:
+            # Cached dictionaries must never be mutable through a consumer.
+            result.append(deepcopy(projection))
+    return result
+
+
+async def planner_catalog(*, session=None):
+    """Read live release eligibility; reuse only immutable validated metadata."""
+    if session is None:
+        async with get_session_factory()() as owned:
+            return await planner_catalog(session=owned)
+    stmt = _release_query().with_only_columns(
+        *(getattr(QuestionMetadata, field) for field in _PLANNER_METADATA)
+    ).order_by(QuestionMetadata.question_id)
+    rows = (await session.execute(stmt)).all()
+    metadata_rows = [_metadata(row) for row in rows]
+    return await asyncio.to_thread(_resolve_planner_rows, metadata_rows)
+
+
 async def reserved_assessment_items(session, skill_id=None):
     """Internal inventory of deliberately reserved and released MCQs."""
     stmt = _release_query().order_by(QuestionMetadata.question_id)
@@ -271,9 +344,10 @@ def fix_verified_not_executable():
 async def cognitive_protocol_items(session, skill_id):
     """Private inventory. Dedicated repair runtime only; no answer keys in public APIs."""
     from app.services.cognitive_protocol import protocol_item
-    rows = (await session.execute(_release_query().where(
-        QuestionMetadata.canonical_skill_id == skill_id
-    ).order_by(QuestionMetadata.question_id))).scalars().all()
+    stmt = _release_query().order_by(QuestionMetadata.question_id)
+    if skill_id is not None:
+        stmt = stmt.where(QuestionMetadata.canonical_skill_id == skill_id)
+    rows = (await session.execute(stmt)).scalars().all()
     result=[]
     for row in rows:
         q=_resolve(row)

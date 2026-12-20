@@ -13,6 +13,8 @@ from app.models.identity import User
 from app.services.question_store import get_grading_question
 from app.services.question_release import public_question
 from app.services.cognitive_evidence import record_exposure
+from app.services.practice_visuals import practice_visuals
+from app.services.practice_walkthrough import practice_review
 
 PREFIX = "released-practice:"
 STATE = "formative_practice"
@@ -35,7 +37,11 @@ def _view(row, q):
     used = int((row.hints_used or {}).get("count", 0))
     hints = [h for h in q.get("hints", []) if isinstance(h, str) and h.strip()] if isinstance(q.get("hints"), list) else []
     result = (row.step_results or {}).get("verdict")
+    review = practice_review(q, row)
+    visual = practice_visuals(q, hints_used=used, answered=review is not None)
     return {
+        **({"review":review} if review is not None else {}),
+        **({"visuals":visual} if visual is not None else {}),
         "session_id": str(row.id), "question": {
             "id": q["id"], "version": q["version"], "encounter_id": str(row.id),
             "prompt": public["question"], "format": "single",
@@ -101,7 +107,7 @@ def choice_verdict(q, option_id: str):
     correct = option_id == str(key)
     return {"status": "accepted", "correct": correct, "can_retry": False,
             "feedback": (q.get("explanation") if correct and isinstance(q.get("explanation"), str)
-                         else "Correct." if correct else "Not quite. Review the underlying concept before your next practice question.")}
+                         else "Correct." if correct else (q.get("explanation") if isinstance(q.get("explanation"),str) and q["explanation"].strip() else "Not quite. Review the underlying concept before your next practice question."))}
 
 async def answer(session, user_id: UUID, session_id: UUID, operation_id: UUID, option_id: str, version: str):
     row, q = await _owned(session, user_id, session_id)

@@ -1,0 +1,2945 @@
+{
+  "schema_version": 1,
+  "batch": 34,
+  "family": "parametric:bfs-distance",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-bfs-distance-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 3, edges between consecutive vertices, and one extra edge 0—2. What is the shortest distance in edges from 0 to 3?",
+      "title": "bfs distance",
+      "options": [
+        "2",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 2 → 3. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "3"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "3"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 2 → 3. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 3, edges between consecutive vertices, and one extra edge 0—2. What is the shortest distance in edges from 0 to 3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—2"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 3, edges between consecutive vertices, and one extra edge 0—2. What is the shortest distance in edges from 0 to 3?",
+                  "options": [
+                    "2",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Follow 0 → 2 → 3. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 4, edges between consecutive vertices, and one extra edge 0—3. What is the shortest distance in edges from 0 to 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—3"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 4, edges between consecutive vertices, and one extra edge 0—3. What is the shortest distance in edges from 0 to 4?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 3 → 4. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 4, edges between consecutive vertices, and one extra edge 0—3. What is the shortest distance in edges from 0 to 4?",
+      "title": "bfs distance",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 3 → 4. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "4"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "4"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 3 → 4. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 4, edges between consecutive vertices, and one extra edge 0—3. What is the shortest distance in edges from 0 to 4?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—3"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 4, edges between consecutive vertices, and one extra edge 0—3. What is the shortest distance in edges from 0 to 4?",
+                  "options": [
+                    "1",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 3 → 4. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 5, edges between consecutive vertices, and one extra edge 0—4. What is the shortest distance in edges from 0 to 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—4"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 5, edges between consecutive vertices, and one extra edge 0—4. What is the shortest distance in edges from 0 to 5?",
+                  "options": [
+                    "5",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 4 → 5. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 5, edges between consecutive vertices, and one extra edge 0—4. What is the shortest distance in edges from 0 to 5?",
+      "title": "bfs distance",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 4 → 5. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "5"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "5"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 4 → 5. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 5, edges between consecutive vertices, and one extra edge 0—4. What is the shortest distance in edges from 0 to 5?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—4"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 5, edges between consecutive vertices, and one extra edge 0—4. What is the shortest distance in edges from 0 to 5?",
+                  "options": [
+                    "5",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 4 → 5. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 6, edges between consecutive vertices, and one extra edge 0—5. What is the shortest distance in edges from 0 to 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—5"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 6, edges between consecutive vertices, and one extra edge 0—5. What is the shortest distance in edges from 0 to 6?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 5 → 6. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 6, edges between consecutive vertices, and one extra edge 0—5. What is the shortest distance in edges from 0 to 6?",
+      "title": "bfs distance",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 5 → 6. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "6"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "6"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 5 → 6. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 6, edges between consecutive vertices, and one extra edge 0—5. What is the shortest distance in edges from 0 to 6?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—5"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 6, edges between consecutive vertices, and one extra edge 0—5. What is the shortest distance in edges from 0 to 6?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 5 → 6. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 7, edges between consecutive vertices, and one extra edge 0—6. What is the shortest distance in edges from 0 to 7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—6"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 7, edges between consecutive vertices, and one extra edge 0—6. What is the shortest distance in edges from 0 to 7?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Follow 0 → 6 → 7. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 7, edges between consecutive vertices, and one extra edge 0—6. What is the shortest distance in edges from 0 to 7?",
+      "title": "bfs distance",
+      "options": [
+        "2",
+        "1",
+        "7",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 6 → 7. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "7"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "7"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 6 → 7. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 7, edges between consecutive vertices, and one extra edge 0—6. What is the shortest distance in edges from 0 to 7?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—6"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 7, edges between consecutive vertices, and one extra edge 0—6. What is the shortest distance in edges from 0 to 7?",
+                  "options": [
+                    "2",
+                    "1",
+                    "7",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Follow 0 → 6 → 7. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 8, edges between consecutive vertices, and one extra edge 0—7. What is the shortest distance in edges from 0 to 8?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—7"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 8, edges between consecutive vertices, and one extra edge 0—7. What is the shortest distance in edges from 0 to 8?",
+                  "options": [
+                    "1",
+                    "8",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 7 → 8. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 8, edges between consecutive vertices, and one extra edge 0—7. What is the shortest distance in edges from 0 to 8?",
+      "title": "bfs distance",
+      "options": [
+        "1",
+        "8",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 7 → 8. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "8"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "8"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 7 → 8. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 8, edges between consecutive vertices, and one extra edge 0—7. What is the shortest distance in edges from 0 to 8?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—7"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 8, edges between consecutive vertices, and one extra edge 0—7. What is the shortest distance in edges from 0 to 8?",
+                  "options": [
+                    "1",
+                    "8",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 7 → 8. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 9, edges between consecutive vertices, and one extra edge 0—8. What is the shortest distance in edges from 0 to 9?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—8"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 9, edges between consecutive vertices, and one extra edge 0—8. What is the shortest distance in edges from 0 to 9?",
+                  "options": [
+                    "9",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 8 → 9. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 9, edges between consecutive vertices, and one extra edge 0—8. What is the shortest distance in edges from 0 to 9?",
+      "title": "bfs distance",
+      "options": [
+        "9",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 8 → 9. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "9"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "9"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 8 → 9. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 9, edges between consecutive vertices, and one extra edge 0—8. What is the shortest distance in edges from 0 to 9?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—8"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 9, edges between consecutive vertices, and one extra edge 0—8. What is the shortest distance in edges from 0 to 9?",
+                  "options": [
+                    "9",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 8 → 9. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 10, edges between consecutive vertices, and one extra edge 0—9. What is the shortest distance in edges from 0 to 10?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—9"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 10, edges between consecutive vertices, and one extra edge 0—9. What is the shortest distance in edges from 0 to 10?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 9 → 10. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 10, edges between consecutive vertices, and one extra edge 0—9. What is the shortest distance in edges from 0 to 10?",
+      "title": "bfs distance",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 9 → 10. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "10"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "10"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 9 → 10. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 10, edges between consecutive vertices, and one extra edge 0—9. What is the shortest distance in edges from 0 to 10?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—9"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 10, edges between consecutive vertices, and one extra edge 0—9. What is the shortest distance in edges from 0 to 10?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 9 → 10. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 11, edges between consecutive vertices, and one extra edge 0—10. What is the shortest distance in edges from 0 to 11?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—10"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 11, edges between consecutive vertices, and one extra edge 0—10. What is the shortest distance in edges from 0 to 11?",
+                  "options": [
+                    "2",
+                    "1",
+                    "11",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Follow 0 → 10 → 11. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 11, edges between consecutive vertices, and one extra edge 0—10. What is the shortest distance in edges from 0 to 11?",
+      "title": "bfs distance",
+      "options": [
+        "2",
+        "1",
+        "11",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 10 → 11. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "11"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "11"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 10 → 11. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 11, edges between consecutive vertices, and one extra edge 0—10. What is the shortest distance in edges from 0 to 11?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—10"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 11, edges between consecutive vertices, and one extra edge 0—10. What is the shortest distance in edges from 0 to 11?",
+                  "options": [
+                    "2",
+                    "1",
+                    "11",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Follow 0 → 10 → 11. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 12, edges between consecutive vertices, and one extra edge 0—11. What is the shortest distance in edges from 0 to 12?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—11"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 12, edges between consecutive vertices, and one extra edge 0—11. What is the shortest distance in edges from 0 to 12?",
+                  "options": [
+                    "1",
+                    "12",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 11 → 12. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 12, edges between consecutive vertices, and one extra edge 0—11. What is the shortest distance in edges from 0 to 12?",
+      "title": "bfs distance",
+      "options": [
+        "1",
+        "12",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 11 → 12. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "12"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "12"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 11 → 12. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 12, edges between consecutive vertices, and one extra edge 0—11. What is the shortest distance in edges from 0 to 12?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—11"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 12, edges between consecutive vertices, and one extra edge 0—11. What is the shortest distance in edges from 0 to 12?",
+                  "options": [
+                    "1",
+                    "12",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 11 → 12. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 13, edges between consecutive vertices, and one extra edge 0—12. What is the shortest distance in edges from 0 to 13?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—12"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 13, edges between consecutive vertices, and one extra edge 0—12. What is the shortest distance in edges from 0 to 13?",
+                  "options": [
+                    "13",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 12 → 13. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 13, edges between consecutive vertices, and one extra edge 0—12. What is the shortest distance in edges from 0 to 13?",
+      "title": "bfs distance",
+      "options": [
+        "13",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 12 → 13. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "13"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "13"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 12 → 13. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 13, edges between consecutive vertices, and one extra edge 0—12. What is the shortest distance in edges from 0 to 13?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—12"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 13, edges between consecutive vertices, and one extra edge 0—12. What is the shortest distance in edges from 0 to 13?",
+                  "options": [
+                    "13",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 12 → 13. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 14, edges between consecutive vertices, and one extra edge 0—13. What is the shortest distance in edges from 0 to 14?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—13"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 14, edges between consecutive vertices, and one extra edge 0—13. What is the shortest distance in edges from 0 to 14?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 13 → 14. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 14, edges between consecutive vertices, and one extra edge 0—13. What is the shortest distance in edges from 0 to 14?",
+      "title": "bfs distance",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "14"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 13 → 14. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "14"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "14"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 13 → 14. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 14, edges between consecutive vertices, and one extra edge 0—13. What is the shortest distance in edges from 0 to 14?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—13"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 14, edges between consecutive vertices, and one extra edge 0—13. What is the shortest distance in edges from 0 to 14?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 13 → 14. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 15, edges between consecutive vertices, and one extra edge 0—14. What is the shortest distance in edges from 0 to 15?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—14"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 15, edges between consecutive vertices, and one extra edge 0—14. What is the shortest distance in edges from 0 to 15?",
+                  "options": [
+                    "2",
+                    "1",
+                    "15",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Follow 0 → 14 → 15. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 15, edges between consecutive vertices, and one extra edge 0—14. What is the shortest distance in edges from 0 to 15?",
+      "title": "bfs distance",
+      "options": [
+        "2",
+        "1",
+        "15",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 14 → 15. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "15"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "15"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 14 → 15. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 15, edges between consecutive vertices, and one extra edge 0—14. What is the shortest distance in edges from 0 to 15?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—14"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 15, edges between consecutive vertices, and one extra edge 0—14. What is the shortest distance in edges from 0 to 15?",
+                  "options": [
+                    "2",
+                    "1",
+                    "15",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Follow 0 → 14 → 15. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 16, edges between consecutive vertices, and one extra edge 0—15. What is the shortest distance in edges from 0 to 16?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—15"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 16, edges between consecutive vertices, and one extra edge 0—15. What is the shortest distance in edges from 0 to 16?",
+                  "options": [
+                    "1",
+                    "16",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 15 → 16. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 16, edges between consecutive vertices, and one extra edge 0—15. What is the shortest distance in edges from 0 to 16?",
+      "title": "bfs distance",
+      "options": [
+        "1",
+        "16",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 15 → 16. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "16"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "16"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 15 → 16. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 16, edges between consecutive vertices, and one extra edge 0—15. What is the shortest distance in edges from 0 to 16?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—15"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 16, edges between consecutive vertices, and one extra edge 0—15. What is the shortest distance in edges from 0 to 16?",
+                  "options": [
+                    "1",
+                    "16",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 15 → 16. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 17, edges between consecutive vertices, and one extra edge 0—16. What is the shortest distance in edges from 0 to 17?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—16"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 17, edges between consecutive vertices, and one extra edge 0—16. What is the shortest distance in edges from 0 to 17?",
+                  "options": [
+                    "17",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 16 → 17. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 17, edges between consecutive vertices, and one extra edge 0—16. What is the shortest distance in edges from 0 to 17?",
+      "title": "bfs distance",
+      "options": [
+        "17",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 16 → 17. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "17"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "17"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 16 → 17. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 17, edges between consecutive vertices, and one extra edge 0—16. What is the shortest distance in edges from 0 to 17?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—16"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 17, edges between consecutive vertices, and one extra edge 0—16. What is the shortest distance in edges from 0 to 17?",
+                  "options": [
+                    "17",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 16 → 17. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 18, edges between consecutive vertices, and one extra edge 0—17. What is the shortest distance in edges from 0 to 18?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—17"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 18, edges between consecutive vertices, and one extra edge 0—17. What is the shortest distance in edges from 0 to 18?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 17 → 18. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 18, edges between consecutive vertices, and one extra edge 0—17. What is the shortest distance in edges from 0 to 18?",
+      "title": "bfs distance",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "18"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 17 → 18. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "18"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "18"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 17 → 18. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 18, edges between consecutive vertices, and one extra edge 0—17. What is the shortest distance in edges from 0 to 18?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—17"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 18, edges between consecutive vertices, and one extra edge 0—17. What is the shortest distance in edges from 0 to 18?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 17 → 18. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 19, edges between consecutive vertices, and one extra edge 0—18. What is the shortest distance in edges from 0 to 19?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—18"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 19, edges between consecutive vertices, and one extra edge 0—18. What is the shortest distance in edges from 0 to 19?",
+                  "options": [
+                    "2",
+                    "1",
+                    "19",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Follow 0 → 18 → 19. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 19, edges between consecutive vertices, and one extra edge 0—18. What is the shortest distance in edges from 0 to 19?",
+      "title": "bfs distance",
+      "options": [
+        "2",
+        "1",
+        "19",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 18 → 19. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "19"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "19"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 18 → 19. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 19, edges between consecutive vertices, and one extra edge 0—18. What is the shortest distance in edges from 0 to 19?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—18"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 19, edges between consecutive vertices, and one extra edge 0—18. What is the shortest distance in edges from 0 to 19?",
+                  "options": [
+                    "2",
+                    "1",
+                    "19",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Follow 0 → 18 → 19. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 20, edges between consecutive vertices, and one extra edge 0—19. What is the shortest distance in edges from 0 to 20?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—19"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 20, edges between consecutive vertices, and one extra edge 0—19. What is the shortest distance in edges from 0 to 20?",
+                  "options": [
+                    "1",
+                    "20",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 19 → 20. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 20, edges between consecutive vertices, and one extra edge 0—19. What is the shortest distance in edges from 0 to 20?",
+      "title": "bfs distance",
+      "options": [
+        "1",
+        "20",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 19 → 20. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "20"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "20"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 19 → 20. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 20, edges between consecutive vertices, and one extra edge 0—19. What is the shortest distance in edges from 0 to 20?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—19"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 20, edges between consecutive vertices, and one extra edge 0—19. What is the shortest distance in edges from 0 to 20?",
+                  "options": [
+                    "1",
+                    "20",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Follow 0 → 19 → 20. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 21, edges between consecutive vertices, and one extra edge 0—20. What is the shortest distance in edges from 0 to 21?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—20"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 21, edges between consecutive vertices, and one extra edge 0—20. What is the shortest distance in edges from 0 to 21?",
+                  "options": [
+                    "21",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 20 → 21. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 21, edges between consecutive vertices, and one extra edge 0—20. What is the shortest distance in edges from 0 to 21?",
+      "title": "bfs distance",
+      "options": [
+        "21",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 20 → 21. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "21"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "21"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 20 → 21. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 21, edges between consecutive vertices, and one extra edge 0—20. What is the shortest distance in edges from 0 to 21?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—20"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 21, edges between consecutive vertices, and one extra edge 0—20. What is the shortest distance in edges from 0 to 21?",
+                  "options": [
+                    "21",
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Follow 0 → 20 → 21. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 22, edges between consecutive vertices, and one extra edge 0—21. What is the shortest distance in edges from 0 to 22?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—21"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 22, edges between consecutive vertices, and one extra edge 0—21. What is the shortest distance in edges from 0 to 22?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 21 → 22. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "easy",
+      "question": "An undirected unweighted graph has vertices 0 through 22, edges between consecutive vertices, and one extra edge 0—21. What is the shortest distance in edges from 0 to 22?",
+      "title": "bfs distance",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "22"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "Follow 0 → 21 → 22. The target is not adjacent to 0.",
+      "hints": [
+        "BFS counts edges by layers; use the extra edge."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:bfs-distance",
+      "proposed_lesson_id": "dsa.graph.bfs.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Chain length",
+              "value": "22"
+            },
+            {
+              "label": "Shortcut",
+              "value": "0—21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "BFS counts edges by layers; use the extra edge.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "22"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore bfs distance",
+          "goal": "Follow 0 → 21 → 22. The target is not adjacent to 0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "An undirected unweighted graph has vertices 0 through 22, edges between consecutive vertices, and one extra edge 0—21. What is the shortest distance in edges from 0 to 22?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—21"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 22, edges between consecutive vertices, and one extra edge 0—21. What is the shortest distance in edges from 0 to 22?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 21 → 22. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "An undirected unweighted graph has vertices 0 through 3, edges between consecutive vertices, and one extra edge 0—2. What is the shortest distance in edges from 0 to 3?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Chain length",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Shortcut",
+                      "value": "0—2"
+                    }
+                  ],
+                  "prompt": "An undirected unweighted graph has vertices 0 through 3, edges between consecutive vertices, and one extra edge 0—2. What is the shortest distance in edges from 0 to 3?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Follow 0 → 2 → 3. The target is not adjacent to 0.",
+                  "next_state": [
+                    {
+                      "label": "Target distance",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

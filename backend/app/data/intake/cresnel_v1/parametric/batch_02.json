@@ -1,0 +1,3128 @@
+{
+  "schema_version": 1,
+  "batch": 2,
+  "family": "parametric:pointer-write",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pointer-write-001",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 3; int *p = &x; *p = 17; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "17",
+        "3",
+        "20",
+        "16"
+      ],
+      "correct_index": 0,
+      "correct_answer": "17",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "3"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 3; int *p = &x; *p = 17; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "3"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 3; int *p = &x; *p = 17; What is x now?",
+                  "options": [
+                    "17",
+                    "3",
+                    "20",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "17"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 4; int *p = &x; *p = 19; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "4"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 4; int *p = &x; *p = 19; What is x now?",
+                  "options": [
+                    "4",
+                    "23",
+                    "18",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "19"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-002",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 4; int *p = &x; *p = 19; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "4",
+        "23",
+        "18",
+        "19"
+      ],
+      "correct_index": 3,
+      "correct_answer": "19",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "4"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 4; int *p = &x; *p = 19; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "4"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 4; int *p = &x; *p = 19; What is x now?",
+                  "options": [
+                    "4",
+                    "23",
+                    "18",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "19"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 5; int *p = &x; *p = 21; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "5"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 5; int *p = &x; *p = 21; What is x now?",
+                  "options": [
+                    "26",
+                    "20",
+                    "21",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "21"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-003",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 5; int *p = &x; *p = 21; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "26",
+        "20",
+        "21",
+        "5"
+      ],
+      "correct_index": 2,
+      "correct_answer": "21",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "5"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 5; int *p = &x; *p = 21; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "5"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 5; int *p = &x; *p = 21; What is x now?",
+                  "options": [
+                    "26",
+                    "20",
+                    "21",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "21"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 6; int *p = &x; *p = 23; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "6"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 6; int *p = &x; *p = 23; What is x now?",
+                  "options": [
+                    "22",
+                    "23",
+                    "6",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "23"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-004",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 6; int *p = &x; *p = 23; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "22",
+        "23",
+        "6",
+        "29"
+      ],
+      "correct_index": 1,
+      "correct_answer": "23",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "6"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 6; int *p = &x; *p = 23; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "6"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 6; int *p = &x; *p = 23; What is x now?",
+                  "options": [
+                    "22",
+                    "23",
+                    "6",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "23"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 7; int *p = &x; *p = 25; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "7"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 7; int *p = &x; *p = 25; What is x now?",
+                  "options": [
+                    "25",
+                    "7",
+                    "32",
+                    "24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "25"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-005",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 7; int *p = &x; *p = 25; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "25",
+        "7",
+        "32",
+        "24"
+      ],
+      "correct_index": 0,
+      "correct_answer": "25",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "7"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 7; int *p = &x; *p = 25; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "7"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 7; int *p = &x; *p = 25; What is x now?",
+                  "options": [
+                    "25",
+                    "7",
+                    "32",
+                    "24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "25"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 8; int *p = &x; *p = 27; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "8"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 8; int *p = &x; *p = 27; What is x now?",
+                  "options": [
+                    "8",
+                    "35",
+                    "26",
+                    "27"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "27"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-006",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 8; int *p = &x; *p = 27; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "8",
+        "35",
+        "26",
+        "27"
+      ],
+      "correct_index": 3,
+      "correct_answer": "27",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "8"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 8; int *p = &x; *p = 27; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "8"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 8; int *p = &x; *p = 27; What is x now?",
+                  "options": [
+                    "8",
+                    "35",
+                    "26",
+                    "27"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "27"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 9; int *p = &x; *p = 29; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "9"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 9; int *p = &x; *p = 29; What is x now?",
+                  "options": [
+                    "38",
+                    "28",
+                    "29",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "29"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-007",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 9; int *p = &x; *p = 29; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "38",
+        "28",
+        "29",
+        "9"
+      ],
+      "correct_index": 2,
+      "correct_answer": "29",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "9"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 9; int *p = &x; *p = 29; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "9"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 9; int *p = &x; *p = 29; What is x now?",
+                  "options": [
+                    "38",
+                    "28",
+                    "29",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "29"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 10; int *p = &x; *p = 31; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "10"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 10; int *p = &x; *p = 31; What is x now?",
+                  "options": [
+                    "30",
+                    "31",
+                    "10",
+                    "41"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "31"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-008",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 10; int *p = &x; *p = 31; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "30",
+        "31",
+        "10",
+        "41"
+      ],
+      "correct_index": 1,
+      "correct_answer": "31",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "10"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 10; int *p = &x; *p = 31; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "10"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 10; int *p = &x; *p = 31; What is x now?",
+                  "options": [
+                    "30",
+                    "31",
+                    "10",
+                    "41"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "31"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 11; int *p = &x; *p = 33; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "11"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 11; int *p = &x; *p = 33; What is x now?",
+                  "options": [
+                    "33",
+                    "11",
+                    "44",
+                    "32"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "33"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-009",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 11; int *p = &x; *p = 33; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "33",
+        "11",
+        "44",
+        "32"
+      ],
+      "correct_index": 0,
+      "correct_answer": "33",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "11"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 11; int *p = &x; *p = 33; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "11"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 11; int *p = &x; *p = 33; What is x now?",
+                  "options": [
+                    "33",
+                    "11",
+                    "44",
+                    "32"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "33"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 12; int *p = &x; *p = 35; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "12"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 12; int *p = &x; *p = 35; What is x now?",
+                  "options": [
+                    "12",
+                    "47",
+                    "34",
+                    "35"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "35"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-010",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 12; int *p = &x; *p = 35; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "12",
+        "47",
+        "34",
+        "35"
+      ],
+      "correct_index": 3,
+      "correct_answer": "35",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "12"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 12; int *p = &x; *p = 35; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "12"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 12; int *p = &x; *p = 35; What is x now?",
+                  "options": [
+                    "12",
+                    "47",
+                    "34",
+                    "35"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "35"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 13; int *p = &x; *p = 37; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "13"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 13; int *p = &x; *p = 37; What is x now?",
+                  "options": [
+                    "50",
+                    "36",
+                    "37",
+                    "13"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "37"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-011",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 13; int *p = &x; *p = 37; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "50",
+        "36",
+        "37",
+        "13"
+      ],
+      "correct_index": 2,
+      "correct_answer": "37",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "13"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 13; int *p = &x; *p = 37; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "13"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 13; int *p = &x; *p = 37; What is x now?",
+                  "options": [
+                    "50",
+                    "36",
+                    "37",
+                    "13"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "37"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 14; int *p = &x; *p = 39; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "14"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 14; int *p = &x; *p = 39; What is x now?",
+                  "options": [
+                    "38",
+                    "39",
+                    "14",
+                    "53"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "39"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-012",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 14; int *p = &x; *p = 39; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "38",
+        "39",
+        "14",
+        "53"
+      ],
+      "correct_index": 1,
+      "correct_answer": "39",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "14"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 14; int *p = &x; *p = 39; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "14"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 14; int *p = &x; *p = 39; What is x now?",
+                  "options": [
+                    "38",
+                    "39",
+                    "14",
+                    "53"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "39"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 15; int *p = &x; *p = 41; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "15"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 15; int *p = &x; *p = 41; What is x now?",
+                  "options": [
+                    "41",
+                    "15",
+                    "56",
+                    "40"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "41"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-013",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 15; int *p = &x; *p = 41; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "41",
+        "15",
+        "56",
+        "40"
+      ],
+      "correct_index": 0,
+      "correct_answer": "41",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "15"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 15; int *p = &x; *p = 41; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "15"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 15; int *p = &x; *p = 41; What is x now?",
+                  "options": [
+                    "41",
+                    "15",
+                    "56",
+                    "40"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "41"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 16; int *p = &x; *p = 43; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "16"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 16; int *p = &x; *p = 43; What is x now?",
+                  "options": [
+                    "16",
+                    "59",
+                    "42",
+                    "43"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "43"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-014",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 16; int *p = &x; *p = 43; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "16",
+        "59",
+        "42",
+        "43"
+      ],
+      "correct_index": 3,
+      "correct_answer": "43",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "16"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 16; int *p = &x; *p = 43; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "16"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 16; int *p = &x; *p = 43; What is x now?",
+                  "options": [
+                    "16",
+                    "59",
+                    "42",
+                    "43"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "43"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 17; int *p = &x; *p = 45; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "17"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 17; int *p = &x; *p = 45; What is x now?",
+                  "options": [
+                    "62",
+                    "44",
+                    "45",
+                    "17"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "45"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-015",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 17; int *p = &x; *p = 45; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "62",
+        "44",
+        "45",
+        "17"
+      ],
+      "correct_index": 2,
+      "correct_answer": "45",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "17"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 17; int *p = &x; *p = 45; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "17"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 17; int *p = &x; *p = 45; What is x now?",
+                  "options": [
+                    "62",
+                    "44",
+                    "45",
+                    "17"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "45"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 18; int *p = &x; *p = 47; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "18"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 18; int *p = &x; *p = 47; What is x now?",
+                  "options": [
+                    "46",
+                    "47",
+                    "18",
+                    "65"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "47"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-016",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 18; int *p = &x; *p = 47; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "46",
+        "47",
+        "18",
+        "65"
+      ],
+      "correct_index": 1,
+      "correct_answer": "47",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "18"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 18; int *p = &x; *p = 47; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "18"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 18; int *p = &x; *p = 47; What is x now?",
+                  "options": [
+                    "46",
+                    "47",
+                    "18",
+                    "65"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "47"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 19; int *p = &x; *p = 49; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "19"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 19; int *p = &x; *p = 49; What is x now?",
+                  "options": [
+                    "49",
+                    "19",
+                    "68",
+                    "48"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "49"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-017",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 19; int *p = &x; *p = 49; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "49",
+        "19",
+        "68",
+        "48"
+      ],
+      "correct_index": 0,
+      "correct_answer": "49",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "19"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 19; int *p = &x; *p = 49; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "19"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 19; int *p = &x; *p = 49; What is x now?",
+                  "options": [
+                    "49",
+                    "19",
+                    "68",
+                    "48"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "49"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 20; int *p = &x; *p = 51; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "20"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 20; int *p = &x; *p = 51; What is x now?",
+                  "options": [
+                    "20",
+                    "71",
+                    "50",
+                    "51"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "51"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-018",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 20; int *p = &x; *p = 51; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "20",
+        "71",
+        "50",
+        "51"
+      ],
+      "correct_index": 3,
+      "correct_answer": "51",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "20"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 20; int *p = &x; *p = 51; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "20"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 20; int *p = &x; *p = 51; What is x now?",
+                  "options": [
+                    "20",
+                    "71",
+                    "50",
+                    "51"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "51"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 21; int *p = &x; *p = 53; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "21"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 21; int *p = &x; *p = 53; What is x now?",
+                  "options": [
+                    "74",
+                    "52",
+                    "53",
+                    "21"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "53"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-019",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 21; int *p = &x; *p = 53; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "74",
+        "52",
+        "53",
+        "21"
+      ],
+      "correct_index": 2,
+      "correct_answer": "53",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "21"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 21; int *p = &x; *p = 53; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "21"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 21; int *p = &x; *p = 53; What is x now?",
+                  "options": [
+                    "74",
+                    "52",
+                    "53",
+                    "21"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "53"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 22; int *p = &x; *p = 55; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "22"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 22; int *p = &x; *p = 55; What is x now?",
+                  "options": [
+                    "54",
+                    "55",
+                    "22",
+                    "77"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "55"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pointer-write-020",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "language": "c",
+      "difficulty": "easy",
+      "question": "In C: int x = 22; int *p = &x; *p = 55; What is x now?",
+      "title": "pointer write",
+      "options": [
+        "54",
+        "55",
+        "22",
+        "77"
+      ],
+      "correct_index": 1,
+      "correct_answer": "55",
+      "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+      "hints": [
+        "Follow p to the object it designates."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:pointer-write",
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "x",
+              "value": "22"
+            },
+            {
+              "label": "p",
+              "value": "&x"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Follow p to the object it designates.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pointer write",
+          "goal": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "In C: int x = 22; int *p = &x; *p = 55; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "22"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 22; int *p = &x; *p = 55; What is x now?",
+                  "options": [
+                    "54",
+                    "55",
+                    "22",
+                    "77"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "55"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "In C: int x = 3; int *p = &x; *p = 17; What is x now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "x",
+                      "value": "3"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ],
+                  "prompt": "In C: int x = 3; int *p = &x; *p = 17; What is x now?",
+                  "options": [
+                    "17",
+                    "3",
+                    "20",
+                    "16"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "p stores the address of x. Assigning through *p changes x, not the stored address.",
+                  "next_state": [
+                    {
+                      "label": "x",
+                      "value": "17"
+                    },
+                    {
+                      "label": "p",
+                      "value": "&x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

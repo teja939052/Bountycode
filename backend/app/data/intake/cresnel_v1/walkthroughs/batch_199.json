@@ -1,0 +1,1169 @@
+{
+  "schema": 1,
+  "source_blob": "24b986c74f588d8c6f01a5245a909c571e73d9af",
+  "source_batch": 199,
+  "family": "parametric:sql-two-key-order",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-sql-two-key-order-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "30, 10, 20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(10,45) (20,40) (30,45)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(10,45) (20,40) (30,45)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are descending. The result is 30, 10, 20.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "30, 10, 20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "21, 31, 11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(11,46) (21,41) (31,46)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(11,46) (21,41) (31,46)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are descending. The result is 21, 31, 11.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "21, 31, 11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "12, 32, 22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(12,47) (22,42) (32,47)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(12,47) (22,42) (32,47)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are ascending. The result is 12, 32, 22.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "12, 32, 22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "23, 13, 33",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(13,48) (23,43) (33,48)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(13,48) (23,43) (33,48)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are ascending. The result is 23, 13, 33.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "23, 13, 33"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "34, 14, 24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(14,49) (24,44) (34,49)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(14,49) (24,44) (34,49)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are descending. The result is 34, 14, 24.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "34, 14, 24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "25, 35, 15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(15,50) (25,45) (35,50)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(15,50) (25,45) (35,50)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are descending. The result is 25, 35, 15.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "25, 35, 15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "16, 36, 26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(16,51) (26,46) (36,51)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(16,51) (26,46) (36,51)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are ascending. The result is 16, 36, 26.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "16, 36, 26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "27, 17, 37",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(17,52) (27,47) (37,52)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(17,52) (27,47) (37,52)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are ascending. The result is 27, 17, 37.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "27, 17, 37"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "38, 18, 28",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(18,53) (28,48) (38,53)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(18,53) (28,48) (38,53)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are descending. The result is 38, 18, 28.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "38, 18, 28"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "29, 39, 19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(19,54) (29,49) (39,54)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(19,54) (29,49) (39,54)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are descending. The result is 29, 39, 19.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "29, 39, 19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "20, 40, 30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(20,55) (30,50) (40,55)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(20,55) (30,50) (40,55)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are ascending. The result is 20, 40, 30.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "20, 40, 30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "31, 21, 41",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(21,56) (31,51) (41,56)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(21,56) (31,51) (41,56)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are ascending. The result is 31, 21, 41.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "31, 21, 41"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "42, 22, 32",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(22,57) (32,52) (42,57)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(22,57) (32,52) (42,57)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are descending. The result is 42, 22, 32.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "42, 22, 32"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "33, 43, 23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(23,58) (33,53) (43,58)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(23,58) (33,53) (43,58)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are descending. The result is 33, 43, 23.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "33, 43, 23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "24, 44, 34",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(24,59) (34,54) (44,59)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(24,59) (34,54) (44,59)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are ascending. The result is 24, 44, 34.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "24, 44, 34"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "35, 25, 45",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(25,60) (35,55) (45,60)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(25,60) (35,55) (45,60)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are ascending. The result is 35, 25, 45.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "35, 25, 45"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "46, 26, 36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(26,61) (36,56) (46,61)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(26,61) (36,56) (46,61)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are descending. The result is 46, 26, 36.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "46, 26, 36"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "37, 47, 27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(27,62) (37,57) (47,62)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(27,62) (37,57) (47,62)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "DESC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are descending. The result is 37, 47, 27.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "37, 47, 27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "28, 48, 38",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(28,63) (38,58) (48,63)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(28,63) (38,58) (48,63)"
+              },
+              {
+                "label": "Score",
+                "value": "DESC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are descending; IDs in a tie are ascending. The result is 28, 48, 38.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "28, 48, 38"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-two-key-order-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "SQL sorting and tie-breaking",
+        "answer": "39, 29, 49",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(29,64) (39,59) (49,64)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Sort scores first; resolve equal scores using the second key.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "(29,64) (39,59) (49,64)"
+              },
+              {
+                "label": "Score",
+                "value": "ASC"
+              },
+              {
+                "label": "ID",
+                "value": "ASC"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Score groups are ascending; IDs in a tie are ascending. The result is 39, 29, 49.",
+            "cells": [
+              {
+                "label": "Ordered IDs",
+                "value": "39, 29, 49"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

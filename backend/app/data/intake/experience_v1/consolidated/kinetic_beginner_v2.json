@@ -650,18 +650,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.01.v1.check",
-        "question": "What value does total receive?",
+        "question": "points = 12; bonus = 4; total = points + bonus. Which token is a literal?",
         "options": [
-          "73",
-          "7",
-          "3",
-          "10"
+          "total",
+          "points",
+          "bonus",
+          "12"
         ],
         "correct_index": 3,
-        "explanation": "Read the values of score and bonus, then add them.",
+        "explanation": "12 is written directly. The other tokens are names.",
         "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "Read the values of score and bonus, then add them."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -725,18 +725,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.02.v1.check",
-        "question": "Which is the identifier in score ← 10?",
+        "question": "red = 6; blue = 6; red = red + 3. What is blue?",
         "options": [
-          "10",
-          "←",
-          "score",
-          "Both score and 10"
+          "3",
+          "9",
+          "6",
+          "12"
         ],
         "correct_index": 2,
-        "explanation": "The identifier names the assignment target.",
+        "explanation": "Only red is assigned in the last line.",
         "hints": [
-          "Reconstruct the relevant rule from memory.",
-          "Check the operation and its boundary or representation."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -800,18 +800,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.03.v1.check",
-        "question": "If a=4 and b=8, what happens after b ← a?",
+        "question": "p ← 3; q ← 11; q ← p. What are p and q?",
         "options": [
-          "a=8,b=8",
-          "a=4,b=4",
-          "a=8,b=4",
-          "a=4,b=8"
+          "p=11, q=11",
+          "p=3, q=3",
+          "p=3, q=11",
+          "p=11, q=3"
         ],
         "correct_index": 1,
-        "explanation": "Read a and assign that value to b.",
+        "explanation": "q receives the value of p; p stays 3.",
         "hints": [
-          "Reconstruct the relevant rule from memory.",
-          "Check the operation and its boundary or representation."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -875,18 +875,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.04.v1.check",
-        "question": "What is x after all three assignments?",
+        "question": "balance = 10; balance = balance + 5; balance = balance - 4. What is the final balance?",
         "options": [
-          "18",
+          "11",
           "6",
-          "12",
-          "24"
+          "15",
+          "19"
         ],
         "correct_index": 0,
-        "explanation": "The final expression uses 6, not the original 4.",
+        "explanation": "10+5=15, then 15−4=11. Use the latest value.",
         "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "The final expression uses 6, not the original 4."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -950,18 +950,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.05.v1.check",
-        "question": "What is the final y?",
+        "question": "x=3; y=x+4; x=y-2; y=x+y. What is y?",
         "options": [
-          "7",
           "5",
-          "4",
-          "9"
+          "10",
+          "7",
+          "12"
         ],
         "correct_index": 3,
-        "explanation": "The final expression adds current x=4 and y=5.",
+        "explanation": "y first becomes 7, x then becomes 5; 5+7=12.",
         "hints": [
-          "Reconstruct the relevant rule from memory.",
-          "Check the operation and its boundary or representation."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -1025,18 +1025,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.06.v1.check",
-        "question": "Why does a=b; b=a fail to swap distinct integers?",
+        "question": "a=12; b=4; temp=b; b=a; a=temp. What are a,b?",
         "options": [
-          "It reverses twice",
-          "It changes their types",
-          "It loses the original a before b is assigned",
-          "It always causes overflow"
+          "4,4",
+          "12,4",
+          "4,12",
+          "12,12"
         ],
         "correct_index": 2,
-        "explanation": "Both assignments end up using the original b.",
+        "explanation": "temp saved the original b, so the reversed-direction swap still preserves both values.",
         "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "Both assignments end up using the original b."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -3350,18 +3350,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.branching.01.v1.check",
-        "question": "For balance=99, what remains?",
+        "question": "balance=45; if balance>=60: balance=balance-60. What balance is reported?",
         "options": [
-          "99",
-          "-1",
-          "100",
+          "45",
+          "-15",
+          "60",
           "0"
         ],
         "correct_index": 0,
-        "explanation": "99 does not meet the threshold; no subtraction occurs.",
+        "explanation": "The guard is false so the subtraction is skipped.",
         "hints": [
-          "Recall the branching rule before looking at choices.",
-          "Trace the relevant condition and its selected branch."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -3425,18 +3425,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.branching.02.v1.check",
-        "question": "How many branches run for a valid marks value?",
+        "question": "If temperature >= 30 set fan=on, else set fan=off. Temperature is 29. What is fan?",
         "options": [
-          "Two",
-          "Depends on marks",
-          "Zero always",
-          "One"
+          "unset",
+          "on",
+          "both",
+          "off"
         ],
         "correct_index": 3,
-        "explanation": "The construct selects exactly one of the two branches.",
+        "explanation": "29 is below the threshold so the else path runs.",
         "hints": [
-          "Recall the branching rule before looking at choices.",
-          "Trace the relevant condition and its selected branch."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -4175,18 +4175,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.01.v1.check",
-        "question": "Why use a loop rather than six print statements?",
+        "question": "A receipt loop runs once per order. There are zero orders. How many receipts print?",
         "options": [
-          "No input needed",
-          "Handles varying order counts",
-          "Guarantees correct receipts",
-          "Always less RAM"
+          "1",
+          "0",
+          "2",
+          "unlimited"
         ],
         "correct_index": 1,
-        "explanation": "A loop can use an input-dependent bound.",
+        "explanation": "There are no input items, so the body has no visits.",
         "hints": [
-          "The number of iterations may vary.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -4325,18 +4325,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.03.v1.check",
-        "question": "Which C-style loop visits n zero-based indices for n>=0 (assume i is declared)?",
+        "question": "Python: for i in range(3): print(i). Which sequence prints?",
         "options": [
-          "for(i=n;i>=0;i++)",
-          "for(i=1;i<n;i++)",
-          "for(i=0;i<=n;i++)",
-          "for(i=0;i<n;i++)"
+          "3",
+          "1,2,3",
+          "0,1,2,3",
+          "0,1,2"
         ],
         "correct_index": 3,
-        "explanation": "The values are 0 through n−1.",
+        "explanation": "range(3) begins at 0 and excludes 3.",
         "hints": [
-          "The upper bound is excluded.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -4400,18 +4400,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.04.v1.check",
-        "question": "What is x at termination?",
+        "question": "x=18; while x>4: x=x//2. What is the final x?",
         "options": [
-          "3",
-          "5",
           "2",
-          "0"
+          "9",
+          "4",
+          "18"
         ],
         "correct_index": 2,
-        "explanation": "Two satisfies the stopping condition.",
+        "explanation": "18 becomes 9, then 4. The next condition is false.",
         "hints": [
-          "Find the first value not greater than three.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -4475,18 +4475,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.05.v1.check",
-        "question": "What is final x?",
+        "question": "x=2; while x>3: x=x-1. What is x after the loop?",
         "options": [
           "1",
-          "0",
-          "Undefined",
-          "-1"
+          "2",
+          "3",
+          "0"
         ],
         "correct_index": 1,
-        "explanation": "No body ran; x remains zero.",
+        "explanation": "The first test is false, so no decrement occurs.",
         "hints": [
-          "Did the assignment execute?",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -5000,18 +5000,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.12.v1.check",
-        "question": "What does break in an inner loop normally exit?",
+        "question": "Read [2,5,8]. Stop before printing when x==5. What prints?",
         "options": [
-          "Both loops",
-          "Inner loop only",
-          "Program",
-          "Outer loop restarts"
+          "2,5",
+          "2",
+          "2,8",
+          "5,8"
         ],
         "correct_index": 1,
-        "explanation": "The outer loop can continue.",
+        "explanation": "2 prints; 5 triggers break before printing; 8 is never visited.",
         "hints": [
-          "Find the nearest enclosing loop.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -5075,18 +5075,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.13.v1.check",
-        "question": "What if continue skips the only update in a while loop?",
+        "question": "Read [2,3,4,5]. Skip even values with continue; print other values. What prints?",
         "options": [
-          "Possible nontermination",
-          "All values print twice",
-          "Always syntax error",
-          "Automatic update"
+          "3,5",
+          "3",
+          "2,4",
+          "2,3,4,5"
         ],
         "correct_index": 0,
-        "explanation": "Progress may be lost.",
+        "explanation": "Both even values skip printing, while the loop continues to each odd value.",
         "hints": [
-          "The next test may see unchanged state.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -5150,18 +5150,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.14.v1.check",
-        "question": "What is the final count?",
+        "question": "Count values above 4 in [4,6,1,8,9]. What is count?",
         "options": [
           "4",
-          "16",
-          "2",
-          "22"
+          "23",
+          "3",
+          "2"
         ],
         "correct_index": 2,
-        "explanation": "There are exactly two qualifying values.",
+        "explanation": "6,8,9 match the strict comparison, giving three visits.",
         "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "There are exactly two qualifying values."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -5225,18 +5225,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.15.v1.check",
-        "question": "Why is resetting total inside every iteration wrong?",
+        "question": "total=0; add 5, then -2, then 4. What is total?",
         "options": [
-          "Sorts input",
-          "Changes addition to multiplication",
-          "Preserves all values",
-          "Discards previous accumulation"
+          "3",
+          "4",
+          "11",
+          "7"
         ],
         "correct_index": 3,
-        "explanation": "The accumulator must retain state.",
+        "explanation": "0+5=5, 5−2=3, 3+4=7.",
         "hints": [
-          "Each reset erases the previous sum.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -5300,18 +5300,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.16.v1.check",
-        "question": "Why not initialize maximum to zero?",
+        "question": "Find the maximum of [-7,-4,-9]. What is best?",
         "options": [
-          "Prevents parsing",
-          "Zero always occurs",
-          "It may exceed every element",
-          "Loop becomes infinite"
+          "-7",
+          "0",
+          "-4",
+          "-9"
         ],
         "correct_index": 2,
-        "explanation": "Zero would be an invented maximum.",
+        "explanation": "-4 is greater than both other values. Zero is not in the list.",
         "hints": [
-          "Consider an all-negative sequence.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -5375,18 +5375,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.17.v1.check",
-        "question": "Why is zero a poor sentinel if zero is valid data?",
+        "question": "Read [0,4,-1,8], stop at -1, sum valid readings. What is the sum?",
         "options": [
-          "Cannot be stored",
-          "Confuses valid data with stopping",
-          "Always overflows",
-          "Cannot compare"
+          "3",
+          "4",
+          "12",
+          "0"
         ],
         "correct_index": 1,
-        "explanation": "A valid zero would end reading incorrectly.",
+        "explanation": "0 and 4 are valid; -1 stops before adding; 8 is not read.",
         "hints": [
-          "Marker and data must differ.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -5675,18 +5675,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.21.v1.check",
-        "question": "Which range visits every index?",
+        "question": "A list has 5 items. A loop uses range(4). How many items are missed?",
         "options": [
-          "range(len(a)+1)",
-          "range(1,len(a))",
-          "range(len(a))",
-          "range(len(a)-2)"
+          "4",
+          "0",
+          "1",
+          "5"
         ],
         "correct_index": 2,
-        "explanation": "This visits zero through length minus one.",
+        "explanation": "range(4) visits only 0 through 3; index 4 is skipped.",
         "hints": [
-          "Use length as excluded bound.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
@@ -5750,18 +5750,18 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.22.v1.check",
-        "question": "Final total?",
+        "question": "total=0; for i from 2 through 4 inclusive: total=total+i. What is total?",
         "options": [
           "4",
+          "9",
           "6",
-          "10",
-          "3"
+          "10"
         ],
         "correct_index": 1,
-        "explanation": "3+3=6.",
+        "explanation": "Add 2, then 3, then 4: the running totals are 2,5,9.",
         "hints": [
-          "Add three to the preceding total.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],

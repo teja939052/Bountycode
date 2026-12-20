@@ -1,0 +1,3068 @@
+{
+  "schema_version": 1,
+  "batch": 219,
+  "family": "parametric:pseudo-precedence-arithmetic",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 11 − 2 × 3 + 1.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "28",
+        "3",
+        "6",
+        "4"
+      ],
+      "correct_index": 2,
+      "correct_answer": "6",
+      "explanation": "2×3=6; 11−6+1=6.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "11 − 2 × 3 + 1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "11 − 2 × 3 + 1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "2×3=6; 11−6+1=6.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 11 − 2 × 3 + 1.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "11 − 2 × 3 + 1"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 11 − 2 × 3 + 1.",
+                  "options": [
+                    "28",
+                    "3",
+                    "6",
+                    "4"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "2×3=6; 11−6+1=6.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 12 − 3 × 4 + 2.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "38",
+        "-6",
+        "-2",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "3×4=12; 12−12+2=2.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "12 − 3 × 4 + 2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "12 − 3 × 4 + 2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "3×4=12; 12−12+2=2.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 12 − 3 × 4 + 2.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "12 − 3 × 4 + 2"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 12 − 3 × 4 + 2.",
+                  "options": [
+                    "38",
+                    "-6",
+                    "-2",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "3×4=12; 12−12+2=2.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 13 − 4 × 5 + 3.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "-4",
+        "48",
+        "-19",
+        "-10"
+      ],
+      "correct_index": 0,
+      "correct_answer": "-4",
+      "explanation": "4×5=20; 13−20+3=-4.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "13 − 4 × 5 + 3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "13 − 4 × 5 + 3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "4×5=20; 13−20+3=-4.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 13 − 4 × 5 + 3.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "13 − 4 × 5 + 3"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 13 − 4 × 5 + 3.",
+                  "options": [
+                    "-4",
+                    "48",
+                    "-19",
+                    "-10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "4×5=20; 13−20+3=-4.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "-4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 14 − 5 × 6 + 4.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "58",
+        "-12",
+        "-36",
+        "-20"
+      ],
+      "correct_index": 1,
+      "correct_answer": "-12",
+      "explanation": "5×6=30; 14−30+4=-12.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "14 − 5 × 6 + 4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "14 − 5 × 6 + 4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "5×6=30; 14−30+4=-12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 14 − 5 × 6 + 4.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "14 − 5 × 6 + 4"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 14 − 5 × 6 + 4.",
+                  "options": [
+                    "58",
+                    "-12",
+                    "-36",
+                    "-20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "5×6=30; 14−30+4=-12.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "-12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 15 − 6 × 7 + 1.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "64",
+        "-33",
+        "-26",
+        "-28"
+      ],
+      "correct_index": 2,
+      "correct_answer": "-26",
+      "explanation": "6×7=42; 15−42+1=-26.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "15 − 6 × 7 + 1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "15 − 6 × 7 + 1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "6×7=42; 15−42+1=-26.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 15 − 6 × 7 + 1.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "15 − 6 × 7 + 1"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 15 − 6 × 7 + 1.",
+                  "options": [
+                    "64",
+                    "-33",
+                    "-26",
+                    "-28"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "6×7=42; 15−42+1=-26.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "-26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 16 − 2 × 8 + 2.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "114",
+        "-4",
+        "-2",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "2×8=16; 16−16+2=2.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "16 − 2 × 8 + 2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "16 − 2 × 8 + 2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "2×8=16; 16−16+2=2.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 16 − 2 × 8 + 2.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "16 − 2 × 8 + 2"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 16 − 2 × 8 + 2.",
+                  "options": [
+                    "114",
+                    "-4",
+                    "-2",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "2×8=16; 16−16+2=2.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 17 − 3 × 9 + 3.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "-7",
+        "129",
+        "-19",
+        "-13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "-7",
+      "explanation": "3×9=27; 17−27+3=-7.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "17 − 3 × 9 + 3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "17 − 3 × 9 + 3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "3×9=27; 17−27+3=-7.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 17 − 3 × 9 + 3.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "17 − 3 × 9 + 3"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 17 − 3 × 9 + 3.",
+                  "options": [
+                    "-7",
+                    "129",
+                    "-19",
+                    "-13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "3×9=27; 17−27+3=-7.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "-7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 18 − 4 × 3 + 4.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "46",
+        "10",
+        "-10",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "10",
+      "explanation": "4×3=12; 18−12+4=10.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "18 − 4 × 3 + 4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "18 − 4 × 3 + 4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "4×3=12; 18−12+4=10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 18 − 4 × 3 + 4.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "18 − 4 × 3 + 4"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 18 − 4 × 3 + 4.",
+                  "options": [
+                    "46",
+                    "10",
+                    "-10",
+                    "2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "4×3=12; 18−12+4=10.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 19 − 5 × 4 + 1.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "57",
+        "-6",
+        "0",
+        "-2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "5×4=20; 19−20+1=0.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "19 − 5 × 4 + 1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "19 − 5 × 4 + 1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "5×4=20; 19−20+1=0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 19 − 5 × 4 + 1.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "19 − 5 × 4 + 1"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 19 − 5 × 4 + 1.",
+                  "options": [
+                    "57",
+                    "-6",
+                    "0",
+                    "-2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "5×4=20; 19−20+1=0.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "easy",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 20 − 6 × 5 + 2.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "72",
+        "-22",
+        "-12",
+        "-8"
+      ],
+      "correct_index": 3,
+      "correct_answer": "-8",
+      "explanation": "6×5=30; 20−30+2=-8.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "20 − 6 × 5 + 2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "20 − 6 × 5 + 2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "6×5=30; 20−30+2=-8.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 20 − 6 × 5 + 2.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "20 − 6 × 5 + 2"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 20 − 6 × 5 + 2.",
+                  "options": [
+                    "72",
+                    "-22",
+                    "-12",
+                    "-8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "6×5=30; 20−30+2=-8.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "-8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 21 − 2 × 6 + 3.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "12",
+        "117",
+        "3",
+        "6"
+      ],
+      "correct_index": 0,
+      "correct_answer": "12",
+      "explanation": "2×6=12; 21−12+3=12.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "21 − 2 × 6 + 3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "21 − 2 × 6 + 3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "2×6=12; 21−12+3=12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 21 − 2 × 6 + 3.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "21 − 2 × 6 + 3"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 21 − 2 × 6 + 3.",
+                  "options": [
+                    "12",
+                    "117",
+                    "3",
+                    "6"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "2×6=12; 21−12+3=12.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 22 − 3 × 7 + 4.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "137",
+        "5",
+        "-11",
+        "-3"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "3×7=21; 22−21+4=5.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "22 − 3 × 7 + 4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "22 − 3 × 7 + 4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "3×7=21; 22−21+4=5.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 22 − 3 × 7 + 4.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "22 − 3 × 7 + 4"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 22 − 3 × 7 + 4.",
+                  "options": [
+                    "137",
+                    "5",
+                    "-11",
+                    "-3"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "3×7=21; 22−21+4=5.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 23 − 4 × 8 + 1.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "153",
+        "-13",
+        "-8",
+        "-10"
+      ],
+      "correct_index": 2,
+      "correct_answer": "-8",
+      "explanation": "4×8=32; 23−32+1=-8.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "23 − 4 × 8 + 1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "23 − 4 × 8 + 1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "4×8=32; 23−32+1=-8.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 23 − 4 × 8 + 1.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "23 − 4 × 8 + 1"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 23 − 4 × 8 + 1.",
+                  "options": [
+                    "153",
+                    "-13",
+                    "-8",
+                    "-10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "4×8=32; 23−32+1=-8.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "32"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "-8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 24 − 5 × 9 + 2.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "173",
+        "-31",
+        "-23",
+        "-19"
+      ],
+      "correct_index": 3,
+      "correct_answer": "-19",
+      "explanation": "5×9=45; 24−45+2=-19.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "24 − 5 × 9 + 2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "24 − 5 × 9 + 2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "5×9=45; 24−45+2=-19.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 24 − 5 × 9 + 2.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "24 − 5 × 9 + 2"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 24 − 5 × 9 + 2.",
+                  "options": [
+                    "173",
+                    "-31",
+                    "-23",
+                    "-19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "5×9=45; 24−45+2=-19.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "45"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "-19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 25 − 6 × 3 + 3.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "10",
+        "60",
+        "-11",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "10",
+      "explanation": "6×3=18; 25−18+3=10.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "25 − 6 × 3 + 3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "25 − 6 × 3 + 3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "6×3=18; 25−18+3=10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 25 − 6 × 3 + 3.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "25 − 6 × 3 + 3"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 25 − 6 × 3 + 3.",
+                  "options": [
+                    "10",
+                    "60",
+                    "-11",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "6×3=18; 25−18+3=10.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 26 − 2 × 4 + 4.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "100",
+        "22",
+        "10",
+        "14"
+      ],
+      "correct_index": 1,
+      "correct_answer": "22",
+      "explanation": "2×4=8; 26−8+4=22.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "26 − 2 × 4 + 4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "26 − 2 × 4 + 4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "2×4=8; 26−8+4=22.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 26 − 2 × 4 + 4.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "26 − 2 × 4 + 4"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 26 − 2 × 4 + 4.",
+                  "options": [
+                    "100",
+                    "22",
+                    "10",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "2×4=8; 26−8+4=22.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 27 − 3 × 5 + 1.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "121",
+        "9",
+        "13",
+        "11"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13",
+      "explanation": "3×5=15; 27−15+1=13.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "27 − 3 × 5 + 1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "27 − 3 × 5 + 1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "3×5=15; 27−15+1=13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 27 − 3 × 5 + 1.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "27 − 3 × 5 + 1"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 27 − 3 × 5 + 1.",
+                  "options": [
+                    "121",
+                    "9",
+                    "13",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "3×5=15; 27−15+1=13.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 28 − 4 × 6 + 2.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "146",
+        "-4",
+        "2",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "4×6=24; 28−24+2=6.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "28 − 4 × 6 + 2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "28 − 4 × 6 + 2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "4×6=24; 28−24+2=6.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 28 − 4 × 6 + 2.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "28 − 4 × 6 + 2"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 28 − 4 × 6 + 2.",
+                  "options": [
+                    "146",
+                    "-4",
+                    "2",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "4×6=24; 28−24+2=6.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 29 − 5 × 7 + 3.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "-3",
+        "171",
+        "-21",
+        "-9"
+      ],
+      "correct_index": 0,
+      "correct_answer": "-3",
+      "explanation": "5×7=35; 29−35+3=-3.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "29 − 5 × 7 + 3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "29 − 5 × 7 + 3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "5×7=35; 29−35+3=-3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 29 − 5 × 7 + 3.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "29 − 5 × 7 + 3"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 29 − 5 × 7 + 3.",
+                  "options": [
+                    "-3",
+                    "171",
+                    "-21",
+                    "-9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "5×7=35; 29−35+3=-3.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "35"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "-3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 30 − 6 × 8 + 4.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "196",
+        "-14",
+        "-42",
+        "-22"
+      ],
+      "correct_index": 1,
+      "correct_answer": "-14",
+      "explanation": "6×8=48; 30−48+4=-14.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "30 − 6 × 8 + 4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "30 − 6 × 8 + 4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "6×8=48; 30−48+4=-14.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 30 − 6 × 8 + 4.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "30 − 6 × 8 + 4"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 30 − 6 × 8 + 4.",
+                  "options": [
+                    "196",
+                    "-14",
+                    "-42",
+                    "-22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "6×8=48; 30−48+4=-14.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "-14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-021",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 31 − 2 × 9 + 1.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "262",
+        "11",
+        "14",
+        "12"
+      ],
+      "correct_index": 2,
+      "correct_answer": "14",
+      "explanation": "2×9=18; 31−18+1=14.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "31 − 2 × 9 + 1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "31 − 2 × 9 + 1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "2×9=18; 31−18+1=14.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 31 − 2 × 9 + 1.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "31 − 2 × 9 + 1"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 31 − 2 × 9 + 1.",
+                  "options": [
+                    "262",
+                    "11",
+                    "14",
+                    "12"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "2×9=18; 31−18+1=14.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-022",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 32 − 3 × 3 + 2.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "89",
+        "17",
+        "21",
+        "25"
+      ],
+      "correct_index": 3,
+      "correct_answer": "25",
+      "explanation": "3×3=9; 32−9+2=25.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "32 − 3 × 3 + 2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "32 − 3 × 3 + 2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "3×3=9; 32−9+2=25.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 32 − 3 × 3 + 2.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "32 − 3 × 3 + 2"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 32 − 3 × 3 + 2.",
+                  "options": [
+                    "89",
+                    "17",
+                    "21",
+                    "25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "3×3=9; 32−9+2=25.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-023",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 33 − 4 × 4 + 3.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "20",
+        "119",
+        "5",
+        "14"
+      ],
+      "correct_index": 0,
+      "correct_answer": "20",
+      "explanation": "4×4=16; 33−16+3=20.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "33 − 4 × 4 + 3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "33 − 4 × 4 + 3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "4×4=16; 33−16+3=20.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 33 − 4 × 4 + 3.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "33 − 4 × 4 + 3"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 33 − 4 × 4 + 3.",
+                  "options": [
+                    "20",
+                    "119",
+                    "5",
+                    "14"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "4×4=16; 33−16+3=20.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-024",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 34 − 5 × 5 + 4.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "149",
+        "13",
+        "-11",
+        "5"
+      ],
+      "correct_index": 1,
+      "correct_answer": "13",
+      "explanation": "5×5=25; 34−25+4=13.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "34 − 5 × 5 + 4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "34 − 5 × 5 + 4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "5×5=25; 34−25+4=13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 34 − 5 × 5 + 4.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "34 − 5 × 5 + 4"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 34 − 5 × 5 + 4.",
+                  "options": [
+                    "149",
+                    "13",
+                    "-11",
+                    "5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "5×5=25; 34−25+4=13.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "25"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-025",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 35 − 6 × 6 + 1.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "175",
+        "-7",
+        "0",
+        "-2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "6×6=36; 35−36+1=0.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "35 − 6 × 6 + 1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "35 − 6 × 6 + 1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "6×6=36; 35−36+1=0.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 35 − 6 × 6 + 1.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "35 − 6 × 6 + 1"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 35 − 6 × 6 + 1.",
+                  "options": [
+                    "175",
+                    "-7",
+                    "0",
+                    "-2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "6×6=36; 35−36+1=0.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-026",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 36 − 2 × 7 + 2.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "240",
+        "18",
+        "20",
+        "24"
+      ],
+      "correct_index": 3,
+      "correct_answer": "24",
+      "explanation": "2×7=14; 36−14+2=24.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "36 − 2 × 7 + 2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "36 − 2 × 7 + 2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "2×7=14; 36−14+2=24.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 36 − 2 × 7 + 2.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "36 − 2 × 7 + 2"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 36 − 2 × 7 + 2.",
+                  "options": [
+                    "240",
+                    "18",
+                    "20",
+                    "24"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "2×7=14; 36−14+2=24.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-027",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 37 − 3 × 8 + 3.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "16",
+        "275",
+        "4",
+        "10"
+      ],
+      "correct_index": 0,
+      "correct_answer": "16",
+      "explanation": "3×8=24; 37−24+3=16.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "37 − 3 × 8 + 3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "37 − 3 × 8 + 3"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "3×8=24; 37−24+3=16.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 37 − 3 × 8 + 3.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "37 − 3 × 8 + 3"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 37 − 3 × 8 + 3.",
+                  "options": [
+                    "16",
+                    "275",
+                    "4",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "3×8=24; 37−24+3=16.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-028",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 38 − 4 × 9 + 4.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "310",
+        "6",
+        "-14",
+        "-2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "6",
+      "explanation": "4×9=36; 38−36+4=6.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "38 − 4 × 9 + 4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "38 − 4 × 9 + 4"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "4×9=36; 38−36+4=6.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 38 − 4 × 9 + 4.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "38 − 4 × 9 + 4"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 38 − 4 × 9 + 4.",
+                  "options": [
+                    "310",
+                    "6",
+                    "-14",
+                    "-2"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "4×9=36; 38−36+4=6.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-029",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 39 − 5 × 3 + 1.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "103",
+        "19",
+        "25",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "25",
+      "explanation": "5×3=15; 39−15+1=25.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "39 − 5 × 3 + 1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "39 − 5 × 3 + 1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "5×3=15; 39−15+1=25.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 39 − 5 × 3 + 1.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "39 − 5 × 3 + 1"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 39 − 5 × 3 + 1.",
+                  "options": [
+                    "103",
+                    "19",
+                    "25",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "5×3=15; 39−15+1=25.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-precedence-arithmetic-030",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "operator_precedence",
+      "difficulty": "medium",
+      "question": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 40 − 6 × 4 + 2.",
+      "title": "Arithmetic grouping and precedence",
+      "options": [
+        "138",
+        "4",
+        "14",
+        "18"
+      ],
+      "correct_index": 3,
+      "correct_answer": "18",
+      "explanation": "6×4=24; 40−24+2=18.",
+      "hints": [
+        "Evaluate the multiplication first, then the remaining operations left to right."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.operator_precedence",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:pseudo-precedence-arithmetic",
+      "proposed_lesson_id": "pseudocode.precedence.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.operator_precedence",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Expression",
+              "value": "40 − 6 × 4 + 2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Evaluate the multiplication first, then the remaining operations left to right.",
+            "cells": [
+              {
+                "label": "Expression",
+                "value": "40 − 6 × 4 + 2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Arithmetic grouping and precedence",
+          "goal": "6×4=24; 40−24+2=18.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 40 − 6 × 4 + 2.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Expression",
+                      "value": "40 − 6 × 4 + 2"
+                    }
+                  ],
+                  "prompt": "Pseudocode uses ordinary integer arithmetic, with multiplication before addition/subtraction. Evaluate 40 − 6 × 4 + 2.",
+                  "options": [
+                    "138",
+                    "4",
+                    "14",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "6×4=24; 40−24+2=18.",
+                  "next_state": [
+                    {
+                      "label": "Product",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

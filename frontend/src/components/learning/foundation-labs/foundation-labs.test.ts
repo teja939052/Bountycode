@@ -1,10 +1,18 @@
 import {describe,it,expect} from "vitest";
 import {demos,demoForLesson} from "./registry";
+import {goldenLabs,goldenBindings} from "./goldenLabs";
 import {initialValues,updateControl,LANGUAGES} from "./contracts";
 const last=(id:string,v:Record<string,number>)=>demos[id].trace(v).slice(-1)[0].output;
 describe("foundation lab traces",()=>{
  // Existing authored trace-only labs. Missing code in any other lab is a regression.
  const traceOnly = new Set([
+  ...goldenLabs.map(d=>d.id),
+  "programming-struct","programming-cpp-map","programming-python-rebind","programming-python-list","programming-python-dict","programming-java-interface","programming-pseudo-trace",
+  "story-array-traversal","story-prefix-range","story-hash-frequency","story-factorial","story-tree-inorder","story-graph-bfs","story-fib-memo","story-greedy-intervals",
+  "placement-percent","placement-profit","placement-compound","placement-workers","placement-relative-speed","placement-probability","placement-gcd","placement-series","placement-direction","placement-agreement",
+  "corecs-select","corecs-foreign-key","corecs-transaction","corecs-fcfs","corecs-paging","corecs-deadlock","corecs-subnet","corecs-http","corecs-route","corecs-unit-test","corecs-ci",
+  "depth-dfs","depth-queens","depth-normalization","depth-indexes","depth-averages","depth-family-links",
+  "application-min-heap","application-list-reversal","application-dependent-loops","application-having-count","application-null-comparison","application-mixture",
   "weighted-mean", "fcfs", "fifo-pages", "cidr-subnet", "sql-null", "sql-having",
   "git-staging", "subject-agreement", "difference-array", "beginner-operation-growth",
   "ct-shipping-rule", "ct-monotone-capacity", "ct-connectivity",

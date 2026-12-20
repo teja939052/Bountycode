@@ -1,0 +1,3188 @@
+{
+  "schema_version": 1,
+  "batch": 30,
+  "family": "parametric:palindrome-mismatch",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-palindrome-mismatch-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'aba' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Palindrome",
+        "Not a palindrome",
+        "Cannot decide without sorting"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "aba"
+            },
+            {
+              "label": "Left",
+              "value": "a"
+            },
+            {
+              "label": "Right",
+              "value": "a"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "aba"
+              },
+              {
+                "label": "Left",
+                "value": "a"
+              },
+              {
+                "label": "Right",
+                "value": "a"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'aba' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "aba"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "a"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "a"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'aba' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Not a palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'bcd' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "bcd"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "b"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "d"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'bcd' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Cannot decide without sorting",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'bcd' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Palindrome",
+        "Cannot decide without sorting",
+        "Not a palindrome"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "bcd"
+            },
+            {
+              "label": "Left",
+              "value": "b"
+            },
+            {
+              "label": "Right",
+              "value": "d"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "bcd"
+              },
+              {
+                "label": "Left",
+                "value": "b"
+              },
+              {
+                "label": "Right",
+                "value": "d"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'bcd' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "bcd"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "b"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "d"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'bcd' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Cannot decide without sorting",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'cdc' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "cdc"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "c"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "c"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'cdc' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Palindrome",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'cdc' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Cannot decide without sorting",
+        "Palindrome",
+        "Not a palindrome"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "cdc"
+            },
+            {
+              "label": "Left",
+              "value": "c"
+            },
+            {
+              "label": "Right",
+              "value": "c"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "cdc"
+              },
+              {
+                "label": "Left",
+                "value": "c"
+              },
+              {
+                "label": "Right",
+                "value": "c"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'cdc' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "cdc"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "c"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "c"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'cdc' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Palindrome",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'def' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "def"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "d"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "f"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'def' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'def' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Not a palindrome",
+        "Palindrome",
+        "Cannot decide without sorting"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "def"
+            },
+            {
+              "label": "Left",
+              "value": "d"
+            },
+            {
+              "label": "Right",
+              "value": "f"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "def"
+              },
+              {
+                "label": "Left",
+                "value": "d"
+              },
+              {
+                "label": "Right",
+                "value": "f"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'def' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "def"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "d"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "f"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'def' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'efe' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "efe"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "e"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "e"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'efe' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Cannot decide without sorting",
+                    "Palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'efe' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Not a palindrome",
+        "Cannot decide without sorting",
+        "Palindrome"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "efe"
+            },
+            {
+              "label": "Left",
+              "value": "e"
+            },
+            {
+              "label": "Right",
+              "value": "e"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "efe"
+              },
+              {
+                "label": "Left",
+                "value": "e"
+              },
+              {
+                "label": "Right",
+                "value": "e"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'efe' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "efe"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "e"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "e"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'efe' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Cannot decide without sorting",
+                    "Palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'fgh' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "fgh"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "f"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "h"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'fgh' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Not a palindrome",
+                    "Palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'fgh' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Cannot decide without sorting",
+        "Not a palindrome",
+        "Palindrome"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "fgh"
+            },
+            {
+              "label": "Left",
+              "value": "f"
+            },
+            {
+              "label": "Right",
+              "value": "h"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "fgh"
+              },
+              {
+                "label": "Left",
+                "value": "f"
+              },
+              {
+                "label": "Right",
+                "value": "h"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'fgh' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "fgh"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "f"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "h"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'fgh' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Not a palindrome",
+                    "Palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'ghg' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ghg"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "g"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "g"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'ghg' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Not a palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'ghg' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Palindrome",
+        "Not a palindrome",
+        "Cannot decide without sorting"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ghg"
+            },
+            {
+              "label": "Left",
+              "value": "g"
+            },
+            {
+              "label": "Right",
+              "value": "g"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ghg"
+              },
+              {
+                "label": "Left",
+                "value": "g"
+              },
+              {
+                "label": "Right",
+                "value": "g"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'ghg' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ghg"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "g"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "g"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'ghg' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Not a palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'hij' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "hij"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "h"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "j"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'hij' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Cannot decide without sorting",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'hij' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Palindrome",
+        "Cannot decide without sorting",
+        "Not a palindrome"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "hij"
+            },
+            {
+              "label": "Left",
+              "value": "h"
+            },
+            {
+              "label": "Right",
+              "value": "j"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "hij"
+              },
+              {
+                "label": "Left",
+                "value": "h"
+              },
+              {
+                "label": "Right",
+                "value": "j"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'hij' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "hij"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "h"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "j"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'hij' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Cannot decide without sorting",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'iji' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "iji"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "i"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "i"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'iji' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Palindrome",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'iji' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Cannot decide without sorting",
+        "Palindrome",
+        "Not a palindrome"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "iji"
+            },
+            {
+              "label": "Left",
+              "value": "i"
+            },
+            {
+              "label": "Right",
+              "value": "i"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "iji"
+              },
+              {
+                "label": "Left",
+                "value": "i"
+              },
+              {
+                "label": "Right",
+                "value": "i"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'iji' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "iji"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "i"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "i"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'iji' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Palindrome",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'jkl' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "jkl"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "j"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "l"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'jkl' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'jkl' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Not a palindrome",
+        "Palindrome",
+        "Cannot decide without sorting"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "jkl"
+            },
+            {
+              "label": "Left",
+              "value": "j"
+            },
+            {
+              "label": "Right",
+              "value": "l"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "jkl"
+              },
+              {
+                "label": "Left",
+                "value": "j"
+              },
+              {
+                "label": "Right",
+                "value": "l"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'jkl' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "jkl"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "j"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "l"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'jkl' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'klk' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "klk"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "k"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "k"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'klk' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Cannot decide without sorting",
+                    "Palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'klk' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Not a palindrome",
+        "Cannot decide without sorting",
+        "Palindrome"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "klk"
+            },
+            {
+              "label": "Left",
+              "value": "k"
+            },
+            {
+              "label": "Right",
+              "value": "k"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "klk"
+              },
+              {
+                "label": "Left",
+                "value": "k"
+              },
+              {
+                "label": "Right",
+                "value": "k"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'klk' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "klk"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "k"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "k"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'klk' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Cannot decide without sorting",
+                    "Palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'lmn' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "lmn"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "l"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "n"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'lmn' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Not a palindrome",
+                    "Palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'lmn' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Cannot decide without sorting",
+        "Not a palindrome",
+        "Palindrome"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "lmn"
+            },
+            {
+              "label": "Left",
+              "value": "l"
+            },
+            {
+              "label": "Right",
+              "value": "n"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "lmn"
+              },
+              {
+                "label": "Left",
+                "value": "l"
+              },
+              {
+                "label": "Right",
+                "value": "n"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'lmn' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "lmn"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "l"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "n"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'lmn' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Not a palindrome",
+                    "Palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'mnm' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "mnm"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "m"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "m"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'mnm' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Not a palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'mnm' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Palindrome",
+        "Not a palindrome",
+        "Cannot decide without sorting"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "mnm"
+            },
+            {
+              "label": "Left",
+              "value": "m"
+            },
+            {
+              "label": "Right",
+              "value": "m"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "mnm"
+              },
+              {
+                "label": "Left",
+                "value": "m"
+              },
+              {
+                "label": "Right",
+                "value": "m"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'mnm' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "mnm"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "m"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "m"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'mnm' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Not a palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'nop' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "nop"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "n"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "p"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'nop' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Cannot decide without sorting",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'nop' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Palindrome",
+        "Cannot decide without sorting",
+        "Not a palindrome"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "nop"
+            },
+            {
+              "label": "Left",
+              "value": "n"
+            },
+            {
+              "label": "Right",
+              "value": "p"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "nop"
+              },
+              {
+                "label": "Left",
+                "value": "n"
+              },
+              {
+                "label": "Right",
+                "value": "p"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'nop' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "nop"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "n"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "p"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'nop' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Cannot decide without sorting",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'opo' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "opo"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "o"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "o"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'opo' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Palindrome",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'opo' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Cannot decide without sorting",
+        "Palindrome",
+        "Not a palindrome"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "opo"
+            },
+            {
+              "label": "Left",
+              "value": "o"
+            },
+            {
+              "label": "Right",
+              "value": "o"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "opo"
+              },
+              {
+                "label": "Left",
+                "value": "o"
+              },
+              {
+                "label": "Right",
+                "value": "o"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'opo' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "opo"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "o"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "o"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'opo' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Palindrome",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'pqr' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "pqr"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "p"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "r"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'pqr' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'pqr' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Not a palindrome",
+        "Palindrome",
+        "Cannot decide without sorting"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "pqr"
+            },
+            {
+              "label": "Left",
+              "value": "p"
+            },
+            {
+              "label": "Right",
+              "value": "r"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "pqr"
+              },
+              {
+                "label": "Left",
+                "value": "p"
+              },
+              {
+                "label": "Right",
+                "value": "r"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'pqr' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "pqr"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "p"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "r"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'pqr' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'qrq' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "qrq"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "q"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "q"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'qrq' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Cannot decide without sorting",
+                    "Palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'qrq' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Not a palindrome",
+        "Cannot decide without sorting",
+        "Palindrome"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "qrq"
+            },
+            {
+              "label": "Left",
+              "value": "q"
+            },
+            {
+              "label": "Right",
+              "value": "q"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "qrq"
+              },
+              {
+                "label": "Left",
+                "value": "q"
+              },
+              {
+                "label": "Right",
+                "value": "q"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'qrq' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "qrq"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "q"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "q"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'qrq' a palindrome?",
+                  "options": [
+                    "Not a palindrome",
+                    "Cannot decide without sorting",
+                    "Palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'rst' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "rst"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "r"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "t"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'rst' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Not a palindrome",
+                    "Palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'rst' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Cannot decide without sorting",
+        "Not a palindrome",
+        "Palindrome"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "rst"
+            },
+            {
+              "label": "Left",
+              "value": "r"
+            },
+            {
+              "label": "Right",
+              "value": "t"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "rst"
+              },
+              {
+                "label": "Left",
+                "value": "r"
+              },
+              {
+                "label": "Right",
+                "value": "t"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'rst' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "rst"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "r"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "t"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'rst' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Not a palindrome",
+                    "Palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'sts' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "sts"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "s"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "s"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'sts' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Not a palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'sts' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Palindrome",
+        "Not a palindrome",
+        "Cannot decide without sorting"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "sts"
+            },
+            {
+              "label": "Left",
+              "value": "s"
+            },
+            {
+              "label": "Right",
+              "value": "s"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "sts"
+              },
+              {
+                "label": "Left",
+                "value": "s"
+              },
+              {
+                "label": "Right",
+                "value": "s"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'sts' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "sts"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "s"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "s"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'sts' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Not a palindrome",
+                    "Cannot decide without sorting"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'tuv' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "tuv"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "t"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "v"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'tuv' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Cannot decide without sorting",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-palindrome-mismatch-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "easy",
+      "question": "Is the exact case-sensitive string 'tuv' a palindrome?",
+      "title": "palindrome mismatch",
+      "options": [
+        "Palindrome",
+        "Cannot decide without sorting",
+        "Not a palindrome"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Not a palindrome",
+      "explanation": "The first and last characters must agree; a middle character is harmless.",
+      "hints": [
+        "Compare mirrored positions, not neighboring characters."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:palindrome-mismatch",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "tuv"
+            },
+            {
+              "label": "Left",
+              "value": "t"
+            },
+            {
+              "label": "Right",
+              "value": "v"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Compare mirrored positions, not neighboring characters.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "tuv"
+              },
+              {
+                "label": "Left",
+                "value": "t"
+              },
+              {
+                "label": "Right",
+                "value": "v"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore palindrome mismatch",
+          "goal": "The first and last characters must agree; a middle character is harmless.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Is the exact case-sensitive string 'tuv' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "tuv"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "t"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "v"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'tuv' a palindrome?",
+                  "options": [
+                    "Palindrome",
+                    "Cannot decide without sorting",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Not a palindrome"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Is the exact case-sensitive string 'aba' a palindrome?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "aba"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "a"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "a"
+                    }
+                  ],
+                  "prompt": "Is the exact case-sensitive string 'aba' a palindrome?",
+                  "options": [
+                    "Cannot decide without sorting",
+                    "Palindrome",
+                    "Not a palindrome"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The first and last characters must agree; a middle character is harmless.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Palindrome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3088 @@
+{
+  "schema_version": 1,
+  "batch": 181,
+  "family": "parametric:pseudo-sentinel-stop-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [-1, 2, 3, 7, 5, 8] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "0",
+        "25",
+        "2",
+        "-1"
+      ],
+      "correct_index": 0,
+      "correct_answer": "0",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "-1, 2, 3, 7, 5, 8"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "-1, 2, 3, 7, 5, 8"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [-1, 2, 3, 7, 5, 8] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "-1, 2, 3, 7, 5, 8"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [-1, 2, 3, 7, 5, 8] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "0",
+                    "25",
+                    "2",
+                    "-1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [3, -1, 4, 8, 6, 9] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "3, -1, 4, 8, 6, 9"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [3, -1, 4, 8, 6, 9] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "30",
+                    "7",
+                    "-1",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [3, -1, 4, 8, 6, 9] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "30",
+        "7",
+        "-1",
+        "3"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "3, -1, 4, 8, 6, 9"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "3, -1, 4, 8, 6, 9"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [3, -1, 4, 8, 6, 9] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "3, -1, 4, 8, 6, 9"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [3, -1, 4, 8, 6, 9] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "30",
+                    "7",
+                    "-1",
+                    "3"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [4, 5, -1, 9, 7, 10] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "4, 5, -1, 9, 7, 10"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [4, 5, -1, 9, 7, 10] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "18",
+                    "-1",
+                    "9",
+                    "35"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [4, 5, -1, 9, 7, 10] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "18",
+        "-1",
+        "9",
+        "35"
+      ],
+      "correct_index": 2,
+      "correct_answer": "9",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "4, 5, -1, 9, 7, 10"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "4, 5, -1, 9, 7, 10"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [4, 5, -1, 9, 7, 10] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "4, 5, -1, 9, 7, 10"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [4, 5, -1, 9, 7, 10] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "18",
+                    "-1",
+                    "9",
+                    "35"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [5, 6, 10, -1, 8, 11] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "5, 6, 10, -1, 8, 11"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [5, 6, 10, -1, 8, 11] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "21",
+                    "40",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [5, 6, 10, -1, 8, 11] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "-1",
+        "21",
+        "40",
+        "29"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "5, 6, 10, -1, 8, 11"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "5, 6, 10, -1, 8, 11"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [5, 6, 10, -1, 8, 11] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "5, 6, 10, -1, 8, 11"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [5, 6, 10, -1, 8, 11] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "21",
+                    "40",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [6, 3, 11, 9, -1, 12] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "6, 3, 11, 9, -1, 12"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [6, 3, 11, 9, -1, 12] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "29",
+                    "41",
+                    "-1",
+                    "30"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [6, 3, 11, 9, -1, 12] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "29",
+        "41",
+        "-1",
+        "30"
+      ],
+      "correct_index": 0,
+      "correct_answer": "29",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "6, 3, 11, 9, -1, 12"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "6, 3, 11, 9, -1, 12"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [6, 3, 11, 9, -1, 12] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "6, 3, 11, 9, -1, 12"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [6, 3, 11, 9, -1, 12] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "29",
+                    "41",
+                    "-1",
+                    "30"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [-1, 7, 4, 12, 10, 13] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "-1, 7, 4, 12, 10, 13"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [-1, 7, 4, 12, 10, 13] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "46",
+                    "7",
+                    "-1",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [-1, 7, 4, 12, 10, 13] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "46",
+        "7",
+        "-1",
+        "0"
+      ],
+      "correct_index": 3,
+      "correct_answer": "0",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "-1, 7, 4, 12, 10, 13"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "-1, 7, 4, 12, 10, 13"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [-1, 7, 4, 12, 10, 13] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "-1, 7, 4, 12, 10, 13"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [-1, 7, 4, 12, 10, 13] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "46",
+                    "7",
+                    "-1",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [8, -1, 5, 13, 11, 14] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "8, -1, 5, 13, 11, 14"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [8, -1, 5, 13, 11, 14] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "13",
+                    "-1",
+                    "8",
+                    "51"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [8, -1, 5, 13, 11, 14] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "13",
+        "-1",
+        "8",
+        "51"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "8, -1, 5, 13, 11, 14"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "8, -1, 5, 13, 11, 14"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [8, -1, 5, 13, 11, 14] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "8, -1, 5, 13, 11, 14"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [8, -1, 5, 13, 11, 14] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "13",
+                    "-1",
+                    "8",
+                    "51"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [9, 6, -1, 14, 12, 15] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "9, 6, -1, 14, 12, 15"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [9, 6, -1, 14, 12, 15] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "15",
+                    "56",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [9, 6, -1, 14, 12, 15] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "-1",
+        "15",
+        "56",
+        "29"
+      ],
+      "correct_index": 1,
+      "correct_answer": "15",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "9, 6, -1, 14, 12, 15"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "9, 6, -1, 14, 12, 15"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [9, 6, -1, 14, 12, 15] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "9, 6, -1, 14, 12, 15"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [9, 6, -1, 14, 12, 15] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "15",
+                    "56",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [10, 3, 15, -1, 13, 16] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "10, 3, 15, -1, 13, 16"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [10, 3, 15, -1, 13, 16] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "28",
+                    "57",
+                    "41",
+                    "-1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [10, 3, 15, -1, 13, 16] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "28",
+        "57",
+        "41",
+        "-1"
+      ],
+      "correct_index": 0,
+      "correct_answer": "28",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "10, 3, 15, -1, 13, 16"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "10, 3, 15, -1, 13, 16"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [10, 3, 15, -1, 13, 16] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "10, 3, 15, -1, 13, 16"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [10, 3, 15, -1, 13, 16] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "28",
+                    "57",
+                    "41",
+                    "-1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [11, 4, 16, 14, -1, 17] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "11, 4, 16, 14, -1, 17"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [11, 4, 16, 14, -1, 17] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "62",
+                    "-1",
+                    "46",
+                    "45"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [11, 4, 16, 14, -1, 17] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "62",
+        "-1",
+        "46",
+        "45"
+      ],
+      "correct_index": 3,
+      "correct_answer": "45",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "11, 4, 16, 14, -1, 17"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "11, 4, 16, 14, -1, 17"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [11, 4, 16, 14, -1, 17] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "11, 4, 16, 14, -1, 17"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [11, 4, 16, 14, -1, 17] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "62",
+                    "-1",
+                    "46",
+                    "45"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [-1, 12, 5, 17, 15, 18] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "-1, 12, 5, 17, 15, 18"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [-1, 12, 5, 17, 15, 18] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "12",
+                    "-1",
+                    "0",
+                    "67"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [-1, 12, 5, 17, 15, 18] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "12",
+        "-1",
+        "0",
+        "67"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "-1, 12, 5, 17, 15, 18"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "-1, 12, 5, 17, 15, 18"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [-1, 12, 5, 17, 15, 18] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "-1, 12, 5, 17, 15, 18"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [-1, 12, 5, 17, 15, 18] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "12",
+                    "-1",
+                    "0",
+                    "67"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [13, -1, 6, 18, 16, 19] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "13, -1, 6, 18, 16, 19"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [13, -1, 6, 18, 16, 19] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "13",
+                    "72",
+                    "19"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [13, -1, 6, 18, 16, 19] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "-1",
+        "13",
+        "72",
+        "19"
+      ],
+      "correct_index": 1,
+      "correct_answer": "13",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "13, -1, 6, 18, 16, 19"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "13, -1, 6, 18, 16, 19"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [13, -1, 6, 18, 16, 19] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "13, -1, 6, 18, 16, 19"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [13, -1, 6, 18, 16, 19] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "13",
+                    "72",
+                    "19"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [14, 3, -1, 19, 17, 20] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "14, 3, -1, 19, 17, 20"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [14, 3, -1, 19, 17, 20] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "17",
+                    "73",
+                    "36",
+                    "-1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [14, 3, -1, 19, 17, 20] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "17",
+        "73",
+        "36",
+        "-1"
+      ],
+      "correct_index": 0,
+      "correct_answer": "17",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "14, 3, -1, 19, 17, 20"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "14, 3, -1, 19, 17, 20"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [14, 3, -1, 19, 17, 20] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "14, 3, -1, 19, 17, 20"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [14, 3, -1, 19, 17, 20] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "17",
+                    "73",
+                    "36",
+                    "-1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [15, 4, 20, -1, 18, 21] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "15, 4, 20, -1, 18, 21"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [15, 4, 20, -1, 18, 21] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "78",
+                    "57",
+                    "-1",
+                    "39"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [15, 4, 20, -1, 18, 21] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "78",
+        "57",
+        "-1",
+        "39"
+      ],
+      "correct_index": 3,
+      "correct_answer": "39",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "15, 4, 20, -1, 18, 21"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "15, 4, 20, -1, 18, 21"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [15, 4, 20, -1, 18, 21] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "15, 4, 20, -1, 18, 21"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [15, 4, 20, -1, 18, 21] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "78",
+                    "57",
+                    "-1",
+                    "39"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [16, 5, 21, 19, -1, 22] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "16, 5, 21, 19, -1, 22"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [16, 5, 21, 19, -1, 22] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "62",
+                    "61",
+                    "83"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "61"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [16, 5, 21, 19, -1, 22] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "-1",
+        "62",
+        "61",
+        "83"
+      ],
+      "correct_index": 2,
+      "correct_answer": "61",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "16, 5, 21, 19, -1, 22"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "16, 5, 21, 19, -1, 22"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [16, 5, 21, 19, -1, 22] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "16, 5, 21, 19, -1, 22"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [16, 5, 21, 19, -1, 22] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "62",
+                    "61",
+                    "83"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "61"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [-1, 17, 6, 22, 20, 23] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "-1, 17, 6, 22, 20, 23"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [-1, 17, 6, 22, 20, 23] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "0",
+                    "88",
+                    "17"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [-1, 17, 6, 22, 20, 23] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "-1",
+        "0",
+        "88",
+        "17"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "-1, 17, 6, 22, 20, 23"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "-1, 17, 6, 22, 20, 23"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [-1, 17, 6, 22, 20, 23] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "-1, 17, 6, 22, 20, 23"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [-1, 17, 6, 22, 20, 23] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "-1",
+                    "0",
+                    "88",
+                    "17"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [18, -1, 3, 23, 21, 24] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "18, -1, 3, 23, 21, 24"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [18, -1, 3, 23, 21, 24] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "18",
+                    "89",
+                    "21",
+                    "-1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [18, -1, 3, 23, 21, 24] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "18",
+        "89",
+        "21",
+        "-1"
+      ],
+      "correct_index": 0,
+      "correct_answer": "18",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "18, -1, 3, 23, 21, 24"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "18, -1, 3, 23, 21, 24"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [18, -1, 3, 23, 21, 24] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "18, -1, 3, 23, 21, 24"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [18, -1, 3, 23, 21, 24] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "18",
+                    "89",
+                    "21",
+                    "-1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [19, 4, -1, 24, 22, 25] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "19, 4, -1, 24, 22, 25"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [19, 4, -1, 24, 22, 25] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "94",
+                    "47",
+                    "-1",
+                    "23"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [19, 4, -1, 24, 22, 25] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "94",
+        "47",
+        "-1",
+        "23"
+      ],
+      "correct_index": 3,
+      "correct_answer": "23",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "19, 4, -1, 24, 22, 25"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "19, 4, -1, 24, 22, 25"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [19, 4, -1, 24, 22, 25] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "19, 4, -1, 24, 22, 25"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [19, 4, -1, 24, 22, 25] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "94",
+                    "47",
+                    "-1",
+                    "23"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [20, 5, 25, -1, 23, 26] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "20, 5, 25, -1, 23, 26"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [20, 5, 25, -1, 23, 26] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "73",
+                    "-1",
+                    "50",
+                    "99"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "50"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [20, 5, 25, -1, 23, 26] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "73",
+        "-1",
+        "50",
+        "99"
+      ],
+      "correct_index": 2,
+      "correct_answer": "50",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "20, 5, 25, -1, 23, 26"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "20, 5, 25, -1, 23, 26"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [20, 5, 25, -1, 23, 26] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "20, 5, 25, -1, 23, 26"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [20, 5, 25, -1, 23, 26] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "73",
+                    "-1",
+                    "50",
+                    "99"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "50"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [21, 6, 26, 24, -1, 27] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "21, 6, 26, 24, -1, 27"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [21, 6, 26, 24, -1, 27] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "78",
+                    "77",
+                    "104",
+                    "-1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "77"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-sentinel-stop-sum-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "boundary_termination",
+      "difficulty": "medium",
+      "question": "Pseudocode: sum←0. FOR each x in [21, 6, 26, 24, -1, 27] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+      "title": "pseudo sentinel stop sum",
+      "options": [
+        "78",
+        "77",
+        "104",
+        "-1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "77",
+      "explanation": "Only values strictly before the first sentinel contribute to sum.",
+      "hints": [
+        "The sentinel -1 stops processing immediately; later elements are never added."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.boundary_termination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-sentinel-stop-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.boundary_termination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Values",
+              "value": "21, 6, 26, 24, -1, 27"
+            },
+            {
+              "label": "Sentinel",
+              "value": "-1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The sentinel -1 stops processing immediately; later elements are never added.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "21, 6, 26, 24, -1, 27"
+              },
+              {
+                "label": "Sentinel",
+                "value": "-1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo sentinel stop sum",
+          "goal": "Only values strictly before the first sentinel contribute to sum.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: sum←0. FOR each x in [21, 6, 26, 24, -1, 27] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "21, 6, 26, 24, -1, 27"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [21, 6, 26, 24, -1, 27] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "78",
+                    "77",
+                    "104",
+                    "-1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "77"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: sum←0. FOR each x in [-1, 2, 3, 7, 5, 8] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Values",
+                      "value": "-1, 2, 3, 7, 5, 8"
+                    },
+                    {
+                      "label": "Sentinel",
+                      "value": "-1"
+                    }
+                  ],
+                  "prompt": "Pseudocode: sum←0. FOR each x in [-1, 2, 3, 7, 5, 8] from left to right: IF x=-1 THEN BREAK; sum←sum+x. PRINT sum. Output?",
+                  "options": [
+                    "0",
+                    "25",
+                    "2",
+                    "-1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only values strictly before the first sentinel contribute to sum.",
+                  "next_state": [
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

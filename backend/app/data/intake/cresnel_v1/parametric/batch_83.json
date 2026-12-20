@@ -1,0 +1,3428 @@
+{
+  "schema_version": 1,
+  "batch": 83,
+  "family": "parametric:python-alias-append",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-python-alias-append-001",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[2]; b=a; c=a.copy(); b.append(7); c.append(12). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "2, 7 | 2, 12",
+        "2 | 2, 12",
+        "2, 7, 12 | 2, 7, 12",
+        "2, 12 | 2, 7"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2, 7 | 2, 12",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "2"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "2"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[2]; b=a; c=a.copy(); b.append(7); c.append(12). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "2"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[2]; b=a; c=a.copy(); b.append(7); c.append(12). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "2, 7 | 2, 12",
+                    "2 | 2, 12",
+                    "2, 7, 12 | 2, 7, 12",
+                    "2, 12 | 2, 7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "2, 7"
+                    },
+                    {
+                      "label": "c",
+                      "value": "2, 12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[3]; b=a; c=a.copy(); b.append(8); c.append(13). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "3"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[3]; b=a; c=a.copy(); b.append(8); c.append(13). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "3 | 3, 13",
+                    "3, 8, 13 | 3, 8, 13",
+                    "3, 13 | 3, 8",
+                    "3, 8 | 3, 13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "3, 8"
+                    },
+                    {
+                      "label": "c",
+                      "value": "3, 13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-002",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[3]; b=a; c=a.copy(); b.append(8); c.append(13). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "3 | 3, 13",
+        "3, 8, 13 | 3, 8, 13",
+        "3, 13 | 3, 8",
+        "3, 8 | 3, 13"
+      ],
+      "correct_index": 3,
+      "correct_answer": "3, 8 | 3, 13",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "3"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[3]; b=a; c=a.copy(); b.append(8); c.append(13). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "3"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[3]; b=a; c=a.copy(); b.append(8); c.append(13). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "3 | 3, 13",
+                    "3, 8, 13 | 3, 8, 13",
+                    "3, 13 | 3, 8",
+                    "3, 8 | 3, 13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "3, 8"
+                    },
+                    {
+                      "label": "c",
+                      "value": "3, 13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[4]; b=a; c=a.copy(); b.append(9); c.append(14). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "4"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[4]; b=a; c=a.copy(); b.append(9); c.append(14). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "4, 9, 14 | 4, 9, 14",
+                    "4, 14 | 4, 9",
+                    "4, 9 | 4, 14",
+                    "4 | 4, 14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "4, 9"
+                    },
+                    {
+                      "label": "c",
+                      "value": "4, 14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-003",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[4]; b=a; c=a.copy(); b.append(9); c.append(14). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "4, 9, 14 | 4, 9, 14",
+        "4, 14 | 4, 9",
+        "4, 9 | 4, 14",
+        "4 | 4, 14"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4, 9 | 4, 14",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "4"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[4]; b=a; c=a.copy(); b.append(9); c.append(14). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "4"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[4]; b=a; c=a.copy(); b.append(9); c.append(14). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "4, 9, 14 | 4, 9, 14",
+                    "4, 14 | 4, 9",
+                    "4, 9 | 4, 14",
+                    "4 | 4, 14"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "4, 9"
+                    },
+                    {
+                      "label": "c",
+                      "value": "4, 14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[5]; b=a; c=a.copy(); b.append(10); c.append(15). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "5"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[5]; b=a; c=a.copy(); b.append(10); c.append(15). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "5, 15 | 5, 10",
+                    "5, 10 | 5, 15",
+                    "5 | 5, 15",
+                    "5, 10, 15 | 5, 10, 15"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "5, 10"
+                    },
+                    {
+                      "label": "c",
+                      "value": "5, 15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-004",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[5]; b=a; c=a.copy(); b.append(10); c.append(15). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "5, 15 | 5, 10",
+        "5, 10 | 5, 15",
+        "5 | 5, 15",
+        "5, 10, 15 | 5, 10, 15"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5, 10 | 5, 15",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "5"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[5]; b=a; c=a.copy(); b.append(10); c.append(15). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "5"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[5]; b=a; c=a.copy(); b.append(10); c.append(15). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "5, 15 | 5, 10",
+                    "5, 10 | 5, 15",
+                    "5 | 5, 15",
+                    "5, 10, 15 | 5, 10, 15"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "5, 10"
+                    },
+                    {
+                      "label": "c",
+                      "value": "5, 15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[6]; b=a; c=a.copy(); b.append(11); c.append(16). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "6"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[6]; b=a; c=a.copy(); b.append(11); c.append(16). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "6, 11 | 6, 16",
+                    "6 | 6, 16",
+                    "6, 11, 16 | 6, 11, 16",
+                    "6, 16 | 6, 11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "6, 11"
+                    },
+                    {
+                      "label": "c",
+                      "value": "6, 16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-005",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[6]; b=a; c=a.copy(); b.append(11); c.append(16). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "6, 11 | 6, 16",
+        "6 | 6, 16",
+        "6, 11, 16 | 6, 11, 16",
+        "6, 16 | 6, 11"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6, 11 | 6, 16",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "6"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[6]; b=a; c=a.copy(); b.append(11); c.append(16). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "6"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[6]; b=a; c=a.copy(); b.append(11); c.append(16). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "6, 11 | 6, 16",
+                    "6 | 6, 16",
+                    "6, 11, 16 | 6, 11, 16",
+                    "6, 16 | 6, 11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "6, 11"
+                    },
+                    {
+                      "label": "c",
+                      "value": "6, 16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[7]; b=a; c=a.copy(); b.append(12); c.append(17). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "7"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[7]; b=a; c=a.copy(); b.append(12); c.append(17). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "7 | 7, 17",
+                    "7, 12, 17 | 7, 12, 17",
+                    "7, 17 | 7, 12",
+                    "7, 12 | 7, 17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "7, 12"
+                    },
+                    {
+                      "label": "c",
+                      "value": "7, 17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-006",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[7]; b=a; c=a.copy(); b.append(12); c.append(17). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "7 | 7, 17",
+        "7, 12, 17 | 7, 12, 17",
+        "7, 17 | 7, 12",
+        "7, 12 | 7, 17"
+      ],
+      "correct_index": 3,
+      "correct_answer": "7, 12 | 7, 17",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "7"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[7]; b=a; c=a.copy(); b.append(12); c.append(17). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "7"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[7]; b=a; c=a.copy(); b.append(12); c.append(17). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "7 | 7, 17",
+                    "7, 12, 17 | 7, 12, 17",
+                    "7, 17 | 7, 12",
+                    "7, 12 | 7, 17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "7, 12"
+                    },
+                    {
+                      "label": "c",
+                      "value": "7, 17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[8]; b=a; c=a.copy(); b.append(13); c.append(18). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "8"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[8]; b=a; c=a.copy(); b.append(13); c.append(18). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "8, 13, 18 | 8, 13, 18",
+                    "8, 18 | 8, 13",
+                    "8, 13 | 8, 18",
+                    "8 | 8, 18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "8, 13"
+                    },
+                    {
+                      "label": "c",
+                      "value": "8, 18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-007",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[8]; b=a; c=a.copy(); b.append(13); c.append(18). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "8, 13, 18 | 8, 13, 18",
+        "8, 18 | 8, 13",
+        "8, 13 | 8, 18",
+        "8 | 8, 18"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8, 13 | 8, 18",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "8"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[8]; b=a; c=a.copy(); b.append(13); c.append(18). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "8"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[8]; b=a; c=a.copy(); b.append(13); c.append(18). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "8, 13, 18 | 8, 13, 18",
+                    "8, 18 | 8, 13",
+                    "8, 13 | 8, 18",
+                    "8 | 8, 18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "8, 13"
+                    },
+                    {
+                      "label": "c",
+                      "value": "8, 18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[9]; b=a; c=a.copy(); b.append(14); c.append(19). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "9"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[9]; b=a; c=a.copy(); b.append(14); c.append(19). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "9, 19 | 9, 14",
+                    "9, 14 | 9, 19",
+                    "9 | 9, 19",
+                    "9, 14, 19 | 9, 14, 19"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "9, 14"
+                    },
+                    {
+                      "label": "c",
+                      "value": "9, 19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-008",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[9]; b=a; c=a.copy(); b.append(14); c.append(19). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "9, 19 | 9, 14",
+        "9, 14 | 9, 19",
+        "9 | 9, 19",
+        "9, 14, 19 | 9, 14, 19"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9, 14 | 9, 19",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "9"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[9]; b=a; c=a.copy(); b.append(14); c.append(19). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "9"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[9]; b=a; c=a.copy(); b.append(14); c.append(19). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "9, 19 | 9, 14",
+                    "9, 14 | 9, 19",
+                    "9 | 9, 19",
+                    "9, 14, 19 | 9, 14, 19"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "9, 14"
+                    },
+                    {
+                      "label": "c",
+                      "value": "9, 19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[10]; b=a; c=a.copy(); b.append(15); c.append(20). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "10"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[10]; b=a; c=a.copy(); b.append(15); c.append(20). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "10, 15 | 10, 20",
+                    "10 | 10, 20",
+                    "10, 15, 20 | 10, 15, 20",
+                    "10, 20 | 10, 15"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "10, 15"
+                    },
+                    {
+                      "label": "c",
+                      "value": "10, 20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-009",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[10]; b=a; c=a.copy(); b.append(15); c.append(20). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "10, 15 | 10, 20",
+        "10 | 10, 20",
+        "10, 15, 20 | 10, 15, 20",
+        "10, 20 | 10, 15"
+      ],
+      "correct_index": 0,
+      "correct_answer": "10, 15 | 10, 20",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "10"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[10]; b=a; c=a.copy(); b.append(15); c.append(20). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "10"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[10]; b=a; c=a.copy(); b.append(15); c.append(20). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "10, 15 | 10, 20",
+                    "10 | 10, 20",
+                    "10, 15, 20 | 10, 15, 20",
+                    "10, 20 | 10, 15"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "10, 15"
+                    },
+                    {
+                      "label": "c",
+                      "value": "10, 20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[11]; b=a; c=a.copy(); b.append(16); c.append(21). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "11"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[11]; b=a; c=a.copy(); b.append(16); c.append(21). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "11 | 11, 21",
+                    "11, 16, 21 | 11, 16, 21",
+                    "11, 21 | 11, 16",
+                    "11, 16 | 11, 21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "11, 16"
+                    },
+                    {
+                      "label": "c",
+                      "value": "11, 21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-010",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[11]; b=a; c=a.copy(); b.append(16); c.append(21). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "11 | 11, 21",
+        "11, 16, 21 | 11, 16, 21",
+        "11, 21 | 11, 16",
+        "11, 16 | 11, 21"
+      ],
+      "correct_index": 3,
+      "correct_answer": "11, 16 | 11, 21",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "11"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[11]; b=a; c=a.copy(); b.append(16); c.append(21). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "11"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[11]; b=a; c=a.copy(); b.append(16); c.append(21). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "11 | 11, 21",
+                    "11, 16, 21 | 11, 16, 21",
+                    "11, 21 | 11, 16",
+                    "11, 16 | 11, 21"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "11, 16"
+                    },
+                    {
+                      "label": "c",
+                      "value": "11, 21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[12]; b=a; c=a.copy(); b.append(17); c.append(22). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "12"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[12]; b=a; c=a.copy(); b.append(17); c.append(22). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "12, 17, 22 | 12, 17, 22",
+                    "12, 22 | 12, 17",
+                    "12, 17 | 12, 22",
+                    "12 | 12, 22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "12, 17"
+                    },
+                    {
+                      "label": "c",
+                      "value": "12, 22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-011",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[12]; b=a; c=a.copy(); b.append(17); c.append(22). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "12, 17, 22 | 12, 17, 22",
+        "12, 22 | 12, 17",
+        "12, 17 | 12, 22",
+        "12 | 12, 22"
+      ],
+      "correct_index": 2,
+      "correct_answer": "12, 17 | 12, 22",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "12"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[12]; b=a; c=a.copy(); b.append(17); c.append(22). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "12"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[12]; b=a; c=a.copy(); b.append(17); c.append(22). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "12, 17, 22 | 12, 17, 22",
+                    "12, 22 | 12, 17",
+                    "12, 17 | 12, 22",
+                    "12 | 12, 22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "12, 17"
+                    },
+                    {
+                      "label": "c",
+                      "value": "12, 22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[13]; b=a; c=a.copy(); b.append(18); c.append(23). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "13"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[13]; b=a; c=a.copy(); b.append(18); c.append(23). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "13, 23 | 13, 18",
+                    "13, 18 | 13, 23",
+                    "13 | 13, 23",
+                    "13, 18, 23 | 13, 18, 23"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "13, 18"
+                    },
+                    {
+                      "label": "c",
+                      "value": "13, 23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-012",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[13]; b=a; c=a.copy(); b.append(18); c.append(23). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "13, 23 | 13, 18",
+        "13, 18 | 13, 23",
+        "13 | 13, 23",
+        "13, 18, 23 | 13, 18, 23"
+      ],
+      "correct_index": 1,
+      "correct_answer": "13, 18 | 13, 23",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "13"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[13]; b=a; c=a.copy(); b.append(18); c.append(23). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "13"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[13]; b=a; c=a.copy(); b.append(18); c.append(23). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "13, 23 | 13, 18",
+                    "13, 18 | 13, 23",
+                    "13 | 13, 23",
+                    "13, 18, 23 | 13, 18, 23"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "13, 18"
+                    },
+                    {
+                      "label": "c",
+                      "value": "13, 23"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[14]; b=a; c=a.copy(); b.append(19); c.append(24). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "14"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[14]; b=a; c=a.copy(); b.append(19); c.append(24). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "14, 19 | 14, 24",
+                    "14 | 14, 24",
+                    "14, 19, 24 | 14, 19, 24",
+                    "14, 24 | 14, 19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "14, 19"
+                    },
+                    {
+                      "label": "c",
+                      "value": "14, 24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-013",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[14]; b=a; c=a.copy(); b.append(19); c.append(24). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "14, 19 | 14, 24",
+        "14 | 14, 24",
+        "14, 19, 24 | 14, 19, 24",
+        "14, 24 | 14, 19"
+      ],
+      "correct_index": 0,
+      "correct_answer": "14, 19 | 14, 24",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "14"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[14]; b=a; c=a.copy(); b.append(19); c.append(24). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "14"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[14]; b=a; c=a.copy(); b.append(19); c.append(24). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "14, 19 | 14, 24",
+                    "14 | 14, 24",
+                    "14, 19, 24 | 14, 19, 24",
+                    "14, 24 | 14, 19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "14, 19"
+                    },
+                    {
+                      "label": "c",
+                      "value": "14, 24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[15]; b=a; c=a.copy(); b.append(20); c.append(25). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "15"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[15]; b=a; c=a.copy(); b.append(20); c.append(25). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "15 | 15, 25",
+                    "15, 20, 25 | 15, 20, 25",
+                    "15, 25 | 15, 20",
+                    "15, 20 | 15, 25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "15, 20"
+                    },
+                    {
+                      "label": "c",
+                      "value": "15, 25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-014",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[15]; b=a; c=a.copy(); b.append(20); c.append(25). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "15 | 15, 25",
+        "15, 20, 25 | 15, 20, 25",
+        "15, 25 | 15, 20",
+        "15, 20 | 15, 25"
+      ],
+      "correct_index": 3,
+      "correct_answer": "15, 20 | 15, 25",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "15"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[15]; b=a; c=a.copy(); b.append(20); c.append(25). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "15"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[15]; b=a; c=a.copy(); b.append(20); c.append(25). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "15 | 15, 25",
+                    "15, 20, 25 | 15, 20, 25",
+                    "15, 25 | 15, 20",
+                    "15, 20 | 15, 25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "15, 20"
+                    },
+                    {
+                      "label": "c",
+                      "value": "15, 25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[16]; b=a; c=a.copy(); b.append(21); c.append(26). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "16"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[16]; b=a; c=a.copy(); b.append(21); c.append(26). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "16, 21, 26 | 16, 21, 26",
+                    "16, 26 | 16, 21",
+                    "16, 21 | 16, 26",
+                    "16 | 16, 26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "16, 21"
+                    },
+                    {
+                      "label": "c",
+                      "value": "16, 26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-015",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[16]; b=a; c=a.copy(); b.append(21); c.append(26). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "16, 21, 26 | 16, 21, 26",
+        "16, 26 | 16, 21",
+        "16, 21 | 16, 26",
+        "16 | 16, 26"
+      ],
+      "correct_index": 2,
+      "correct_answer": "16, 21 | 16, 26",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "16"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[16]; b=a; c=a.copy(); b.append(21); c.append(26). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "16"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[16]; b=a; c=a.copy(); b.append(21); c.append(26). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "16, 21, 26 | 16, 21, 26",
+                    "16, 26 | 16, 21",
+                    "16, 21 | 16, 26",
+                    "16 | 16, 26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "16, 21"
+                    },
+                    {
+                      "label": "c",
+                      "value": "16, 26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[17]; b=a; c=a.copy(); b.append(22); c.append(27). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "17"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[17]; b=a; c=a.copy(); b.append(22); c.append(27). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "17, 27 | 17, 22",
+                    "17, 22 | 17, 27",
+                    "17 | 17, 27",
+                    "17, 22, 27 | 17, 22, 27"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "17, 22"
+                    },
+                    {
+                      "label": "c",
+                      "value": "17, 27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-016",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[17]; b=a; c=a.copy(); b.append(22); c.append(27). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "17, 27 | 17, 22",
+        "17, 22 | 17, 27",
+        "17 | 17, 27",
+        "17, 22, 27 | 17, 22, 27"
+      ],
+      "correct_index": 1,
+      "correct_answer": "17, 22 | 17, 27",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "17"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[17]; b=a; c=a.copy(); b.append(22); c.append(27). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "17"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[17]; b=a; c=a.copy(); b.append(22); c.append(27). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "17, 27 | 17, 22",
+                    "17, 22 | 17, 27",
+                    "17 | 17, 27",
+                    "17, 22, 27 | 17, 22, 27"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "17, 22"
+                    },
+                    {
+                      "label": "c",
+                      "value": "17, 27"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[18]; b=a; c=a.copy(); b.append(23); c.append(28). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "18"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[18]; b=a; c=a.copy(); b.append(23); c.append(28). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "18, 23 | 18, 28",
+                    "18 | 18, 28",
+                    "18, 23, 28 | 18, 23, 28",
+                    "18, 28 | 18, 23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "18, 23"
+                    },
+                    {
+                      "label": "c",
+                      "value": "18, 28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-017",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[18]; b=a; c=a.copy(); b.append(23); c.append(28). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "18, 23 | 18, 28",
+        "18 | 18, 28",
+        "18, 23, 28 | 18, 23, 28",
+        "18, 28 | 18, 23"
+      ],
+      "correct_index": 0,
+      "correct_answer": "18, 23 | 18, 28",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "18"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[18]; b=a; c=a.copy(); b.append(23); c.append(28). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "18"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[18]; b=a; c=a.copy(); b.append(23); c.append(28). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "18, 23 | 18, 28",
+                    "18 | 18, 28",
+                    "18, 23, 28 | 18, 23, 28",
+                    "18, 28 | 18, 23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "18, 23"
+                    },
+                    {
+                      "label": "c",
+                      "value": "18, 28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[19]; b=a; c=a.copy(); b.append(24); c.append(29). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "19"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[19]; b=a; c=a.copy(); b.append(24); c.append(29). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "19 | 19, 29",
+                    "19, 24, 29 | 19, 24, 29",
+                    "19, 29 | 19, 24",
+                    "19, 24 | 19, 29"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "19, 24"
+                    },
+                    {
+                      "label": "c",
+                      "value": "19, 29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-018",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[19]; b=a; c=a.copy(); b.append(24); c.append(29). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "19 | 19, 29",
+        "19, 24, 29 | 19, 24, 29",
+        "19, 29 | 19, 24",
+        "19, 24 | 19, 29"
+      ],
+      "correct_index": 3,
+      "correct_answer": "19, 24 | 19, 29",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "19"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[19]; b=a; c=a.copy(); b.append(24); c.append(29). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "19"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[19]; b=a; c=a.copy(); b.append(24); c.append(29). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "19 | 19, 29",
+                    "19, 24, 29 | 19, 24, 29",
+                    "19, 29 | 19, 24",
+                    "19, 24 | 19, 29"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "19, 24"
+                    },
+                    {
+                      "label": "c",
+                      "value": "19, 29"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[20]; b=a; c=a.copy(); b.append(25); c.append(30). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "20"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[20]; b=a; c=a.copy(); b.append(25); c.append(30). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "20, 25, 30 | 20, 25, 30",
+                    "20, 30 | 20, 25",
+                    "20, 25 | 20, 30",
+                    "20 | 20, 30"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "20, 25"
+                    },
+                    {
+                      "label": "c",
+                      "value": "20, 30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-019",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[20]; b=a; c=a.copy(); b.append(25); c.append(30). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "20, 25, 30 | 20, 25, 30",
+        "20, 30 | 20, 25",
+        "20, 25 | 20, 30",
+        "20 | 20, 30"
+      ],
+      "correct_index": 2,
+      "correct_answer": "20, 25 | 20, 30",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "20"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[20]; b=a; c=a.copy(); b.append(25); c.append(30). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "20"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[20]; b=a; c=a.copy(); b.append(25); c.append(30). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "20, 25, 30 | 20, 25, 30",
+                    "20, 30 | 20, 25",
+                    "20, 25 | 20, 30",
+                    "20 | 20, 30"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "20, 25"
+                    },
+                    {
+                      "label": "c",
+                      "value": "20, 30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[21]; b=a; c=a.copy(); b.append(26); c.append(31). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "21"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[21]; b=a; c=a.copy(); b.append(26); c.append(31). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "21, 31 | 21, 26",
+                    "21, 26 | 21, 31",
+                    "21 | 21, 31",
+                    "21, 26, 31 | 21, 26, 31"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "21, 26"
+                    },
+                    {
+                      "label": "c",
+                      "value": "21, 31"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-alias-append-020",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a=[21]; b=a; c=a.copy(); b.append(26); c.append(31). What are a and c, respectively (values separated by |)?",
+      "title": "python alias append",
+      "options": [
+        "21, 31 | 21, 26",
+        "21, 26 | 21, 31",
+        "21 | 21, 31",
+        "21, 26, 31 | 21, 26, 31"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21, 26 | 21, 31",
+      "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+      "hints": [
+        "b aliases a; c is a separate shallow copy of integers."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:python-alias-append",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "a initially",
+              "value": "21"
+            },
+            {
+              "label": "b",
+              "value": "aliases a"
+            },
+            {
+              "label": "c",
+              "value": "copy"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "b aliases a; c is a separate shallow copy of integers.",
+            "cells": [
+              {
+                "label": "a initially",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "aliases a"
+              },
+              {
+                "label": "c",
+                "value": "copy"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python alias append",
+          "goal": "Appending to b modifies a, while appending to c modifies only c.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a=[21]; b=a; c=a.copy(); b.append(26); c.append(31). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "21"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[21]; b=a; c=a.copy(); b.append(26); c.append(31). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "21, 31 | 21, 26",
+                    "21, 26 | 21, 31",
+                    "21 | 21, 31",
+                    "21, 26, 31 | 21, 26, 31"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "21, 26"
+                    },
+                    {
+                      "label": "c",
+                      "value": "21, 31"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a=[2]; b=a; c=a.copy(); b.append(7); c.append(12). What are a and c, respectively (values separated by |)?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a initially",
+                      "value": "2"
+                    },
+                    {
+                      "label": "b",
+                      "value": "aliases a"
+                    },
+                    {
+                      "label": "c",
+                      "value": "copy"
+                    }
+                  ],
+                  "prompt": "Python: a=[2]; b=a; c=a.copy(); b.append(7); c.append(12). What are a and c, respectively (values separated by |)?",
+                  "options": [
+                    "2, 7 | 2, 12",
+                    "2 | 2, 12",
+                    "2, 7, 12 | 2, 7, 12",
+                    "2, 12 | 2, 7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Appending to b modifies a, while appending to c modifies only c.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "2, 7"
+                    },
+                    {
+                      "label": "c",
+                      "value": "2, 12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -944,8 +944,12 @@ export default function App() {
     // The callback must process OAuth/recovery tokens before app hydration.
     if (window.location.pathname !== "/auth/callback") void loadUser();
     if (!isSupabaseGoogle) return;
-    const handleSession = () => {
-      if (window.location.pathname !== "/auth/callback") void loadUser();
+    const handleSession = (event:Event) => {
+      if (window.location.pathname === "/auth/callback") return;
+      const detail=(event as CustomEvent).detail;
+      if(detail?.identityChanged)useAuthStore.getState().invalidateSession();
+      if(detail?.signedOut){useAuthStore.setState({user:null,loading:false});return;}
+      void loadUser();
     };
     window.addEventListener("bounty-auth-session", handleSession);
     return () => window.removeEventListener("bounty-auth-session", handleSession);

@@ -1,0 +1,2608 @@
+{
+  "schema_version": 1,
+  "batch": 165,
+  "family": "parametric:stack-postfix-evaluation",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 2 2 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "12",
+        "8",
+        "7",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "12",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "2 2 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "2 2 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 2 2 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "2 2 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 2 2 + 3 *. What is the result?",
+                  "options": [
+                    "12",
+                    "8",
+                    "7",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 3 3 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "3 3 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 3 3 + 3 *. What is the result?",
+                  "options": [
+                    "12",
+                    "19",
+                    "20",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 3 3 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "12",
+        "19",
+        "20",
+        "18"
+      ],
+      "correct_index": 3,
+      "correct_answer": "18",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "3 3 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "3 3 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 3 3 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "3 3 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 3 3 + 3 *. What is the result?",
+                  "options": [
+                    "12",
+                    "19",
+                    "20",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 4 4 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "4 4 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 4 4 + 3 *. What is the result?",
+                  "options": [
+                    "19",
+                    "25",
+                    "24",
+                    "16"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 4 4 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "19",
+        "25",
+        "24",
+        "16"
+      ],
+      "correct_index": 2,
+      "correct_answer": "24",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "4 4 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "4 4 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 4 4 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "4 4 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 4 4 + 3 *. What is the result?",
+                  "options": [
+                    "19",
+                    "25",
+                    "24",
+                    "16"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 5 5 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "5 5 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 5 5 + 3 *. What is the result?",
+                  "options": [
+                    "31",
+                    "30",
+                    "20",
+                    "28"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 5 5 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "31",
+        "30",
+        "20",
+        "28"
+      ],
+      "correct_index": 1,
+      "correct_answer": "30",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "5 5 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "5 5 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 5 5 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "5 5 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 5 5 + 3 *. What is the result?",
+                  "options": [
+                    "31",
+                    "30",
+                    "20",
+                    "28"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 6 6 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "6 6 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 6 6 + 3 *. What is the result?",
+                  "options": [
+                    "36",
+                    "24",
+                    "39",
+                    "37"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 6 6 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "36",
+        "24",
+        "39",
+        "37"
+      ],
+      "correct_index": 0,
+      "correct_answer": "36",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "6 6 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "6 6 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 6 6 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "6 6 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 6 6 + 3 *. What is the result?",
+                  "options": [
+                    "36",
+                    "24",
+                    "39",
+                    "37"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 7 2 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "7 2 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 7 2 + 3 *. What is the result?",
+                  "options": [
+                    "13",
+                    "17",
+                    "28",
+                    "27"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 7 2 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "13",
+        "17",
+        "28",
+        "27"
+      ],
+      "correct_index": 3,
+      "correct_answer": "27",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "7 2 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "7 2 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 7 2 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "7 2 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 7 2 + 3 *. What is the result?",
+                  "options": [
+                    "13",
+                    "17",
+                    "28",
+                    "27"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 8 3 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "8 3 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 8 3 + 3 *. What is the result?",
+                  "options": [
+                    "27",
+                    "34",
+                    "33",
+                    "17"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 8 3 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "27",
+        "34",
+        "33",
+        "17"
+      ],
+      "correct_index": 2,
+      "correct_answer": "33",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "8 3 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "8 3 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 8 3 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "8 3 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 8 3 + 3 *. What is the result?",
+                  "options": [
+                    "27",
+                    "34",
+                    "33",
+                    "17"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 9 4 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "9 4 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 9 4 + 3 *. What is the result?",
+                  "options": [
+                    "41",
+                    "39",
+                    "21",
+                    "40"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 9 4 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "41",
+        "39",
+        "21",
+        "40"
+      ],
+      "correct_index": 1,
+      "correct_answer": "39",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "9 4 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "9 4 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 9 4 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "9 4 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 9 4 + 3 *. What is the result?",
+                  "options": [
+                    "41",
+                    "39",
+                    "21",
+                    "40"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 10 5 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "10 5 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 10 5 + 3 *. What is the result?",
+                  "options": [
+                    "45",
+                    "25",
+                    "53",
+                    "46"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 10 5 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "45",
+        "25",
+        "53",
+        "46"
+      ],
+      "correct_index": 0,
+      "correct_answer": "45",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "10 5 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "10 5 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 10 5 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "10 5 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 10 5 + 3 *. What is the result?",
+                  "options": [
+                    "45",
+                    "25",
+                    "53",
+                    "46"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 11 6 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "11 6 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 11 6 + 3 *. What is the result?",
+                  "options": [
+                    "29",
+                    "69",
+                    "52",
+                    "51"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "51"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 11 6 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "29",
+        "69",
+        "52",
+        "51"
+      ],
+      "correct_index": 3,
+      "correct_answer": "51",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "11 6 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "11 6 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 11 6 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "11 6 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 11 6 + 3 *. What is the result?",
+                  "options": [
+                    "29",
+                    "69",
+                    "52",
+                    "51"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "51"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 12 2 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "12 2 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 12 2 + 3 *. What is the result?",
+                  "options": [
+                    "27",
+                    "43",
+                    "42",
+                    "18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 12 2 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "27",
+        "43",
+        "42",
+        "18"
+      ],
+      "correct_index": 2,
+      "correct_answer": "42",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "12 2 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "12 2 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 12 2 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "12 2 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 12 2 + 3 *. What is the result?",
+                  "options": [
+                    "27",
+                    "43",
+                    "42",
+                    "18"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 13 3 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "13 3 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 13 3 + 3 *. What is the result?",
+                  "options": [
+                    "49",
+                    "48",
+                    "22",
+                    "42"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 13 3 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "49",
+        "48",
+        "22",
+        "42"
+      ],
+      "correct_index": 1,
+      "correct_answer": "48",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "13 3 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "13 3 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 13 3 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "13 3 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 13 3 + 3 *. What is the result?",
+                  "options": [
+                    "49",
+                    "48",
+                    "22",
+                    "42"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 14 4 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "14 4 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 14 4 + 3 *. What is the result?",
+                  "options": [
+                    "54",
+                    "26",
+                    "59",
+                    "55"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "54"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 14 4 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "54",
+        "26",
+        "59",
+        "55"
+      ],
+      "correct_index": 0,
+      "correct_answer": "54",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "14 4 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "14 4 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 14 4 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "14 4 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 14 4 + 3 *. What is the result?",
+                  "options": [
+                    "54",
+                    "26",
+                    "59",
+                    "55"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "54"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 15 5 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "15 5 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 15 5 + 3 *. What is the result?",
+                  "options": [
+                    "30",
+                    "78",
+                    "61",
+                    "60"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 15 5 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "30",
+        "78",
+        "61",
+        "60"
+      ],
+      "correct_index": 3,
+      "correct_answer": "60",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "15 5 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "15 5 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 15 5 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "15 5 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 15 5 + 3 *. What is the result?",
+                  "options": [
+                    "30",
+                    "78",
+                    "61",
+                    "60"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 16 6 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "16 6 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 16 6 + 3 *. What is the result?",
+                  "options": [
+                    "99",
+                    "67",
+                    "66",
+                    "34"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 16 6 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "99",
+        "67",
+        "66",
+        "34"
+      ],
+      "correct_index": 2,
+      "correct_answer": "66",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "16 6 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "16 6 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 16 6 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "16 6 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 16 6 + 3 *. What is the result?",
+                  "options": [
+                    "99",
+                    "67",
+                    "66",
+                    "34"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 17 2 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "17 2 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 17 2 + 3 *. What is the result?",
+                  "options": [
+                    "58",
+                    "57",
+                    "23",
+                    "37"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 17 2 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "58",
+        "57",
+        "23",
+        "37"
+      ],
+      "correct_index": 1,
+      "correct_answer": "57",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "17 2 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "17 2 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 17 2 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "17 2 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 17 2 + 3 *. What is the result?",
+                  "options": [
+                    "58",
+                    "57",
+                    "23",
+                    "37"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 18 3 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "18 3 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 18 3 + 3 *. What is the result?",
+                  "options": [
+                    "63",
+                    "27",
+                    "57",
+                    "64"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "63"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 18 3 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "63",
+        "27",
+        "57",
+        "64"
+      ],
+      "correct_index": 0,
+      "correct_answer": "63",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "18 3 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "18 3 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 18 3 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "18 3 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 18 3 + 3 *. What is the result?",
+                  "options": [
+                    "63",
+                    "27",
+                    "57",
+                    "64"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "63"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 19 4 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "19 4 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 19 4 + 3 *. What is the result?",
+                  "options": [
+                    "31",
+                    "79",
+                    "70",
+                    "69"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "69"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 19 4 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "31",
+        "79",
+        "70",
+        "69"
+      ],
+      "correct_index": 3,
+      "correct_answer": "69",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "19 4 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "19 4 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 19 4 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "19 4 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 19 4 + 3 *. What is the result?",
+                  "options": [
+                    "31",
+                    "79",
+                    "70",
+                    "69"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "69"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 20 5 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "20 5 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 20 5 + 3 *. What is the result?",
+                  "options": [
+                    "103",
+                    "76",
+                    "75",
+                    "35"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 20 5 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "103",
+        "76",
+        "75",
+        "35"
+      ],
+      "correct_index": 2,
+      "correct_answer": "75",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "20 5 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "20 5 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 20 5 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "20 5 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 20 5 + 3 *. What is the result?",
+                  "options": [
+                    "103",
+                    "76",
+                    "75",
+                    "35"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "75"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 21 6 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "21 6 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 21 6 + 3 *. What is the result?",
+                  "options": [
+                    "82",
+                    "81",
+                    "39",
+                    "129"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "81"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix tokens 21 6 + 3 *. What is the result?",
+      "title": "stack postfix evaluation",
+      "options": [
+        "82",
+        "81",
+        "39",
+        "129"
+      ],
+      "correct_index": 1,
+      "correct_answer": "81",
+      "explanation": "The addition happens before multiplication in this postfix expression.",
+      "hints": [
+        "Push operands; on an operator pop right then left."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:stack-postfix-evaluation",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Tokens",
+              "value": "21 6 + 3 *"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Push operands; on an operator pop right then left.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "21 6 + 3 *"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore stack postfix evaluation",
+          "goal": "The addition happens before multiplication in this postfix expression.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Evaluate postfix tokens 21 6 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "21 6 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 21 6 + 3 *. What is the result?",
+                  "options": [
+                    "82",
+                    "81",
+                    "39",
+                    "129"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "81"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Evaluate postfix tokens 2 2 + 3 *. What is the result?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Tokens",
+                      "value": "2 2 + 3 *"
+                    }
+                  ],
+                  "prompt": "Evaluate postfix tokens 2 2 + 3 *. What is the result?",
+                  "options": [
+                    "12",
+                    "8",
+                    "7",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The addition happens before multiplication in this postfix expression.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

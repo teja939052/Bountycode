@@ -1,0 +1,3428 @@
+{
+  "schema_version": 1,
+  "batch": 208,
+  "family": "parametric:weighted-pass-data-table",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-001",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 5 passes among 20 candidates. Group B has 20 passes among 40 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "41.67%",
+        "37.50%",
+        "25%",
+        "50%"
+      ],
+      "correct_index": 0,
+      "correct_answer": "41.67%",
+      "explanation": "Total passes 25; total candidates 60. 25/60 × 100 = 41.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "5/20"
+            },
+            {
+              "label": "B",
+              "value": "20/40"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "5/20"
+              },
+              {
+                "label": "B",
+                "value": "20/40"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 25; total candidates 60. 25/60 × 100 = 41.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 5 passes among 20 candidates. Group B has 20 passes among 40 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "5/20"
+                    },
+                    {
+                      "label": "B",
+                      "value": "20/40"
+                    }
+                  ],
+                  "prompt": "Group A has 5 passes among 20 candidates. Group B has 20 passes among 40 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "41.67%",
+                    "37.50%",
+                    "25%",
+                    "50%"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Total passes 25; total candidates 60. 25/60 × 100 = 41.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "25/60"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "41.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-002",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 12 passes among 24 candidates. Group B has 12 passes among 48 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "37.50%",
+        "33.33%",
+        "50%",
+        "25%"
+      ],
+      "correct_index": 1,
+      "correct_answer": "33.33%",
+      "explanation": "Total passes 24; total candidates 72. 24/72 × 100 = 33.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "12/24"
+            },
+            {
+              "label": "B",
+              "value": "12/48"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "12/24"
+              },
+              {
+                "label": "B",
+                "value": "12/48"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 24; total candidates 72. 24/72 × 100 = 33.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 12 passes among 24 candidates. Group B has 12 passes among 48 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "12/24"
+                    },
+                    {
+                      "label": "B",
+                      "value": "12/48"
+                    }
+                  ],
+                  "prompt": "Group A has 12 passes among 24 candidates. Group B has 12 passes among 48 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "37.50%",
+                    "33.33%",
+                    "50%",
+                    "25%"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Total passes 24; total candidates 72. 24/72 × 100 = 33.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "24/72"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "33.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-003",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 21 passes among 28 candidates. Group B has 14 passes among 56 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "50%",
+        "75%",
+        "41.67%",
+        "25%"
+      ],
+      "correct_index": 2,
+      "correct_answer": "41.67%",
+      "explanation": "Total passes 35; total candidates 84. 35/84 × 100 = 41.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "21/28"
+            },
+            {
+              "label": "B",
+              "value": "14/56"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "21/28"
+              },
+              {
+                "label": "B",
+                "value": "14/56"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 35; total candidates 84. 35/84 × 100 = 41.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 21 passes among 28 candidates. Group B has 14 passes among 56 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "21/28"
+                    },
+                    {
+                      "label": "B",
+                      "value": "14/56"
+                    }
+                  ],
+                  "prompt": "Group A has 21 passes among 28 candidates. Group B has 14 passes among 56 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "50%",
+                    "75%",
+                    "41.67%",
+                    "25%"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Total passes 35; total candidates 84. 35/84 × 100 = 41.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "35/84"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "41.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-004",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 8 passes among 32 candidates. Group B has 32 passes among 64 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "37.50%",
+        "25%",
+        "50%",
+        "41.67%"
+      ],
+      "correct_index": 3,
+      "correct_answer": "41.67%",
+      "explanation": "Total passes 40; total candidates 96. 40/96 × 100 = 41.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "8/32"
+            },
+            {
+              "label": "B",
+              "value": "32/64"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "8/32"
+              },
+              {
+                "label": "B",
+                "value": "32/64"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 40; total candidates 96. 40/96 × 100 = 41.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 8 passes among 32 candidates. Group B has 32 passes among 64 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "8/32"
+                    },
+                    {
+                      "label": "B",
+                      "value": "32/64"
+                    }
+                  ],
+                  "prompt": "Group A has 8 passes among 32 candidates. Group B has 32 passes among 64 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "37.50%",
+                    "25%",
+                    "50%",
+                    "41.67%"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Total passes 40; total candidates 96. 40/96 × 100 = 41.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "40/96"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "41.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-005",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 18 passes among 36 candidates. Group B has 54 passes among 72 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "66.67%",
+        "62.50%",
+        "50%",
+        "75%"
+      ],
+      "correct_index": 0,
+      "correct_answer": "66.67%",
+      "explanation": "Total passes 72; total candidates 108. 72/108 × 100 = 66.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "18/36"
+            },
+            {
+              "label": "B",
+              "value": "54/72"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "18/36"
+              },
+              {
+                "label": "B",
+                "value": "54/72"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 72; total candidates 108. 72/108 × 100 = 66.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 18 passes among 36 candidates. Group B has 54 passes among 72 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "18/36"
+                    },
+                    {
+                      "label": "B",
+                      "value": "54/72"
+                    }
+                  ],
+                  "prompt": "Group A has 18 passes among 36 candidates. Group B has 54 passes among 72 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "66.67%",
+                    "62.50%",
+                    "50%",
+                    "75%"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Total passes 72; total candidates 108. 72/108 × 100 = 66.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "72/108"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "66.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-006",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 30 passes among 40 candidates. Group B has 40 passes among 80 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "62.50%",
+        "58.33%",
+        "75%",
+        "50%"
+      ],
+      "correct_index": 1,
+      "correct_answer": "58.33%",
+      "explanation": "Total passes 70; total candidates 120. 70/120 × 100 = 58.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "30/40"
+            },
+            {
+              "label": "B",
+              "value": "40/80"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "30/40"
+              },
+              {
+                "label": "B",
+                "value": "40/80"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 70; total candidates 120. 70/120 × 100 = 58.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 30 passes among 40 candidates. Group B has 40 passes among 80 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "30/40"
+                    },
+                    {
+                      "label": "B",
+                      "value": "40/80"
+                    }
+                  ],
+                  "prompt": "Group A has 30 passes among 40 candidates. Group B has 40 passes among 80 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "62.50%",
+                    "58.33%",
+                    "75%",
+                    "50%"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Total passes 70; total candidates 120. 70/120 × 100 = 58.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "70/120"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "58.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-007",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 11 passes among 44 candidates. Group B has 66 passes among 88 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "50%",
+        "25%",
+        "58.33%",
+        "75%"
+      ],
+      "correct_index": 2,
+      "correct_answer": "58.33%",
+      "explanation": "Total passes 77; total candidates 132. 77/132 × 100 = 58.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "11/44"
+            },
+            {
+              "label": "B",
+              "value": "66/88"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "11/44"
+              },
+              {
+                "label": "B",
+                "value": "66/88"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 77; total candidates 132. 77/132 × 100 = 58.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 11 passes among 44 candidates. Group B has 66 passes among 88 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "11/44"
+                    },
+                    {
+                      "label": "B",
+                      "value": "66/88"
+                    }
+                  ],
+                  "prompt": "Group A has 11 passes among 44 candidates. Group B has 66 passes among 88 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "50%",
+                    "25%",
+                    "58.33%",
+                    "75%"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Total passes 77; total candidates 132. 77/132 × 100 = 58.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "77/132"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "58.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-008",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 24 passes among 48 candidates. Group B has 72 passes among 96 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "62.50%",
+        "50%",
+        "75%",
+        "66.67%"
+      ],
+      "correct_index": 3,
+      "correct_answer": "66.67%",
+      "explanation": "Total passes 96; total candidates 144. 96/144 × 100 = 66.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "24/48"
+            },
+            {
+              "label": "B",
+              "value": "72/96"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "24/48"
+              },
+              {
+                "label": "B",
+                "value": "72/96"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 96; total candidates 144. 96/144 × 100 = 66.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 24 passes among 48 candidates. Group B has 72 passes among 96 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "24/48"
+                    },
+                    {
+                      "label": "B",
+                      "value": "72/96"
+                    }
+                  ],
+                  "prompt": "Group A has 24 passes among 48 candidates. Group B has 72 passes among 96 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "62.50%",
+                    "50%",
+                    "75%",
+                    "66.67%"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Total passes 96; total candidates 144. 96/144 × 100 = 66.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "96/144"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "66.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-009",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 39 passes among 52 candidates. Group B has 104 passes among 104 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "91.67%",
+        "87.50%",
+        "75%",
+        "100%"
+      ],
+      "correct_index": 0,
+      "correct_answer": "91.67%",
+      "explanation": "Total passes 143; total candidates 156. 143/156 × 100 = 91.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "39/52"
+            },
+            {
+              "label": "B",
+              "value": "104/104"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "39/52"
+              },
+              {
+                "label": "B",
+                "value": "104/104"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 143; total candidates 156. 143/156 × 100 = 91.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 39 passes among 52 candidates. Group B has 104 passes among 104 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "39/52"
+                    },
+                    {
+                      "label": "B",
+                      "value": "104/104"
+                    }
+                  ],
+                  "prompt": "Group A has 39 passes among 52 candidates. Group B has 104 passes among 104 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "91.67%",
+                    "87.50%",
+                    "75%",
+                    "100%"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Total passes 143; total candidates 156. 143/156 × 100 = 91.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "143/156"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "91.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-010",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "easy",
+      "question": "Group A has 14 passes among 56 candidates. Group B has 112 passes among 112 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "62.50%",
+        "75%",
+        "25%",
+        "100%"
+      ],
+      "correct_index": 1,
+      "correct_answer": "75%",
+      "explanation": "Total passes 126; total candidates 168. 126/168 × 100 = 75% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "14/56"
+            },
+            {
+              "label": "B",
+              "value": "112/112"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "14/56"
+              },
+              {
+                "label": "B",
+                "value": "112/112"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 126; total candidates 168. 126/168 × 100 = 75% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 14 passes among 56 candidates. Group B has 112 passes among 112 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "14/56"
+                    },
+                    {
+                      "label": "B",
+                      "value": "112/112"
+                    }
+                  ],
+                  "prompt": "Group A has 14 passes among 56 candidates. Group B has 112 passes among 112 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "62.50%",
+                    "75%",
+                    "25%",
+                    "100%"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Total passes 126; total candidates 168. 126/168 × 100 = 75% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "126/168"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "75%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-011",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 30 passes among 60 candidates. Group B has 120 passes among 120 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "75%",
+        "50%",
+        "83.33%",
+        "100%"
+      ],
+      "correct_index": 2,
+      "correct_answer": "83.33%",
+      "explanation": "Total passes 150; total candidates 180. 150/180 × 100 = 83.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "30/60"
+            },
+            {
+              "label": "B",
+              "value": "120/120"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "30/60"
+              },
+              {
+                "label": "B",
+                "value": "120/120"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 150; total candidates 180. 150/180 × 100 = 83.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 30 passes among 60 candidates. Group B has 120 passes among 120 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "30/60"
+                    },
+                    {
+                      "label": "B",
+                      "value": "120/120"
+                    }
+                  ],
+                  "prompt": "Group A has 30 passes among 60 candidates. Group B has 120 passes among 120 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "75%",
+                    "50%",
+                    "83.33%",
+                    "100%"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Total passes 150; total candidates 180. 150/180 × 100 = 83.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "150/180"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "83.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-012",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 48 passes among 64 candidates. Group B has 128 passes among 128 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "87.50%",
+        "75%",
+        "100%",
+        "91.67%"
+      ],
+      "correct_index": 3,
+      "correct_answer": "91.67%",
+      "explanation": "Total passes 176; total candidates 192. 176/192 × 100 = 91.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "48/64"
+            },
+            {
+              "label": "B",
+              "value": "128/128"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "48/64"
+              },
+              {
+                "label": "B",
+                "value": "128/128"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 176; total candidates 192. 176/192 × 100 = 91.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 48 passes among 64 candidates. Group B has 128 passes among 128 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "48/64"
+                    },
+                    {
+                      "label": "B",
+                      "value": "128/128"
+                    }
+                  ],
+                  "prompt": "Group A has 48 passes among 64 candidates. Group B has 128 passes among 128 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "87.50%",
+                    "75%",
+                    "100%",
+                    "91.67%"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Total passes 176; total candidates 192. 176/192 × 100 = 91.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "176/192"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "91.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-013",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 17 passes among 68 candidates. Group B has 68 passes among 136 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "41.67%",
+        "37.50%",
+        "25%",
+        "50%"
+      ],
+      "correct_index": 0,
+      "correct_answer": "41.67%",
+      "explanation": "Total passes 85; total candidates 204. 85/204 × 100 = 41.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "17/68"
+            },
+            {
+              "label": "B",
+              "value": "68/136"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "17/68"
+              },
+              {
+                "label": "B",
+                "value": "68/136"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 85; total candidates 204. 85/204 × 100 = 41.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 17 passes among 68 candidates. Group B has 68 passes among 136 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "17/68"
+                    },
+                    {
+                      "label": "B",
+                      "value": "68/136"
+                    }
+                  ],
+                  "prompt": "Group A has 17 passes among 68 candidates. Group B has 68 passes among 136 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "41.67%",
+                    "37.50%",
+                    "25%",
+                    "50%"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Total passes 85; total candidates 204. 85/204 × 100 = 41.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "85/204"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "41.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-014",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 36 passes among 72 candidates. Group B has 36 passes among 144 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "37.50%",
+        "33.33%",
+        "50%",
+        "25%"
+      ],
+      "correct_index": 1,
+      "correct_answer": "33.33%",
+      "explanation": "Total passes 72; total candidates 216. 72/216 × 100 = 33.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "36/72"
+            },
+            {
+              "label": "B",
+              "value": "36/144"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "36/72"
+              },
+              {
+                "label": "B",
+                "value": "36/144"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 72; total candidates 216. 72/216 × 100 = 33.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 36 passes among 72 candidates. Group B has 36 passes among 144 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "36/72"
+                    },
+                    {
+                      "label": "B",
+                      "value": "36/144"
+                    }
+                  ],
+                  "prompt": "Group A has 36 passes among 72 candidates. Group B has 36 passes among 144 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "37.50%",
+                    "33.33%",
+                    "50%",
+                    "25%"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Total passes 72; total candidates 216. 72/216 × 100 = 33.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "72/216"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "33.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-015",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 57 passes among 76 candidates. Group B has 38 passes among 152 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "50%",
+        "75%",
+        "41.67%",
+        "25%"
+      ],
+      "correct_index": 2,
+      "correct_answer": "41.67%",
+      "explanation": "Total passes 95; total candidates 228. 95/228 × 100 = 41.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "57/76"
+            },
+            {
+              "label": "B",
+              "value": "38/152"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "57/76"
+              },
+              {
+                "label": "B",
+                "value": "38/152"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 95; total candidates 228. 95/228 × 100 = 41.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 57 passes among 76 candidates. Group B has 38 passes among 152 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "57/76"
+                    },
+                    {
+                      "label": "B",
+                      "value": "38/152"
+                    }
+                  ],
+                  "prompt": "Group A has 57 passes among 76 candidates. Group B has 38 passes among 152 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "50%",
+                    "75%",
+                    "41.67%",
+                    "25%"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Total passes 95; total candidates 228. 95/228 × 100 = 41.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "95/228"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "41.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-016",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 20 passes among 80 candidates. Group B has 80 passes among 160 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "37.50%",
+        "25%",
+        "50%",
+        "41.67%"
+      ],
+      "correct_index": 3,
+      "correct_answer": "41.67%",
+      "explanation": "Total passes 100; total candidates 240. 100/240 × 100 = 41.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "20/80"
+            },
+            {
+              "label": "B",
+              "value": "80/160"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "20/80"
+              },
+              {
+                "label": "B",
+                "value": "80/160"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 100; total candidates 240. 100/240 × 100 = 41.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 20 passes among 80 candidates. Group B has 80 passes among 160 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "20/80"
+                    },
+                    {
+                      "label": "B",
+                      "value": "80/160"
+                    }
+                  ],
+                  "prompt": "Group A has 20 passes among 80 candidates. Group B has 80 passes among 160 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "37.50%",
+                    "25%",
+                    "50%",
+                    "41.67%"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Total passes 100; total candidates 240. 100/240 × 100 = 41.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "100/240"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "41.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-017",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 42 passes among 84 candidates. Group B has 126 passes among 168 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "66.67%",
+        "62.50%",
+        "50%",
+        "75%"
+      ],
+      "correct_index": 0,
+      "correct_answer": "66.67%",
+      "explanation": "Total passes 168; total candidates 252. 168/252 × 100 = 66.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "42/84"
+            },
+            {
+              "label": "B",
+              "value": "126/168"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "42/84"
+              },
+              {
+                "label": "B",
+                "value": "126/168"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 168; total candidates 252. 168/252 × 100 = 66.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 42 passes among 84 candidates. Group B has 126 passes among 168 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "42/84"
+                    },
+                    {
+                      "label": "B",
+                      "value": "126/168"
+                    }
+                  ],
+                  "prompt": "Group A has 42 passes among 84 candidates. Group B has 126 passes among 168 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "66.67%",
+                    "62.50%",
+                    "50%",
+                    "75%"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Total passes 168; total candidates 252. 168/252 × 100 = 66.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "168/252"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "66.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-018",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 66 passes among 88 candidates. Group B has 88 passes among 176 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "62.50%",
+        "58.33%",
+        "75%",
+        "50%"
+      ],
+      "correct_index": 1,
+      "correct_answer": "58.33%",
+      "explanation": "Total passes 154; total candidates 264. 154/264 × 100 = 58.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "66/88"
+            },
+            {
+              "label": "B",
+              "value": "88/176"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "66/88"
+              },
+              {
+                "label": "B",
+                "value": "88/176"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 154; total candidates 264. 154/264 × 100 = 58.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 66 passes among 88 candidates. Group B has 88 passes among 176 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "66/88"
+                    },
+                    {
+                      "label": "B",
+                      "value": "88/176"
+                    }
+                  ],
+                  "prompt": "Group A has 66 passes among 88 candidates. Group B has 88 passes among 176 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "62.50%",
+                    "58.33%",
+                    "75%",
+                    "50%"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Total passes 154; total candidates 264. 154/264 × 100 = 58.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "154/264"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "58.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-019",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 23 passes among 92 candidates. Group B has 138 passes among 184 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "50%",
+        "25%",
+        "58.33%",
+        "75%"
+      ],
+      "correct_index": 2,
+      "correct_answer": "58.33%",
+      "explanation": "Total passes 161; total candidates 276. 161/276 × 100 = 58.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "23/92"
+            },
+            {
+              "label": "B",
+              "value": "138/184"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "23/92"
+              },
+              {
+                "label": "B",
+                "value": "138/184"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 161; total candidates 276. 161/276 × 100 = 58.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 23 passes among 92 candidates. Group B has 138 passes among 184 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "23/92"
+                    },
+                    {
+                      "label": "B",
+                      "value": "138/184"
+                    }
+                  ],
+                  "prompt": "Group A has 23 passes among 92 candidates. Group B has 138 passes among 184 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "50%",
+                    "25%",
+                    "58.33%",
+                    "75%"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Total passes 161; total candidates 276. 161/276 × 100 = 58.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "161/276"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "58.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-020",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 48 passes among 96 candidates. Group B has 144 passes among 192 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "62.50%",
+        "50%",
+        "75%",
+        "66.67%"
+      ],
+      "correct_index": 3,
+      "correct_answer": "66.67%",
+      "explanation": "Total passes 192; total candidates 288. 192/288 × 100 = 66.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "48/96"
+            },
+            {
+              "label": "B",
+              "value": "144/192"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "48/96"
+              },
+              {
+                "label": "B",
+                "value": "144/192"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 192; total candidates 288. 192/288 × 100 = 66.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 48 passes among 96 candidates. Group B has 144 passes among 192 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "48/96"
+                    },
+                    {
+                      "label": "B",
+                      "value": "144/192"
+                    }
+                  ],
+                  "prompt": "Group A has 48 passes among 96 candidates. Group B has 144 passes among 192 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "62.50%",
+                    "50%",
+                    "75%",
+                    "66.67%"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Total passes 192; total candidates 288. 192/288 × 100 = 66.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "192/288"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "66.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-021",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 75 passes among 100 candidates. Group B has 200 passes among 200 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "91.67%",
+        "87.50%",
+        "75%",
+        "100%"
+      ],
+      "correct_index": 0,
+      "correct_answer": "91.67%",
+      "explanation": "Total passes 275; total candidates 300. 275/300 × 100 = 91.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "75/100"
+            },
+            {
+              "label": "B",
+              "value": "200/200"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "75/100"
+              },
+              {
+                "label": "B",
+                "value": "200/200"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 275; total candidates 300. 275/300 × 100 = 91.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 75 passes among 100 candidates. Group B has 200 passes among 200 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "75/100"
+                    },
+                    {
+                      "label": "B",
+                      "value": "200/200"
+                    }
+                  ],
+                  "prompt": "Group A has 75 passes among 100 candidates. Group B has 200 passes among 200 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "91.67%",
+                    "87.50%",
+                    "75%",
+                    "100%"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Total passes 275; total candidates 300. 275/300 × 100 = 91.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "275/300"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "91.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-022",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 26 passes among 104 candidates. Group B has 208 passes among 208 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "62.50%",
+        "75%",
+        "25%",
+        "100%"
+      ],
+      "correct_index": 1,
+      "correct_answer": "75%",
+      "explanation": "Total passes 234; total candidates 312. 234/312 × 100 = 75% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "26/104"
+            },
+            {
+              "label": "B",
+              "value": "208/208"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "26/104"
+              },
+              {
+                "label": "B",
+                "value": "208/208"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 234; total candidates 312. 234/312 × 100 = 75% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 26 passes among 104 candidates. Group B has 208 passes among 208 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "26/104"
+                    },
+                    {
+                      "label": "B",
+                      "value": "208/208"
+                    }
+                  ],
+                  "prompt": "Group A has 26 passes among 104 candidates. Group B has 208 passes among 208 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "62.50%",
+                    "75%",
+                    "25%",
+                    "100%"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Total passes 234; total candidates 312. 234/312 × 100 = 75% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "234/312"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "75%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-023",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 54 passes among 108 candidates. Group B has 216 passes among 216 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "75%",
+        "50%",
+        "83.33%",
+        "100%"
+      ],
+      "correct_index": 2,
+      "correct_answer": "83.33%",
+      "explanation": "Total passes 270; total candidates 324. 270/324 × 100 = 83.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "54/108"
+            },
+            {
+              "label": "B",
+              "value": "216/216"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "54/108"
+              },
+              {
+                "label": "B",
+                "value": "216/216"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 270; total candidates 324. 270/324 × 100 = 83.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 54 passes among 108 candidates. Group B has 216 passes among 216 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "54/108"
+                    },
+                    {
+                      "label": "B",
+                      "value": "216/216"
+                    }
+                  ],
+                  "prompt": "Group A has 54 passes among 108 candidates. Group B has 216 passes among 216 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "75%",
+                    "50%",
+                    "83.33%",
+                    "100%"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Total passes 270; total candidates 324. 270/324 × 100 = 83.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "270/324"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "83.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-024",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 84 passes among 112 candidates. Group B has 224 passes among 224 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "87.50%",
+        "75%",
+        "100%",
+        "91.67%"
+      ],
+      "correct_index": 3,
+      "correct_answer": "91.67%",
+      "explanation": "Total passes 308; total candidates 336. 308/336 × 100 = 91.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "84/112"
+            },
+            {
+              "label": "B",
+              "value": "224/224"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "84/112"
+              },
+              {
+                "label": "B",
+                "value": "224/224"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 308; total candidates 336. 308/336 × 100 = 91.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 84 passes among 112 candidates. Group B has 224 passes among 224 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "84/112"
+                    },
+                    {
+                      "label": "B",
+                      "value": "224/224"
+                    }
+                  ],
+                  "prompt": "Group A has 84 passes among 112 candidates. Group B has 224 passes among 224 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "87.50%",
+                    "75%",
+                    "100%",
+                    "91.67%"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Total passes 308; total candidates 336. 308/336 × 100 = 91.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "308/336"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "91.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-025",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 29 passes among 116 candidates. Group B has 116 passes among 232 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "41.67%",
+        "37.50%",
+        "25%",
+        "50%"
+      ],
+      "correct_index": 0,
+      "correct_answer": "41.67%",
+      "explanation": "Total passes 145; total candidates 348. 145/348 × 100 = 41.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "29/116"
+            },
+            {
+              "label": "B",
+              "value": "116/232"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "29/116"
+              },
+              {
+                "label": "B",
+                "value": "116/232"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 145; total candidates 348. 145/348 × 100 = 41.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 29 passes among 116 candidates. Group B has 116 passes among 232 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "29/116"
+                    },
+                    {
+                      "label": "B",
+                      "value": "116/232"
+                    }
+                  ],
+                  "prompt": "Group A has 29 passes among 116 candidates. Group B has 116 passes among 232 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "41.67%",
+                    "37.50%",
+                    "25%",
+                    "50%"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Total passes 145; total candidates 348. 145/348 × 100 = 41.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "145/348"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "41.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-026",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 60 passes among 120 candidates. Group B has 60 passes among 240 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "37.50%",
+        "33.33%",
+        "50%",
+        "25%"
+      ],
+      "correct_index": 1,
+      "correct_answer": "33.33%",
+      "explanation": "Total passes 120; total candidates 360. 120/360 × 100 = 33.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "60/120"
+            },
+            {
+              "label": "B",
+              "value": "60/240"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "60/120"
+              },
+              {
+                "label": "B",
+                "value": "60/240"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 120; total candidates 360. 120/360 × 100 = 33.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 60 passes among 120 candidates. Group B has 60 passes among 240 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "60/120"
+                    },
+                    {
+                      "label": "B",
+                      "value": "60/240"
+                    }
+                  ],
+                  "prompt": "Group A has 60 passes among 120 candidates. Group B has 60 passes among 240 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "37.50%",
+                    "33.33%",
+                    "50%",
+                    "25%"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Total passes 120; total candidates 360. 120/360 × 100 = 33.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "120/360"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "33.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-027",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 93 passes among 124 candidates. Group B has 62 passes among 248 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "50%",
+        "75%",
+        "41.67%",
+        "25%"
+      ],
+      "correct_index": 2,
+      "correct_answer": "41.67%",
+      "explanation": "Total passes 155; total candidates 372. 155/372 × 100 = 41.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "93/124"
+            },
+            {
+              "label": "B",
+              "value": "62/248"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "93/124"
+              },
+              {
+                "label": "B",
+                "value": "62/248"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 155; total candidates 372. 155/372 × 100 = 41.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 93 passes among 124 candidates. Group B has 62 passes among 248 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "93/124"
+                    },
+                    {
+                      "label": "B",
+                      "value": "62/248"
+                    }
+                  ],
+                  "prompt": "Group A has 93 passes among 124 candidates. Group B has 62 passes among 248 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "50%",
+                    "75%",
+                    "41.67%",
+                    "25%"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Total passes 155; total candidates 372. 155/372 × 100 = 41.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "155/372"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "41.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-028",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 32 passes among 128 candidates. Group B has 128 passes among 256 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "37.50%",
+        "25%",
+        "50%",
+        "41.67%"
+      ],
+      "correct_index": 3,
+      "correct_answer": "41.67%",
+      "explanation": "Total passes 160; total candidates 384. 160/384 × 100 = 41.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "32/128"
+            },
+            {
+              "label": "B",
+              "value": "128/256"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "32/128"
+              },
+              {
+                "label": "B",
+                "value": "128/256"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 160; total candidates 384. 160/384 × 100 = 41.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 32 passes among 128 candidates. Group B has 128 passes among 256 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "32/128"
+                    },
+                    {
+                      "label": "B",
+                      "value": "128/256"
+                    }
+                  ],
+                  "prompt": "Group A has 32 passes among 128 candidates. Group B has 128 passes among 256 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "37.50%",
+                    "25%",
+                    "50%",
+                    "41.67%"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Total passes 160; total candidates 384. 160/384 × 100 = 41.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "160/384"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "41.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-029",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 66 passes among 132 candidates. Group B has 198 passes among 264 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "66.67%",
+        "62.50%",
+        "50%",
+        "75%"
+      ],
+      "correct_index": 0,
+      "correct_answer": "66.67%",
+      "explanation": "Total passes 264; total candidates 396. 264/396 × 100 = 66.67% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "66/132"
+            },
+            {
+              "label": "B",
+              "value": "198/264"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "66/132"
+              },
+              {
+                "label": "B",
+                "value": "198/264"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 264; total candidates 396. 264/396 × 100 = 66.67% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 66 passes among 132 candidates. Group B has 198 passes among 264 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "66/132"
+                    },
+                    {
+                      "label": "B",
+                      "value": "198/264"
+                    }
+                  ],
+                  "prompt": "Group A has 66 passes among 132 candidates. Group B has 198 passes among 264 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "66.67%",
+                    "62.50%",
+                    "50%",
+                    "75%"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Total passes 264; total candidates 396. 264/396 × 100 = 66.67% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "264/396"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "66.67%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-weighted-pass-data-table-030",
+      "type": "aptitude",
+      "topic": "aptitude",
+      "sub_topic": "data_interpretation",
+      "difficulty": "medium",
+      "question": "Group A has 102 passes among 136 candidates. Group B has 136 passes among 272 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+      "title": "Combine unequal group pass rates",
+      "options": [
+        "62.50%",
+        "58.33%",
+        "75%",
+        "50%"
+      ],
+      "correct_index": 1,
+      "correct_answer": "58.33%",
+      "explanation": "Total passes 238; total candidates 408. 238/408 × 100 = 58.33% (rounded if necessary).",
+      "hints": [
+        "Add pass counts and group sizes separately."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.data_interpretation",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:weighted-pass-data-table",
+      "proposed_lesson_id": "aptitude.data_interpretation.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.data_interpretation",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "A",
+              "value": "102/136"
+            },
+            {
+              "label": "B",
+              "value": "136/272"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Add pass counts and group sizes separately.",
+            "cells": [
+              {
+                "label": "A",
+                "value": "102/136"
+              },
+              {
+                "label": "B",
+                "value": "136/272"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Combine unequal group pass rates",
+          "goal": "Total passes 238; total candidates 408. 238/408 × 100 = 58.33% (rounded if necessary).",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Group A has 102 passes among 136 candidates. Group B has 136 passes among 272 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A",
+                      "value": "102/136"
+                    },
+                    {
+                      "label": "B",
+                      "value": "136/272"
+                    }
+                  ],
+                  "prompt": "Group A has 102 passes among 136 candidates. Group B has 136 passes among 272 candidates. What percentage of all candidates passed? Round to two decimal places if needed.",
+                  "options": [
+                    "62.50%",
+                    "58.33%",
+                    "75%",
+                    "50%"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Total passes 238; total candidates 408. 238/408 × 100 = 58.33% (rounded if necessary).",
+                  "next_state": [
+                    {
+                      "label": "Combined",
+                      "value": "238/408"
+                    },
+                    {
+                      "label": "Rate",
+                      "value": "58.33%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

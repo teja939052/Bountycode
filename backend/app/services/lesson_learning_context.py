@@ -10,9 +10,9 @@ from app.services.skill_taxonomy import is_canonical
 from app.services import released_assessment
 
 
-async def read_context(session, uid: UUID, skill_id: str | None, *, released: bool):
+async def read_context(session, uid: UUID, skill_id: str | None, *, released: bool, lesson_id: str | None = None):
     context = {"skill_id": skill_id, "status": "preview_only" if not released else "unmapped",
-               "assessment_available": 0, "mastery": None, "open_repair_count": 0}
+               "assessment_available": 0, "concept_assessment_available": 0, "mastery": None, "open_repair_count": 0}
     if not released or not isinstance(skill_id, str) or not is_canonical(skill_id):
         return context
     skill = (await session.execute(select(Skill).where(
@@ -30,7 +30,10 @@ async def read_context(session, uid: UUID, skill_id: str | None, *, released: bo
     ))).scalars().all()
     available = await released_assessment.catalog(session, uid, skill_id=skill_id)
     count = next((entry["available"] for entry in available if entry["skill_id"] == skill_id), 0)
-    context.update(status="available" if count else "no_released_check",
+    exact = await released_assessment.catalog(session, uid, skill_id=skill_id, lesson_id=lesson_id) if lesson_id is not None else []
+    concept_count = next((entry["available"] for entry in exact if entry["skill_id"] == skill_id), 0)
+    context["concept_assessment_available"] = concept_count
+    context.update(status="available" if count or concept_count else "no_released_check",
                    assessment_available=count, open_repair_count=len(repairs))
     if state is not None:
         context["mastery"] = {"level": state.mastery_level, "recorded_attempts": state.total_attempts}

@@ -72,6 +72,19 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     monkeypatch.setattr(question_store,"get_source_question",lambda bank,qid:fixtures.get(qid))
                     assert await question_store.find(session=db)==[]
                     assert (await checks.catalog(db,user.id))[0]["available"]==3
+                    # A migrated completed session may have no encounter row.
+                    # The planner must agree with start(), which excludes used session IDs.
+                    migrated = LearningSession(user_id=user.id, lesson_id="released-assessment:fixture-0",
+                        content_version="v1", state="independent_assessment", current_step_index=0,
+                        step_results={}, submissions=[], hints_used={}, simulation_states={"skill_id": skill.name},
+                        max_retries_per_step=1, completed=True)
+                    db.add(migrated)
+                    await db.flush()
+                    assert (await checks.catalog(db,user.id))[0]["available"]==2
+                    assert (await checks.catalog(db,other.id))[0]["available"]==3
+                    await db.delete(migrated)
+                    await db.flush()
+                    assert (await checks.catalog(db,user.id))[0]["available"]==3
                     # Exercise the real HTTP route, using the isolated PostgreSQL schema.
                     # Published lesson and questions below are test fixtures, not live content.
                     lesson_slug = "fixture-variables"
@@ -107,7 +120,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         initial = await client.get(endpoint)
                         assert initial.status_code == 200
                         assert initial.json() == {
-                            "skill_id": skill.name, "status": "available", "assessment_available": 3,
+                            "skill_id": skill.name, "status": "available", "assessment_available": 3, "concept_assessment_available": 0,
                             "mastery": None, "open_repair_count": 0,
                         }
                         # Every future authored batch inherits this real API contract.
@@ -238,6 +251,10 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert check["repair_resolution_verified"] is False
                         assert check["question"]["id"] not in {first["question"]["id"], second["question"]["id"]}
                         assert (await client.post(followup_path)).json()["session_id"] == check["session_id"]
+                        assert await checks.catalog(db,user.id,skill.name) == []
+                        with pytest.raises(HTTPException) as wrong_route:
+                            await checks.start(db,user.id,skill.name)
+                        assert wrong_route.value.status_code == 409
                         check_path = "/api/v1/questions/assessment/" + check["session_id"]
                         identity["id"] = str(other.id)
                         assert (await client.post(followup_path)).status_code == 404

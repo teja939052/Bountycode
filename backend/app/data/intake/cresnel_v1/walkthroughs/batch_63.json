@@ -1,0 +1,1649 @@
+{
+  "schema": 1,
+  "source_blob": "f6ac362249b874860accd277c60d37015183d790",
+  "source_batch": 63,
+  "family": "parametric:dbms-foreign-reference",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "20, 21"
+              },
+              {
+                "label": "Child reference",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "20"
+              },
+              {
+                "label": "reference",
+                "value": "20"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "21"
+              },
+              {
+                "label": "reference",
+                "value": "20"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "24, 25"
+              },
+              {
+                "label": "Child reference",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "24"
+              },
+              {
+                "label": "reference",
+                "value": "25"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "25"
+              },
+              {
+                "label": "reference",
+                "value": "25"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "28, 29"
+              },
+              {
+                "label": "Child reference",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "28"
+              },
+              {
+                "label": "reference",
+                "value": "30"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "29"
+              },
+              {
+                "label": "reference",
+                "value": "30"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "32, 33"
+              },
+              {
+                "label": "Child reference",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "32"
+              },
+              {
+                "label": "reference",
+                "value": "32"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "33"
+              },
+              {
+                "label": "reference",
+                "value": "32"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "36, 37"
+              },
+              {
+                "label": "Child reference",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "36"
+              },
+              {
+                "label": "reference",
+                "value": "37"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "37"
+              },
+              {
+                "label": "reference",
+                "value": "37"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "40, 41"
+              },
+              {
+                "label": "Child reference",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "40"
+              },
+              {
+                "label": "reference",
+                "value": "42"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "41"
+              },
+              {
+                "label": "reference",
+                "value": "42"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "44, 45"
+              },
+              {
+                "label": "Child reference",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "44"
+              },
+              {
+                "label": "reference",
+                "value": "44"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "45"
+              },
+              {
+                "label": "reference",
+                "value": "44"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "48, 49"
+              },
+              {
+                "label": "Child reference",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "48"
+              },
+              {
+                "label": "reference",
+                "value": "49"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "49"
+              },
+              {
+                "label": "reference",
+                "value": "49"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "52, 53"
+              },
+              {
+                "label": "Child reference",
+                "value": "54"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "52"
+              },
+              {
+                "label": "reference",
+                "value": "54"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "53"
+              },
+              {
+                "label": "reference",
+                "value": "54"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "56, 57"
+              },
+              {
+                "label": "Child reference",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "56"
+              },
+              {
+                "label": "reference",
+                "value": "56"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "57"
+              },
+              {
+                "label": "reference",
+                "value": "56"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "60, 61"
+              },
+              {
+                "label": "Child reference",
+                "value": "61"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "60"
+              },
+              {
+                "label": "reference",
+                "value": "61"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "61"
+              },
+              {
+                "label": "reference",
+                "value": "61"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "64, 65"
+              },
+              {
+                "label": "Child reference",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "64"
+              },
+              {
+                "label": "reference",
+                "value": "66"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "65"
+              },
+              {
+                "label": "reference",
+                "value": "66"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "68, 69"
+              },
+              {
+                "label": "Child reference",
+                "value": "68"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "68"
+              },
+              {
+                "label": "reference",
+                "value": "68"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "69"
+              },
+              {
+                "label": "reference",
+                "value": "68"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "72, 73"
+              },
+              {
+                "label": "Child reference",
+                "value": "73"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "72"
+              },
+              {
+                "label": "reference",
+                "value": "73"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "73"
+              },
+              {
+                "label": "reference",
+                "value": "73"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "76, 77"
+              },
+              {
+                "label": "Child reference",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "76"
+              },
+              {
+                "label": "reference",
+                "value": "78"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "77"
+              },
+              {
+                "label": "reference",
+                "value": "78"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "80, 81"
+              },
+              {
+                "label": "Child reference",
+                "value": "80"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "80"
+              },
+              {
+                "label": "reference",
+                "value": "80"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "81"
+              },
+              {
+                "label": "reference",
+                "value": "80"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "84, 85"
+              },
+              {
+                "label": "Child reference",
+                "value": "85"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "84"
+              },
+              {
+                "label": "reference",
+                "value": "85"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "85"
+              },
+              {
+                "label": "reference",
+                "value": "85"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "88, 89"
+              },
+              {
+                "label": "Child reference",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "88"
+              },
+              {
+                "label": "reference",
+                "value": "90"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "89"
+              },
+              {
+                "label": "reference",
+                "value": "90"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "92, 93"
+              },
+              {
+                "label": "Child reference",
+                "value": "92"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "92"
+              },
+              {
+                "label": "reference",
+                "value": "92"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "93"
+              },
+              {
+                "label": "reference",
+                "value": "92"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dbms-foreign-reference-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dbms foreign reference",
+        "answer": "Allowed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Parent keys",
+                "value": "96, 97"
+              },
+              {
+                "label": "Child reference",
+                "value": "97"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "96"
+              },
+              {
+                "label": "reference",
+                "value": "97"
+              },
+              {
+                "label": "found",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the referenced parent exists.",
+            "cells": [
+              {
+                "label": "parent",
+                "value": "97"
+              },
+              {
+                "label": "reference",
+                "value": "97"
+              },
+              {
+                "label": "found",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply the enforced non-null foreign-key rule.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Allowed"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A missing referenced key violates the constraint; nullable and deferred constraints require different assumptions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Allowed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

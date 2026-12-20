@@ -1,0 +1,1869 @@
+{
+  "schema": 1,
+  "source_blob": "2b1f66ebb28f55bf38ddf5af6fe4132119721a30",
+  "source_batch": 216,
+  "family": "parametric:cdn-hit-origin-bytes",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "50",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "100"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "100"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 100×10/100=10. Origin transfer = 10×5=50 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "10"
+              },
+              {
+                "label": "Origin KB",
+                "value": "50"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "144",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "120"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "120"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 120×20/100=24. Origin transfer = 24×6=144 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "24"
+              },
+              {
+                "label": "Origin KB",
+                "value": "144"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "294",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "140"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "140"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 140×30/100=42. Origin transfer = 42×7=294 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "42"
+              },
+              {
+                "label": "Origin KB",
+                "value": "294"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "512",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "160"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "160"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 160×40/100=64. Origin transfer = 64×8=512 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "64"
+              },
+              {
+                "label": "Origin KB",
+                "value": "512"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "810",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "180"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "180"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 180×50/100=90. Origin transfer = 90×9=810 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "90"
+              },
+              {
+                "label": "Origin KB",
+                "value": "810"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "200",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "200"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "200"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 200×10/100=20. Origin transfer = 20×10=200 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "20"
+              },
+              {
+                "label": "Origin KB",
+                "value": "200"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "484",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "220"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "220"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 220×20/100=44. Origin transfer = 44×11=484 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "44"
+              },
+              {
+                "label": "Origin KB",
+                "value": "484"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "360",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "240"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "240"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 240×30/100=72. Origin transfer = 72×5=360 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "72"
+              },
+              {
+                "label": "Origin KB",
+                "value": "360"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "624",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "260"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "260"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 260×40/100=104. Origin transfer = 104×6=624 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "104"
+              },
+              {
+                "label": "Origin KB",
+                "value": "624"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "980",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "280"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "280"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 280×50/100=140. Origin transfer = 140×7=980 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "140"
+              },
+              {
+                "label": "Origin KB",
+                "value": "980"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "240",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "300"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "300"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 300×10/100=30. Origin transfer = 30×8=240 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "30"
+              },
+              {
+                "label": "Origin KB",
+                "value": "240"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "576",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "320"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "320"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 320×20/100=64. Origin transfer = 64×9=576 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "64"
+              },
+              {
+                "label": "Origin KB",
+                "value": "576"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "1020",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "340"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "340"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 340×30/100=102. Origin transfer = 102×10=1020 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "102"
+              },
+              {
+                "label": "Origin KB",
+                "value": "1020"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "1584",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "360"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "360"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 360×40/100=144. Origin transfer = 144×11=1584 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "144"
+              },
+              {
+                "label": "Origin KB",
+                "value": "1584"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "950",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "380"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "380"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 380×50/100=190. Origin transfer = 190×5=950 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "190"
+              },
+              {
+                "label": "Origin KB",
+                "value": "950"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "240",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "400"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "400"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 400×10/100=40. Origin transfer = 40×6=240 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "40"
+              },
+              {
+                "label": "Origin KB",
+                "value": "240"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "588",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "420"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "420"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 420×20/100=84. Origin transfer = 84×7=588 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "84"
+              },
+              {
+                "label": "Origin KB",
+                "value": "588"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "1056",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "440"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "440"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 440×30/100=132. Origin transfer = 132×8=1056 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "132"
+              },
+              {
+                "label": "Origin KB",
+                "value": "1056"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "1656",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "460"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "460"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 460×40/100=184. Origin transfer = 184×9=1656 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "184"
+              },
+              {
+                "label": "Origin KB",
+                "value": "1656"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "2400",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "480"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "480"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 480×50/100=240. Origin transfer = 240×10=2400 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "240"
+              },
+              {
+                "label": "Origin KB",
+                "value": "2400"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "550",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "500"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "500"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 500×10/100=50. Origin transfer = 50×11=550 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "50"
+              },
+              {
+                "label": "Origin KB",
+                "value": "550"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "520",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "520"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "520"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 520×20/100=104. Origin transfer = 104×5=520 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "104"
+              },
+              {
+                "label": "Origin KB",
+                "value": "520"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "972",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "540"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "540"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 540×30/100=162. Origin transfer = 162×6=972 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "162"
+              },
+              {
+                "label": "Origin KB",
+                "value": "972"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "1568",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "560"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "560"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 560×40/100=224. Origin transfer = 224×7=1568 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "224"
+              },
+              {
+                "label": "Origin KB",
+                "value": "1568"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "2320",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "580"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "580"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 580×50/100=290. Origin transfer = 290×8=2320 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "290"
+              },
+              {
+                "label": "Origin KB",
+                "value": "2320"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "540",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "600"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "600"
+              },
+              {
+                "label": "Hit rate",
+                "value": "90%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 600×10/100=60. Origin transfer = 60×9=540 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "60"
+              },
+              {
+                "label": "Origin KB",
+                "value": "540"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "1240",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "620"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "620"
+              },
+              {
+                "label": "Hit rate",
+                "value": "80%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 620×20/100=124. Origin transfer = 124×10=1240 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "124"
+              },
+              {
+                "label": "Origin KB",
+                "value": "1240"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "2112",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "640"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "640"
+              },
+              {
+                "label": "Hit rate",
+                "value": "70%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 640×30/100=192. Origin transfer = 192×11=2112 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "192"
+              },
+              {
+                "label": "Origin KB",
+                "value": "2112"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "1320",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "660"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "660"
+              },
+              {
+                "label": "Hit rate",
+                "value": "60%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 660×40/100=264. Origin transfer = 264×5=1320 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "264"
+              },
+              {
+                "label": "Origin KB",
+                "value": "1320"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-cdn-hit-origin-bytes-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Calculate CDN origin transfer",
+        "answer": "2040",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "680"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only misses fetch asset bytes from origin under the stated assumptions.",
+            "cells": [
+              {
+                "label": "Requests",
+                "value": "680"
+              },
+              {
+                "label": "Hit rate",
+                "value": "50%"
+              },
+              {
+                "label": "Asset KB",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Misses = 680×50/100=340. Origin transfer = 340×6=2040 KB.",
+            "cells": [
+              {
+                "label": "Misses",
+                "value": "340"
+              },
+              {
+                "label": "Origin KB",
+                "value": "2040"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

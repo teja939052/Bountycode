@@ -1,0 +1,4268 @@
+{
+  "schema_version": 1,
+  "batch": 211,
+  "family": "parametric:rank-insertion-ahead",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-001",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 6th from the top in a ranking of 30 people with no ties. 1 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "7",
+        "24",
+        "25",
+        "26"
+      ],
+      "correct_index": 2,
+      "correct_answer": "25",
+      "explanation": "New total 31; new top rank 7. Bottom rank = 31−7+1=25.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "30"
+            },
+            {
+              "label": "Top rank",
+              "value": "6"
+            },
+            {
+              "label": "Inserted above",
+              "value": "1"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "30"
+              },
+              {
+                "label": "Top rank",
+                "value": "6"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 31; new top rank 7. Bottom rank = 31−7+1=25.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 6th from the top in a ranking of 30 people with no ties. 1 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 6th from the top in a ranking of 30 people with no ties. 1 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "7",
+                    "24",
+                    "25",
+                    "26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "New total 31; new top rank 7. Bottom rank = 31−7+1=25.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "31"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-002",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 7th from the top in a ranking of 31 people with no ties. 2 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "25",
+        "9",
+        "23",
+        "24"
+      ],
+      "correct_index": 3,
+      "correct_answer": "24",
+      "explanation": "New total 32; new top rank 9. Bottom rank = 32−9+1=24.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "31"
+            },
+            {
+              "label": "Top rank",
+              "value": "7"
+            },
+            {
+              "label": "Inserted above",
+              "value": "2"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "31"
+              },
+              {
+                "label": "Top rank",
+                "value": "7"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 32; new top rank 9. Bottom rank = 32−9+1=24.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 7th from the top in a ranking of 31 people with no ties. 2 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 7th from the top in a ranking of 31 people with no ties. 2 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "25",
+                    "9",
+                    "23",
+                    "24"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "New total 32; new top rank 9. Bottom rank = 32−9+1=24.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "32"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-003",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 8th from the top in a ranking of 32 people with no ties. 3 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "23",
+        "25",
+        "11",
+        "22"
+      ],
+      "correct_index": 0,
+      "correct_answer": "23",
+      "explanation": "New total 33; new top rank 11. Bottom rank = 33−11+1=23.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "32"
+            },
+            {
+              "label": "Top rank",
+              "value": "8"
+            },
+            {
+              "label": "Inserted above",
+              "value": "3"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "32"
+              },
+              {
+                "label": "Top rank",
+                "value": "8"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 33; new top rank 11. Bottom rank = 33−11+1=23.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 8th from the top in a ranking of 32 people with no ties. 3 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "32"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 8th from the top in a ranking of 32 people with no ties. 3 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "23",
+                    "25",
+                    "11",
+                    "22"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "New total 33; new top rank 11. Bottom rank = 33−11+1=23.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "33"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-004",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 9th from the top in a ranking of 33 people with no ties. 4 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "13",
+        "25",
+        "24",
+        "26"
+      ],
+      "correct_index": 1,
+      "correct_answer": "25",
+      "explanation": "New total 37; new top rank 13. Bottom rank = 37−13+1=25.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "33"
+            },
+            {
+              "label": "Top rank",
+              "value": "9"
+            },
+            {
+              "label": "Inserted above",
+              "value": "4"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "33"
+              },
+              {
+                "label": "Top rank",
+                "value": "9"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 37; new top rank 13. Bottom rank = 37−13+1=25.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 9th from the top in a ranking of 33 people with no ties. 4 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "33"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 9th from the top in a ranking of 33 people with no ties. 4 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "13",
+                    "25",
+                    "24",
+                    "26"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "New total 37; new top rank 13. Bottom rank = 37−13+1=25.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "37"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-005",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 10th from the top in a ranking of 34 people with no ties. 5 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "25",
+        "15",
+        "24",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "24",
+      "explanation": "New total 38; new top rank 15. Bottom rank = 38−15+1=24.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "34"
+            },
+            {
+              "label": "Top rank",
+              "value": "10"
+            },
+            {
+              "label": "Inserted above",
+              "value": "5"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "34"
+              },
+              {
+                "label": "Top rank",
+                "value": "10"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 38; new top rank 15. Bottom rank = 38−15+1=24.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 10th from the top in a ranking of 34 people with no ties. 5 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "34"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 10th from the top in a ranking of 34 people with no ties. 5 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "25",
+                    "15",
+                    "24",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "New total 38; new top rank 15. Bottom rank = 38−15+1=24.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "38"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-006",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 11th from the top in a ranking of 35 people with no ties. 1 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "25",
+        "12",
+        "22",
+        "23"
+      ],
+      "correct_index": 3,
+      "correct_answer": "23",
+      "explanation": "New total 34; new top rank 12. Bottom rank = 34−12+1=23.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "35"
+            },
+            {
+              "label": "Top rank",
+              "value": "11"
+            },
+            {
+              "label": "Inserted above",
+              "value": "1"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "35"
+              },
+              {
+                "label": "Top rank",
+                "value": "11"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 34; new top rank 12. Bottom rank = 34−12+1=23.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 11th from the top in a ranking of 35 people with no ties. 1 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "35"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 11th from the top in a ranking of 35 people with no ties. 1 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "25",
+                    "12",
+                    "22",
+                    "23"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "New total 34; new top rank 12. Bottom rank = 34−12+1=23.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "34"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-007",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 12th from the top in a ranking of 36 people with no ties. 2 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "25",
+        "14",
+        "24",
+        "26"
+      ],
+      "correct_index": 0,
+      "correct_answer": "25",
+      "explanation": "New total 38; new top rank 14. Bottom rank = 38−14+1=25.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "36"
+            },
+            {
+              "label": "Top rank",
+              "value": "12"
+            },
+            {
+              "label": "Inserted above",
+              "value": "2"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "36"
+              },
+              {
+                "label": "Top rank",
+                "value": "12"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 38; new top rank 14. Bottom rank = 38−14+1=25.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 12th from the top in a ranking of 36 people with no ties. 2 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 12th from the top in a ranking of 36 people with no ties. 2 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "25",
+                    "14",
+                    "24",
+                    "26"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "New total 38; new top rank 14. Bottom rank = 38−14+1=25.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "38"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-008",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 13th from the top in a ranking of 37 people with no ties. 3 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "25",
+        "24",
+        "16",
+        "23"
+      ],
+      "correct_index": 1,
+      "correct_answer": "24",
+      "explanation": "New total 39; new top rank 16. Bottom rank = 39−16+1=24.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "37"
+            },
+            {
+              "label": "Top rank",
+              "value": "13"
+            },
+            {
+              "label": "Inserted above",
+              "value": "3"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "37"
+              },
+              {
+                "label": "Top rank",
+                "value": "13"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 39; new top rank 16. Bottom rank = 39−16+1=24.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 13th from the top in a ranking of 37 people with no ties. 3 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "37"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 13th from the top in a ranking of 37 people with no ties. 3 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "25",
+                    "24",
+                    "16",
+                    "23"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "New total 39; new top rank 16. Bottom rank = 39−16+1=24.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "39"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-009",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 14th from the top in a ranking of 38 people with no ties. 4 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "25",
+        "18",
+        "23",
+        "22"
+      ],
+      "correct_index": 2,
+      "correct_answer": "23",
+      "explanation": "New total 40; new top rank 18. Bottom rank = 40−18+1=23.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "38"
+            },
+            {
+              "label": "Top rank",
+              "value": "14"
+            },
+            {
+              "label": "Inserted above",
+              "value": "4"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "38"
+              },
+              {
+                "label": "Top rank",
+                "value": "14"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 40; new top rank 18. Bottom rank = 40−18+1=23.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 14th from the top in a ranking of 38 people with no ties. 4 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "38"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 14th from the top in a ranking of 38 people with no ties. 4 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "25",
+                    "18",
+                    "23",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "New total 40; new top rank 18. Bottom rank = 40−18+1=23.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "40"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-010",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "easy",
+      "question": "A candidate is 15th from the top in a ranking of 39 people with no ties. 5 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "20",
+        "24",
+        "26",
+        "25"
+      ],
+      "correct_index": 3,
+      "correct_answer": "25",
+      "explanation": "New total 44; new top rank 20. Bottom rank = 44−20+1=25.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "39"
+            },
+            {
+              "label": "Top rank",
+              "value": "15"
+            },
+            {
+              "label": "Inserted above",
+              "value": "5"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "39"
+              },
+              {
+                "label": "Top rank",
+                "value": "15"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 44; new top rank 20. Bottom rank = 44−20+1=25.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 15th from the top in a ranking of 39 people with no ties. 5 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "39"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 15th from the top in a ranking of 39 people with no ties. 5 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "20",
+                    "24",
+                    "26",
+                    "25"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "New total 44; new top rank 20. Bottom rank = 44−20+1=25.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "44"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-011",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 16th from the top in a ranking of 40 people with no ties. 1 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "24",
+        "25",
+        "17",
+        "23"
+      ],
+      "correct_index": 0,
+      "correct_answer": "24",
+      "explanation": "New total 40; new top rank 17. Bottom rank = 40−17+1=24.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "40"
+            },
+            {
+              "label": "Top rank",
+              "value": "16"
+            },
+            {
+              "label": "Inserted above",
+              "value": "1"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "40"
+              },
+              {
+                "label": "Top rank",
+                "value": "16"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 40; new top rank 17. Bottom rank = 40−17+1=24.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 16th from the top in a ranking of 40 people with no ties. 1 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "40"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 16th from the top in a ranking of 40 people with no ties. 1 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "24",
+                    "25",
+                    "17",
+                    "23"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "New total 40; new top rank 17. Bottom rank = 40−17+1=24.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "40"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-012",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 17th from the top in a ranking of 41 people with no ties. 2 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "25",
+        "23",
+        "19",
+        "22"
+      ],
+      "correct_index": 1,
+      "correct_answer": "23",
+      "explanation": "New total 41; new top rank 19. Bottom rank = 41−19+1=23.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "41"
+            },
+            {
+              "label": "Top rank",
+              "value": "17"
+            },
+            {
+              "label": "Inserted above",
+              "value": "2"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "41"
+              },
+              {
+                "label": "Top rank",
+                "value": "17"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 41; new top rank 19. Bottom rank = 41−19+1=23.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 17th from the top in a ranking of 41 people with no ties. 2 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "41"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 17th from the top in a ranking of 41 people with no ties. 2 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "25",
+                    "23",
+                    "19",
+                    "22"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "New total 41; new top rank 19. Bottom rank = 41−19+1=23.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "41"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-013",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 6th from the top in a ranking of 42 people with no ties. 3 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "9",
+        "36",
+        "37",
+        "38"
+      ],
+      "correct_index": 2,
+      "correct_answer": "37",
+      "explanation": "New total 45; new top rank 9. Bottom rank = 45−9+1=37.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "42"
+            },
+            {
+              "label": "Top rank",
+              "value": "6"
+            },
+            {
+              "label": "Inserted above",
+              "value": "3"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "42"
+              },
+              {
+                "label": "Top rank",
+                "value": "6"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 45; new top rank 9. Bottom rank = 45−9+1=37.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 6th from the top in a ranking of 42 people with no ties. 3 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 6th from the top in a ranking of 42 people with no ties. 3 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "9",
+                    "36",
+                    "37",
+                    "38"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "New total 45; new top rank 9. Bottom rank = 45−9+1=37.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "45"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-014",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 7th from the top in a ranking of 43 people with no ties. 4 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "37",
+        "11",
+        "35",
+        "36"
+      ],
+      "correct_index": 3,
+      "correct_answer": "36",
+      "explanation": "New total 46; new top rank 11. Bottom rank = 46−11+1=36.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "43"
+            },
+            {
+              "label": "Top rank",
+              "value": "7"
+            },
+            {
+              "label": "Inserted above",
+              "value": "4"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "43"
+              },
+              {
+                "label": "Top rank",
+                "value": "7"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 46; new top rank 11. Bottom rank = 46−11+1=36.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 7th from the top in a ranking of 43 people with no ties. 4 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "43"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 7th from the top in a ranking of 43 people with no ties. 4 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "37",
+                    "11",
+                    "35",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "New total 46; new top rank 11. Bottom rank = 46−11+1=36.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "46"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-015",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 8th from the top in a ranking of 44 people with no ties. 5 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "35",
+        "37",
+        "13",
+        "34"
+      ],
+      "correct_index": 0,
+      "correct_answer": "35",
+      "explanation": "New total 47; new top rank 13. Bottom rank = 47−13+1=35.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "44"
+            },
+            {
+              "label": "Top rank",
+              "value": "8"
+            },
+            {
+              "label": "Inserted above",
+              "value": "5"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "44"
+              },
+              {
+                "label": "Top rank",
+                "value": "8"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 47; new top rank 13. Bottom rank = 47−13+1=35.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 8th from the top in a ranking of 44 people with no ties. 5 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "44"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 8th from the top in a ranking of 44 people with no ties. 5 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "35",
+                    "37",
+                    "13",
+                    "34"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "New total 47; new top rank 13. Bottom rank = 47−13+1=35.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "47"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-016",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 9th from the top in a ranking of 45 people with no ties. 1 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "10",
+        "37",
+        "36",
+        "38"
+      ],
+      "correct_index": 1,
+      "correct_answer": "37",
+      "explanation": "New total 46; new top rank 10. Bottom rank = 46−10+1=37.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "45"
+            },
+            {
+              "label": "Top rank",
+              "value": "9"
+            },
+            {
+              "label": "Inserted above",
+              "value": "1"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "45"
+              },
+              {
+                "label": "Top rank",
+                "value": "9"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 46; new top rank 10. Bottom rank = 46−10+1=37.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 9th from the top in a ranking of 45 people with no ties. 1 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "45"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 9th from the top in a ranking of 45 people with no ties. 1 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "10",
+                    "37",
+                    "36",
+                    "38"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "New total 46; new top rank 10. Bottom rank = 46−10+1=37.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "46"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-017",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 10th from the top in a ranking of 46 people with no ties. 2 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "37",
+        "12",
+        "36",
+        "35"
+      ],
+      "correct_index": 2,
+      "correct_answer": "36",
+      "explanation": "New total 47; new top rank 12. Bottom rank = 47−12+1=36.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "46"
+            },
+            {
+              "label": "Top rank",
+              "value": "10"
+            },
+            {
+              "label": "Inserted above",
+              "value": "2"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "46"
+              },
+              {
+                "label": "Top rank",
+                "value": "10"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 47; new top rank 12. Bottom rank = 47−12+1=36.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 10th from the top in a ranking of 46 people with no ties. 2 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 10th from the top in a ranking of 46 people with no ties. 2 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "37",
+                    "12",
+                    "36",
+                    "35"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "New total 47; new top rank 12. Bottom rank = 47−12+1=36.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "47"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-018",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 11th from the top in a ranking of 47 people with no ties. 3 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "37",
+        "14",
+        "34",
+        "35"
+      ],
+      "correct_index": 3,
+      "correct_answer": "35",
+      "explanation": "New total 48; new top rank 14. Bottom rank = 48−14+1=35.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "47"
+            },
+            {
+              "label": "Top rank",
+              "value": "11"
+            },
+            {
+              "label": "Inserted above",
+              "value": "3"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "47"
+              },
+              {
+                "label": "Top rank",
+                "value": "11"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 48; new top rank 14. Bottom rank = 48−14+1=35.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 11th from the top in a ranking of 47 people with no ties. 3 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "47"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 11th from the top in a ranking of 47 people with no ties. 3 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "37",
+                    "14",
+                    "34",
+                    "35"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "New total 48; new top rank 14. Bottom rank = 48−14+1=35.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "48"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-019",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 12th from the top in a ranking of 48 people with no ties. 4 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "37",
+        "16",
+        "36",
+        "38"
+      ],
+      "correct_index": 0,
+      "correct_answer": "37",
+      "explanation": "New total 52; new top rank 16. Bottom rank = 52−16+1=37.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "48"
+            },
+            {
+              "label": "Top rank",
+              "value": "12"
+            },
+            {
+              "label": "Inserted above",
+              "value": "4"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "48"
+              },
+              {
+                "label": "Top rank",
+                "value": "12"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 52; new top rank 16. Bottom rank = 52−16+1=37.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 12th from the top in a ranking of 48 people with no ties. 4 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 12th from the top in a ranking of 48 people with no ties. 4 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "37",
+                    "16",
+                    "36",
+                    "38"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "New total 52; new top rank 16. Bottom rank = 52−16+1=37.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "52"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-020",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 13th from the top in a ranking of 49 people with no ties. 5 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "37",
+        "36",
+        "18",
+        "35"
+      ],
+      "correct_index": 1,
+      "correct_answer": "36",
+      "explanation": "New total 53; new top rank 18. Bottom rank = 53−18+1=36.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "49"
+            },
+            {
+              "label": "Top rank",
+              "value": "13"
+            },
+            {
+              "label": "Inserted above",
+              "value": "5"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "49"
+              },
+              {
+                "label": "Top rank",
+                "value": "13"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 53; new top rank 18. Bottom rank = 53−18+1=36.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 13th from the top in a ranking of 49 people with no ties. 5 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "49"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 13th from the top in a ranking of 49 people with no ties. 5 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "37",
+                    "36",
+                    "18",
+                    "35"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "New total 53; new top rank 18. Bottom rank = 53−18+1=36.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "53"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-021",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 14th from the top in a ranking of 50 people with no ties. 1 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "37",
+        "15",
+        "35",
+        "34"
+      ],
+      "correct_index": 2,
+      "correct_answer": "35",
+      "explanation": "New total 49; new top rank 15. Bottom rank = 49−15+1=35.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "50"
+            },
+            {
+              "label": "Top rank",
+              "value": "14"
+            },
+            {
+              "label": "Inserted above",
+              "value": "1"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "50"
+              },
+              {
+                "label": "Top rank",
+                "value": "14"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 49; new top rank 15. Bottom rank = 49−15+1=35.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 14th from the top in a ranking of 50 people with no ties. 1 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "50"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 14th from the top in a ranking of 50 people with no ties. 1 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "37",
+                    "15",
+                    "35",
+                    "34"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "New total 49; new top rank 15. Bottom rank = 49−15+1=35.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "49"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-022",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 15th from the top in a ranking of 51 people with no ties. 2 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "17",
+        "36",
+        "38",
+        "37"
+      ],
+      "correct_index": 3,
+      "correct_answer": "37",
+      "explanation": "New total 53; new top rank 17. Bottom rank = 53−17+1=37.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "51"
+            },
+            {
+              "label": "Top rank",
+              "value": "15"
+            },
+            {
+              "label": "Inserted above",
+              "value": "2"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "51"
+              },
+              {
+                "label": "Top rank",
+                "value": "15"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 53; new top rank 17. Bottom rank = 53−17+1=37.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 15th from the top in a ranking of 51 people with no ties. 2 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "51"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 15th from the top in a ranking of 51 people with no ties. 2 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "17",
+                    "36",
+                    "38",
+                    "37"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "New total 53; new top rank 17. Bottom rank = 53−17+1=37.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "53"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-023",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 16th from the top in a ranking of 52 people with no ties. 3 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "36",
+        "37",
+        "19",
+        "35"
+      ],
+      "correct_index": 0,
+      "correct_answer": "36",
+      "explanation": "New total 54; new top rank 19. Bottom rank = 54−19+1=36.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "52"
+            },
+            {
+              "label": "Top rank",
+              "value": "16"
+            },
+            {
+              "label": "Inserted above",
+              "value": "3"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "52"
+              },
+              {
+                "label": "Top rank",
+                "value": "16"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 54; new top rank 19. Bottom rank = 54−19+1=36.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 16th from the top in a ranking of 52 people with no ties. 3 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "52"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 16th from the top in a ranking of 52 people with no ties. 3 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "36",
+                    "37",
+                    "19",
+                    "35"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "New total 54; new top rank 19. Bottom rank = 54−19+1=36.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "54"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-024",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 17th from the top in a ranking of 53 people with no ties. 4 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "37",
+        "35",
+        "21",
+        "34"
+      ],
+      "correct_index": 1,
+      "correct_answer": "35",
+      "explanation": "New total 55; new top rank 21. Bottom rank = 55−21+1=35.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "53"
+            },
+            {
+              "label": "Top rank",
+              "value": "17"
+            },
+            {
+              "label": "Inserted above",
+              "value": "4"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "53"
+              },
+              {
+                "label": "Top rank",
+                "value": "17"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 55; new top rank 21. Bottom rank = 55−21+1=35.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 17th from the top in a ranking of 53 people with no ties. 4 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "53"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 17th from the top in a ranking of 53 people with no ties. 4 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "37",
+                    "35",
+                    "21",
+                    "34"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "New total 55; new top rank 21. Bottom rank = 55−21+1=35.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "55"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-025",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 6th from the top in a ranking of 54 people with no ties. 5 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "11",
+        "48",
+        "49",
+        "50"
+      ],
+      "correct_index": 2,
+      "correct_answer": "49",
+      "explanation": "New total 59; new top rank 11. Bottom rank = 59−11+1=49.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "54"
+            },
+            {
+              "label": "Top rank",
+              "value": "6"
+            },
+            {
+              "label": "Inserted above",
+              "value": "5"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "54"
+              },
+              {
+                "label": "Top rank",
+                "value": "6"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 59; new top rank 11. Bottom rank = 59−11+1=49.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 6th from the top in a ranking of 54 people with no ties. 5 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 6th from the top in a ranking of 54 people with no ties. 5 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "11",
+                    "48",
+                    "49",
+                    "50"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "New total 59; new top rank 11. Bottom rank = 59−11+1=49.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "59"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-026",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 7th from the top in a ranking of 55 people with no ties. 1 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "49",
+        "8",
+        "47",
+        "48"
+      ],
+      "correct_index": 3,
+      "correct_answer": "48",
+      "explanation": "New total 55; new top rank 8. Bottom rank = 55−8+1=48.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "55"
+            },
+            {
+              "label": "Top rank",
+              "value": "7"
+            },
+            {
+              "label": "Inserted above",
+              "value": "1"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "55"
+              },
+              {
+                "label": "Top rank",
+                "value": "7"
+              },
+              {
+                "label": "Inserted above",
+                "value": "1"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 55; new top rank 8. Bottom rank = 55−8+1=48.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 7th from the top in a ranking of 55 people with no ties. 1 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "55"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 7th from the top in a ranking of 55 people with no ties. 1 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "49",
+                    "8",
+                    "47",
+                    "48"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "New total 55; new top rank 8. Bottom rank = 55−8+1=48.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "55"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-027",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 8th from the top in a ranking of 56 people with no ties. 2 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "47",
+        "49",
+        "10",
+        "46"
+      ],
+      "correct_index": 0,
+      "correct_answer": "47",
+      "explanation": "New total 56; new top rank 10. Bottom rank = 56−10+1=47.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "56"
+            },
+            {
+              "label": "Top rank",
+              "value": "8"
+            },
+            {
+              "label": "Inserted above",
+              "value": "2"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "56"
+              },
+              {
+                "label": "Top rank",
+                "value": "8"
+              },
+              {
+                "label": "Inserted above",
+                "value": "2"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 56; new top rank 10. Bottom rank = 56−10+1=47.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 8th from the top in a ranking of 56 people with no ties. 2 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "56"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 8th from the top in a ranking of 56 people with no ties. 2 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "47",
+                    "49",
+                    "10",
+                    "46"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "New total 56; new top rank 10. Bottom rank = 56−10+1=47.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "56"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-028",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 9th from the top in a ranking of 57 people with no ties. 3 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "12",
+        "49",
+        "48",
+        "50"
+      ],
+      "correct_index": 1,
+      "correct_answer": "49",
+      "explanation": "New total 60; new top rank 12. Bottom rank = 60−12+1=49.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "57"
+            },
+            {
+              "label": "Top rank",
+              "value": "9"
+            },
+            {
+              "label": "Inserted above",
+              "value": "3"
+            },
+            {
+              "label": "Removed below",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "57"
+              },
+              {
+                "label": "Top rank",
+                "value": "9"
+              },
+              {
+                "label": "Inserted above",
+                "value": "3"
+              },
+              {
+                "label": "Removed below",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 60; new top rank 12. Bottom rank = 60−12+1=49.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 9th from the top in a ranking of 57 people with no ties. 3 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "57"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "A candidate is 9th from the top in a ranking of 57 people with no ties. 3 new people are inserted above the candidate, and 0 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "12",
+                    "49",
+                    "48",
+                    "50"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "New total 60; new top rank 12. Bottom rank = 60−12+1=49.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "60"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "49"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-029",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 10th from the top in a ranking of 58 people with no ties. 4 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "49",
+        "14",
+        "48",
+        "47"
+      ],
+      "correct_index": 2,
+      "correct_answer": "48",
+      "explanation": "New total 61; new top rank 14. Bottom rank = 61−14+1=48.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "58"
+            },
+            {
+              "label": "Top rank",
+              "value": "10"
+            },
+            {
+              "label": "Inserted above",
+              "value": "4"
+            },
+            {
+              "label": "Removed below",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "58"
+              },
+              {
+                "label": "Top rank",
+                "value": "10"
+              },
+              {
+                "label": "Inserted above",
+                "value": "4"
+              },
+              {
+                "label": "Removed below",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 61; new top rank 14. Bottom rank = 61−14+1=48.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 10th from the top in a ranking of 58 people with no ties. 4 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "58"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A candidate is 10th from the top in a ranking of 58 people with no ties. 4 new people are inserted above the candidate, and 1 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "49",
+                    "14",
+                    "48",
+                    "47"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "New total 61; new top rank 14. Bottom rank = 61−14+1=48.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "61"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-rank-insertion-ahead-030",
+      "type": "logical",
+      "topic": "reasoning",
+      "sub_topic": "ordering_ranking",
+      "difficulty": "medium",
+      "question": "A candidate is 11th from the top in a ranking of 59 people with no ties. 5 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+      "title": "Track rank after new arrivals",
+      "options": [
+        "49",
+        "16",
+        "46",
+        "47"
+      ],
+      "correct_index": 3,
+      "correct_answer": "47",
+      "explanation": "New total 62; new top rank 16. Bottom rank = 62−16+1=47.",
+      "hints": [
+        "Update total and rank from top separately; then count from the opposite end."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.ordering_ranking",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:rank-insertion-ahead",
+      "proposed_lesson_id": "reasoning.ordering.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.ordering_ranking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Given information",
+          "cells": [
+            {
+              "label": "Original total",
+              "value": "59"
+            },
+            {
+              "label": "Top rank",
+              "value": "11"
+            },
+            {
+              "label": "Inserted above",
+              "value": "5"
+            },
+            {
+              "label": "Removed below",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Update total and rank from top separately; then count from the opposite end.",
+            "cells": [
+              {
+                "label": "Original total",
+                "value": "59"
+              },
+              {
+                "label": "Top rank",
+                "value": "11"
+              },
+              {
+                "label": "Inserted above",
+                "value": "5"
+              },
+              {
+                "label": "Removed below",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Track rank after new arrivals",
+          "goal": "New total 62; new top rank 16. Bottom rank = 62−16+1=47.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A candidate is 11th from the top in a ranking of 59 people with no ties. 5 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Original total",
+                      "value": "59"
+                    },
+                    {
+                      "label": "Top rank",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Inserted above",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Removed below",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A candidate is 11th from the top in a ranking of 59 people with no ties. 5 new people are inserted above the candidate, and 2 people below the candidate leave. What is the candidate's rank from the bottom now?",
+                  "options": [
+                    "49",
+                    "16",
+                    "46",
+                    "47"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "New total 62; new top rank 16. Bottom rank = 62−16+1=47.",
+                  "next_state": [
+                    {
+                      "label": "New total",
+                      "value": "62"
+                    },
+                    {
+                      "label": "New top rank",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Bottom rank",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

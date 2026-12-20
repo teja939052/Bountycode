@@ -1,0 +1,1289 @@
+{
+  "schema": 1,
+  "source_blob": "abc2db033d273f9b893bdd7a8387319c40fa0bac",
+  "source_batch": 24,
+  "family": "parametric:java-interface-dispatch",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-java-interface-dispatch-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "3"
+              },
+              {
+                "label": "B.read",
+                "value": "8"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "4"
+              },
+              {
+                "label": "B.read",
+                "value": "9"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "5"
+              },
+              {
+                "label": "B.read",
+                "value": "10"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "6"
+              },
+              {
+                "label": "B.read",
+                "value": "11"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "7"
+              },
+              {
+                "label": "B.read",
+                "value": "12"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "8"
+              },
+              {
+                "label": "B.read",
+                "value": "13"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "9"
+              },
+              {
+                "label": "B.read",
+                "value": "14"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "10"
+              },
+              {
+                "label": "B.read",
+                "value": "15"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "11"
+              },
+              {
+                "label": "B.read",
+                "value": "16"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "12"
+              },
+              {
+                "label": "B.read",
+                "value": "17"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "13"
+              },
+              {
+                "label": "B.read",
+                "value": "18"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "14"
+              },
+              {
+                "label": "B.read",
+                "value": "19"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "15"
+              },
+              {
+                "label": "B.read",
+                "value": "20"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "16"
+              },
+              {
+                "label": "B.read",
+                "value": "21"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "17"
+              },
+              {
+                "label": "B.read",
+                "value": "22"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "18"
+              },
+              {
+                "label": "B.read",
+                "value": "23"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "19"
+              },
+              {
+                "label": "B.read",
+                "value": "24"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "20"
+              },
+              {
+                "label": "B.read",
+                "value": "25"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "21"
+              },
+              {
+                "label": "B.read",
+                "value": "26"
+              },
+              {
+                "label": "Object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "A"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "A.read"
+              },
+              {
+                "label": "returned",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-interface-dispatch-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through java interface dispatch",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A.read",
+                "value": "22"
+              },
+              {
+                "label": "B.read",
+                "value": "27"
+              },
+              {
+                "label": "Object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The interface reference points to a concrete object.",
+            "cells": [
+              {
+                "label": "object",
+                "value": "B"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Invoke the implementation belonging to the actual object.",
+            "cells": [
+              {
+                "label": "implementation",
+                "value": "B.read"
+              },
+              {
+                "label": "returned",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: An interface reference does not by itself select a concrete implementation.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

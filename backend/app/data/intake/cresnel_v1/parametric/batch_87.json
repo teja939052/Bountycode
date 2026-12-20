@@ -1,0 +1,2605 @@
+{
+  "schema_version": 1,
+  "batch": 87,
+  "family": "parametric:pseudo-triangular-iterations",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 3 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "6",
+        "9",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6",
+      "explanation": "Sum 1 through 3.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 3.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 3 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 3 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "6",
+                    "9",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum 1 through 3.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 4 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 4 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "16",
+                    "6",
+                    "4",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 4.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 4 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "16",
+        "6",
+        "4",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "Sum 1 through 4.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 4.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 4 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 4 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "16",
+                    "6",
+                    "4",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 4.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 5 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 5 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "10",
+                    "5",
+                    "15",
+                    "25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 5.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 5 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "10",
+        "5",
+        "15",
+        "25"
+      ],
+      "correct_index": 2,
+      "correct_answer": "15",
+      "explanation": "Sum 1 through 5.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 5.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 5 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 5 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "10",
+                    "5",
+                    "15",
+                    "25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 5.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 6 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 6 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "6",
+                    "21",
+                    "36",
+                    "15"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 6.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 6 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "6",
+        "21",
+        "36",
+        "15"
+      ],
+      "correct_index": 1,
+      "correct_answer": "21",
+      "explanation": "Sum 1 through 6.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 6.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 6 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 6 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "6",
+                    "21",
+                    "36",
+                    "15"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 6.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 7 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 7 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "28",
+                    "49",
+                    "21",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum 1 through 7.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 7 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "28",
+        "49",
+        "21",
+        "7"
+      ],
+      "correct_index": 0,
+      "correct_answer": "28",
+      "explanation": "Sum 1 through 7.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 7.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 7 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 7 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "28",
+                    "49",
+                    "21",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum 1 through 7.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 8 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 8 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "64",
+                    "28",
+                    "8",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 8.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 8 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "64",
+        "28",
+        "8",
+        "36"
+      ],
+      "correct_index": 3,
+      "correct_answer": "36",
+      "explanation": "Sum 1 through 8.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 8.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 8 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 8 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "64",
+                    "28",
+                    "8",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 8.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 9 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 9 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "36",
+                    "9",
+                    "45",
+                    "81"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 9.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 9 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "36",
+        "9",
+        "45",
+        "81"
+      ],
+      "correct_index": 2,
+      "correct_answer": "45",
+      "explanation": "Sum 1 through 9.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 9.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 9 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 9 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "36",
+                    "9",
+                    "45",
+                    "81"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 9.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 10 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 10 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "10",
+                    "55",
+                    "100",
+                    "45"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 10.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "55"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 10 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "10",
+        "55",
+        "100",
+        "45"
+      ],
+      "correct_index": 1,
+      "correct_answer": "55",
+      "explanation": "Sum 1 through 10.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 10.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 10 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 10 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "10",
+                    "55",
+                    "100",
+                    "45"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 10.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "55"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 11 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 11 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "66",
+                    "121",
+                    "55",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum 1 through 11.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 11 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "66",
+        "121",
+        "55",
+        "11"
+      ],
+      "correct_index": 0,
+      "correct_answer": "66",
+      "explanation": "Sum 1 through 11.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 11.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 11 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 11 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "66",
+                    "121",
+                    "55",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum 1 through 11.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "66"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 12 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 12 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "144",
+                    "66",
+                    "12",
+                    "78"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 12.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "78"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 12 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "144",
+        "66",
+        "12",
+        "78"
+      ],
+      "correct_index": 3,
+      "correct_answer": "78",
+      "explanation": "Sum 1 through 12.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 12.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 12 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 12 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "144",
+                    "66",
+                    "12",
+                    "78"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 12.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "78"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 13 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 13 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "78",
+                    "13",
+                    "91",
+                    "169"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 13.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "91"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 13 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "78",
+        "13",
+        "91",
+        "169"
+      ],
+      "correct_index": 2,
+      "correct_answer": "91",
+      "explanation": "Sum 1 through 13.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 13.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 13 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 13 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "78",
+                    "13",
+                    "91",
+                    "169"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 13.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "91"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 14 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 14 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "14",
+                    "105",
+                    "196",
+                    "91"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 14.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "105"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 14 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "14",
+        "105",
+        "196",
+        "91"
+      ],
+      "correct_index": 1,
+      "correct_answer": "105",
+      "explanation": "Sum 1 through 14.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 14.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 14 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 14 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "14",
+                    "105",
+                    "196",
+                    "91"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 14.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "105"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 15 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 15 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "120",
+                    "225",
+                    "105",
+                    "15"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum 1 through 15.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "120"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 15 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "120",
+        "225",
+        "105",
+        "15"
+      ],
+      "correct_index": 0,
+      "correct_answer": "120",
+      "explanation": "Sum 1 through 15.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 15.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 15 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 15 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "120",
+                    "225",
+                    "105",
+                    "15"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum 1 through 15.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "120"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 16 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 16 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "256",
+                    "120",
+                    "16",
+                    "136"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 16.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "136"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 16 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "256",
+        "120",
+        "16",
+        "136"
+      ],
+      "correct_index": 3,
+      "correct_answer": "136",
+      "explanation": "Sum 1 through 16.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 16.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 16 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 16 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "256",
+                    "120",
+                    "16",
+                    "136"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 16.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "136"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 17 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 17 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "136",
+                    "17",
+                    "153",
+                    "289"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 17.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "153"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 17 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "136",
+        "17",
+        "153",
+        "289"
+      ],
+      "correct_index": 2,
+      "correct_answer": "153",
+      "explanation": "Sum 1 through 17.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 17.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 17 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 17 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "136",
+                    "17",
+                    "153",
+                    "289"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 17.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "153"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 18 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 18 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "18",
+                    "171",
+                    "324",
+                    "153"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 18.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "171"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 18 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "18",
+        "171",
+        "324",
+        "153"
+      ],
+      "correct_index": 1,
+      "correct_answer": "171",
+      "explanation": "Sum 1 through 18.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 18.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 18 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 18 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "18",
+                    "171",
+                    "324",
+                    "153"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 18.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "171"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 19 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 19 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "190",
+                    "361",
+                    "171",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum 1 through 19.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "190"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 19 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "190",
+        "361",
+        "171",
+        "19"
+      ],
+      "correct_index": 0,
+      "correct_answer": "190",
+      "explanation": "Sum 1 through 19.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 19.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 19 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 19 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "190",
+                    "361",
+                    "171",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Sum 1 through 19.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "190"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 20 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 20 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "400",
+                    "190",
+                    "20",
+                    "210"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 20.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "210"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 20 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "400",
+        "190",
+        "20",
+        "210"
+      ],
+      "correct_index": 3,
+      "correct_answer": "210",
+      "explanation": "Sum 1 through 20.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 20.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 20 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 20 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "400",
+                    "190",
+                    "20",
+                    "210"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Sum 1 through 20.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "210"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 21 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 21 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "210",
+                    "21",
+                    "231",
+                    "441"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 21.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "231"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 21 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "210",
+        "21",
+        "231",
+        "441"
+      ],
+      "correct_index": 2,
+      "correct_answer": "231",
+      "explanation": "Sum 1 through 21.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 21.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 21 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 21 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "210",
+                    "21",
+                    "231",
+                    "441"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Sum 1 through 21.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "231"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 22 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 22 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "22",
+                    "253",
+                    "484",
+                    "231"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 22.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "253"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "nested_iteration",
+      "difficulty": "medium",
+      "question": "Pseudocode: FOR j=1 TO 22 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+      "title": "pseudo triangular iterations",
+      "options": [
+        "22",
+        "253",
+        "484",
+        "231"
+      ],
+      "correct_index": 1,
+      "correct_answer": "253",
+      "explanation": "Sum 1 through 22.",
+      "hints": [
+        "The inner loop length depends on j."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.nested_iteration",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-triangular-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.nested_iteration",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Outer iterations",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The inner loop length depends on j.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo triangular iterations",
+          "goal": "Sum 1 through 22.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: FOR j=1 TO 22 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 22 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "22",
+                    "253",
+                    "484",
+                    "231"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 22.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "253"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: FOR j=1 TO 3 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Outer iterations",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Pseudocode: FOR j=1 TO 3 inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",
+                  "options": [
+                    "3",
+                    "6",
+                    "9"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Sum 1 through 3.",
+                  "next_state": [
+                    {
+                      "label": "Total increments",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1249 @@
+{
+  "schema": 1,
+  "source_blob": "47604a4e92757ad8a718fcb01ad6242b18d82db1",
+  "source_batch": 188,
+  "family": "parametric:java-map-replacement-return",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-java-map-replacement-return-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "New a",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "New a",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 3. After it, a maps to 10; previous is 3.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "3"
+              },
+              {
+                "label": "Current a",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "23"
+              },
+              {
+                "label": "New a",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "23"
+              },
+              {
+                "label": "New a",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 4. After it, a maps to 11; previous is 4.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "4"
+              },
+              {
+                "label": "Current a",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "25"
+              },
+              {
+                "label": "New a",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "25"
+              },
+              {
+                "label": "New a",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 5. After it, a maps to 12; previous is 5.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "5"
+              },
+              {
+                "label": "Current a",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "27"
+              },
+              {
+                "label": "New a",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "27"
+              },
+              {
+                "label": "New a",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 6. After it, a maps to 13; previous is 6.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "6"
+              },
+              {
+                "label": "Current a",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "29"
+              },
+              {
+                "label": "New a",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "29"
+              },
+              {
+                "label": "New a",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 7. After it, a maps to 14; previous is 7.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "7"
+              },
+              {
+                "label": "Current a",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "31"
+              },
+              {
+                "label": "New a",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "31"
+              },
+              {
+                "label": "New a",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 8. After it, a maps to 15; previous is 8.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "8"
+              },
+              {
+                "label": "Current a",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "33"
+              },
+              {
+                "label": "New a",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "33"
+              },
+              {
+                "label": "New a",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 9. After it, a maps to 16; previous is 9.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "9"
+              },
+              {
+                "label": "Current a",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "35"
+              },
+              {
+                "label": "New a",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "35"
+              },
+              {
+                "label": "New a",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 10. After it, a maps to 17; previous is 10.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "10"
+              },
+              {
+                "label": "Current a",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "37"
+              },
+              {
+                "label": "New a",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "37"
+              },
+              {
+                "label": "New a",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 11. After it, a maps to 18; previous is 11.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "11"
+              },
+              {
+                "label": "Current a",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "39"
+              },
+              {
+                "label": "New a",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "39"
+              },
+              {
+                "label": "New a",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 12. After it, a maps to 19; previous is 12.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "12"
+              },
+              {
+                "label": "Current a",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "41"
+              },
+              {
+                "label": "New a",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "41"
+              },
+              {
+                "label": "New a",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 13. After it, a maps to 20; previous is 13.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "13"
+              },
+              {
+                "label": "Current a",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "43"
+              },
+              {
+                "label": "New a",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "43"
+              },
+              {
+                "label": "New a",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 14. After it, a maps to 21; previous is 14.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "14"
+              },
+              {
+                "label": "Current a",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "45"
+              },
+              {
+                "label": "New a",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "45"
+              },
+              {
+                "label": "New a",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 15. After it, a maps to 22; previous is 15.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "15"
+              },
+              {
+                "label": "Current a",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "47"
+              },
+              {
+                "label": "New a",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "47"
+              },
+              {
+                "label": "New a",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 16. After it, a maps to 23; previous is 16.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "16"
+              },
+              {
+                "label": "Current a",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "49"
+              },
+              {
+                "label": "New a",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "49"
+              },
+              {
+                "label": "New a",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 17. After it, a maps to 24; previous is 17.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "17"
+              },
+              {
+                "label": "Current a",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "51"
+              },
+              {
+                "label": "New a",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "51"
+              },
+              {
+                "label": "New a",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 18. After it, a maps to 25; previous is 18.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "18"
+              },
+              {
+                "label": "Current a",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "53"
+              },
+              {
+                "label": "New a",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "53"
+              },
+              {
+                "label": "New a",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 19. After it, a maps to 26; previous is 19.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "19"
+              },
+              {
+                "label": "Current a",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "55"
+              },
+              {
+                "label": "New a",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "55"
+              },
+              {
+                "label": "New a",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 20. After it, a maps to 27; previous is 20.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "20"
+              },
+              {
+                "label": "Current a",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "57"
+              },
+              {
+                "label": "New a",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "57"
+              },
+              {
+                "label": "New a",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 21. After it, a maps to 28; previous is 21.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "21"
+              },
+              {
+                "label": "Current a",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-java-map-replacement-return-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "HashMap replacement return value",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "59"
+              },
+              {
+                "label": "New a",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "put returns the previous value and replaces the mapping.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "59"
+              },
+              {
+                "label": "New a",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before the final put, a maps to 22. After it, a maps to 29; previous is 22.",
+            "cells": [
+              {
+                "label": "Previous",
+                "value": "22"
+              },
+              {
+                "label": "Current a",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

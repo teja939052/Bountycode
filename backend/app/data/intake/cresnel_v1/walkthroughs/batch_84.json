@@ -1,0 +1,1369 @@
+{
+  "schema": 1,
+  "source_blob": "f6a4d1c22058b65d65075310ddda87325ac7fa90",
+  "source_batch": 84,
+  "family": "parametric:c-bit-clear",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-c-bit-clear-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "70",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "71"
+              },
+              {
+                "label": "Bit index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "71"
+              },
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "70"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "70"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "101",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "103"
+              },
+              {
+                "label": "Bit index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "103"
+              },
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "101"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "101"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "131",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "135"
+              },
+              {
+                "label": "Bit index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "135"
+              },
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "131"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "131"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "167",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "175"
+              },
+              {
+                "label": "Bit index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "175"
+              },
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "167"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "167"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "199",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "215"
+              },
+              {
+                "label": "Bit index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "215"
+              },
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "199"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "199"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "230",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "231"
+              },
+              {
+                "label": "Bit index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "231"
+              },
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "230"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "230"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "261",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "263"
+              },
+              {
+                "label": "Bit index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "263"
+              },
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "261"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "261"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "291",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "295"
+              },
+              {
+                "label": "Bit index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "295"
+              },
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "291"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "291"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "327",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "335"
+              },
+              {
+                "label": "Bit index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "335"
+              },
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "327"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "327"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "359",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "375"
+              },
+              {
+                "label": "Bit index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "375"
+              },
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "359"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "359"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "390",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "391"
+              },
+              {
+                "label": "Bit index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "391"
+              },
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "390"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "390"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "421",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "423"
+              },
+              {
+                "label": "Bit index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "423"
+              },
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "421"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "421"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "451",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "455"
+              },
+              {
+                "label": "Bit index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "455"
+              },
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "451"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "451"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "487",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "495"
+              },
+              {
+                "label": "Bit index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "495"
+              },
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "487"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "487"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "519",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "535"
+              },
+              {
+                "label": "Bit index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "535"
+              },
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "519"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "519"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "550",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "551"
+              },
+              {
+                "label": "Bit index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "551"
+              },
+              {
+                "label": "bit",
+                "value": "0"
+              },
+              {
+                "label": "weight",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "550"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "550"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "581",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "583"
+              },
+              {
+                "label": "Bit index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "583"
+              },
+              {
+                "label": "bit",
+                "value": "1"
+              },
+              {
+                "label": "weight",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "581"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "581"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "611",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "615"
+              },
+              {
+                "label": "Bit index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "615"
+              },
+              {
+                "label": "bit",
+                "value": "2"
+              },
+              {
+                "label": "weight",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "611"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "611"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "647",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "655"
+              },
+              {
+                "label": "Bit index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "655"
+              },
+              {
+                "label": "bit",
+                "value": "3"
+              },
+              {
+                "label": "weight",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "647"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "647"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-c-bit-clear-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through c bit clear",
+        "answer": "679",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "695"
+              },
+              {
+                "label": "Bit index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Build the mask for the target bit.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "695"
+              },
+              {
+                "label": "bit",
+                "value": "4"
+              },
+              {
+                "label": "weight",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Clear only that position with AND against the complemented mask.",
+            "cells": [
+              {
+                "label": "wasSet",
+                "value": "1"
+              },
+              {
+                "label": "result",
+                "value": "679"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The shift count must be smaller than the unsigned type width.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "679"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,2608 @@
+{
+  "schema_version": 1,
+  "batch": 147,
+  "family": "parametric:string-first-unique-index",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-string-first-unique-index-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abca'?",
+      "title": "string first unique index",
+      "options": [
+        "1",
+        "0",
+        "3",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "1",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abca"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abca"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abca'?",
+                  "options": [
+                    "1",
+                    "0",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababcaa'?",
+                  "options": [
+                    "0",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababcaa'?",
+      "title": "string first unique index",
+      "options": [
+        "0",
+        "6",
+        "5",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababcaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababcaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababcaa'?",
+                  "options": [
+                    "0",
+                    "6",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababcaaa'?",
+                  "options": [
+                    "9",
+                    "7",
+                    "6",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abababcaaa'?",
+      "title": "string first unique index",
+      "options": [
+        "9",
+        "7",
+        "6",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "6",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abababcaaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abababcaaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababcaaa'?",
+                  "options": [
+                    "9",
+                    "7",
+                    "6",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababca'?",
+                  "options": [
+                    "10",
+                    "8",
+                    "0",
+                    "9"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababababca'?",
+      "title": "string first unique index",
+      "options": [
+        "10",
+        "8",
+        "0",
+        "9"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababababca"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababababca"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababca'?",
+                  "options": [
+                    "10",
+                    "8",
+                    "0",
+                    "9"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababcaa'?",
+                  "options": [
+                    "10",
+                    "0",
+                    "12",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abababababcaa'?",
+      "title": "string first unique index",
+      "options": [
+        "10",
+        "0",
+        "12",
+        "11"
+      ],
+      "correct_index": 0,
+      "correct_answer": "10",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abababababcaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abababababcaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababcaa'?",
+                  "options": [
+                    "10",
+                    "0",
+                    "12",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababcaaa'?",
+                  "options": [
+                    "0",
+                    "15",
+                    "13",
+                    "12"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababababababcaaa'?",
+      "title": "string first unique index",
+      "options": [
+        "0",
+        "15",
+        "13",
+        "12"
+      ],
+      "correct_index": 3,
+      "correct_answer": "12",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababababababcaaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababababababcaaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababcaaa'?",
+                  "options": [
+                    "0",
+                    "15",
+                    "13",
+                    "12"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababca'?",
+                  "options": [
+                    "15",
+                    "16",
+                    "14",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abababababababca'?",
+      "title": "string first unique index",
+      "options": [
+        "15",
+        "16",
+        "14",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "14",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abababababababca"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abababababababca"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababca'?",
+                  "options": [
+                    "15",
+                    "16",
+                    "14",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababcaa'?",
+                  "options": [
+                    "17",
+                    "16",
+                    "0",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababababababababcaa'?",
+      "title": "string first unique index",
+      "options": [
+        "17",
+        "16",
+        "0",
+        "18"
+      ],
+      "correct_index": 1,
+      "correct_answer": "16",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababababababababcaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababababababababcaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababcaa'?",
+                  "options": [
+                    "17",
+                    "16",
+                    "0",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababcaaa'?",
+                  "options": [
+                    "18",
+                    "0",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abababababababababcaaa'?",
+      "title": "string first unique index",
+      "options": [
+        "18",
+        "0",
+        "21",
+        "19"
+      ],
+      "correct_index": 0,
+      "correct_answer": "18",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abababababababababcaaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abababababababababcaaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababcaaa'?",
+                  "options": [
+                    "18",
+                    "0",
+                    "21",
+                    "19"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababca'?",
+                  "options": [
+                    "0",
+                    "21",
+                    "22",
+                    "20"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababababababababababca'?",
+      "title": "string first unique index",
+      "options": [
+        "0",
+        "21",
+        "22",
+        "20"
+      ],
+      "correct_index": 3,
+      "correct_answer": "20",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababababababababababca"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababababababababababca"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababca'?",
+                  "options": [
+                    "0",
+                    "21",
+                    "22",
+                    "20"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababcaa'?",
+                  "options": [
+                    "24",
+                    "23",
+                    "22",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abababababababababababcaa'?",
+      "title": "string first unique index",
+      "options": [
+        "24",
+        "23",
+        "22",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "22",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abababababababababababcaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abababababababababababcaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababcaa'?",
+                  "options": [
+                    "24",
+                    "23",
+                    "22",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababcaaa'?",
+                  "options": [
+                    "25",
+                    "24",
+                    "0",
+                    "27"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababababababababababababcaaa'?",
+      "title": "string first unique index",
+      "options": [
+        "25",
+        "24",
+        "0",
+        "27"
+      ],
+      "correct_index": 1,
+      "correct_answer": "24",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababababababababababababcaaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababababababababababababcaaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababcaaa'?",
+                  "options": [
+                    "25",
+                    "24",
+                    "0",
+                    "27"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababababca'?",
+                  "options": [
+                    "26",
+                    "0",
+                    "27",
+                    "28"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abababababababababababababca'?",
+      "title": "string first unique index",
+      "options": [
+        "26",
+        "0",
+        "27",
+        "28"
+      ],
+      "correct_index": 0,
+      "correct_answer": "26",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abababababababababababababca"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abababababababababababababca"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababababca'?",
+                  "options": [
+                    "26",
+                    "0",
+                    "27",
+                    "28"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababcaa'?",
+                  "options": [
+                    "0",
+                    "30",
+                    "29",
+                    "28"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababcaa'?",
+      "title": "string first unique index",
+      "options": [
+        "0",
+        "30",
+        "29",
+        "28"
+      ],
+      "correct_index": 3,
+      "correct_answer": "28",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababababababababababababababcaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababababababababababababababcaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababcaa'?",
+                  "options": [
+                    "0",
+                    "30",
+                    "29",
+                    "28"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababcaaa'?",
+                  "options": [
+                    "33",
+                    "31",
+                    "30",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababcaaa'?",
+      "title": "string first unique index",
+      "options": [
+        "33",
+        "31",
+        "30",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "30",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abababababababababababababababcaaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abababababababababababababababcaaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababcaaa'?",
+                  "options": [
+                    "33",
+                    "31",
+                    "30",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababca'?",
+                  "options": [
+                    "34",
+                    "32",
+                    "0",
+                    "33"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababca'?",
+      "title": "string first unique index",
+      "options": [
+        "34",
+        "32",
+        "0",
+        "33"
+      ],
+      "correct_index": 1,
+      "correct_answer": "32",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababababababababababababababababca"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababababababababababababababababca"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababca'?",
+                  "options": [
+                    "34",
+                    "32",
+                    "0",
+                    "33"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababcaa'?",
+                  "options": [
+                    "34",
+                    "0",
+                    "36",
+                    "35"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababcaa'?",
+      "title": "string first unique index",
+      "options": [
+        "34",
+        "0",
+        "36",
+        "35"
+      ],
+      "correct_index": 0,
+      "correct_answer": "34",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abababababababababababababababababcaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abababababababababababababababababcaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababcaa'?",
+                  "options": [
+                    "34",
+                    "0",
+                    "36",
+                    "35"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababcaaa'?",
+                  "options": [
+                    "0",
+                    "39",
+                    "37",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababcaaa'?",
+      "title": "string first unique index",
+      "options": [
+        "0",
+        "39",
+        "37",
+        "36"
+      ],
+      "correct_index": 3,
+      "correct_answer": "36",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababababababababababababababababababcaaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababababababababababababababababababcaaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababcaaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababababababababcaaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababcaaa'?",
+                  "options": [
+                    "0",
+                    "39",
+                    "37",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababababababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababababca'?",
+                  "options": [
+                    "39",
+                    "40",
+                    "38",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababababca'?",
+      "title": "string first unique index",
+      "options": [
+        "39",
+        "40",
+        "38",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "38",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "abababababababababababababababababababca"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "abababababababababababababababababababca"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababababca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abababababababababababababababababababca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abababababababababababababababababababca'?",
+                  "options": [
+                    "39",
+                    "40",
+                    "38",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababababcaa'?",
+                  "options": [
+                    "41",
+                    "40",
+                    "0",
+                    "42"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-first-unique-index-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "strings",
+      "difficulty": "medium",
+      "question": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababababcaa'?",
+      "title": "string first unique index",
+      "options": [
+        "41",
+        "40",
+        "0",
+        "42"
+      ],
+      "correct_index": 1,
+      "correct_answer": "40",
+      "explanation": "A first unique character is not merely the first occurrence.",
+      "hints": [
+        "Count globally, then scan in original order."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.strings",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:string-first-unique-index",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.strings",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "String",
+              "value": "ababababababababababababababababababababcaa"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Count globally, then scan in original order.",
+            "cells": [
+              {
+                "label": "String",
+                "value": "ababababababababababababababababababababcaa"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore string first unique index",
+          "goal": "A first unique character is not merely the first occurrence.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababababcaa'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "ababababababababababababababababababababcaa"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'ababababababababababababababababababababcaa'?",
+                  "options": [
+                    "41",
+                    "40",
+                    "0",
+                    "42"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Zero-based index of the first character occurring exactly once in 'abca'?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "String",
+                      "value": "abca"
+                    }
+                  ],
+                  "prompt": "Zero-based index of the first character occurring exactly once in 'abca'?",
+                  "options": [
+                    "1",
+                    "0",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A first unique character is not merely the first occurrence.",
+                  "next_state": [
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

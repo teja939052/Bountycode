@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 131,
+  "family": "parametric:quant-pipe-net-rate",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-001",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 12 min; outlet empties a full tank in 24 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "24",
+        "12",
+        "36",
+        "25"
+      ],
+      "correct_index": 0,
+      "correct_answer": "24",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "12"
+            },
+            {
+              "label": "Drain",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "12"
+              },
+              {
+                "label": "Drain",
+                "value": "24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 12 min; outlet empties a full tank in 24 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 12 min; outlet empties a full tank in 24 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "24",
+                    "12",
+                    "36",
+                    "25"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 18 min; outlet empties a full tank in 36 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "36"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 18 min; outlet empties a full tank in 36 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "18",
+                    "54",
+                    "37",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-002",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 18 min; outlet empties a full tank in 36 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "18",
+        "54",
+        "37",
+        "36"
+      ],
+      "correct_index": 3,
+      "correct_answer": "36",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "18"
+            },
+            {
+              "label": "Drain",
+              "value": "36"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "18"
+              },
+              {
+                "label": "Drain",
+                "value": "36"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 18 min; outlet empties a full tank in 36 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "36"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 18 min; outlet empties a full tank in 36 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "18",
+                    "54",
+                    "37",
+                    "36"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 24 min; outlet empties a full tank in 48 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "48"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 24 min; outlet empties a full tank in 48 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "72",
+                    "49",
+                    "48",
+                    "24"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-003",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 24 min; outlet empties a full tank in 48 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "72",
+        "49",
+        "48",
+        "24"
+      ],
+      "correct_index": 2,
+      "correct_answer": "48",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "24"
+            },
+            {
+              "label": "Drain",
+              "value": "48"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "24"
+              },
+              {
+                "label": "Drain",
+                "value": "48"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 24 min; outlet empties a full tank in 48 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "48"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 24 min; outlet empties a full tank in 48 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "72",
+                    "49",
+                    "48",
+                    "24"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 30 min; outlet empties a full tank in 60 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "60"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 30 min; outlet empties a full tank in 60 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "61",
+                    "60",
+                    "30",
+                    "90"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-004",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 30 min; outlet empties a full tank in 60 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "61",
+        "60",
+        "30",
+        "90"
+      ],
+      "correct_index": 1,
+      "correct_answer": "60",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "30"
+            },
+            {
+              "label": "Drain",
+              "value": "60"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "30"
+              },
+              {
+                "label": "Drain",
+                "value": "60"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 30 min; outlet empties a full tank in 60 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "60"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 30 min; outlet empties a full tank in 60 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "61",
+                    "60",
+                    "30",
+                    "90"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 36 min; outlet empties a full tank in 72 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "72"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 36 min; outlet empties a full tank in 72 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "72",
+                    "36",
+                    "108",
+                    "73"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "72"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-005",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 36 min; outlet empties a full tank in 72 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "72",
+        "36",
+        "108",
+        "73"
+      ],
+      "correct_index": 0,
+      "correct_answer": "72",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "36"
+            },
+            {
+              "label": "Drain",
+              "value": "72"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "36"
+              },
+              {
+                "label": "Drain",
+                "value": "72"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 36 min; outlet empties a full tank in 72 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "72"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 36 min; outlet empties a full tank in 72 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "72",
+                    "36",
+                    "108",
+                    "73"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "72"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 42 min; outlet empties a full tank in 84 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "84"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 42 min; outlet empties a full tank in 84 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "42",
+                    "126",
+                    "85",
+                    "84"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "84"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-006",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 42 min; outlet empties a full tank in 84 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "42",
+        "126",
+        "85",
+        "84"
+      ],
+      "correct_index": 3,
+      "correct_answer": "84",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "42"
+            },
+            {
+              "label": "Drain",
+              "value": "84"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "42"
+              },
+              {
+                "label": "Drain",
+                "value": "84"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 42 min; outlet empties a full tank in 84 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "84"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 42 min; outlet empties a full tank in 84 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "42",
+                    "126",
+                    "85",
+                    "84"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "84"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 48 min; outlet empties a full tank in 96 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "96"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 48 min; outlet empties a full tank in 96 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "144",
+                    "97",
+                    "96",
+                    "48"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "96"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-007",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 48 min; outlet empties a full tank in 96 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "144",
+        "97",
+        "96",
+        "48"
+      ],
+      "correct_index": 2,
+      "correct_answer": "96",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "48"
+            },
+            {
+              "label": "Drain",
+              "value": "96"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "48"
+              },
+              {
+                "label": "Drain",
+                "value": "96"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 48 min; outlet empties a full tank in 96 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "96"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 48 min; outlet empties a full tank in 96 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "144",
+                    "97",
+                    "96",
+                    "48"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "96"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 54 min; outlet empties a full tank in 108 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "108"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 54 min; outlet empties a full tank in 108 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "109",
+                    "108",
+                    "54",
+                    "162"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "108"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-008",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 54 min; outlet empties a full tank in 108 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "109",
+        "108",
+        "54",
+        "162"
+      ],
+      "correct_index": 1,
+      "correct_answer": "108",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "54"
+            },
+            {
+              "label": "Drain",
+              "value": "108"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "54"
+              },
+              {
+                "label": "Drain",
+                "value": "108"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 54 min; outlet empties a full tank in 108 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "108"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 54 min; outlet empties a full tank in 108 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "109",
+                    "108",
+                    "54",
+                    "162"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "108"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 60 min; outlet empties a full tank in 120 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "120"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 60 min; outlet empties a full tank in 120 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "120",
+                    "60",
+                    "180",
+                    "121"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "120"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-009",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 60 min; outlet empties a full tank in 120 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "120",
+        "60",
+        "180",
+        "121"
+      ],
+      "correct_index": 0,
+      "correct_answer": "120",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "60"
+            },
+            {
+              "label": "Drain",
+              "value": "120"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "60"
+              },
+              {
+                "label": "Drain",
+                "value": "120"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 60 min; outlet empties a full tank in 120 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "60"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "120"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 60 min; outlet empties a full tank in 120 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "120",
+                    "60",
+                    "180",
+                    "121"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "120"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 66 min; outlet empties a full tank in 132 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "66"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "132"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 66 min; outlet empties a full tank in 132 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "66",
+                    "198",
+                    "133",
+                    "132"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "132"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-010",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 66 min; outlet empties a full tank in 132 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "66",
+        "198",
+        "133",
+        "132"
+      ],
+      "correct_index": 3,
+      "correct_answer": "132",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "66"
+            },
+            {
+              "label": "Drain",
+              "value": "132"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "66"
+              },
+              {
+                "label": "Drain",
+                "value": "132"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 66 min; outlet empties a full tank in 132 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "66"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "132"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 66 min; outlet empties a full tank in 132 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "66",
+                    "198",
+                    "133",
+                    "132"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "132"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 72 min; outlet empties a full tank in 144 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "144"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 72 min; outlet empties a full tank in 144 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "216",
+                    "145",
+                    "144",
+                    "72"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "144"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-011",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 72 min; outlet empties a full tank in 144 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "216",
+        "145",
+        "144",
+        "72"
+      ],
+      "correct_index": 2,
+      "correct_answer": "144",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "72"
+            },
+            {
+              "label": "Drain",
+              "value": "144"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "72"
+              },
+              {
+                "label": "Drain",
+                "value": "144"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 72 min; outlet empties a full tank in 144 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "144"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 72 min; outlet empties a full tank in 144 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "216",
+                    "145",
+                    "144",
+                    "72"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "144"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 78 min; outlet empties a full tank in 156 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "78"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "156"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 78 min; outlet empties a full tank in 156 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "157",
+                    "156",
+                    "78",
+                    "234"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "156"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-012",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 78 min; outlet empties a full tank in 156 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "157",
+        "156",
+        "78",
+        "234"
+      ],
+      "correct_index": 1,
+      "correct_answer": "156",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "78"
+            },
+            {
+              "label": "Drain",
+              "value": "156"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "78"
+              },
+              {
+                "label": "Drain",
+                "value": "156"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 78 min; outlet empties a full tank in 156 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "78"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "156"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 78 min; outlet empties a full tank in 156 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "157",
+                    "156",
+                    "78",
+                    "234"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "156"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 84 min; outlet empties a full tank in 168 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "84"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "168"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 84 min; outlet empties a full tank in 168 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "168",
+                    "84",
+                    "252",
+                    "169"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "168"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-013",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 84 min; outlet empties a full tank in 168 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "168",
+        "84",
+        "252",
+        "169"
+      ],
+      "correct_index": 0,
+      "correct_answer": "168",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "84"
+            },
+            {
+              "label": "Drain",
+              "value": "168"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "84"
+              },
+              {
+                "label": "Drain",
+                "value": "168"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 84 min; outlet empties a full tank in 168 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "84"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "168"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 84 min; outlet empties a full tank in 168 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "168",
+                    "84",
+                    "252",
+                    "169"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "168"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 90 min; outlet empties a full tank in 180 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "180"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 90 min; outlet empties a full tank in 180 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "90",
+                    "270",
+                    "181",
+                    "180"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "180"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-014",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 90 min; outlet empties a full tank in 180 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "90",
+        "270",
+        "181",
+        "180"
+      ],
+      "correct_index": 3,
+      "correct_answer": "180",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "90"
+            },
+            {
+              "label": "Drain",
+              "value": "180"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "90"
+              },
+              {
+                "label": "Drain",
+                "value": "180"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 90 min; outlet empties a full tank in 180 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "90"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "180"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 90 min; outlet empties a full tank in 180 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "90",
+                    "270",
+                    "181",
+                    "180"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "180"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 96 min; outlet empties a full tank in 192 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "96"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "192"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 96 min; outlet empties a full tank in 192 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "288",
+                    "193",
+                    "192",
+                    "96"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "192"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-015",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 96 min; outlet empties a full tank in 192 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "288",
+        "193",
+        "192",
+        "96"
+      ],
+      "correct_index": 2,
+      "correct_answer": "192",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "96"
+            },
+            {
+              "label": "Drain",
+              "value": "192"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "96"
+              },
+              {
+                "label": "Drain",
+                "value": "192"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 96 min; outlet empties a full tank in 192 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "96"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "192"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 96 min; outlet empties a full tank in 192 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "288",
+                    "193",
+                    "192",
+                    "96"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "192"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 102 min; outlet empties a full tank in 204 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "102"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "204"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 102 min; outlet empties a full tank in 204 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "205",
+                    "204",
+                    "102",
+                    "306"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "204"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-016",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 102 min; outlet empties a full tank in 204 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "205",
+        "204",
+        "102",
+        "306"
+      ],
+      "correct_index": 1,
+      "correct_answer": "204",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "102"
+            },
+            {
+              "label": "Drain",
+              "value": "204"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "102"
+              },
+              {
+                "label": "Drain",
+                "value": "204"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 102 min; outlet empties a full tank in 204 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "102"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "204"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 102 min; outlet empties a full tank in 204 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "205",
+                    "204",
+                    "102",
+                    "306"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "204"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 108 min; outlet empties a full tank in 216 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "108"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "216"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 108 min; outlet empties a full tank in 216 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "216",
+                    "108",
+                    "324",
+                    "217"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "216"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-017",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 108 min; outlet empties a full tank in 216 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "216",
+        "108",
+        "324",
+        "217"
+      ],
+      "correct_index": 0,
+      "correct_answer": "216",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "108"
+            },
+            {
+              "label": "Drain",
+              "value": "216"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "108"
+              },
+              {
+                "label": "Drain",
+                "value": "216"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 108 min; outlet empties a full tank in 216 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "108"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "216"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 108 min; outlet empties a full tank in 216 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "216",
+                    "108",
+                    "324",
+                    "217"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "216"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 114 min; outlet empties a full tank in 228 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "114"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "228"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 114 min; outlet empties a full tank in 228 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "114",
+                    "342",
+                    "229",
+                    "228"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "228"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-018",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 114 min; outlet empties a full tank in 228 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "114",
+        "342",
+        "229",
+        "228"
+      ],
+      "correct_index": 3,
+      "correct_answer": "228",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "114"
+            },
+            {
+              "label": "Drain",
+              "value": "228"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "114"
+              },
+              {
+                "label": "Drain",
+                "value": "228"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 114 min; outlet empties a full tank in 228 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "114"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "228"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 114 min; outlet empties a full tank in 228 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "114",
+                    "342",
+                    "229",
+                    "228"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "228"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 120 min; outlet empties a full tank in 240 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "120"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "240"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 120 min; outlet empties a full tank in 240 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "360",
+                    "241",
+                    "240",
+                    "120"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "240"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-019",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 120 min; outlet empties a full tank in 240 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "360",
+        "241",
+        "240",
+        "120"
+      ],
+      "correct_index": 2,
+      "correct_answer": "240",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "120"
+            },
+            {
+              "label": "Drain",
+              "value": "240"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "120"
+              },
+              {
+                "label": "Drain",
+                "value": "240"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 120 min; outlet empties a full tank in 240 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "120"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "240"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 120 min; outlet empties a full tank in 240 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "360",
+                    "241",
+                    "240",
+                    "120"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "240"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 126 min; outlet empties a full tank in 252 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "126"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "252"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 126 min; outlet empties a full tank in 252 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "253",
+                    "252",
+                    "126",
+                    "378"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "252"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-pipe-net-rate-020",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "pipes_cisterns",
+      "difficulty": "medium",
+      "question": "Inlet fills a tank in 126 min; outlet empties a full tank in 252 min. Both run at constant rates. Time to fill empty tank?",
+      "title": "quant pipe net rate",
+      "options": [
+        "253",
+        "252",
+        "126",
+        "378"
+      ],
+      "correct_index": 1,
+      "correct_answer": "252",
+      "explanation": "Net rate is the difference of reciprocal times.",
+      "hints": [
+        "Subtract outlet rate."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "aptitude.pipes_cisterns",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:quant-pipe-net-rate",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "aptitude.pipes_cisterns",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Fill",
+              "value": "126"
+            },
+            {
+              "label": "Drain",
+              "value": "252"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "Subtract outlet rate.",
+            "cells": [
+              {
+                "label": "Fill",
+                "value": "126"
+              },
+              {
+                "label": "Drain",
+                "value": "252"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore quant pipe net rate",
+          "goal": "Net rate is the difference of reciprocal times.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Inlet fills a tank in 126 min; outlet empties a full tank in 252 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "126"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "252"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 126 min; outlet empties a full tank in 252 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "253",
+                    "252",
+                    "126",
+                    "378"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "252"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Inlet fills a tank in 12 min; outlet empties a full tank in 24 min. Both run at constant rates. Time to fill empty tank?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Fill",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Drain",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "Inlet fills a tank in 12 min; outlet empties a full tank in 24 min. Both run at constant rates. Time to fill empty tank?",
+                  "options": [
+                    "24",
+                    "12",
+                    "36",
+                    "25"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Net rate is the difference of reciprocal times.",
+                  "next_state": [
+                    {
+                      "label": "Minutes",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

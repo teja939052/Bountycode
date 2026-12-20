@@ -1,0 +1,1424 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "java.jvm.architecture.01": {
+      "prompt": "Which artifact does a compatible JVM execute?",
+      "options": [
+        "Java source text",
+        "Java bytecode",
+        "A screenshot of the source"
+      ],
+      "correct_index": 1,
+      "explanation": "Bytecode is the compiler's output and the JVM's input.",
+      "kind": "formative_only"
+    },
+    "coding.variables.intro.01": {
+      "prompt": "int count = 5; count = 3; What is stored in count?",
+      "options": [
+        "8",
+        "3",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "Assignment replaces the value; it does not add.",
+      "kind": "formative_only"
+    },
+    "java.types_objects.01": {
+      "prompt": "int x = 4; int y = x; y = 6; What is x?",
+      "options": [
+        "6",
+        "0",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "The primitive value was copied into a distinct variable.",
+      "kind": "formative_only"
+    },
+    "java.arrays.declaration.01": {
+      "prompt": "For int[] a = {6,9,15,20}, which index selects 20?",
+      "options": [
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "Four elements have indices 0 through 3.",
+      "kind": "formative_only"
+    },
+    "java.methods.01": {
+      "prompt": "A Java method triple(int n) returns n * 3. What is triple(5)?",
+      "options": [
+        "8",
+        "15",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "The parameter receives 5 and the returned product is 15.",
+      "kind": "formative_only"
+    },
+    "c.pointers.dereference.01": {
+      "prompt": "int x=2; int *p=&x; *p=8; What is x?",
+      "options": [
+        "2",
+        "8",
+        "An address"
+      ],
+      "correct_index": 1,
+      "explanation": "Dereferencing p accesses the int x.",
+      "kind": "formative_only"
+    },
+    "c.loops.for.01": {
+      "prompt": "How many times does the body of for(int i=1;i<4;i++) run?",
+      "options": [
+        "4",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "explanation": "The body runs at 1, 2 and 3.",
+      "kind": "formative_only"
+    },
+    "cpp.references.intro.01": {
+      "prompt": "int x=8; int y=x; y=2; What is x?",
+      "options": [
+        "8",
+        "2",
+        "10"
+      ],
+      "correct_index": 0,
+      "explanation": "This declaration creates a copy, unlike int& y=x.",
+      "kind": "formative_only"
+    },
+    "cpp.stl.vector.01": {
+      "prompt": "A vector with four elements receives one push_back. What is its last valid index?",
+      "options": [
+        "5",
+        "4",
+        "3"
+      ],
+      "correct_index": 1,
+      "explanation": "The size is now five, so the final index is four.",
+      "kind": "formative_only"
+    },
+    "python.aliasing.mutation.01": {
+      "prompt": "a=[2,4]; b=a.copy(); b[1]=9; What is a[1]?",
+      "options": [
+        "9",
+        "4",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "The shallow copy creates a separate flat list.",
+      "kind": "formative_only"
+    },
+    "python.loops.for_range.01": {
+      "prompt": "Which values does range(3,10,3) produce?",
+      "options": [
+        "3,6,9",
+        "3,6,9,10",
+        "3,4,5,6,7,8,9"
+      ],
+      "correct_index": 0,
+      "explanation": "The step is three and ten is excluded.",
+      "kind": "formative_only"
+    },
+    "dsa.binary_search.01": {
+      "prompt": "Sorted [2,4,6,8,10], target 2. After comparing middle index 2, which inclusive interval remains?",
+      "options": [
+        "2..4",
+        "0..1",
+        "0..2"
+      ],
+      "correct_index": 1,
+      "explanation": "The middle value 6 is too large, so exclude it and everything to its right.",
+      "kind": "formative_only"
+    },
+    "dsa.sliding_window.max_sum.01": {
+      "prompt": "For [4,1,6,2] and k=2, what is the maximum consecutive window sum?",
+      "options": [
+        "7",
+        "8",
+        "11"
+      ],
+      "correct_index": 1,
+      "explanation": "The window sums are 5, 7 and 8; the maximum is 8.",
+      "kind": "formative_only"
+    },
+    "sql.join.inner.01": {
+      "prompt": "Table A has IDs 1 and 2. Table B contains three rows with ID 2 only. How many rows does an inner join on ID return?",
+      "options": [
+        "2",
+        "3",
+        "1"
+      ],
+      "correct_index": 1,
+      "explanation": "Each matching pair contributes a row, and ID 2 has three matches.",
+      "kind": "formative_only"
+    },
+    "os.cpu_scheduling_round_robin.01": {
+      "prompt": "All jobs arrive at zero in queue A(4), B(1), C(2); quantum 2, no overhead. Which finishes first?",
+      "options": [
+        "A",
+        "C",
+        "B"
+      ],
+      "correct_index": 2,
+      "explanation": "A runs for two units, then B finishes in one unit.",
+      "kind": "formative_only"
+    },
+    "networking.dns.01": {
+      "prompt": "Which task belongs to DNS rather than HTTP?",
+      "options": [
+        "Rendering HTML",
+        "Finding address records for a hostname",
+        "Downloading the page body"
+      ],
+      "correct_index": 1,
+      "explanation": "DNS resolves name records; HTTP transfers application resources.",
+      "kind": "formative_only"
+    },
+    "aptitude.percentage.successive.01": {
+      "prompt": "A price of 500 rises by 10% and falls by 10%. What is the final price?",
+      "options": [
+        "500",
+        "495",
+        "490"
+      ],
+      "correct_index": 1,
+      "explanation": "500 × 1.1 × 0.9 = 495.",
+      "kind": "formative_only"
+    },
+    "aptitude.ratios.01": {
+      "prompt": "Split 360 in ratio 1:3. What is the smaller share?",
+      "options": [
+        "120",
+        "90",
+        "270"
+      ],
+      "correct_index": 1,
+      "explanation": "There are four shares of 90; the smaller part is one share.",
+      "kind": "formative_only"
+    },
+    "reasoning.syllogisms.01": {
+      "prompt": "All A are B. No B is C. Can any A be C under these premises?",
+      "options": [
+        "Yes, always",
+        "No",
+        "Cannot determine"
+      ],
+      "correct_index": 1,
+      "explanation": "Because A is a subset of B and B is disjoint from C, A is also disjoint from C.",
+      "kind": "formative_only"
+    },
+    "verbal.vocabulary_context.01": {
+      "prompt": "The room was immaculate; every surface was spotless. What does immaculate mean here?",
+      "options": [
+        "Crowded",
+        "Noisy",
+        "Very clean"
+      ],
+      "correct_index": 2,
+      "explanation": "Spotless supports the meaning very clean.",
+      "kind": "formative_only"
+    },
+    "c.structs.definition.01": {
+      "prompt": "struct Student s = {40,2}; s.year=3; What is s.marks?",
+      "options": [
+        "3",
+        "40",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "Only year changes; marks remains 40.",
+      "kind": "formative_only"
+    },
+    "cpp.stl.map.01": {
+      "prompt": "A map contains keys 5 and 7. Assign m[5]=12. What is its size?",
+      "options": [
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "Updating key 5 does not create a new key.",
+      "kind": "formative_only"
+    },
+    "python.variables.types.01": {
+      "prompt": "a=3; b=a; a=8; What is b?",
+      "options": [
+        "8",
+        "11",
+        "3"
+      ],
+      "correct_index": 2,
+      "explanation": "Rebinding a leaves b referring to 3.",
+      "kind": "formative_only"
+    },
+    "python.collections.lists.01": {
+      "prompt": "a=[2,5,7]; a[0]=6; What is len(a)?",
+      "options": [
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "An indexed update preserves the three positions.",
+      "kind": "formative_only"
+    },
+    "python.collections.dicts.01": {
+      "prompt": "d={'x':2,'y':4}; d['x']=6; What is d['y']?",
+      "options": [
+        "6",
+        "2",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "Only x is updated.",
+      "kind": "formative_only"
+    },
+    "java.interfaces.01": {
+      "prompt": "If class A implements Meter and its read returns 6, what does new A().read() return?",
+      "options": [
+        "0",
+        "6",
+        "Meter"
+      ],
+      "correct_index": 1,
+      "explanation": "The concrete method returns 6.",
+      "kind": "formative_only"
+    },
+    "pseudocode.tracing.01": {
+      "prompt": "a←4; b←a+3; a←9; PRINT b. What is printed?",
+      "options": [
+        "12",
+        "7",
+        "9"
+      ],
+      "correct_index": 1,
+      "explanation": "b receives 7 before a changes.",
+      "kind": "formative_only"
+    },
+    "dsa.arrays.traversal.01": {
+      "prompt": "What is the sum of an empty array with total initialized to 0?",
+      "options": [
+        "1",
+        "0",
+        "Undefined"
+      ],
+      "correct_index": 1,
+      "explanation": "No loop iterations occur.",
+      "kind": "formative_only"
+    },
+    "dsa.prefix_sum.01": {
+      "prompt": "For a=[4,-2,6], what is the inclusive sum of indices 1..2?",
+      "options": [
+        "8",
+        "-2",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "-2+6=4.",
+      "kind": "formative_only"
+    },
+    "dsa.hashing.frequency.01": {
+      "prompt": "In [2,2,5,2,5], what frequency is stored for 5?",
+      "options": [
+        "3",
+        "1",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "Two occurrences of 5.",
+      "kind": "formative_only"
+    },
+    "dsa.recursion.factorial.01": {
+      "prompt": "What is fact(0) in this function?",
+      "options": [
+        "0",
+        "1",
+        "Undefined"
+      ],
+      "correct_index": 1,
+      "explanation": "The base returns 1.",
+      "kind": "formative_only"
+    },
+    "dsa.trees.traversal.01": {
+      "prompt": "Root A has left child B and right child C, both leaves. Inorder?",
+      "options": [
+        "B A C",
+        "A B C",
+        "C B A"
+      ],
+      "correct_index": 0,
+      "explanation": "Visit B, A, C.",
+      "kind": "formative_only"
+    },
+    "dsa.graph.bfs.01": {
+      "prompt": "If vertex 4 is unreachable and distances start at -1, what remains at d[4]?",
+      "options": [
+        "0",
+        "-1",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Unvisited vertices retain -1.",
+      "kind": "formative_only"
+    },
+    "dsa.dp.fibonacci.01": {
+      "prompt": "What is fib(4) under bases fib(0)=0, fib(1)=1?",
+      "options": [
+        "2",
+        "3",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "fib(4)=fib(3)+fib(2)=2+1.",
+      "kind": "formative_only"
+    },
+    "dsa.greedy.01": {
+      "prompt": "Can [1,3) and [3,4) both be selected?",
+      "options": [
+        "Yes",
+        "No",
+        "Only with a gap"
+      ],
+      "correct_index": 0,
+      "explanation": "The half-open intervals touch but do not overlap.",
+      "kind": "formative_only"
+    },
+    "aptitude.percentage.fundamentals.01": {
+      "prompt": "What is 20% of 150?",
+      "options": [
+        "20",
+        "30",
+        "75"
+      ],
+      "correct_index": 1,
+      "explanation": "150 × 20 / 100 = 30.",
+      "kind": "formative_only"
+    },
+    "aptitude.profit_loss.01": {
+      "prompt": "Cost 400, selling 460. Profit percent?",
+      "options": [
+        "15%",
+        "60%",
+        "13%"
+      ],
+      "correct_index": 0,
+      "explanation": "60 / 400 × 100 = 15%.",
+      "kind": "formative_only"
+    },
+    "aptitude.compound_interest.01": {
+      "prompt": "100 at 10% for two years; final amount?",
+      "options": [
+        "120",
+        "121",
+        "110"
+      ],
+      "correct_index": 1,
+      "explanation": "100 × 1.1 × 1.1 = 121.",
+      "kind": "formative_only"
+    },
+    "aptitude.combined_work.01": {
+      "prompt": "One worker takes 18 days. Six identical workers take?",
+      "options": [
+        "3",
+        "12",
+        "108"
+      ],
+      "correct_index": 0,
+      "explanation": "18 / 6 = 3 days.",
+      "kind": "formative_only"
+    },
+    "aptitude.relative_speed.01": {
+      "prompt": "90 km apart at 15 and 30 km/h. Time?",
+      "options": [
+        "6 hours",
+        "2 hours",
+        "3 hours"
+      ],
+      "correct_index": 1,
+      "explanation": "90 / 45 = 2 hours.",
+      "kind": "formative_only"
+    },
+    "aptitude.probability.01": {
+      "prompt": "Two green and six yellow balls. Probability of green?",
+      "options": [
+        "1/3",
+        "3/4",
+        "1/4"
+      ],
+      "correct_index": 2,
+      "explanation": "2/8 = 1/4.",
+      "kind": "formative_only"
+    },
+    "aptitude.hcf_lcm.01": {
+      "prompt": "GCD of 20 and 30?",
+      "options": [
+        "5",
+        "10",
+        "60"
+      ],
+      "correct_index": 1,
+      "explanation": "30 mod 20 = 10; 20 mod 10 = 0.",
+      "kind": "formative_only"
+    },
+    "reasoning.number_series.01": {
+      "prompt": "Start 2, constant difference 4. Fifth term?",
+      "options": [
+        "18",
+        "20",
+        "16"
+      ],
+      "correct_index": 0,
+      "explanation": "2 + four increments of 4 = 18.",
+      "kind": "formative_only"
+    },
+    "reasoning.direction_sense.01": {
+      "prompt": "Walk 7 east then 4 west. East displacement?",
+      "options": [
+        "11 m",
+        "4 m",
+        "3 m"
+      ],
+      "correct_index": 2,
+      "explanation": "7−4=3 m.",
+      "kind": "formative_only"
+    },
+    "verbal.sentence_correction.01": {
+      "prompt": "The list of items ___ complete.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct_index": 1,
+      "explanation": "List is singular.",
+      "kind": "formative_only"
+    },
+    "sql.select.01": {
+      "prompt": "SELECT id FROM a four-row table without DISTINCT or filters returns how many rows?",
+      "options": [
+        "1",
+        "4",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "Each source row contributes one projected row.",
+      "kind": "formative_only"
+    },
+    "sql.constraints.01": {
+      "prompt": "Parent IDs 4 and 7. A child references 4. Other fields are valid. Result?",
+      "options": [
+        "Rejected",
+        "Allowed",
+        "Parent deleted"
+      ],
+      "correct_index": 1,
+      "explanation": "Parent 4 exists.",
+      "kind": "formative_only"
+    },
+    "sql.acid.01": {
+      "prompt": "Committed balance 80; subtract 20 in a transaction; roll back. Final balance?",
+      "options": [
+        "60",
+        "20",
+        "80"
+      ],
+      "correct_index": 2,
+      "explanation": "The committed value stays 80.",
+      "kind": "formative_only"
+    },
+    "os.cpu_scheduling_fcfs.01": {
+      "prompt": "A and B arrive at zero in that order, A burst 6. B waiting time?",
+      "options": [
+        "6",
+        "0",
+        "B's own burst"
+      ],
+      "correct_index": 0,
+      "explanation": "B starts after A completes.",
+      "kind": "formative_only"
+    },
+    "os.virtual_memory_paging.01": {
+      "prompt": "For size 128, address 257, page and offset?",
+      "options": [
+        "2,1",
+        "1,2",
+        "3,1"
+      ],
+      "correct_index": 0,
+      "explanation": "257 = 2 × 128 + 1.",
+      "kind": "formative_only"
+    },
+    "os.deadlocks.01": {
+      "prompt": "P waits for Q, but Q is running and will release its resource. Is a circular wait established?",
+      "options": [
+        "Yes",
+        "No",
+        "Always"
+      ],
+      "correct_index": 1,
+      "explanation": "There is no cycle in this scenario.",
+      "kind": "formative_only"
+    },
+    "networking.subnetting.01": {
+      "prompt": "Split a /24 into /28 blocks. Number of blocks?",
+      "options": [
+        "8",
+        "16",
+        "32"
+      ],
+      "correct_index": 1,
+      "explanation": "2^(28−24)=16.",
+      "kind": "formative_only"
+    },
+    "networking.http_https.01": {
+      "prompt": "HTTP 201 belongs to which class?",
+      "options": [
+        "Success",
+        "Redirection",
+        "Client error"
+      ],
+      "correct_index": 0,
+      "explanation": "201 is 2xx.",
+      "kind": "formative_only"
+    },
+    "networking.routing.01": {
+      "prompt": "If matching routes are /0 and /16 only, which wins?",
+      "options": [
+        "/0",
+        "/16",
+        "Neither"
+      ],
+      "correct_index": 1,
+      "explanation": "/16 is the longer matching prefix.",
+      "kind": "formative_only"
+    },
+    "software_engineering.testing_unit.01": {
+      "prompt": "Valid integer x is 10 through 20. Which nearest integer above the upper boundary is invalid?",
+      "options": [
+        "20",
+        "21",
+        "19"
+      ],
+      "correct_index": 1,
+      "explanation": "21 is just above 20.",
+      "kind": "formative_only"
+    },
+    "software_engineering.ci_cd.01": {
+      "prompt": "Build takes 2 min, tests 3 min and fail; deployment is blocked. Elapsed stage time?",
+      "options": [
+        "5",
+        "3",
+        "7"
+      ],
+      "correct_index": 0,
+      "explanation": "Only build and tests run.",
+      "kind": "formative_only"
+    },
+    "dsa.sorting.bubble.01": {
+      "prompt": "Which pair is swapped first in [2, 2, 1]?",
+      "options": [
+        "The equal 2s",
+        "The second 2 and 1",
+        "No pair"
+      ],
+      "correct_index": 1,
+      "explanation": "Strict greater-than leaves equal neighbors unchanged.",
+      "kind": "formative_only"
+    },
+    "dsa.graph.dfs.01": {
+      "prompt": "For edges A-B and B-C, DFS from C visits which order?",
+      "options": [
+        "C B A",
+        "C A B",
+        "B C A"
+      ],
+      "correct_index": 0,
+      "explanation": "C reaches B first, then A.",
+      "kind": "formative_only"
+    },
+    "dsa.backtracking.01": {
+      "prompt": "Queen at (0,2): which column in row 1 is safe?",
+      "options": [
+        "0",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "explanation": "Columns 1 and 3 are diagonal attacks; 2 is vertical.",
+      "kind": "formative_only"
+    },
+    "sql.normalization.01": {
+      "prompt": "Order_id determines customer_id, which determines customer_name. What is the dependency from order_id to customer_name?",
+      "options": [
+        "Transitive",
+        "Multivalued by necessity",
+        "No dependency"
+      ],
+      "correct_index": 0,
+      "explanation": "The dependency follows through customer_id.",
+      "kind": "formative_only"
+    },
+    "sql.indexes.01": {
+      "prompt": "Which operation can incur extra index maintenance?",
+      "options": [
+        "Inserting a row",
+        "Reading a static diagram",
+        "Renaming a local variable"
+      ],
+      "correct_index": 0,
+      "explanation": "An insert may require updating an index.",
+      "kind": "formative_only"
+    },
+    "aptitude.averages.01": {
+      "prompt": "Five values have mean 12. What is their sum?",
+      "options": [
+        "17",
+        "60",
+        "2.4"
+      ],
+      "correct_index": 1,
+      "explanation": "Mean times count is 60.",
+      "kind": "formative_only"
+    },
+    "reasoning.blood_relations.01": {
+      "prompt": "A is the parent of B. B is the parent of C. A is what to C?",
+      "options": [
+        "Sibling",
+        "Grandparent",
+        "Child"
+      ],
+      "correct_index": 1,
+      "explanation": "Two parent links give a grandparent relationship.",
+      "kind": "formative_only"
+    },
+    "dsa.heap.ops.01": {
+      "kind": "formative_only",
+      "prompt": "For a min-heap containing 6, 4, 8, what is the minimum after extracting once?",
+      "options": [
+        "6",
+        "4",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "Removing 4 leaves 6 and 8."
+    },
+    "dsa.linked_list.reversal.01": {
+      "kind": "formative_only",
+      "prompt": "At the end of reversing a nonempty singly linked list, where does prev point?",
+      "options": [
+        "Old head in every case",
+        "Null in every case",
+        "New head"
+      ],
+      "correct_index": 2,
+      "explanation": "The last processed node becomes the new head."
+    },
+    "pseudocode.nested.01": {
+      "kind": "formative_only",
+      "prompt": "For j=1 to 5 and k=1 to j inclusive, what is the total?",
+      "options": [
+        "5",
+        "15",
+        "25"
+      ],
+      "correct_index": 1,
+      "explanation": "The triangular sum is 5×6/2."
+    },
+    "sql.group_by_having.01": {
+      "kind": "formative_only",
+      "prompt": "A=2, B=2, C=5. HAVING COUNT(*) > 2 keeps which group?",
+      "options": [
+        "C only",
+        "A and B",
+        "All groups"
+      ],
+      "correct_index": 0,
+      "explanation": "Strictly greater than 2 excludes both equal counts."
+    },
+    "sql.null_three_valued.01": {
+      "kind": "formative_only",
+      "prompt": "Values are NULL, 2, 2, 3. WHERE k = 2 returns how many rows?",
+      "options": [
+        "3",
+        "4",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "Both 2 rows qualify; NULL and 3 do not."
+    },
+    "aptitude.mixtures.01": {
+      "kind": "formative_only",
+      "prompt": "Mix 3 L at 10% and 1 L at 50%. What is the concentration?",
+      "options": [
+        "40%",
+        "20%",
+        "30%"
+      ],
+      "correct_index": 1,
+      "explanation": "0.3+0.5=0.8 L solute out of 4 L, or 20%."
+    },
+    "interview.problem_solving.01": {
+      "kind": "formative_only",
+      "prompt": "Which response best demonstrates testing awareness?",
+      "options": [
+        "Give a normal case and relevant boundary cases",
+        "Say the code looks correct",
+        "Ignore absent targets"
+      ],
+      "correct_index": 0,
+      "explanation": "Concrete cases make assumptions and correctness checkable."
+    },
+    "java.strings.immutable.01": {
+      "kind": "formative_only",
+      "prompt": "String a = \"hi\"; String b = a; a = a + \"!\"; What is b?",
+      "options": [
+        "hi",
+        "hi!",
+        "!"
+      ],
+      "correct_index": 0,
+      "explanation": "Reassigning a does not mutate the object referenced by b."
+    },
+    "java.strings.stringbuilder.01": {
+      "kind": "formative_only",
+      "prompt": "A StringBuilder holds \"abc\". After insert(1, \"X\"), what is the text?",
+      "options": [
+        "Xabc",
+        "aXbc",
+        "abXc"
+      ],
+      "correct_index": 1,
+      "explanation": "Insertion at index 1 occurs before the character b."
+    },
+    "java.collections.hashmap.01": {
+      "kind": "formative_only",
+      "prompt": "After put(\"x\", 1), put(\"y\", 2), put(\"x\", 9), what is size()?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 1,
+      "explanation": "There are two distinct keys; replacing x adds no key."
+    },
+    "java.exceptions.try_catch.01": {
+      "kind": "formative_only",
+      "prompt": "If try prints A normally, catch prints B only on error, and finally prints C, what is printed on the normal path?",
+      "options": [
+        "ABC",
+        "AC",
+        "AB"
+      ],
+      "correct_index": 1,
+      "explanation": "A matching catch is skipped when no exception is thrown."
+    },
+    "python.collections.lists.slicing.01": {
+      "kind": "formative_only",
+      "prompt": "What is [1,2,3,4][1:1]?",
+      "options": [
+        "[2]",
+        "[]",
+        "[1]"
+      ],
+      "correct_index": 1,
+      "explanation": "Equal start and stop select no elements."
+    },
+    "python.functions.default_args.01": {
+      "kind": "formative_only",
+      "prompt": "def f(x, a=None): a = [] if a is None else a; a.append(x); return a. Calling f(7) then f(8) gives what on the second call?",
+      "options": [
+        "[7, 8]",
+        "[8]",
+        "[7]"
+      ],
+      "correct_index": 1,
+      "explanation": "Each omitted argument creates a new list."
+    },
+    "python.collections.sets.01": {
+      "kind": "formative_only",
+      "prompt": "What is len(set([4,4,5,4]))?",
+      "options": [
+        "4",
+        "2",
+        "1"
+      ],
+      "correct_index": 1,
+      "explanation": "The only distinct values are 4 and 5."
+    },
+    "python.loops.break_continue.01": {
+      "kind": "formative_only",
+      "prompt": "A loop visits 0,1,2,3. It breaks before printing when n==1. Which values print?",
+      "options": [
+        "0",
+        "0,2,3",
+        "1"
+      ],
+      "correct_index": 0,
+      "explanation": "The loop ends at 1 before printing it."
+    },
+    "c.arrays.bounds.01": {
+      "kind": "formative_only",
+      "prompt": "A C array has 6 elements. Which index is invalid?",
+      "options": [
+        "0",
+        "5",
+        "6"
+      ],
+      "correct_index": 2,
+      "explanation": "Index 6 is one past the last element; it must not be dereferenced."
+    },
+    "cpp.copy_constructor.01": {
+      "kind": "formative_only",
+      "prompt": "Two objects each have a raw pointer copied from the same address. What does a default memberwise copy duplicate?",
+      "options": [
+        "The pointed-to allocation",
+        "The pointer address",
+        "A new independent owner"
+      ],
+      "correct_index": 1,
+      "explanation": "Memberwise copying duplicates the pointer value, not the allocation."
+    },
+    "cpp.stl.set.01": {
+      "kind": "formative_only",
+      "prompt": "A std::set<int> contains {2,5,8}. After erase(5), what is count(5)?",
+      "options": [
+        "1",
+        "0",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "The key 5 is absent after deletion."
+    },
+    "dsa.binary_search_boundary.01": {
+      "kind": "formative_only",
+      "prompt": "For [2,4,4,9], what is lower_bound(5)?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "explanation": "Index 3 is the first value at least 5."
+    },
+    "dsa.monotonic_stack.01": {
+      "kind": "formative_only",
+      "prompt": "Next strictly greater values for [5,2,2] (use -1 when absent)?",
+      "options": [
+        "[-1, 2, -1]",
+        "[-1, -1, -1]",
+        "[2, 2, -1]"
+      ],
+      "correct_index": 1,
+      "explanation": "No later value is strictly greater than any element."
+    },
+    "sql.order_by.01": {
+      "kind": "formative_only",
+      "prompt": "Rows (3,20),(1,20),(2,10). ORDER BY score ASC, id DESC. Which ID order?",
+      "options": [
+        "2,3,1",
+        "2,1,3",
+        "3,1,2"
+      ],
+      "correct_index": 0,
+      "explanation": "Score 10 is first; equal 20s are sorted by descending ID."
+    },
+    "sql.exists.01": {
+      "kind": "formative_only",
+      "prompt": "Customers 4,5,6; orders for 4 and 4. Which IDs pass NOT EXISTS for matching orders, in ascending order?",
+      "options": [
+        "4",
+        "5,6",
+        "4,4"
+      ],
+      "correct_index": 1,
+      "explanation": "Only customers 5 and 6 have no matching order."
+    },
+    "aptitude.discounts.01": {
+      "kind": "formative_only",
+      "prompt": "On ₹500, a 10% discount followed by a 20% discount leaves?",
+      "options": [
+        "₹350",
+        "₹360",
+        "₹400"
+      ],
+      "correct_index": 1,
+      "explanation": "500 × 0.9 × 0.8 = 360."
+    },
+    "aptitude.simple_interest.advanced.01": {
+      "kind": "formative_only",
+      "prompt": "₹8,000 earns ₹480 at 8% simple interest. How long?",
+      "options": [
+        "6 months",
+        "9 months",
+        "12 months"
+      ],
+      "correct_index": 1,
+      "explanation": "480/(8000 × 0.08)=0.75 years."
+    },
+    "aptitude.pipes_cisterns.01": {
+      "kind": "formative_only",
+      "prompt": "An inlet fills in 8 hours; an outlet empties in 24 hours. Net filling time?",
+      "options": [
+        "12 hours",
+        "16 hours",
+        "32 hours"
+      ],
+      "correct_index": 0,
+      "explanation": "1/8 − 1/24 = 1/12."
+    },
+    "aptitude.trains_boats.01": {
+      "kind": "formative_only",
+      "prompt": "A 150 m train at 54 km/h crosses a 150 m platform. Time?",
+      "options": [
+        "10 s",
+        "20 s",
+        "30 s"
+      ],
+      "correct_index": 1,
+      "explanation": "54 km/h=15 m/s; 300/15=20."
+    },
+    "aptitude.permutations.01": {
+      "kind": "formative_only",
+      "prompt": "From 6 people, select a captain and vice captain. How many ways?",
+      "options": [
+        "15",
+        "30",
+        "36"
+      ],
+      "correct_index": 1,
+      "explanation": "6 × 5 = 30."
+    },
+    "aptitude.combinations.01": {
+      "kind": "formative_only",
+      "prompt": "Choose two of eight books, order irrelevant. How many sets?",
+      "options": [
+        "56",
+        "28",
+        "16"
+      ],
+      "correct_index": 1,
+      "explanation": "8 × 7 / 2 = 28."
+    },
+    "aptitude.geometry.mensuration.01": {
+      "kind": "formative_only",
+      "prompt": "A 10 m by 6 m rectangle doubles both dimensions. New area?",
+      "options": [
+        "120 m²",
+        "240 m²",
+        "60 m²"
+      ],
+      "correct_index": 1,
+      "explanation": "20 × 12 = 240."
+    },
+    "aptitude.data_interpretation.01": {
+      "kind": "formative_only",
+      "prompt": "Group A has 8 of 10 passes, group B has 18 of 30. Overall rate?",
+      "options": [
+        "70%",
+        "65%",
+        "60%"
+      ],
+      "correct_index": 1,
+      "explanation": "26/40 = 65%."
+    },
+    "reasoning.seating.linear.02": {
+      "kind": "formative_only",
+      "prompt": "Four seats. P at 4, Q immediately left of P, R at 1. Who sits at 2 if S is the remaining person?",
+      "options": [
+        "Q",
+        "S",
+        "R"
+      ],
+      "correct_index": 1,
+      "explanation": "R=1, S=2, Q=3, P=4."
+    },
+    "reasoning.coding_decoding.01": {
+      "kind": "formative_only",
+      "prompt": "Encode YZA using a shift of +2 with wrap.",
+      "options": [
+        "ABC",
+        "ZAB",
+        "CDE"
+      ],
+      "correct_index": 0,
+      "explanation": "Y→A, Z→B, A→C."
+    },
+    "reasoning.ordering.01": {
+      "kind": "formative_only",
+      "prompt": "In a line of 40, a person is 13th from the left. Rank from right?",
+      "options": [
+        "27",
+        "28",
+        "29"
+      ],
+      "correct_index": 1,
+      "explanation": "40−13+1=28."
+    },
+    "reasoning.constraint_satisfaction.01": {
+      "kind": "formative_only",
+      "prompt": "Three tasks A,B,C occupy slots 1–3. B is after A, C is slot 2. Which task is slot 3?",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct_index": 1,
+      "explanation": "A must be 1 and B must be 3."
+    },
+    "os.page_replacement_fifo.01": {
+      "kind": "formative_only",
+      "prompt": "Two empty frames, FIFO references 4,5,4,6,5. Faults?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 0,
+      "explanation": "4,5,6 fault; repeated 4 and final 5 hit."
+    },
+    "os.page_replacement_lru.01": {
+      "kind": "formative_only",
+      "prompt": "Two frames with references 7,8,7,9,8 using LRU. Faults?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "7,8,9,8 fault; the second 7 hits."
+    },
+    "networking.load_balancing.01": {
+      "kind": "formative_only",
+      "prompt": "Two servers X,Y; start at X, strict alternation. Request 11 goes where?",
+      "options": [
+        "X",
+        "Y",
+        "Both"
+      ],
+      "correct_index": 0,
+      "explanation": "Odd requests go to X."
+    },
+    "networking.cdn.01": {
+      "kind": "formative_only",
+      "prompt": "400 requests, 60 origin misses, all others hits. Hit percentage?",
+      "options": [
+        "15%",
+        "85%",
+        "90%"
+      ],
+      "correct_index": 1,
+      "explanation": "340/400 = 85%."
+    },
+    "software_engineering.testing_integration.01": {
+      "kind": "formative_only",
+      "prompt": "A frontend mock uses old API field names while the backend returns new ones. Which test targets the real contract?",
+      "options": [
+        "Contract/integration test",
+        "Font test",
+        "Single pure function test"
+      ],
+      "correct_index": 0,
+      "explanation": "It verifies the actual shared request/response shape."
+    },
+    "software_engineering.tdd.01": {
+      "kind": "formative_only",
+      "prompt": "After green, you simplify internals without changing observable behavior. What must remain true?",
+      "options": [
+        "Existing tests pass",
+        "All tests are removed",
+        "Expected outputs are changed"
+      ],
+      "correct_index": 0,
+      "explanation": "Refactoring preserves observable behavior."
+    },
+    "english.grammar.subject_verb.01": {
+      "kind": "formative_only",
+      "prompt": "The box of pencils ___ missing.",
+      "options": [
+        "is",
+        "are",
+        "have"
+      ],
+      "correct_index": 0,
+      "explanation": "Box is the singular subject."
+    },
+    "english.grammar.articles.01": {
+      "kind": "formative_only",
+      "prompt": "Choose: She gave ___ honest answer.",
+      "options": [
+        "a",
+        "an",
+        "many"
+      ],
+      "correct_index": 1,
+      "explanation": "Honest begins with a vowel sound."
+    },
+    "english.grammar.tenses.01": {
+      "kind": "formative_only",
+      "prompt": "Last Monday, she ___ the interview.",
+      "options": [
+        "attended",
+        "attends",
+        "will attend"
+      ],
+      "correct_index": 0,
+      "explanation": "Last Monday specifies a finished past period."
+    },
+    "english.para_jumbles.01": {
+      "kind": "formative_only",
+      "prompt": "A: Finally, it cooled. B: First, the kettle boiled. C: Next, the heat was switched off. Order?",
+      "options": [
+        "BCA",
+        "ACB",
+        "CAB"
+      ],
+      "correct_index": 0,
+      "explanation": "First, next, finally establish B-C-A."
+    },
+    "english.reading_comp.02": {
+      "kind": "formative_only",
+      "prompt": "A survey found 60 of 100 respondents use buses. Does this prove 60% of all residents use buses?",
+      "options": [
+        "Yes",
+        "No, representativeness is not established",
+        "Yes, if buses are cheap"
+      ],
+      "correct_index": 1,
+      "explanation": "The sample result alone does not establish population prevalence."
+    },
+    "english.email_etiquette.01": {
+      "kind": "formative_only",
+      "prompt": "Which closing is actionable and polite?",
+      "options": [
+        "Reply now",
+        "Please confirm your availability by Friday.",
+        "Whatever"
+      ],
+      "correct_index": 1,
+      "explanation": "It states a clear request and deadline politely."
+    },
+    "pseudocode.scope.01": {
+      "kind": "formative_only",
+      "prompt": "x←4; f(a) returns a×2; y←f(x). What remains x?",
+      "options": [
+        "4",
+        "8",
+        "2"
+      ],
+      "correct_index": 0,
+      "explanation": "Pass-by-value does not update x."
+    },
+    "pseudocode.recursive.01": {
+      "kind": "formative_only",
+      "prompt": "G(0)=1; G(n)=2×G(n−1) for n>0. G(3)?",
+      "options": [
+        "6",
+        "8",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Each return doubles; 1→2→4→8."
+    },
+    "pseudocode.precedence.01": {
+      "kind": "formative_only",
+      "prompt": "Evaluate 8−2×3 with the same rules.",
+      "options": [
+        "18",
+        "2",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "Multiply 2×3, then subtract from 8."
+    },
+    "pseudocode.off_by_one.01": {
+      "kind": "formative_only",
+      "prompt": "For a 5-element array, which condition visits every valid index starting at 0?",
+      "options": [
+        "i≤5",
+        "i<5",
+        "i<4"
+      ],
+      "correct_index": 1,
+      "explanation": "The valid indices are 0 through 4."
+    },
+    "pseudocode.accumulators.01": {
+      "kind": "formative_only",
+      "prompt": "For [3,6,9], sum and count values divisible by 3.",
+      "options": [
+        "18,3",
+        "3,18",
+        "9,3"
+      ],
+      "correct_index": 0,
+      "explanation": "All three are selected."
+    },
+    "dsa.union_find.01": {
+      "kind": "formative_only",
+      "prompt": "Five isolated nodes; union 0–1, 1–2, 0–2. Components?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Only two unions merge distinct components; five minus two is three."
+    },
+    "dsa.segment_tree.01": {
+      "kind": "formative_only",
+      "prompt": "Array [1,2,3,4], update index 2 to 8. Total?",
+      "options": [
+        "10",
+        "15",
+        "18"
+      ],
+      "correct_index": 1,
+      "explanation": "Replace 3 by 8, increasing the total by 5."
+    },
+    "dsa.fenwick_tree.01": {
+      "kind": "formative_only",
+      "prompt": "prefix(5)=20 and prefix(2)=7. Sum of positions 3..5?",
+      "options": [
+        "13",
+        "27",
+        "7"
+      ],
+      "correct_index": 0,
+      "explanation": "20−7=13."
+    },
+    "dsa.graph_topological.01": {
+      "kind": "formative_only",
+      "prompt": "Edges X→Y, Y→Z. Which ordering is valid?",
+      "options": [
+        "Z,Y,X",
+        "X,Z,Y",
+        "X,Y,Z"
+      ],
+      "correct_index": 2,
+      "explanation": "Every edge points forward in X,Y,Z."
+    },
+    "dsa.graph_dijkstra.01": {
+      "kind": "formative_only",
+      "prompt": "S→X=8, S→Y=3, Y→X=2. Shortest distance to X?",
+      "options": [
+        "8",
+        "5",
+        "11"
+      ],
+      "correct_index": 1,
+      "explanation": "The route through Y costs 5."
+    },
+    "dsa.coin_change.01": {
+      "kind": "formative_only",
+      "prompt": "Coins 1,4,5; amount 8. Minimum?",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "4+4 uses two coins."
+    },
+    "dsa.lcs.01": {
+      "kind": "formative_only",
+      "prompt": "LCS length for AXBY and ABY?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "ABY occurs in both in order."
+    },
+    "dsa.lis.01": {
+      "kind": "formative_only",
+      "prompt": "LIS length for [5,4,3,2]?",
+      "options": [
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "No later value is greater than an earlier value."
+    },
+    "dsa.knapsack_01.01": {
+      "kind": "formative_only",
+      "prompt": "Capacity 3, only one item of weight 1 and value 5. Maximum value?",
+      "options": [
+        "5",
+        "15",
+        "0"
+      ],
+      "correct_index": 0,
+      "explanation": "0/1 means this one item can be selected at most once."
+    },
+    "dsa.trie.ops.01": {
+      "kind": "formative_only",
+      "prompt": "Insert tea and team. Which statement is true?",
+      "options": [
+        "tea is not stored",
+        "tea and team are both stored",
+        "Only team is stored"
+      ],
+      "correct_index": 1,
+      "explanation": "Both terminal markers remain set."
+    },
+    "dsa.intervals.01": {
+      "kind": "formative_only",
+      "prompt": "Merge closed [2,10] and [4,6].",
+      "options": [
+        "[2,6]",
+        "[4,10]",
+        "[2,10]"
+      ],
+      "correct_index": 2,
+      "explanation": "The smaller interval is contained in the larger."
+    },
+    "dsa.sorting.merge.01": {
+      "kind": "formative_only",
+      "prompt": "Merge sort splits roughly in half and merges each level in O(n). Overall time?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)"
+      ],
+      "correct_index": 1,
+      "explanation": "There are logarithmically many levels with linear work per level."
+    },
+    "dsa.bit_manipulation.01": {
+      "kind": "formative_only",
+      "prompt": "For 5 (binary 101) and 3 (binary 011), XOR?",
+      "options": [
+        "6",
+        "7",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "101 XOR 011 = 110, or 6."
+    },
+    "dsa.edit_distance.01": {
+      "kind": "formative_only",
+      "prompt": "Transform 'ab' to 'acb' with these operations.",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 0,
+      "explanation": "Insert c between a and b."
+    },
+    "dsa.arrays.two_sum.01": {
+      "kind": "formative_only",
+      "prompt": "Sorted [2,4,6,9], target 5. Current outer sum 11. Which move is safe?",
+      "options": [
+        "Increase left",
+        "Decrease right",
+        "Return the outer pair"
+      ],
+      "correct_index": 1,
+      "explanation": "Even the smallest available left with this right is too large."
+    }
+  }
+}

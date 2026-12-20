@@ -1,7 +1,9 @@
-import { getSupabaseAccessToken, isSupabaseAuth, hasSupabaseSession } from "../auth/supabaseClient";
+import { getSupabaseAccessToken, isSupabaseAuth, hasSupabaseSession, getSupabaseSessionEpoch } from "../auth/supabaseClient";
 export const API_BASE = import.meta.env.VITE_API_URL || "";
 
 let authToken: string | null = null;
+let apiSessionEpoch=0;
+export function invalidateApiSession(){apiSessionEpoch++;clearApiCache();}
 
 export function setAuthToken(token: string | null) {
   authToken = token;
@@ -24,55 +26,40 @@ export interface ApiRequestOptions extends RequestInit {
   timeoutMs?: number;
 }
 
-const MEMORY_CACHE_TTL = 60000;
-const MAX_CACHE_SIZE = 200;
-const memoryCache = new Map<string, { data: unknown; timestamp: number }>();
-const inFlight = new Map<string, Promise<unknown>>();
-let refreshPromise: Promise<void> | null = null;
-
-async function ensureAuth() {
-  if (isSupabaseAuth || hasSupabaseSession()) {
-    const token = await getSupabaseAccessToken(true);
-    setAuthToken(token);
-    if (!token) throw new Error("Session expired");
-    return;
-  }
-  if (refreshPromise) return refreshPromise;
-  refreshPromise = fetch(`${API_BASE}/api/v1/auth/refresh`, {
-    method: "POST",
-    credentials: "include",
-  })
-    .then(async (res) => {
-      if (!res.ok) throw new Error("Session expired");
-      const data = await res.json().catch(() => ({}));
-      if ((data as { token?: string }).token) {
-        setAuthToken((data as { token: string }).token);
-      }
-    })
-    .finally(() => { refreshPromise = null; });
-  return refreshPromise;
+// No authenticated response cache. Concurrent refreshes are scoped to an identity epoch.
+let refreshPromise:{epoch:number;promise:Promise<void>}|null=null;
+export function clearApiCache(){/* compatibility: authenticated responses are never cached */}
+function captureSession(){
+ const epoch=apiSessionEpoch,supaEpoch=getSupabaseSessionEpoch();
+ return ()=>epoch===apiSessionEpoch&&supaEpoch===getSupabaseSessionEpoch();
 }
-
-export function clearApiCache() {
-  memoryCache.clear();
+function assertCurrent(current:()=>boolean,signal?:AbortSignal|null){
+ if(signal?.aborted)throw new DOMException("Request aborted","AbortError");
+ if(!current())throw Error("Session changed; retry the request.");
 }
-
-function pruneCache() {
-  if (memoryCache.size <= MAX_CACHE_SIZE) return;
-  const now = Date.now();
-  for (const [key, entry] of memoryCache.entries()) {
-    if (now - entry.timestamp > MEMORY_CACHE_TTL) {
-      memoryCache.delete(key);
-    }
-  }
-  if (memoryCache.size > MAX_CACHE_SIZE) {
-    const entries = Array.from(memoryCache.entries());
-    entries.sort((a, b) => a[1].timestamp - b[1].timestamp);
-    const toRemove = entries.slice(0, memoryCache.size - MAX_CACHE_SIZE);
-    for (const [key] of toRemove) {
-      memoryCache.delete(key);
-    }
-  }
+async function ensureAuth(){
+ const current=captureSession(),epoch=apiSessionEpoch,before=getAuthToken();
+ if(isSupabaseAuth||hasSupabaseSession()){
+  const token=await getSupabaseAccessToken(true);
+  assertCurrent(current);
+  if(!token)throw Error("Session expired");
+  setAuthToken(token);
+  return;
+ }
+ if(refreshPromise?.epoch===epoch)return refreshPromise.promise;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ const promise=fetch(`${API_BASE}/api/v1/auth/refresh`,{
+  method:"POST",credentials:"include",cache:"no-store",signal:controller.signal,
+ }).then(async res=>{
+  if(!res.ok)throw Error("Session expired");
+  const data=await res.json();
+  assertCurrent(current);
+  if(getAuthToken()!==before)throw Error("Session changed; retry the request.");
+  if(typeof data.token!=="string"||!data.token)throw Error("Session expired");
+  setAuthToken(data.token);
+ }).finally(()=>{clearTimeout(timer);if(refreshPromise?.promise===promise)refreshPromise=null;});
+ refreshPromise={epoch,promise};
+ return promise;
 }
 
 export type ApiError = Error & {
@@ -178,7 +165,9 @@ export async function httpError(response: Response): Promise<ApiError> {
 }
 
 export async function requestBlob(endpoint: string, options: ApiRequestOptions = {}) {
-  if (isSupabaseAuth || hasSupabaseSession()) setAuthToken(await getSupabaseAccessToken());
+  const current=captureSession();
+  if (isSupabaseAuth || hasSupabaseSession()) {const token=await getSupabaseAccessToken();assertCurrent(current,options.signal);setAuthToken(token);}
+  const originalToken=getAuthToken();
   const headers: Record<string, string> = {
     ...(options.headers || {}),
   };
@@ -190,6 +179,7 @@ export async function requestBlob(endpoint: string, options: ApiRequestOptions =
       ...options,
       headers,
       credentials: "include",
+      cache:"no-store",
     });
   } catch {
     const err = new Error(unreachableMessage()) as ApiError;
@@ -205,11 +195,10 @@ export async function requestBlob(endpoint: string, options: ApiRequestOptions =
     throw await httpError(response);
   }
 
-  return response.blob();
-}
-
-function cacheKey(endpoint: string, options: ApiRequestOptions) {
-  return `${options.method || "GET"}:${endpoint}:${JSON.stringify(options.body || "")}`;
+  const blob=await response.blob();
+  assertCurrent(current,options.signal);
+  if(getAuthToken()!==originalToken)throw Error("Session changed; retry the request.");
+  return blob;
 }
 
 function sleep(ms: number) {
@@ -221,17 +210,6 @@ function isRetryable(status: number | undefined, error: unknown) {
   if (error && (error as Error).name === "TypeError") return true;
   if (error && (error as Error).name === "AbortError") return true;
   return false;
-}
-
-function isIdempotent(method?: string) {
-  return (
-    !method ||
-    method === "GET" ||
-    method === "HEAD" ||
-    method === "OPTIONS" ||
-    method === "PUT" ||
-    method === "DELETE"
-  );
 }
 
 export async function requestWithRetry<T = any>(
@@ -280,9 +258,9 @@ async function performRequest<T>(
   options: ApiRequestOptions,
   maxRetries: number
 ): Promise<T> {
-  if (options.signal?.aborted) throw new DOMException("Request aborted", "AbortError");
-  // Do not cache or share authenticated learner data across requests or accounts.
-  if (isSupabaseAuth || hasSupabaseSession()) setAuthToken(await getSupabaseAccessToken());
+  const current=captureSession();
+  assertCurrent(current,options.signal);
+  if (isSupabaseAuth || hasSupabaseSession()) {const token=await getSupabaseAccessToken();assertCurrent(current,options.signal);setAuthToken(token);}
   const method = (options.method || "GET").toUpperCase();
   const retrySafe = ["GET", "HEAD", "OPTIONS"].includes(method);
   const headers: Record<string, string> = {
@@ -300,7 +278,7 @@ async function performRequest<T>(
     // A retry must never silently switch the identity of an in-flight request.
     let requestToken = getAuthToken();
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      if (options.signal?.aborted) throw new DOMException("Request aborted", "AbortError");
+      assertCurrent(current,options.signal);
       if (getAuthToken() !== requestToken) throw new Error("Session changed; retry the request.");
       if (requestToken) headers.Authorization = `Bearer ${requestToken}`;
       else delete headers.Authorization;
@@ -312,10 +290,12 @@ async function performRequest<T>(
           cache: "no-store",
         });
 
-        if (response.status === 401 && !refreshed && !options.skipAuthRefresh) {
+        assertCurrent(current,options.signal);
+        if (response.status === 401 && retrySafe && !refreshed && !options.skipAuthRefresh) {
           try {
             refreshed = true;
             await ensureAuth();
+            assertCurrent(current,options.signal);
             requestToken = getAuthToken();
             attempt--;
             continue;
@@ -336,7 +316,7 @@ async function performRequest<T>(
         }
 
         const raw: T = await response.json();
-        if (options.signal?.aborted) throw new DOMException("Request aborted", "AbortError");
+        assertCurrent(current,options.signal);
         if (getAuthToken() !== requestToken) throw new Error("Session changed; retry the request.");
         if (raw && typeof raw === "object" && "success" in raw && raw.success === false) {
           const envelope = raw as { error?: { message?: unknown }; detail?: unknown };
@@ -354,6 +334,7 @@ async function performRequest<T>(
         return data;
       } catch (err) {
         lastError = err;
+        assertCurrent(current,options.signal);
         if (options.signal?.aborted || (err as Error)?.name === "AbortError") throw err;
         if (attempt < maxRetries && retrySafe && isRetryable(undefined, err)) {
           const delay = Math.min(500 * Math.pow(2, attempt), 3000);

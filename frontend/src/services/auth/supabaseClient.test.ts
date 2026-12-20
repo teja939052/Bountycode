@@ -328,3 +328,34 @@ describe("fast verified profile restoration",()=>{
   try{const c=await import("./supabaseClient");await c.signInWithPassword("test@example.com","pass");expect((await c.syncAppProfile(true)).user.id).toBe("existing");expect(f.mock.calls[1][1].method).toBe("GET");expect(f.mock.calls[2][1].method).toBe("POST");}finally{vi.unstubAllGlobals();vi.unstubAllEnvs();localStorage.clear();}
  });
 });
+
+describe("Supabase late refresh isolation",()=>{
+ beforeEach(()=>{vi.stubEnv("VITE_AUTH_PROVIDER","supabase");vi.stubEnv("VITE_SUPABASE_URL","https://test.supabase.co");vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY","sb_publishable_test_only");vi.resetModules();localStorage.clear()});
+ afterEach(()=>{vi.unstubAllGlobals();vi.unstubAllEnvs();vi.restoreAllMocks()});
+ it("cannot resurrect a cleared session",async()=>{
+  let finish!:(v:unknown)=>void;
+  const fetchMock=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>session()}).mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve}));
+  vi.stubGlobal("fetch",fetchMock);
+  const c=await import("./supabaseClient");
+  await c.signInWithPassword("student@example.edu","password");
+  const pending=c.getSupabaseAccessToken(true);
+  const checked=expect(pending).rejects.toThrow("Session changed");
+  c.clearSupabaseSession();
+  finish({ok:true,json:async()=>session()});
+  await checked;
+  expect(c.hasSupabaseSession()).toBe(false);
+ });
+ it("cannot replace a newer signed-in account",async()=>{
+  let finish!:(v:unknown)=>void;
+  const fetchMock=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>session()}).mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve})).mockResolvedValueOnce({ok:true,json:async()=>({...session(),access_token:"new-account"})});
+  vi.stubGlobal("fetch",fetchMock);
+  const c=await import("./supabaseClient");
+  await c.signInWithPassword("first@example.edu","password");
+  const pending=c.getSupabaseAccessToken(true);
+  const checked=expect(pending).rejects.toThrow("Session changed");
+  await c.signInWithPassword("second@example.edu","password");
+  finish({ok:true,json:async()=>session()});
+  await checked;
+  expect(await c.getSupabaseAccessToken()).toBe("new-account");
+ });
+});

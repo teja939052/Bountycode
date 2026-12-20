@@ -1,0 +1,3108 @@
+{
+  "schema_version": 1,
+  "batch": 7,
+  "family": "parametric:fixed-window",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-fixed-window-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [-4, 2, 1, 3, 4].",
+      "title": "fixed window",
+      "options": [
+        "7",
+        "-2",
+        "6",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "The valid window sums are -2, 3, 4, 7. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-4, 2, 1, 3, 4"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-4, 2, 1, 3, 4"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are -2, 3, 4, 7. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-4, 2, 1, 3, 4].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-4, 2, 1, 3, 4"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-4, 2, 1, 3, 4].",
+                  "options": [
+                    "7",
+                    "-2",
+                    "6",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are -2, 3, 4, 7. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "-2, 3, 4, 7"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-3, 3, 0, 4, 3].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-3, 3, 0, 4, 3"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-3, 3, 0, 4, 3].",
+                  "options": [
+                    "0",
+                    "8",
+                    "6",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 0, 7, 7. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "0, 7, 7"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [-3, 3, 0, 4, 3].",
+      "title": "fixed window",
+      "options": [
+        "0",
+        "8",
+        "6",
+        "7"
+      ],
+      "correct_index": 3,
+      "correct_answer": "7",
+      "explanation": "The valid window sums are 0, 7, 7. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-3, 3, 0, 4, 3"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 3, 0, 4, 3"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 0, 7, 7. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-3, 3, 0, 4, 3].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-3, 3, 0, 4, 3"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-3, 3, 0, 4, 3].",
+                  "options": [
+                    "0",
+                    "8",
+                    "6",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 0, 7, 7. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "0, 7, 7"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-2, 4, -1, 5, 2].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-2, 4, -1, 5, 2"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-2, 4, -1, 5, 2].",
+                  "options": [
+                    "8",
+                    "6",
+                    "7",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 2, 3, 4, 7. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 3, 4, 7"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [-2, 4, -1, 5, 2].",
+      "title": "fixed window",
+      "options": [
+        "8",
+        "6",
+        "7",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "7",
+      "explanation": "The valid window sums are 2, 3, 4, 7. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-2, 4, -1, 5, 2"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-2, 4, -1, 5, 2"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 2, 3, 4, 7. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-2, 4, -1, 5, 2].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-2, 4, -1, 5, 2"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-2, 4, -1, 5, 2].",
+                  "options": [
+                    "8",
+                    "6",
+                    "7",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 2, 3, 4, 7. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 3, 4, 7"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-1, 5, 1, 6, 1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-1, 5, 1, 6, 1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-1, 5, 1, 6, 1].",
+                  "options": [
+                    "11",
+                    "12",
+                    "5",
+                    "13"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 5, 12, 8. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 12, 8"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [-1, 5, 1, 6, 1].",
+      "title": "fixed window",
+      "options": [
+        "11",
+        "12",
+        "5",
+        "13"
+      ],
+      "correct_index": 1,
+      "correct_answer": "12",
+      "explanation": "The valid window sums are 5, 12, 8. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-1, 5, 1, 6, 1"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-1, 5, 1, 6, 1"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 5, 12, 8. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-1, 5, 1, 6, 1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-1, 5, 1, 6, 1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-1, 5, 1, 6, 1].",
+                  "options": [
+                    "11",
+                    "12",
+                    "5",
+                    "13"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 5, 12, 8. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 12, 8"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [0, 6, 0, 7, 0].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "0, 6, 0, 7, 0"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [0, 6, 0, 7, 0].",
+                  "options": [
+                    "7",
+                    "6",
+                    "13",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are 6, 6, 7, 7. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "6, 6, 7, 7"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [0, 6, 0, 7, 0].",
+      "title": "fixed window",
+      "options": [
+        "7",
+        "6",
+        "13",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "The valid window sums are 6, 6, 7, 7. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "0, 6, 0, 7, 0"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "0, 6, 0, 7, 0"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 6, 6, 7, 7. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [0, 6, 0, 7, 0].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "0, 6, 0, 7, 0"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [0, 6, 0, 7, 0].",
+                  "options": [
+                    "7",
+                    "6",
+                    "13",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are 6, 6, 7, 7. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "6, 6, 7, 7"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-4, 7, -1, 8, -1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-4, 7, -1, 8, -1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-4, 7, -1, 8, -1].",
+                  "options": [
+                    "2",
+                    "9",
+                    "15",
+                    "14"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 2, 14, 6. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 14, 6"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [-4, 7, -1, 8, -1].",
+      "title": "fixed window",
+      "options": [
+        "2",
+        "9",
+        "15",
+        "14"
+      ],
+      "correct_index": 3,
+      "correct_answer": "14",
+      "explanation": "The valid window sums are 2, 14, 6. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-4, 7, -1, 8, -1"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-4, 7, -1, 8, -1"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 2, 14, 6. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-4, 7, -1, 8, -1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-4, 7, -1, 8, -1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-4, 7, -1, 8, -1].",
+                  "options": [
+                    "2",
+                    "9",
+                    "15",
+                    "14"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 2, 14, 6. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 14, 6"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-3, 8, 1, 9, 4].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-3, 8, 1, 9, 4"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-3, 8, 1, 9, 4].",
+                  "options": [
+                    "19",
+                    "14",
+                    "13",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 5, 9, 10, 13. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 9, 10, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [-3, 8, 1, 9, 4].",
+      "title": "fixed window",
+      "options": [
+        "19",
+        "14",
+        "13",
+        "5"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13",
+      "explanation": "The valid window sums are 5, 9, 10, 13. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-3, 8, 1, 9, 4"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 8, 1, 9, 4"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 5, 9, 10, 13. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-3, 8, 1, 9, 4].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-3, 8, 1, 9, 4"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-3, 8, 1, 9, 4].",
+                  "options": [
+                    "19",
+                    "14",
+                    "13",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 5, 9, 10, 13. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 9, 10, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-2, 2, 0, 10, 3].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-2, 2, 0, 10, 3"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-2, 2, 0, 10, 3].",
+                  "options": [
+                    "12",
+                    "13",
+                    "0",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 0, 12, 13. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "0, 12, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [-2, 2, 0, 10, 3].",
+      "title": "fixed window",
+      "options": [
+        "12",
+        "13",
+        "0",
+        "14"
+      ],
+      "correct_index": 1,
+      "correct_answer": "13",
+      "explanation": "The valid window sums are 0, 12, 13. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-2, 2, 0, 10, 3"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-2, 2, 0, 10, 3"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 0, 12, 13. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-2, 2, 0, 10, 3].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-2, 2, 0, 10, 3"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-2, 2, 0, 10, 3].",
+                  "options": [
+                    "12",
+                    "13",
+                    "0",
+                    "14"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 0, 12, 13. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "0, 12, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-1, 3, -1, 11, 2].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-1, 3, -1, 11, 2"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-1, 3, -1, 11, 2].",
+                  "options": [
+                    "13",
+                    "2",
+                    "14",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are 2, 2, 10, 13. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 2, 10, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [-1, 3, -1, 11, 2].",
+      "title": "fixed window",
+      "options": [
+        "13",
+        "2",
+        "14",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "13",
+      "explanation": "The valid window sums are 2, 2, 10, 13. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-1, 3, -1, 11, 2"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-1, 3, -1, 11, 2"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 2, 2, 10, 13. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-1, 3, -1, 11, 2].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-1, 3, -1, 11, 2"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-1, 3, -1, 11, 2].",
+                  "options": [
+                    "13",
+                    "2",
+                    "14",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are 2, 2, 10, 13. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 2, 10, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [0, 4, 1, 12, 1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "0, 4, 1, 12, 1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [0, 4, 1, 12, 1].",
+                  "options": [
+                    "5",
+                    "18",
+                    "16",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 5, 17, 14. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 17, 14"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [0, 4, 1, 12, 1].",
+      "title": "fixed window",
+      "options": [
+        "5",
+        "18",
+        "16",
+        "17"
+      ],
+      "correct_index": 3,
+      "correct_answer": "17",
+      "explanation": "The valid window sums are 5, 17, 14. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "0, 4, 1, 12, 1"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "0, 4, 1, 12, 1"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 5, 17, 14. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [0, 4, 1, 12, 1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "0, 4, 1, 12, 1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [0, 4, 1, 12, 1].",
+                  "options": [
+                    "5",
+                    "18",
+                    "16",
+                    "17"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 5, 17, 14. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 17, 14"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-4, 5, 0, 13, 0].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-4, 5, 0, 13, 0"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-4, 5, 0, 13, 0].",
+                  "options": [
+                    "14",
+                    "12",
+                    "13",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 1, 5, 13, 13. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "1, 5, 13, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [-4, 5, 0, 13, 0].",
+      "title": "fixed window",
+      "options": [
+        "14",
+        "12",
+        "13",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13",
+      "explanation": "The valid window sums are 1, 5, 13, 13. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-4, 5, 0, 13, 0"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-4, 5, 0, 13, 0"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 1, 5, 13, 13. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-4, 5, 0, 13, 0].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-4, 5, 0, 13, 0"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-4, 5, 0, 13, 0].",
+                  "options": [
+                    "14",
+                    "12",
+                    "13",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 1, 5, 13, 13. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "1, 5, 13, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-3, 6, -1, 14, -1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-3, 6, -1, 14, -1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-3, 6, -1, 14, -1].",
+                  "options": [
+                    "20",
+                    "19",
+                    "2",
+                    "15"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 2, 19, 12. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 19, 12"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [-3, 6, -1, 14, -1].",
+      "title": "fixed window",
+      "options": [
+        "20",
+        "19",
+        "2",
+        "15"
+      ],
+      "correct_index": 1,
+      "correct_answer": "19",
+      "explanation": "The valid window sums are 2, 19, 12. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-3, 6, -1, 14, -1"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 6, -1, 14, -1"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 2, 19, 12. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-3, 6, -1, 14, -1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-3, 6, -1, 14, -1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-3, 6, -1, 14, -1].",
+                  "options": [
+                    "20",
+                    "19",
+                    "2",
+                    "15"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 2, 19, 12. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 19, 12"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-2, 7, 1, 15, 4].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-2, 7, 1, 15, 4"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-2, 7, 1, 15, 4].",
+                  "options": [
+                    "19",
+                    "5",
+                    "25",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are 5, 8, 16, 19. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 8, 16, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [-2, 7, 1, 15, 4].",
+      "title": "fixed window",
+      "options": [
+        "19",
+        "5",
+        "25",
+        "20"
+      ],
+      "correct_index": 0,
+      "correct_answer": "19",
+      "explanation": "The valid window sums are 5, 8, 16, 19. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-2, 7, 1, 15, 4"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-2, 7, 1, 15, 4"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 5, 8, 16, 19. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-2, 7, 1, 15, 4].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-2, 7, 1, 15, 4"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-2, 7, 1, 15, 4].",
+                  "options": [
+                    "19",
+                    "5",
+                    "25",
+                    "20"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are 5, 8, 16, 19. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 8, 16, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-1, 8, 0, 16, 3].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-1, 8, 0, 16, 3"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-1, 8, 0, 16, 3].",
+                  "options": [
+                    "7",
+                    "26",
+                    "25",
+                    "24"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 7, 24, 19. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "7, 24, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [-1, 8, 0, 16, 3].",
+      "title": "fixed window",
+      "options": [
+        "7",
+        "26",
+        "25",
+        "24"
+      ],
+      "correct_index": 3,
+      "correct_answer": "24",
+      "explanation": "The valid window sums are 7, 24, 19. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-1, 8, 0, 16, 3"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-1, 8, 0, 16, 3"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 7, 24, 19. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-1, 8, 0, 16, 3].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-1, 8, 0, 16, 3"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-1, 8, 0, 16, 3].",
+                  "options": [
+                    "7",
+                    "26",
+                    "25",
+                    "24"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 7, 24, 19. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "7, 24, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [0, 2, -1, 17, 2].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "0, 2, -1, 17, 2"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [0, 2, -1, 17, 2].",
+                  "options": [
+                    "20",
+                    "18",
+                    "19",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 2, 1, 16, 19. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 1, 16, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [0, 2, -1, 17, 2].",
+      "title": "fixed window",
+      "options": [
+        "20",
+        "18",
+        "19",
+        "1"
+      ],
+      "correct_index": 2,
+      "correct_answer": "19",
+      "explanation": "The valid window sums are 2, 1, 16, 19. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "0, 2, -1, 17, 2"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "0, 2, -1, 17, 2"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 2, 1, 16, 19. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [0, 2, -1, 17, 2].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "0, 2, -1, 17, 2"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [0, 2, -1, 17, 2].",
+                  "options": [
+                    "20",
+                    "18",
+                    "19",
+                    "1"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 2, 1, 16, 19. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 1, 16, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-4, 3, 1, 18, 1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-4, 3, 1, 18, 1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-4, 3, 1, 18, 1].",
+                  "options": [
+                    "23",
+                    "22",
+                    "0",
+                    "19"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 0, 22, 20. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "0, 22, 20"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [-4, 3, 1, 18, 1].",
+      "title": "fixed window",
+      "options": [
+        "23",
+        "22",
+        "0",
+        "19"
+      ],
+      "correct_index": 1,
+      "correct_answer": "22",
+      "explanation": "The valid window sums are 0, 22, 20. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-4, 3, 1, 18, 1"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-4, 3, 1, 18, 1"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 0, 22, 20. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-4, 3, 1, 18, 1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-4, 3, 1, 18, 1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-4, 3, 1, 18, 1].",
+                  "options": [
+                    "23",
+                    "22",
+                    "0",
+                    "19"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 0, 22, 20. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "0, 22, 20"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-3, 4, 0, 19, 0].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-3, 4, 0, 19, 0"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-3, 4, 0, 19, 0].",
+                  "options": [
+                    "19",
+                    "1",
+                    "20",
+                    "18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are 1, 4, 19, 19. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "1, 4, 19, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [-3, 4, 0, 19, 0].",
+      "title": "fixed window",
+      "options": [
+        "19",
+        "1",
+        "20",
+        "18"
+      ],
+      "correct_index": 0,
+      "correct_answer": "19",
+      "explanation": "The valid window sums are 1, 4, 19, 19. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-3, 4, 0, 19, 0"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 4, 0, 19, 0"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 1, 4, 19, 19. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-3, 4, 0, 19, 0].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-3, 4, 0, 19, 0"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-3, 4, 0, 19, 0].",
+                  "options": [
+                    "19",
+                    "1",
+                    "20",
+                    "18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are 1, 4, 19, 19. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "1, 4, 19, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-2, 5, -1, 20, -1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-2, 5, -1, 20, -1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-2, 5, -1, 20, -1].",
+                  "options": [
+                    "2",
+                    "21",
+                    "25",
+                    "24"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 2, 24, 18. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 24, 18"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [-2, 5, -1, 20, -1].",
+      "title": "fixed window",
+      "options": [
+        "2",
+        "21",
+        "25",
+        "24"
+      ],
+      "correct_index": 3,
+      "correct_answer": "24",
+      "explanation": "The valid window sums are 2, 24, 18. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-2, 5, -1, 20, -1"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-2, 5, -1, 20, -1"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 2, 24, 18. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [-2, 5, -1, 20, -1].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-2, 5, -1, 20, -1"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [-2, 5, -1, 20, -1].",
+                  "options": [
+                    "2",
+                    "21",
+                    "25",
+                    "24"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The valid window sums are 2, 24, 18. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "2, 24, 18"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-1, 6, 1, 21, 4].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-1, 6, 1, 21, 4"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-1, 6, 1, 21, 4].",
+                  "options": [
+                    "31",
+                    "26",
+                    "25",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 5, 7, 22, 25. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 7, 22, 25"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 2 consecutive elements of [-1, 6, 1, 21, 4].",
+      "title": "fixed window",
+      "options": [
+        "31",
+        "26",
+        "25",
+        "5"
+      ],
+      "correct_index": 2,
+      "correct_answer": "25",
+      "explanation": "The valid window sums are 5, 7, 22, 25. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "-1, 6, 1, 21, 4"
+            },
+            {
+              "label": "Window length",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-1, 6, 1, 21, 4"
+              },
+              {
+                "label": "Window length",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 5, 7, 22, 25. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-1, 6, 1, 21, 4].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-1, 6, 1, 21, 4"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-1, 6, 1, 21, 4].",
+                  "options": [
+                    "31",
+                    "26",
+                    "25",
+                    "5"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The valid window sums are 5, 7, 22, 25. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "5, 7, 22, 25"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [0, 7, 0, 22, 3].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "0, 7, 0, 22, 3"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [0, 7, 0, 22, 3].",
+                  "options": [
+                    "30",
+                    "29",
+                    "7",
+                    "32"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 7, 29, 25. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "7, 29, 25"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-fixed-window-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "question": "Find the maximum sum of exactly 3 consecutive elements of [0, 7, 0, 22, 3].",
+      "title": "fixed window",
+      "options": [
+        "30",
+        "29",
+        "7",
+        "32"
+      ],
+      "correct_index": 1,
+      "correct_answer": "29",
+      "explanation": "The valid window sums are 7, 29, 25. Take the largest.",
+      "hints": [
+        "Evaluate a fixed window, then remove the outgoing value and add the incoming value."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:fixed-window",
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "0, 7, 0, 22, 3"
+            },
+            {
+              "label": "Window length",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Evaluate a fixed window, then remove the outgoing value and add the incoming value.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "0, 7, 0, 22, 3"
+              },
+              {
+                "label": "Window length",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore fixed window",
+          "goal": "The valid window sums are 7, 29, 25. Take the largest.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Find the maximum sum of exactly 3 consecutive elements of [0, 7, 0, 22, 3].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "0, 7, 0, 22, 3"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 3 consecutive elements of [0, 7, 0, 22, 3].",
+                  "options": [
+                    "30",
+                    "29",
+                    "7",
+                    "32"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The valid window sums are 7, 29, 25. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "7, 29, 25"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Find the maximum sum of exactly 2 consecutive elements of [-4, 2, 1, 3, 4].",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-4, 2, 1, 3, 4"
+                    },
+                    {
+                      "label": "Window length",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Find the maximum sum of exactly 2 consecutive elements of [-4, 2, 1, 3, 4].",
+                  "options": [
+                    "7",
+                    "-2",
+                    "6",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The valid window sums are -2, 3, 4, 7. Take the largest.",
+                  "next_state": [
+                    {
+                      "label": "Window sums",
+                      "value": "-2, 3, 4, 7"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

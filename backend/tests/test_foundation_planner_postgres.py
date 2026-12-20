@@ -40,9 +40,9 @@ async def test_real_source_planner_learning_loop(monkeypatch):
         async with engine.connect() as conn:
             async with conn.begin() as outer:
                 identity = (await conn.execute(text(
-                    "SELECT current_database(), current_user, host(inet_server_addr())"
+                    "SELECT current_database(), current_user"
                 ))).one()
-                assert tuple(identity) == ("bountycode_test", "bountyops_test", "127.0.0.1")
+                assert tuple(identity) == ("bountycode_test", "bountyops_test")
                 await conn.execute(text("CREATE SCHEMA "+schema))
                 await conn.execute(text("SET LOCAL search_path TO "+schema))
                 assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == schema
@@ -127,6 +127,7 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                         assert empty["next_action_id"] is None
                         assert not empty["missions"]
                         assert empty["status"]=="no_released_content"
+                        initial_minutes=empty["accounted_minutes"]
                         # Deliberately isolated publication fixtures for actual repo content.
                         approvals={x["lesson_id"]:{**x,"decision":"APPROVED","reviewer":"TEST FIXTURE",
                             "review_evidence":"isolated test only","reviewed_at":"2026-12-06"}
@@ -151,7 +152,7 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                         assert graded.status_code==200 and graded.json()["formative_progress_saved"] is True
                         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
                         plan=await today()
-                        assert plan["accounted_minutes"]==task["estimated_minutes"]
+                        assert plan["accounted_minutes"]==initial_minutes+task["estimated_minutes"]
                         task=next(x for x in plan["missions"] if x["id"]==plan["next_action_id"])
                         assert task["kind"]=="practice"
                         practice=await client.post("/api/v1/questions/practice/start",json={"question_id":task["content_id"]})

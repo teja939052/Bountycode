@@ -1,0 +1,3128 @@
+{
+  "schema_version": 1,
+  "batch": 23,
+  "family": "parametric:python-list-update",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-python-list-update-001",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [1, 4, 7]; a[0] = 20; print(a[1]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "4",
+        "20",
+        "1",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "4",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "1, 4, 7"
+            },
+            {
+              "label": "Write index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "1, 4, 7"
+              },
+              {
+                "label": "Write index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [1, 4, 7]; a[0] = 20; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "1, 4, 7"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [1, 4, 7]; a[0] = 20; print(a[1]). What is printed?",
+                  "options": [
+                    "4",
+                    "20",
+                    "1",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "20, 4, 7"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [2, 5, 8]; a[1] = 21; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "2, 5, 8"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [2, 5, 8]; a[1] = 21; print(a[2]). What is printed?",
+                  "options": [
+                    "21",
+                    "5",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "2, 21, 8"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-002",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [2, 5, 8]; a[1] = 21; print(a[2]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "21",
+        "5",
+        "9",
+        "8"
+      ],
+      "correct_index": 3,
+      "correct_answer": "8",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "2, 5, 8"
+            },
+            {
+              "label": "Write index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "2, 5, 8"
+              },
+              {
+                "label": "Write index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [2, 5, 8]; a[1] = 21; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "2, 5, 8"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [2, 5, 8]; a[1] = 21; print(a[2]). What is printed?",
+                  "options": [
+                    "21",
+                    "5",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "2, 21, 8"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [3, 6, 9]; a[2] = 22; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "3, 6, 9"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [3, 6, 9]; a[2] = 22; print(a[0]). What is printed?",
+                  "options": [
+                    "9",
+                    "4",
+                    "3",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "3, 6, 22"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-003",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [3, 6, 9]; a[2] = 22; print(a[0]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "9",
+        "4",
+        "3",
+        "22"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "3, 6, 9"
+            },
+            {
+              "label": "Write index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "3, 6, 9"
+              },
+              {
+                "label": "Write index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [3, 6, 9]; a[2] = 22; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "3, 6, 9"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [3, 6, 9]; a[2] = 22; print(a[0]). What is printed?",
+                  "options": [
+                    "9",
+                    "4",
+                    "3",
+                    "22"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "3, 6, 22"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [4, 7, 10]; a[0] = 23; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "4, 7, 10"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [4, 7, 10]; a[0] = 23; print(a[1]). What is printed?",
+                  "options": [
+                    "8",
+                    "7",
+                    "23",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "23, 7, 10"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-004",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [4, 7, 10]; a[0] = 23; print(a[1]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "8",
+        "7",
+        "23",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "4, 7, 10"
+            },
+            {
+              "label": "Write index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "4, 7, 10"
+              },
+              {
+                "label": "Write index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [4, 7, 10]; a[0] = 23; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "4, 7, 10"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [4, 7, 10]; a[0] = 23; print(a[1]). What is printed?",
+                  "options": [
+                    "8",
+                    "7",
+                    "23",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "23, 7, 10"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [5, 8, 11]; a[1] = 24; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "5, 8, 11"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [5, 8, 11]; a[1] = 24; print(a[2]). What is printed?",
+                  "options": [
+                    "11",
+                    "24",
+                    "8",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "5, 24, 11"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-005",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [5, 8, 11]; a[1] = 24; print(a[2]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "11",
+        "24",
+        "8",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "11",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "5, 8, 11"
+            },
+            {
+              "label": "Write index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "5, 8, 11"
+              },
+              {
+                "label": "Write index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [5, 8, 11]; a[1] = 24; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "5, 8, 11"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [5, 8, 11]; a[1] = 24; print(a[2]). What is printed?",
+                  "options": [
+                    "11",
+                    "24",
+                    "8",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "5, 24, 11"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [6, 9, 12]; a[2] = 25; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "6, 9, 12"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [6, 9, 12]; a[2] = 25; print(a[0]). What is printed?",
+                  "options": [
+                    "25",
+                    "12",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "6, 9, 25"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-006",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [6, 9, 12]; a[2] = 25; print(a[0]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "25",
+        "12",
+        "7",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "6, 9, 12"
+            },
+            {
+              "label": "Write index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "6, 9, 12"
+              },
+              {
+                "label": "Write index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [6, 9, 12]; a[2] = 25; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "6, 9, 12"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [6, 9, 12]; a[2] = 25; print(a[0]). What is printed?",
+                  "options": [
+                    "25",
+                    "12",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "6, 9, 25"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [7, 10, 13]; a[0] = 26; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "7, 10, 13"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [7, 10, 13]; a[0] = 26; print(a[1]). What is printed?",
+                  "options": [
+                    "7",
+                    "11",
+                    "10",
+                    "26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "26, 10, 13"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-007",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [7, 10, 13]; a[0] = 26; print(a[1]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "7",
+        "11",
+        "10",
+        "26"
+      ],
+      "correct_index": 2,
+      "correct_answer": "10",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "7, 10, 13"
+            },
+            {
+              "label": "Write index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "7, 10, 13"
+              },
+              {
+                "label": "Write index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [7, 10, 13]; a[0] = 26; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "7, 10, 13"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [7, 10, 13]; a[0] = 26; print(a[1]). What is printed?",
+                  "options": [
+                    "7",
+                    "11",
+                    "10",
+                    "26"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "26, 10, 13"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [8, 11, 14]; a[1] = 27; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "8, 11, 14"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [8, 11, 14]; a[1] = 27; print(a[2]). What is printed?",
+                  "options": [
+                    "15",
+                    "14",
+                    "27",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "8, 27, 14"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-008",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [8, 11, 14]; a[1] = 27; print(a[2]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "15",
+        "14",
+        "27",
+        "11"
+      ],
+      "correct_index": 1,
+      "correct_answer": "14",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "8, 11, 14"
+            },
+            {
+              "label": "Write index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "8, 11, 14"
+              },
+              {
+                "label": "Write index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [8, 11, 14]; a[1] = 27; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "8, 11, 14"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [8, 11, 14]; a[1] = 27; print(a[2]). What is printed?",
+                  "options": [
+                    "15",
+                    "14",
+                    "27",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "8, 27, 14"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [9, 12, 15]; a[2] = 28; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "9, 12, 15"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [9, 12, 15]; a[2] = 28; print(a[0]). What is printed?",
+                  "options": [
+                    "9",
+                    "28",
+                    "15",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "9, 12, 28"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-009",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [9, 12, 15]; a[2] = 28; print(a[0]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "9",
+        "28",
+        "15",
+        "10"
+      ],
+      "correct_index": 0,
+      "correct_answer": "9",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "9, 12, 15"
+            },
+            {
+              "label": "Write index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "9, 12, 15"
+              },
+              {
+                "label": "Write index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [9, 12, 15]; a[2] = 28; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "9, 12, 15"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [9, 12, 15]; a[2] = 28; print(a[0]). What is printed?",
+                  "options": [
+                    "9",
+                    "28",
+                    "15",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "9, 12, 28"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [10, 13, 16]; a[0] = 29; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "10, 13, 16"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [10, 13, 16]; a[0] = 29; print(a[1]). What is printed?",
+                  "options": [
+                    "29",
+                    "10",
+                    "14",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "29, 13, 16"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-010",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [10, 13, 16]; a[0] = 29; print(a[1]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "29",
+        "10",
+        "14",
+        "13"
+      ],
+      "correct_index": 3,
+      "correct_answer": "13",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "10, 13, 16"
+            },
+            {
+              "label": "Write index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "10, 13, 16"
+              },
+              {
+                "label": "Write index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [10, 13, 16]; a[0] = 29; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "10, 13, 16"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [10, 13, 16]; a[0] = 29; print(a[1]). What is printed?",
+                  "options": [
+                    "29",
+                    "10",
+                    "14",
+                    "13"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "29, 13, 16"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [11, 14, 17]; a[1] = 30; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "11, 14, 17"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [11, 14, 17]; a[1] = 30; print(a[2]). What is printed?",
+                  "options": [
+                    "14",
+                    "18",
+                    "17",
+                    "30"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "11, 30, 17"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-011",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [11, 14, 17]; a[1] = 30; print(a[2]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "14",
+        "18",
+        "17",
+        "30"
+      ],
+      "correct_index": 2,
+      "correct_answer": "17",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "11, 14, 17"
+            },
+            {
+              "label": "Write index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "11, 14, 17"
+              },
+              {
+                "label": "Write index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [11, 14, 17]; a[1] = 30; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "11, 14, 17"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [11, 14, 17]; a[1] = 30; print(a[2]). What is printed?",
+                  "options": [
+                    "14",
+                    "18",
+                    "17",
+                    "30"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "11, 30, 17"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [12, 15, 18]; a[2] = 31; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "12, 15, 18"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [12, 15, 18]; a[2] = 31; print(a[0]). What is printed?",
+                  "options": [
+                    "13",
+                    "12",
+                    "31",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "12, 15, 31"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-012",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [12, 15, 18]; a[2] = 31; print(a[0]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "13",
+        "12",
+        "31",
+        "18"
+      ],
+      "correct_index": 1,
+      "correct_answer": "12",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "12, 15, 18"
+            },
+            {
+              "label": "Write index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "12, 15, 18"
+              },
+              {
+                "label": "Write index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [12, 15, 18]; a[2] = 31; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "12, 15, 18"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [12, 15, 18]; a[2] = 31; print(a[0]). What is printed?",
+                  "options": [
+                    "13",
+                    "12",
+                    "31",
+                    "18"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "12, 15, 31"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [13, 16, 19]; a[0] = 32; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "13, 16, 19"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [13, 16, 19]; a[0] = 32; print(a[1]). What is printed?",
+                  "options": [
+                    "16",
+                    "32",
+                    "13",
+                    "17"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "32, 16, 19"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-013",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [13, 16, 19]; a[0] = 32; print(a[1]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "16",
+        "32",
+        "13",
+        "17"
+      ],
+      "correct_index": 0,
+      "correct_answer": "16",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "13, 16, 19"
+            },
+            {
+              "label": "Write index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "13, 16, 19"
+              },
+              {
+                "label": "Write index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [13, 16, 19]; a[0] = 32; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "13, 16, 19"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [13, 16, 19]; a[0] = 32; print(a[1]). What is printed?",
+                  "options": [
+                    "16",
+                    "32",
+                    "13",
+                    "17"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "32, 16, 19"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [14, 17, 20]; a[1] = 33; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "14, 17, 20"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [14, 17, 20]; a[1] = 33; print(a[2]). What is printed?",
+                  "options": [
+                    "33",
+                    "17",
+                    "21",
+                    "20"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "14, 33, 20"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-014",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [14, 17, 20]; a[1] = 33; print(a[2]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "33",
+        "17",
+        "21",
+        "20"
+      ],
+      "correct_index": 3,
+      "correct_answer": "20",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "14, 17, 20"
+            },
+            {
+              "label": "Write index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "14, 17, 20"
+              },
+              {
+                "label": "Write index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [14, 17, 20]; a[1] = 33; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "14, 17, 20"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [14, 17, 20]; a[1] = 33; print(a[2]). What is printed?",
+                  "options": [
+                    "33",
+                    "17",
+                    "21",
+                    "20"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "14, 33, 20"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [15, 18, 21]; a[2] = 34; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "15, 18, 21"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [15, 18, 21]; a[2] = 34; print(a[0]). What is printed?",
+                  "options": [
+                    "21",
+                    "16",
+                    "15",
+                    "34"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "15, 18, 34"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-015",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [15, 18, 21]; a[2] = 34; print(a[0]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "21",
+        "16",
+        "15",
+        "34"
+      ],
+      "correct_index": 2,
+      "correct_answer": "15",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "15, 18, 21"
+            },
+            {
+              "label": "Write index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "15, 18, 21"
+              },
+              {
+                "label": "Write index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [15, 18, 21]; a[2] = 34; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "15, 18, 21"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [15, 18, 21]; a[2] = 34; print(a[0]). What is printed?",
+                  "options": [
+                    "21",
+                    "16",
+                    "15",
+                    "34"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "15, 18, 34"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [16, 19, 22]; a[0] = 35; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "16, 19, 22"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [16, 19, 22]; a[0] = 35; print(a[1]). What is printed?",
+                  "options": [
+                    "20",
+                    "19",
+                    "35",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "35, 19, 22"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-016",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [16, 19, 22]; a[0] = 35; print(a[1]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "20",
+        "19",
+        "35",
+        "16"
+      ],
+      "correct_index": 1,
+      "correct_answer": "19",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "16, 19, 22"
+            },
+            {
+              "label": "Write index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "16, 19, 22"
+              },
+              {
+                "label": "Write index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [16, 19, 22]; a[0] = 35; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "16, 19, 22"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [16, 19, 22]; a[0] = 35; print(a[1]). What is printed?",
+                  "options": [
+                    "20",
+                    "19",
+                    "35",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "35, 19, 22"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [17, 20, 23]; a[1] = 36; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "17, 20, 23"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [17, 20, 23]; a[1] = 36; print(a[2]). What is printed?",
+                  "options": [
+                    "23",
+                    "36",
+                    "20",
+                    "24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "17, 36, 23"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-017",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [17, 20, 23]; a[1] = 36; print(a[2]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "23",
+        "36",
+        "20",
+        "24"
+      ],
+      "correct_index": 0,
+      "correct_answer": "23",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "17, 20, 23"
+            },
+            {
+              "label": "Write index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "17, 20, 23"
+              },
+              {
+                "label": "Write index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [17, 20, 23]; a[1] = 36; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "17, 20, 23"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [17, 20, 23]; a[1] = 36; print(a[2]). What is printed?",
+                  "options": [
+                    "23",
+                    "36",
+                    "20",
+                    "24"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "17, 36, 23"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [18, 21, 24]; a[2] = 37; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "18, 21, 24"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [18, 21, 24]; a[2] = 37; print(a[0]). What is printed?",
+                  "options": [
+                    "37",
+                    "24",
+                    "19",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "18, 21, 37"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-018",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [18, 21, 24]; a[2] = 37; print(a[0]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "37",
+        "24",
+        "19",
+        "18"
+      ],
+      "correct_index": 3,
+      "correct_answer": "18",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "18, 21, 24"
+            },
+            {
+              "label": "Write index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "18, 21, 24"
+              },
+              {
+                "label": "Write index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [18, 21, 24]; a[2] = 37; print(a[0]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "18, 21, 24"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [18, 21, 24]; a[2] = 37; print(a[0]). What is printed?",
+                  "options": [
+                    "37",
+                    "24",
+                    "19",
+                    "18"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "18, 21, 37"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [19, 22, 25]; a[0] = 38; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "19, 22, 25"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [19, 22, 25]; a[0] = 38; print(a[1]). What is printed?",
+                  "options": [
+                    "19",
+                    "23",
+                    "22",
+                    "38"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "38, 22, 25"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-019",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [19, 22, 25]; a[0] = 38; print(a[1]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "19",
+        "23",
+        "22",
+        "38"
+      ],
+      "correct_index": 2,
+      "correct_answer": "22",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "19, 22, 25"
+            },
+            {
+              "label": "Write index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "19, 22, 25"
+              },
+              {
+                "label": "Write index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [19, 22, 25]; a[0] = 38; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "19, 22, 25"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [19, 22, 25]; a[0] = 38; print(a[1]). What is printed?",
+                  "options": [
+                    "19",
+                    "23",
+                    "22",
+                    "38"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "38, 22, 25"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [20, 23, 26]; a[1] = 39; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "20, 23, 26"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [20, 23, 26]; a[1] = 39; print(a[2]). What is printed?",
+                  "options": [
+                    "27",
+                    "26",
+                    "39",
+                    "23"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "20, 39, 26"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-list-update-020",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [20, 23, 26]; a[1] = 39; print(a[2]). What is printed?",
+      "title": "python list update",
+      "options": [
+        "27",
+        "26",
+        "39",
+        "23"
+      ],
+      "correct_index": 1,
+      "correct_answer": "26",
+      "explanation": "Only the selected position changes; the printed position is different.",
+      "hints": [
+        "Identify which index was written and which is read."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:python-list-update",
+      "proposed_lesson_id": "python.collections.lists.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "List",
+              "value": "20, 23, 26"
+            },
+            {
+              "label": "Write index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Identify which index was written and which is read.",
+            "cells": [
+              {
+                "label": "List",
+                "value": "20, 23, 26"
+              },
+              {
+                "label": "Write index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore python list update",
+          "goal": "Only the selected position changes; the printed position is different.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [20, 23, 26]; a[1] = 39; print(a[2]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "20, 23, 26"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Python: a = [20, 23, 26]; a[1] = 39; print(a[2]). What is printed?",
+                  "options": [
+                    "27",
+                    "26",
+                    "39",
+                    "23"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "20, 39, 26"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Python: a = [1, 4, 7]; a[0] = 20; print(a[1]). What is printed?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "List",
+                      "value": "1, 4, 7"
+                    },
+                    {
+                      "label": "Write index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Python: a = [1, 4, 7]; a[0] = 20; print(a[1]). What is printed?",
+                  "options": [
+                    "4",
+                    "20",
+                    "1",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Only the selected position changes; the printed position is different.",
+                  "next_state": [
+                    {
+                      "label": "New list",
+                      "value": "20, 4, 7"
+                    },
+                    {
+                      "label": "Read index",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

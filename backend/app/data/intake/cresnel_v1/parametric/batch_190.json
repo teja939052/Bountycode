@@ -1,0 +1,2788 @@
+{
+  "schema_version": 1,
+  "batch": 190,
+  "family": "parametric:python-stride-slice",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-python-stride-slice-001",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [1, 4, 7, 10, 13, 16, 19]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[4, 7, 10, 13, 16]",
+        "[4, 10, 16, 19]",
+        "[16, 10, 4]",
+        "[4, 10, 16]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[4, 10, 16]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [4, 10, 16].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[1, 4, 7, 10, 13, 16, 19]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[1, 4, 7, 10, 13, 16, 19]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [4, 10, 16].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [1, 4, 7, 10, 13, 16, 19]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[1, 4, 7, 10, 13, 16, 19]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [1, 4, 7, 10, 13, 16, 19]. What is a[1:6:2]?",
+                  "options": [
+                    "[4, 7, 10, 13, 16]",
+                    "[4, 10, 16, 19]",
+                    "[16, 10, 4]",
+                    "[4, 10, 16]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [4, 10, 16].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[4, 10, 16]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-002",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [3, 6, 9, 12, 15, 18, 21]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[21, 15, 9]",
+        "[6, 9, 12, 15, 18]",
+        "[21, 15, 9, 6]",
+        "[9, 15, 21]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[21, 15, 9]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [21, 15, 9].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[3, 6, 9, 12, 15, 18, 21]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[3, 6, 9, 12, 15, 18, 21]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [21, 15, 9].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [3, 6, 9, 12, 15, 18, 21]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[3, 6, 9, 12, 15, 18, 21]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [3, 6, 9, 12, 15, 18, 21]. What is a[6:1:-2]?",
+                  "options": [
+                    "[21, 15, 9]",
+                    "[6, 9, 12, 15, 18]",
+                    "[21, 15, 9, 6]",
+                    "[9, 15, 21]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [21, 15, 9].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[21, 15, 9]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-003",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [5, 8, 11, 14, 17, 20, 23]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[8, 11, 14, 17, 20]",
+        "[8, 14, 20]",
+        "[8, 14, 20, 23]",
+        "[20, 14, 8]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[8, 14, 20]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [8, 14, 20].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[5, 8, 11, 14, 17, 20, 23]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[5, 8, 11, 14, 17, 20, 23]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [8, 14, 20].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [5, 8, 11, 14, 17, 20, 23]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[5, 8, 11, 14, 17, 20, 23]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [5, 8, 11, 14, 17, 20, 23]. What is a[1:6:2]?",
+                  "options": [
+                    "[8, 11, 14, 17, 20]",
+                    "[8, 14, 20]",
+                    "[8, 14, 20, 23]",
+                    "[20, 14, 8]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [8, 14, 20].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[8, 14, 20]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-004",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [7, 10, 13, 16, 19, 22, 25]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[10, 13, 16, 19, 22]",
+        "[25, 19, 13, 10]",
+        "[25, 19, 13]",
+        "[13, 19, 25]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[25, 19, 13]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [25, 19, 13].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[7, 10, 13, 16, 19, 22, 25]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[7, 10, 13, 16, 19, 22, 25]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [25, 19, 13].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [7, 10, 13, 16, 19, 22, 25]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[7, 10, 13, 16, 19, 22, 25]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [7, 10, 13, 16, 19, 22, 25]. What is a[6:1:-2]?",
+                  "options": [
+                    "[10, 13, 16, 19, 22]",
+                    "[25, 19, 13, 10]",
+                    "[25, 19, 13]",
+                    "[13, 19, 25]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [25, 19, 13].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[25, 19, 13]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-005",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [9, 12, 15, 18, 21, 24, 27]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[12, 15, 18, 21, 24]",
+        "[12, 18, 24, 27]",
+        "[24, 18, 12]",
+        "[12, 18, 24]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[12, 18, 24]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [12, 18, 24].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[9, 12, 15, 18, 21, 24, 27]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[9, 12, 15, 18, 21, 24, 27]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [12, 18, 24].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [9, 12, 15, 18, 21, 24, 27]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[9, 12, 15, 18, 21, 24, 27]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [9, 12, 15, 18, 21, 24, 27]. What is a[1:6:2]?",
+                  "options": [
+                    "[12, 15, 18, 21, 24]",
+                    "[12, 18, 24, 27]",
+                    "[24, 18, 12]",
+                    "[12, 18, 24]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [12, 18, 24].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[12, 18, 24]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-006",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [11, 14, 17, 20, 23, 26, 29]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[29, 23, 17]",
+        "[14, 17, 20, 23, 26]",
+        "[29, 23, 17, 14]",
+        "[17, 23, 29]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[29, 23, 17]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [29, 23, 17].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[11, 14, 17, 20, 23, 26, 29]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[11, 14, 17, 20, 23, 26, 29]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [29, 23, 17].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [11, 14, 17, 20, 23, 26, 29]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[11, 14, 17, 20, 23, 26, 29]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [11, 14, 17, 20, 23, 26, 29]. What is a[6:1:-2]?",
+                  "options": [
+                    "[29, 23, 17]",
+                    "[14, 17, 20, 23, 26]",
+                    "[29, 23, 17, 14]",
+                    "[17, 23, 29]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [29, 23, 17].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[29, 23, 17]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-007",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "easy",
+      "question": "Python: a = [13, 16, 19, 22, 25, 28, 31]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[16, 19, 22, 25, 28]",
+        "[16, 22, 28]",
+        "[16, 22, 28, 31]",
+        "[28, 22, 16]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[16, 22, 28]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [16, 22, 28].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[13, 16, 19, 22, 25, 28, 31]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[13, 16, 19, 22, 25, 28, 31]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [16, 22, 28].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [13, 16, 19, 22, 25, 28, 31]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[13, 16, 19, 22, 25, 28, 31]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [13, 16, 19, 22, 25, 28, 31]. What is a[1:6:2]?",
+                  "options": [
+                    "[16, 19, 22, 25, 28]",
+                    "[16, 22, 28]",
+                    "[16, 22, 28, 31]",
+                    "[28, 22, 16]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [16, 22, 28].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[16, 22, 28]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-008",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [15, 18, 21, 24, 27, 30, 33]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[18, 21, 24, 27, 30]",
+        "[33, 27, 21, 18]",
+        "[33, 27, 21]",
+        "[21, 27, 33]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[33, 27, 21]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [33, 27, 21].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[15, 18, 21, 24, 27, 30, 33]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[15, 18, 21, 24, 27, 30, 33]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [33, 27, 21].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [15, 18, 21, 24, 27, 30, 33]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[15, 18, 21, 24, 27, 30, 33]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [15, 18, 21, 24, 27, 30, 33]. What is a[6:1:-2]?",
+                  "options": [
+                    "[18, 21, 24, 27, 30]",
+                    "[33, 27, 21, 18]",
+                    "[33, 27, 21]",
+                    "[21, 27, 33]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [33, 27, 21].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[33, 27, 21]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-009",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [17, 20, 23, 26, 29, 32, 35]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[20, 23, 26, 29, 32]",
+        "[20, 26, 32, 35]",
+        "[32, 26, 20]",
+        "[20, 26, 32]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[20, 26, 32]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [20, 26, 32].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[17, 20, 23, 26, 29, 32, 35]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[17, 20, 23, 26, 29, 32, 35]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [20, 26, 32].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [17, 20, 23, 26, 29, 32, 35]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[17, 20, 23, 26, 29, 32, 35]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [17, 20, 23, 26, 29, 32, 35]. What is a[1:6:2]?",
+                  "options": [
+                    "[20, 23, 26, 29, 32]",
+                    "[20, 26, 32, 35]",
+                    "[32, 26, 20]",
+                    "[20, 26, 32]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [20, 26, 32].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[20, 26, 32]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-010",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [19, 22, 25, 28, 31, 34, 37]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[37, 31, 25]",
+        "[22, 25, 28, 31, 34]",
+        "[37, 31, 25, 22]",
+        "[25, 31, 37]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[37, 31, 25]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [37, 31, 25].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[19, 22, 25, 28, 31, 34, 37]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[19, 22, 25, 28, 31, 34, 37]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [37, 31, 25].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [19, 22, 25, 28, 31, 34, 37]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[19, 22, 25, 28, 31, 34, 37]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [19, 22, 25, 28, 31, 34, 37]. What is a[6:1:-2]?",
+                  "options": [
+                    "[37, 31, 25]",
+                    "[22, 25, 28, 31, 34]",
+                    "[37, 31, 25, 22]",
+                    "[25, 31, 37]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [37, 31, 25].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[37, 31, 25]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-011",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [21, 24, 27, 30, 33, 36, 39]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[24, 27, 30, 33, 36]",
+        "[24, 30, 36]",
+        "[24, 30, 36, 39]",
+        "[36, 30, 24]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[24, 30, 36]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [24, 30, 36].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[21, 24, 27, 30, 33, 36, 39]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[21, 24, 27, 30, 33, 36, 39]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [24, 30, 36].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [21, 24, 27, 30, 33, 36, 39]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[21, 24, 27, 30, 33, 36, 39]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [21, 24, 27, 30, 33, 36, 39]. What is a[1:6:2]?",
+                  "options": [
+                    "[24, 27, 30, 33, 36]",
+                    "[24, 30, 36]",
+                    "[24, 30, 36, 39]",
+                    "[36, 30, 24]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [24, 30, 36].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[24, 30, 36]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-012",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [23, 26, 29, 32, 35, 38, 41]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[26, 29, 32, 35, 38]",
+        "[41, 35, 29, 26]",
+        "[41, 35, 29]",
+        "[29, 35, 41]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[41, 35, 29]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [41, 35, 29].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[23, 26, 29, 32, 35, 38, 41]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[23, 26, 29, 32, 35, 38, 41]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [41, 35, 29].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [23, 26, 29, 32, 35, 38, 41]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[23, 26, 29, 32, 35, 38, 41]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [23, 26, 29, 32, 35, 38, 41]. What is a[6:1:-2]?",
+                  "options": [
+                    "[26, 29, 32, 35, 38]",
+                    "[41, 35, 29, 26]",
+                    "[41, 35, 29]",
+                    "[29, 35, 41]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [41, 35, 29].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[41, 35, 29]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-013",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [25, 28, 31, 34, 37, 40, 43]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[28, 31, 34, 37, 40]",
+        "[28, 34, 40, 43]",
+        "[40, 34, 28]",
+        "[28, 34, 40]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[28, 34, 40]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [28, 34, 40].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[25, 28, 31, 34, 37, 40, 43]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[25, 28, 31, 34, 37, 40, 43]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [28, 34, 40].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [25, 28, 31, 34, 37, 40, 43]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[25, 28, 31, 34, 37, 40, 43]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [25, 28, 31, 34, 37, 40, 43]. What is a[1:6:2]?",
+                  "options": [
+                    "[28, 31, 34, 37, 40]",
+                    "[28, 34, 40, 43]",
+                    "[40, 34, 28]",
+                    "[28, 34, 40]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [28, 34, 40].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[28, 34, 40]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-014",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [27, 30, 33, 36, 39, 42, 45]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[45, 39, 33]",
+        "[30, 33, 36, 39, 42]",
+        "[45, 39, 33, 30]",
+        "[33, 39, 45]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[45, 39, 33]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [45, 39, 33].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[27, 30, 33, 36, 39, 42, 45]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[27, 30, 33, 36, 39, 42, 45]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [45, 39, 33].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [27, 30, 33, 36, 39, 42, 45]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[27, 30, 33, 36, 39, 42, 45]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [27, 30, 33, 36, 39, 42, 45]. What is a[6:1:-2]?",
+                  "options": [
+                    "[45, 39, 33]",
+                    "[30, 33, 36, 39, 42]",
+                    "[45, 39, 33, 30]",
+                    "[33, 39, 45]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [45, 39, 33].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[45, 39, 33]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-015",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [29, 32, 35, 38, 41, 44, 47]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[32, 35, 38, 41, 44]",
+        "[32, 38, 44]",
+        "[32, 38, 44, 47]",
+        "[44, 38, 32]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[32, 38, 44]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [32, 38, 44].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[29, 32, 35, 38, 41, 44, 47]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[29, 32, 35, 38, 41, 44, 47]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [32, 38, 44].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [29, 32, 35, 38, 41, 44, 47]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[29, 32, 35, 38, 41, 44, 47]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [29, 32, 35, 38, 41, 44, 47]. What is a[1:6:2]?",
+                  "options": [
+                    "[32, 35, 38, 41, 44]",
+                    "[32, 38, 44]",
+                    "[32, 38, 44, 47]",
+                    "[44, 38, 32]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [32, 38, 44].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[32, 38, 44]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-016",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [31, 34, 37, 40, 43, 46, 49]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[34, 37, 40, 43, 46]",
+        "[49, 43, 37, 34]",
+        "[49, 43, 37]",
+        "[37, 43, 49]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[49, 43, 37]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [49, 43, 37].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[31, 34, 37, 40, 43, 46, 49]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[31, 34, 37, 40, 43, 46, 49]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [49, 43, 37].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [31, 34, 37, 40, 43, 46, 49]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[31, 34, 37, 40, 43, 46, 49]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [31, 34, 37, 40, 43, 46, 49]. What is a[6:1:-2]?",
+                  "options": [
+                    "[34, 37, 40, 43, 46]",
+                    "[49, 43, 37, 34]",
+                    "[49, 43, 37]",
+                    "[37, 43, 49]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [49, 43, 37].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[49, 43, 37]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-017",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [33, 36, 39, 42, 45, 48, 51]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[36, 39, 42, 45, 48]",
+        "[36, 42, 48, 51]",
+        "[48, 42, 36]",
+        "[36, 42, 48]"
+      ],
+      "correct_index": 3,
+      "correct_answer": "[36, 42, 48]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [36, 42, 48].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[33, 36, 39, 42, 45, 48, 51]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[33, 36, 39, 42, 45, 48, 51]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [36, 42, 48].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [33, 36, 39, 42, 45, 48, 51]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[33, 36, 39, 42, 45, 48, 51]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [33, 36, 39, 42, 45, 48, 51]. What is a[1:6:2]?",
+                  "options": [
+                    "[36, 39, 42, 45, 48]",
+                    "[36, 42, 48, 51]",
+                    "[48, 42, 36]",
+                    "[36, 42, 48]"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [36, 42, 48].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[36, 42, 48]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-018",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [35, 38, 41, 44, 47, 50, 53]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[53, 47, 41]",
+        "[38, 41, 44, 47, 50]",
+        "[53, 47, 41, 38]",
+        "[41, 47, 53]"
+      ],
+      "correct_index": 0,
+      "correct_answer": "[53, 47, 41]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [53, 47, 41].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[35, 38, 41, 44, 47, 50, 53]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[35, 38, 41, 44, 47, 50, 53]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [53, 47, 41].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [35, 38, 41, 44, 47, 50, 53]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[35, 38, 41, 44, 47, 50, 53]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [35, 38, 41, 44, 47, 50, 53]. What is a[6:1:-2]?",
+                  "options": [
+                    "[53, 47, 41]",
+                    "[38, 41, 44, 47, 50]",
+                    "[53, 47, 41, 38]",
+                    "[41, 47, 53]"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [53, 47, 41].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[53, 47, 41]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-019",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [37, 40, 43, 46, 49, 52, 55]. What is a[1:6:2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[40, 43, 46, 49, 52]",
+        "[40, 46, 52]",
+        "[40, 46, 52, 55]",
+        "[52, 46, 40]"
+      ],
+      "correct_index": 1,
+      "correct_answer": "[40, 46, 52]",
+      "explanation": "The indices visited are 1, 3, 5. Their values form [40, 46, 52].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[37, 40, 43, 46, 49, 52, 55]"
+            },
+            {
+              "label": "Start",
+              "value": "1"
+            },
+            {
+              "label": "Stop",
+              "value": "6"
+            },
+            {
+              "label": "Step",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[37, 40, 43, 46, 49, 52, 55]"
+              },
+              {
+                "label": "Start",
+                "value": "1"
+              },
+              {
+                "label": "Stop",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 1, 3, 5. Their values form [40, 46, 52].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [37, 40, 43, 46, 49, 52, 55]. What is a[1:6:2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[37, 40, 43, 46, 49, 52, 55]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Python: a = [37, 40, 43, 46, 49, 52, 55]. What is a[1:6:2]?",
+                  "options": [
+                    "[40, 43, 46, 49, 52]",
+                    "[40, 46, 52]",
+                    "[40, 46, 52, 55]",
+                    "[52, 46, 40]"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The indices visited are 1, 3, 5. Their values form [40, 46, 52].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "1, 3, 5"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[40, 46, 52]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-python-stride-slice-020",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "lists",
+      "language": "python",
+      "difficulty": "medium",
+      "question": "Python: a = [39, 42, 45, 48, 51, 54, 57]. What is a[6:1:-2]?",
+      "title": "Slice indices with signed steps",
+      "options": [
+        "[42, 45, 48, 51, 54]",
+        "[57, 51, 45, 42]",
+        "[57, 51, 45]",
+        "[45, 51, 57]"
+      ],
+      "correct_index": 2,
+      "correct_answer": "[57, 51, 45]",
+      "explanation": "The indices visited are 6, 4, 2. Their values form [57, 51, 45].",
+      "hints": [
+        "List visited indices; the stop index is excluded."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 4,
+      "companies": [],
+      "family": "parametric:python-stride-slice",
+      "proposed_lesson_id": "python.collections.lists.slicing.01",
+      "provenance": "Original deterministic practice intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 4
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Read the initial state",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "[39, 42, 45, 48, 51, 54, 57]"
+            },
+            {
+              "label": "Start",
+              "value": "6"
+            },
+            {
+              "label": "Stop",
+              "value": "1"
+            },
+            {
+              "label": "Step",
+              "value": "-2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "List visited indices; the stop index is excluded.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "[39, 42, 45, 48, 51, 54, 57]"
+              },
+              {
+                "label": "Start",
+                "value": "6"
+              },
+              {
+                "label": "Stop",
+                "value": "1"
+              },
+              {
+                "label": "Step",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Slice indices with signed steps",
+          "goal": "The indices visited are 6, 4, 2. Their values form [57, 51, 45].",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Python: a = [39, 42, 45, 48, 51, 54, 57]. What is a[6:1:-2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "[39, 42, 45, 48, 51, 54, 57]"
+                    },
+                    {
+                      "label": "Start",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Stop",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Step",
+                      "value": "-2"
+                    }
+                  ],
+                  "prompt": "Python: a = [39, 42, 45, 48, 51, 54, 57]. What is a[6:1:-2]?",
+                  "options": [
+                    "[42, 45, 48, 51, 54]",
+                    "[57, 51, 45, 42]",
+                    "[57, 51, 45]",
+                    "[45, 51, 57]"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The indices visited are 6, 4, 2. Their values form [57, 51, 45].",
+                  "next_state": [
+                    {
+                      "label": "Indices",
+                      "value": "6, 4, 2"
+                    },
+                    {
+                      "label": "Result",
+                      "value": "[57, 51, 45]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

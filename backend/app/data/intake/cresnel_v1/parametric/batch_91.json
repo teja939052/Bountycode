@@ -1,0 +1,2948 @@
+{
+  "schema_version": 1,
+  "batch": 91,
+  "family": "parametric:index-comparison-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-index-comparison-count-001",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 0 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 12?",
+      "title": "index comparison count",
+      "options": [
+        "3",
+        "7",
+        "4",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "7"
+            },
+            {
+              "label": "Target",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 0 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 12?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 0 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 12?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 10 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 38?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "38"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 10 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 38?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-002",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 10 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 38?",
+      "title": "index comparison count",
+      "options": [
+        "15",
+        "5",
+        "3",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "15"
+            },
+            {
+              "label": "Target",
+              "value": "38"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "38"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 10 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 38?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "38"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 10 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 38?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 20 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 64?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "64"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 20 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 64?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-003",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 20 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 64?",
+      "title": "index comparison count",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "23"
+            },
+            {
+              "label": "Target",
+              "value": "64"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "64"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 20 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 64?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "64"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 20 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 64?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 30 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 90?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "90"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 30 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 90?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-004",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 30 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 90?",
+      "title": "index comparison count",
+      "options": [
+        "4",
+        "5",
+        "31",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "31"
+            },
+            {
+              "label": "Target",
+              "value": "90"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "90"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 30 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 90?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "90"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 30 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 90?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 40 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 52?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "52"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 40 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 52?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-005",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 40 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 52?",
+      "title": "index comparison count",
+      "options": [
+        "3",
+        "7",
+        "4",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "7"
+            },
+            {
+              "label": "Target",
+              "value": "52"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "52"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 40 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 52?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "52"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 40 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 52?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 50 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 78?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "78"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 50 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 78?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-006",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 50 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 78?",
+      "title": "index comparison count",
+      "options": [
+        "15",
+        "5",
+        "3",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "15"
+            },
+            {
+              "label": "Target",
+              "value": "78"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "78"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 50 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 78?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "78"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 50 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 78?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 60 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 104?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "104"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 60 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 104?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-007",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 60 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 104?",
+      "title": "index comparison count",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "23"
+            },
+            {
+              "label": "Target",
+              "value": "104"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "104"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 60 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 104?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "104"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 60 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 104?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 70 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 130?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "130"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 70 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 130?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-008",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 70 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 130?",
+      "title": "index comparison count",
+      "options": [
+        "4",
+        "5",
+        "31",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "31"
+            },
+            {
+              "label": "Target",
+              "value": "130"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "130"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 70 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 130?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "130"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 70 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 130?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 80 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 92?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "92"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 80 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 92?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-009",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 80 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 92?",
+      "title": "index comparison count",
+      "options": [
+        "3",
+        "7",
+        "4",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "7"
+            },
+            {
+              "label": "Target",
+              "value": "92"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "92"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 80 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 92?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "92"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 80 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 92?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 90 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 118?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "118"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 90 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 118?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-010",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 90 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 118?",
+      "title": "index comparison count",
+      "options": [
+        "15",
+        "5",
+        "3",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "15"
+            },
+            {
+              "label": "Target",
+              "value": "118"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "118"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 90 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 118?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "118"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 90 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 118?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 100 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 144?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "144"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 100 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 144?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-011",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 100 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 144?",
+      "title": "index comparison count",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "23"
+            },
+            {
+              "label": "Target",
+              "value": "144"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "144"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 100 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 144?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "144"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 100 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 144?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 110 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 170?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "170"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 110 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 170?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-012",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 110 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 170?",
+      "title": "index comparison count",
+      "options": [
+        "4",
+        "5",
+        "31",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "31"
+            },
+            {
+              "label": "Target",
+              "value": "170"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "170"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 110 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 170?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "170"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 110 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 170?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 120 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 132?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "132"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 120 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 132?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-013",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 120 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 132?",
+      "title": "index comparison count",
+      "options": [
+        "3",
+        "7",
+        "4",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "7"
+            },
+            {
+              "label": "Target",
+              "value": "132"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "132"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 120 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 132?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "132"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 120 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 132?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 130 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 158?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "158"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 130 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 158?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-014",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 130 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 158?",
+      "title": "index comparison count",
+      "options": [
+        "15",
+        "5",
+        "3",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "15"
+            },
+            {
+              "label": "Target",
+              "value": "158"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "158"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 130 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 158?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "158"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 130 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 158?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 140 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 184?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "184"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 140 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 184?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-015",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 140 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 184?",
+      "title": "index comparison count",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "23"
+            },
+            {
+              "label": "Target",
+              "value": "184"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "184"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 140 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 184?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "184"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 140 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 184?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 150 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 210?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "210"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 150 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 210?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-016",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 150 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 210?",
+      "title": "index comparison count",
+      "options": [
+        "4",
+        "5",
+        "31",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "31"
+            },
+            {
+              "label": "Target",
+              "value": "210"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "210"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 150 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 210?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "210"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 150 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 210?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 160 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 172?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "172"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 160 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 172?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-017",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 160 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 172?",
+      "title": "index comparison count",
+      "options": [
+        "3",
+        "7",
+        "4",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "7"
+            },
+            {
+              "label": "Target",
+              "value": "172"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "7"
+              },
+              {
+                "label": "Target",
+                "value": "172"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 160 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 172?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "172"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 160 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 172?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 170 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 198?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "198"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 170 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 198?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-018",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 170 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 198?",
+      "title": "index comparison count",
+      "options": [
+        "15",
+        "5",
+        "3",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "15"
+            },
+            {
+              "label": "Target",
+              "value": "198"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "15"
+              },
+              {
+                "label": "Target",
+                "value": "198"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 170 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 198?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "198"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 15 keys begin at 170 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 198?",
+                  "options": [
+                    "15",
+                    "5",
+                    "3",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 180 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 224?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "224"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 180 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 224?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-019",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 180 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 224?",
+      "title": "index comparison count",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "23"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "23"
+            },
+            {
+              "label": "Target",
+              "value": "224"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "23"
+              },
+              {
+                "label": "Target",
+                "value": "224"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 180 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 224?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "224"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 23 keys begin at 180 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 224?",
+                  "options": [
+                    "6",
+                    "4",
+                    "5",
+                    "23"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 190 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 250?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "250"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 190 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 250?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-index-comparison-count-020",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "indexes",
+      "difficulty": "medium",
+      "question": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 190 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 250?",
+      "title": "index comparison count",
+      "options": [
+        "4",
+        "5",
+        "31",
+        "6"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "Each comparison discards the lower interval until the final key.",
+      "hints": [
+        "The last key always lies in the upper remaining interval."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:index-comparison-count",
+      "proposed_lesson_id": "sql.indexes.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Keys",
+              "value": "31"
+            },
+            {
+              "label": "Target",
+              "value": "250"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "The last key always lies in the upper remaining interval.",
+            "cells": [
+              {
+                "label": "Keys",
+                "value": "31"
+              },
+              {
+                "label": "Target",
+                "value": "250"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore index comparison count",
+          "goal": "Each comparison discards the lower interval until the final key.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 190 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 250?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "31"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "250"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 31 keys begin at 190 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 250?",
+                  "options": [
+                    "4",
+                    "5",
+                    "31",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 0 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 12?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Keys",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Target",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "As a sorted-array index analogy (not an actual SQL query plan), 7 keys begin at 0 and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key 12?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each comparison discards the lower interval until the final key.",
+                  "next_state": [
+                    {
+                      "label": "Comparisons",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

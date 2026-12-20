@@ -1,0 +1,2608 @@
+{
+  "schema_version": 1,
+  "batch": 138,
+  "family": "parametric:array-maximum-later-difference",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [10, 2, 8, 1, 5], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "6",
+        "9",
+        "1",
+        "7"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "10, 2, 8, 1, 5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 2, 8, 1, 5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [10, 2, 8, 1, 5], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "10, 2, 8, 1, 5"
+                    }
+                  ],
+                  "prompt": "For [10, 2, 8, 1, 5], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "6",
+                    "9",
+                    "1",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [11, 3, 10, 2, 6], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "11, 3, 10, 2, 6"
+                    }
+                  ],
+                  "prompt": "For [11, 3, 10, 2, 6], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "9",
+                    "2",
+                    "8",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [11, 3, 10, 2, 6], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "9",
+        "2",
+        "8",
+        "7"
+      ],
+      "correct_index": 3,
+      "correct_answer": "7",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "11, 3, 10, 2, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 3, 10, 2, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [11, 3, 10, 2, 6], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "11, 3, 10, 2, 6"
+                    }
+                  ],
+                  "prompt": "For [11, 3, 10, 2, 6], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "9",
+                    "2",
+                    "8",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [12, 4, 12, 3, 7], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "12, 4, 12, 3, 7"
+                    }
+                  ],
+                  "prompt": "For [12, 4, 12, 3, 7], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "3",
+                    "10",
+                    "8",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [12, 4, 12, 3, 7], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "3",
+        "10",
+        "8",
+        "9"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "12, 4, 12, 3, 7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 4, 12, 3, 7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [12, 4, 12, 3, 7], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "12, 4, 12, 3, 7"
+                    }
+                  ],
+                  "prompt": "For [12, 4, 12, 3, 7], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "3",
+                    "10",
+                    "8",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [13, 5, 14, 4, 8], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "13, 5, 14, 4, 8"
+                    }
+                  ],
+                  "prompt": "For [13, 5, 14, 4, 8], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "11",
+                    "9",
+                    "10",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [13, 5, 14, 4, 8], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "11",
+        "9",
+        "10",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "13, 5, 14, 4, 8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 5, 14, 4, 8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [13, 5, 14, 4, 8], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "13, 5, 14, 4, 8"
+                    }
+                  ],
+                  "prompt": "For [13, 5, 14, 4, 8], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "11",
+                    "9",
+                    "10",
+                    "4"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [14, 6, 16, 5, 9], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "14, 6, 16, 5, 9"
+                    }
+                  ],
+                  "prompt": "For [14, 6, 16, 5, 9], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "10",
+                    "11",
+                    "5",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [14, 6, 16, 5, 9], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "10",
+        "11",
+        "5",
+        "12"
+      ],
+      "correct_index": 0,
+      "correct_answer": "10",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "14, 6, 16, 5, 9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 6, 16, 5, 9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [14, 6, 16, 5, 9], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "14, 6, 16, 5, 9"
+                    }
+                  ],
+                  "prompt": "For [14, 6, 16, 5, 9], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "10",
+                    "11",
+                    "5",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [15, 7, 13, 6, 10], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "15, 7, 13, 6, 10"
+                    }
+                  ],
+                  "prompt": "For [15, 7, 13, 6, 10], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "9",
+                    "7",
+                    "8",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [15, 7, 13, 6, 10], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "9",
+        "7",
+        "8",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "15, 7, 13, 6, 10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 7, 13, 6, 10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [15, 7, 13, 6, 10], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "15, 7, 13, 6, 10"
+                    }
+                  ],
+                  "prompt": "For [15, 7, 13, 6, 10], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "9",
+                    "7",
+                    "8",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [16, 8, 15, 7, 11], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "16, 8, 15, 7, 11"
+                    }
+                  ],
+                  "prompt": "For [16, 8, 15, 7, 11], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "8",
+                    "6",
+                    "7",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [16, 8, 15, 7, 11], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "8",
+        "6",
+        "7",
+        "9"
+      ],
+      "correct_index": 2,
+      "correct_answer": "7",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "16, 8, 15, 7, 11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 8, 15, 7, 11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [16, 8, 15, 7, 11], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "16, 8, 15, 7, 11"
+                    }
+                  ],
+                  "prompt": "For [16, 8, 15, 7, 11], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "8",
+                    "6",
+                    "7",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [17, 9, 17, 8, 12], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "17, 9, 17, 8, 12"
+                    }
+                  ],
+                  "prompt": "For [17, 9, 17, 8, 12], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [17, 9, 17, 8, 12], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "17, 9, 17, 8, 12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 9, 17, 8, 12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [17, 9, 17, 8, 12], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "17, 9, 17, 8, 12"
+                    }
+                  ],
+                  "prompt": "For [17, 9, 17, 8, 12], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "7",
+                    "8",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [18, 10, 19, 9, 13], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "18, 10, 19, 9, 13"
+                    }
+                  ],
+                  "prompt": "For [18, 10, 19, 9, 13], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "9",
+                    "10",
+                    "11",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [18, 10, 19, 9, 13], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "9",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "18, 10, 19, 9, 13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 10, 19, 9, 13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [18, 10, 19, 9, 13], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "18, 10, 19, 9, 13"
+                    }
+                  ],
+                  "prompt": "For [18, 10, 19, 9, 13], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "9",
+                    "10",
+                    "11",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [19, 11, 21, 10, 14], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "19, 11, 21, 10, 14"
+                    }
+                  ],
+                  "prompt": "For [19, 11, 21, 10, 14], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "11",
+                    "12",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [19, 11, 21, 10, 14], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "11",
+        "12",
+        "9",
+        "10"
+      ],
+      "correct_index": 3,
+      "correct_answer": "10",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "19, 11, 21, 10, 14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 11, 21, 10, 14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [19, 11, 21, 10, 14], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "19, 11, 21, 10, 14"
+                    }
+                  ],
+                  "prompt": "For [19, 11, 21, 10, 14], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "11",
+                    "12",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [20, 12, 18, 11, 15], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "20, 12, 18, 11, 15"
+                    }
+                  ],
+                  "prompt": "For [20, 12, 18, 11, 15], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "11",
+                    "7",
+                    "6",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [20, 12, 18, 11, 15], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "11",
+        "7",
+        "6",
+        "9"
+      ],
+      "correct_index": 2,
+      "correct_answer": "6",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "20, 12, 18, 11, 15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, 12, 18, 11, 15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [20, 12, 18, 11, 15], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "20, 12, 18, 11, 15"
+                    }
+                  ],
+                  "prompt": "For [20, 12, 18, 11, 15], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "11",
+                    "7",
+                    "6",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [21, 13, 20, 12, 16], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "21, 13, 20, 12, 16"
+                    }
+                  ],
+                  "prompt": "For [21, 13, 20, 12, 16], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "8",
+                    "7",
+                    "9",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [21, 13, 20, 12, 16], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "8",
+        "7",
+        "9",
+        "12"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "21, 13, 20, 12, 16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "21, 13, 20, 12, 16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [21, 13, 20, 12, 16], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "21, 13, 20, 12, 16"
+                    }
+                  ],
+                  "prompt": "For [21, 13, 20, 12, 16], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "8",
+                    "7",
+                    "9",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [22, 14, 22, 13, 17], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "22, 14, 22, 13, 17"
+                    }
+                  ],
+                  "prompt": "For [22, 14, 22, 13, 17], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "8",
+                    "9",
+                    "13",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [22, 14, 22, 13, 17], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "8",
+        "9",
+        "13",
+        "10"
+      ],
+      "correct_index": 0,
+      "correct_answer": "8",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "22, 14, 22, 13, 17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "22, 14, 22, 13, 17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [22, 14, 22, 13, 17], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "22, 14, 22, 13, 17"
+                    }
+                  ],
+                  "prompt": "For [22, 14, 22, 13, 17], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "8",
+                    "9",
+                    "13",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [23, 15, 24, 14, 18], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "23, 15, 24, 14, 18"
+                    }
+                  ],
+                  "prompt": "For [23, 15, 24, 14, 18], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "10",
+                    "14",
+                    "11",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [23, 15, 24, 14, 18], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "10",
+        "14",
+        "11",
+        "9"
+      ],
+      "correct_index": 3,
+      "correct_answer": "9",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "23, 15, 24, 14, 18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "23, 15, 24, 14, 18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [23, 15, 24, 14, 18], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "23, 15, 24, 14, 18"
+                    }
+                  ],
+                  "prompt": "For [23, 15, 24, 14, 18], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "10",
+                    "14",
+                    "11",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [24, 16, 26, 15, 19], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "24, 16, 26, 15, 19"
+                    }
+                  ],
+                  "prompt": "For [24, 16, 26, 15, 19], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "15",
+                    "12",
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [24, 16, 26, 15, 19], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "15",
+        "12",
+        "10",
+        "11"
+      ],
+      "correct_index": 2,
+      "correct_answer": "10",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "24, 16, 26, 15, 19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "24, 16, 26, 15, 19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [24, 16, 26, 15, 19], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "24, 16, 26, 15, 19"
+                    }
+                  ],
+                  "prompt": "For [24, 16, 26, 15, 19], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "15",
+                    "12",
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [25, 17, 23, 16, 20], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "25, 17, 23, 16, 20"
+                    }
+                  ],
+                  "prompt": "For [25, 17, 23, 16, 20], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "7",
+                    "6",
+                    "9",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [25, 17, 23, 16, 20], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "7",
+        "6",
+        "9",
+        "16"
+      ],
+      "correct_index": 1,
+      "correct_answer": "6",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "25, 17, 23, 16, 20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "25, 17, 23, 16, 20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [25, 17, 23, 16, 20], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "25, 17, 23, 16, 20"
+                    }
+                  ],
+                  "prompt": "For [25, 17, 23, 16, 20], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "7",
+                    "6",
+                    "9",
+                    "16"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [26, 18, 25, 17, 21], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "26, 18, 25, 17, 21"
+                    }
+                  ],
+                  "prompt": "For [26, 18, 25, 17, 21], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "7",
+                    "9",
+                    "17",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [26, 18, 25, 17, 21], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "7",
+        "9",
+        "17",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "26, 18, 25, 17, 21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "26, 18, 25, 17, 21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [26, 18, 25, 17, 21], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "26, 18, 25, 17, 21"
+                    }
+                  ],
+                  "prompt": "For [26, 18, 25, 17, 21], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "7",
+                    "9",
+                    "17",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [27, 19, 27, 18, 22], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "27, 19, 27, 18, 22"
+                    }
+                  ],
+                  "prompt": "For [27, 19, 27, 18, 22], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "9",
+                    "18",
+                    "10",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [27, 19, 27, 18, 22], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "9",
+        "18",
+        "10",
+        "8"
+      ],
+      "correct_index": 3,
+      "correct_answer": "8",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "27, 19, 27, 18, 22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "27, 19, 27, 18, 22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [27, 19, 27, 18, 22], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "27, 19, 27, 18, 22"
+                    }
+                  ],
+                  "prompt": "For [27, 19, 27, 18, 22], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "9",
+                    "18",
+                    "10",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "8"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [28, 20, 29, 19, 23], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "28, 20, 29, 19, 23"
+                    }
+                  ],
+                  "prompt": "For [28, 20, 29, 19, 23], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "19",
+                    "11",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [28, 20, 29, 19, 23], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "19",
+        "11",
+        "9",
+        "10"
+      ],
+      "correct_index": 2,
+      "correct_answer": "9",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "28, 20, 29, 19, 23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "28, 20, 29, 19, 23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [28, 20, 29, 19, 23], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "28, 20, 29, 19, 23"
+                    }
+                  ],
+                  "prompt": "For [28, 20, 29, 19, 23], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "19",
+                    "11",
+                    "9",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [29, 21, 31, 20, 24], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "29, 21, 31, 20, 24"
+                    }
+                  ],
+                  "prompt": "For [29, 21, 31, 20, 24], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "12",
+                    "10",
+                    "11",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-later-difference-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "For [29, 21, 31, 20, 24], maximize a[j]-a[k] over k<j. What is the maximum?",
+      "title": "array maximum later difference",
+      "options": [
+        "12",
+        "10",
+        "11",
+        "20"
+      ],
+      "correct_index": 1,
+      "correct_answer": "10",
+      "explanation": "At each later index, subtract the smallest previous value.",
+      "hints": [
+        "Keep the minimum among strictly earlier values."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-maximum-later-difference",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "29, 21, 31, 20, 24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Keep the minimum among strictly earlier values.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "29, 21, 31, 20, 24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array maximum later difference",
+          "goal": "At each later index, subtract the smallest previous value.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "For [29, 21, 31, 20, 24], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "29, 21, 31, 20, 24"
+                    }
+                  ],
+                  "prompt": "For [29, 21, 31, 20, 24], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "12",
+                    "10",
+                    "11",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "For [10, 2, 8, 1, 5], maximize a[j]-a[k] over k<j. What is the maximum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "10, 2, 8, 1, 5"
+                    }
+                  ],
+                  "prompt": "For [10, 2, 8, 1, 5], maximize a[j]-a[k] over k<j. What is the maximum?",
+                  "options": [
+                    "6",
+                    "9",
+                    "1",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "At each later index, subtract the smallest previous value.",
+                  "next_state": [
+                    {
+                      "label": "Maximum",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

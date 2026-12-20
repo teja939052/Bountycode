@@ -1,0 +1,4209 @@
+{
+  "schema": 1,
+  "source_blob": "036e3c24447bd85d4026760736e1578e29541310",
+  "source_batch": 182,
+  "family": "parametric:pseudo-prefix-running-total",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 2, 5, 3, 2, 6"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              },
+              {
+                "label": "prefix",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "1, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              },
+              {
+                "label": "prefix",
+                "value": "1, 3, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              },
+              {
+                "label": "prefix",
+                "value": "1, 3, 8, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              },
+              {
+                "label": "prefix",
+                "value": "1, 3, 8, 11, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "19"
+              },
+              {
+                "label": "prefix",
+                "value": "1, 3, 8, 11, 13, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, 3, 6, 4, 3, 7"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              },
+              {
+                "label": "prefix",
+                "value": "2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              },
+              {
+                "label": "prefix",
+                "value": "2, 5, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              },
+              {
+                "label": "prefix",
+                "value": "2, 5, 11, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              },
+              {
+                "label": "prefix",
+                "value": "2, 5, 11, 15, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              },
+              {
+                "label": "prefix",
+                "value": "2, 5, 11, 15, 18, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, 4, 7, 5, 4, 8"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              },
+              {
+                "label": "prefix",
+                "value": "3, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              },
+              {
+                "label": "prefix",
+                "value": "3, 7, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "19"
+              },
+              {
+                "label": "prefix",
+                "value": "3, 7, 14, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "19"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              },
+              {
+                "label": "prefix",
+                "value": "3, 7, 14, 19, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "23"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              },
+              {
+                "label": "prefix",
+                "value": "3, 7, 14, 19, 23, 31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, 5, 8, 6, 5, 6"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              },
+              {
+                "label": "prefix",
+                "value": "4, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              },
+              {
+                "label": "prefix",
+                "value": "4, 9, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              },
+              {
+                "label": "prefix",
+                "value": "4, 9, 17, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "23"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              },
+              {
+                "label": "prefix",
+                "value": "4, 9, 17, 23, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              },
+              {
+                "label": "prefix",
+                "value": "4, 9, 17, 23, 28, 34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, 6, 9, 3, 6, 7"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              },
+              {
+                "label": "prefix",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              },
+              {
+                "label": "prefix",
+                "value": "5, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              },
+              {
+                "label": "prefix",
+                "value": "5, 11, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "20"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              },
+              {
+                "label": "prefix",
+                "value": "5, 11, 20, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "23"
+              },
+              {
+                "label": "total",
+                "value": "29"
+              },
+              {
+                "label": "prefix",
+                "value": "5, 11, 20, 23, 29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "29"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              },
+              {
+                "label": "prefix",
+                "value": "5, 11, 20, 23, 29, 36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, 2, 10, 4, 7, 8"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              },
+              {
+                "label": "prefix",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              },
+              {
+                "label": "prefix",
+                "value": "6, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              },
+              {
+                "label": "prefix",
+                "value": "6, 8, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              },
+              {
+                "label": "prefix",
+                "value": "6, 8, 18, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "22"
+              },
+              {
+                "label": "total",
+                "value": "29"
+              },
+              {
+                "label": "prefix",
+                "value": "6, 8, 18, 22, 29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "29"
+              },
+              {
+                "label": "total",
+                "value": "37"
+              },
+              {
+                "label": "prefix",
+                "value": "6, 8, 18, 22, 29, 37"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, 3, 11, 5, 8, 6"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              },
+              {
+                "label": "prefix",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              },
+              {
+                "label": "prefix",
+                "value": "7, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              },
+              {
+                "label": "prefix",
+                "value": "7, 10, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              },
+              {
+                "label": "prefix",
+                "value": "7, 10, 21, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "26"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              },
+              {
+                "label": "prefix",
+                "value": "7, 10, 21, 26, 34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "34"
+              },
+              {
+                "label": "total",
+                "value": "40"
+              },
+              {
+                "label": "prefix",
+                "value": "7, 10, 21, 26, 34, 40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "39",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, 4, 12, 6, 9, 7"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              },
+              {
+                "label": "prefix",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              },
+              {
+                "label": "prefix",
+                "value": "8, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              },
+              {
+                "label": "prefix",
+                "value": "8, 12, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "24"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              },
+              {
+                "label": "prefix",
+                "value": "8, 12, 24, 30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "30"
+              },
+              {
+                "label": "total",
+                "value": "39"
+              },
+              {
+                "label": "prefix",
+                "value": "8, 12, 24, 30, 39"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "39"
+              },
+              {
+                "label": "total",
+                "value": "46"
+              },
+              {
+                "label": "prefix",
+                "value": "8, 12, 24, 30, 39, 46"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, 5, 13, 3, 10, 8"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              },
+              {
+                "label": "prefix",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              },
+              {
+                "label": "prefix",
+                "value": "9, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              },
+              {
+                "label": "prefix",
+                "value": "9, 14, 27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "27"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              },
+              {
+                "label": "prefix",
+                "value": "9, 14, 27, 30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "30"
+              },
+              {
+                "label": "total",
+                "value": "40"
+              },
+              {
+                "label": "prefix",
+                "value": "9, 14, 27, 30, 40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "40"
+              },
+              {
+                "label": "total",
+                "value": "48"
+              },
+              {
+                "label": "prefix",
+                "value": "9, 14, 27, 30, 40, 48"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 6, 14, 4, 11, 6"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              },
+              {
+                "label": "prefix",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              },
+              {
+                "label": "prefix",
+                "value": "10, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              },
+              {
+                "label": "prefix",
+                "value": "10, 16, 30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "30"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              },
+              {
+                "label": "prefix",
+                "value": "10, 16, 30, 34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "34"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              },
+              {
+                "label": "prefix",
+                "value": "10, 16, 30, 34, 45"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "total",
+                "value": "51"
+              },
+              {
+                "label": "prefix",
+                "value": "10, 16, 30, 34, 45, 51"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 2, 15, 5, 12, 7"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              },
+              {
+                "label": "prefix",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              },
+              {
+                "label": "prefix",
+                "value": "11, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              },
+              {
+                "label": "prefix",
+                "value": "11, 13, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "total",
+                "value": "33"
+              },
+              {
+                "label": "prefix",
+                "value": "11, 13, 28, 33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "33"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              },
+              {
+                "label": "prefix",
+                "value": "11, 13, 28, 33, 45"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "total",
+                "value": "52"
+              },
+              {
+                "label": "prefix",
+                "value": "11, 13, 28, 33, 45, 52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "50",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 3, 16, 6, 13, 8"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              },
+              {
+                "label": "prefix",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              },
+              {
+                "label": "prefix",
+                "value": "12, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              },
+              {
+                "label": "prefix",
+                "value": "12, 15, 31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "31"
+              },
+              {
+                "label": "total",
+                "value": "37"
+              },
+              {
+                "label": "prefix",
+                "value": "12, 15, 31, 37"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "37"
+              },
+              {
+                "label": "total",
+                "value": "50"
+              },
+              {
+                "label": "prefix",
+                "value": "12, 15, 31, 37, 50"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "50"
+              },
+              {
+                "label": "total",
+                "value": "58"
+              },
+              {
+                "label": "prefix",
+                "value": "12, 15, 31, 37, 50, 58"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "50"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 4, 17, 3, 14, 6"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              },
+              {
+                "label": "prefix",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              },
+              {
+                "label": "prefix",
+                "value": "13, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "before",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              },
+              {
+                "label": "prefix",
+                "value": "13, 17, 34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "34"
+              },
+              {
+                "label": "total",
+                "value": "37"
+              },
+              {
+                "label": "prefix",
+                "value": "13, 17, 34, 37"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "37"
+              },
+              {
+                "label": "total",
+                "value": "51"
+              },
+              {
+                "label": "prefix",
+                "value": "13, 17, 34, 37, 51"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "51"
+              },
+              {
+                "label": "total",
+                "value": "57"
+              },
+              {
+                "label": "prefix",
+                "value": "13, 17, 34, 37, 51, 57"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 5, 18, 4, 15, 7"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              },
+              {
+                "label": "prefix",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "19"
+              },
+              {
+                "label": "prefix",
+                "value": "14, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "before",
+                "value": "19"
+              },
+              {
+                "label": "total",
+                "value": "37"
+              },
+              {
+                "label": "prefix",
+                "value": "14, 19, 37"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "37"
+              },
+              {
+                "label": "total",
+                "value": "41"
+              },
+              {
+                "label": "prefix",
+                "value": "14, 19, 37, 41"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "41"
+              },
+              {
+                "label": "total",
+                "value": "56"
+              },
+              {
+                "label": "prefix",
+                "value": "14, 19, 37, 41, 56"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "56"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              },
+              {
+                "label": "prefix",
+                "value": "14, 19, 37, 41, 56, 63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 6, 19, 5, 16, 8"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              },
+              {
+                "label": "prefix",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              },
+              {
+                "label": "prefix",
+                "value": "15, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "total",
+                "value": "40"
+              },
+              {
+                "label": "prefix",
+                "value": "15, 21, 40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "40"
+              },
+              {
+                "label": "total",
+                "value": "45"
+              },
+              {
+                "label": "prefix",
+                "value": "15, 21, 40, 45"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "total",
+                "value": "61"
+              },
+              {
+                "label": "prefix",
+                "value": "15, 21, 40, 45, 61"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "61"
+              },
+              {
+                "label": "total",
+                "value": "69"
+              },
+              {
+                "label": "prefix",
+                "value": "15, 21, 40, 45, 61, 69"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "61",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 2, 20, 6, 17, 6"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              },
+              {
+                "label": "prefix",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              },
+              {
+                "label": "prefix",
+                "value": "16, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "before",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "38"
+              },
+              {
+                "label": "prefix",
+                "value": "16, 18, 38"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "38"
+              },
+              {
+                "label": "total",
+                "value": "44"
+              },
+              {
+                "label": "prefix",
+                "value": "16, 18, 38, 44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "before",
+                "value": "44"
+              },
+              {
+                "label": "total",
+                "value": "61"
+              },
+              {
+                "label": "prefix",
+                "value": "16, 18, 38, 44, 61"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "61"
+              },
+              {
+                "label": "total",
+                "value": "67"
+              },
+              {
+                "label": "prefix",
+                "value": "16, 18, 38, 44, 61, 67"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "61"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "61"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 3, 21, 3, 18, 7"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              },
+              {
+                "label": "prefix",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              },
+              {
+                "label": "prefix",
+                "value": "17, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "before",
+                "value": "20"
+              },
+              {
+                "label": "total",
+                "value": "41"
+              },
+              {
+                "label": "prefix",
+                "value": "17, 20, 41"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "41"
+              },
+              {
+                "label": "total",
+                "value": "44"
+              },
+              {
+                "label": "prefix",
+                "value": "17, 20, 41, 44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "before",
+                "value": "44"
+              },
+              {
+                "label": "total",
+                "value": "62"
+              },
+              {
+                "label": "prefix",
+                "value": "17, 20, 41, 44, 62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "62"
+              },
+              {
+                "label": "total",
+                "value": "69"
+              },
+              {
+                "label": "prefix",
+                "value": "17, 20, 41, 44, 62, 69"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "44",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 4, 22, 4, 19, 8"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              },
+              {
+                "label": "prefix",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              },
+              {
+                "label": "prefix",
+                "value": "18, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "before",
+                "value": "22"
+              },
+              {
+                "label": "total",
+                "value": "44"
+              },
+              {
+                "label": "prefix",
+                "value": "18, 22, 44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "44"
+              },
+              {
+                "label": "total",
+                "value": "48"
+              },
+              {
+                "label": "prefix",
+                "value": "18, 22, 44, 48"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "before",
+                "value": "48"
+              },
+              {
+                "label": "total",
+                "value": "67"
+              },
+              {
+                "label": "prefix",
+                "value": "18, 22, 44, 48, 67"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "67"
+              },
+              {
+                "label": "total",
+                "value": "75"
+              },
+              {
+                "label": "prefix",
+                "value": "18, 22, 44, 48, 67, 75"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "44"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "52",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 5, 23, 5, 20, 6"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "19"
+              },
+              {
+                "label": "prefix",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "19"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              },
+              {
+                "label": "prefix",
+                "value": "19, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "before",
+                "value": "24"
+              },
+              {
+                "label": "total",
+                "value": "47"
+              },
+              {
+                "label": "prefix",
+                "value": "19, 24, 47"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "47"
+              },
+              {
+                "label": "total",
+                "value": "52"
+              },
+              {
+                "label": "prefix",
+                "value": "19, 24, 47, 52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "before",
+                "value": "52"
+              },
+              {
+                "label": "total",
+                "value": "72"
+              },
+              {
+                "label": "prefix",
+                "value": "19, 24, 47, 52, 72"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "72"
+              },
+              {
+                "label": "total",
+                "value": "78"
+              },
+              {
+                "label": "prefix",
+                "value": "19, 24, 47, 52, 72, 78"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "52"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-prefix-running-total-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo prefix running total",
+        "answer": "77",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, 6, 24, 6, 21, 7"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              },
+              {
+                "label": "prefix",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "20"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              },
+              {
+                "label": "prefix",
+                "value": "20, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "before",
+                "value": "26"
+              },
+              {
+                "label": "total",
+                "value": "50"
+              },
+              {
+                "label": "prefix",
+                "value": "20, 26, 50"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "50"
+              },
+              {
+                "label": "total",
+                "value": "56"
+              },
+              {
+                "label": "prefix",
+                "value": "20, 26, 50, 56"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "before",
+                "value": "56"
+              },
+              {
+                "label": "total",
+                "value": "77"
+              },
+              {
+                "label": "prefix",
+                "value": "20, 26, 50, 56, 77"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Add a[j], then save the inclusive prefix.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "77"
+              },
+              {
+                "label": "total",
+                "value": "84"
+              },
+              {
+                "label": "prefix",
+                "value": "20, 26, 50, 56, 77, 84"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Read the requested prefix entry.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An inclusive prefix includes the current index.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "77"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Materialized prefix array."
+        }
+      }
+    }
+  ]
+}

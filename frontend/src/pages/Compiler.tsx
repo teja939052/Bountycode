@@ -1,9 +1,16 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import useAuthStore from "../store/authStore";
+import {createCodeCache} from "../utils/codeDraftCache.mjs";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../services/api";
+import {compilerApi} from "../services/api/coding";
+import {runIdentity,diagnoseObservation} from "../utils/runtimeEvidence.mjs";
 import Editor from "@monaco-editor/react";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import AlgorithmVisualizer from "../components/AlgorithmVisualizer";
+import CodeTracer from "../components/learning/CodeTracer";
+import DiagnosticHints from "../components/learning/DiagnosticHints";
+import {normalizeTrace} from "../utils/tracePresentation.mjs";
 import { playSound } from "../utils/soundEffects";
 import { useCompilerQueue } from "../hooks/useCompilerQueue";
 import { browserCompilerEnabled, runBrowserCode, runBrowserTests } from "../services/browserCompiler";
@@ -18,6 +25,7 @@ import {
 
 interface ExecutionData {
   success: boolean;
+  output_truncated?:boolean;
   stdout?: string;
   summary?: string;
   results?: any[];
@@ -128,24 +136,6 @@ const IDE_SHORTCUTS = [
   ["Ctrl + L", "Reset to template"],
 ];
 
-const CodeCache = {
-  getKey: (problemId, language) => `pp_code_${problemId || "default"}_${language}`,
-  save: (problemId, language, code) => {
-    try {
-      localStorage.setItem(CodeCache.getKey(problemId, language), JSON.stringify({ code, ts: Date.now() }));
-    } catch {}
-  },
-  load: (problemId, language) => {
-    try {
-      const d = JSON.parse(localStorage.getItem(CodeCache.getKey(problemId, language)));
-      if (d && Date.now() - d.ts < 7 * 86400000) return d.code;
-    } catch {}
-    return null;
-  },
-  remove: (problemId, language) => {
-    try { localStorage.removeItem(CodeCache.getKey(problemId, language)); } catch {}
-  },
-};
 
 function formatTime(seconds) {
   const h = Math.floor(seconds / 3600);
@@ -161,22 +151,6 @@ function formatMemory(bytes) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-function parseErrorLine(message) {
-  if (!message) return null;
-  const patterns = [
-    /line (\d+)/i,
-    /Line (\d+)/,
-    /at line (\d+)/i,
-    /:(\d+):\d+/,
-    /\((\d+),\d+\)/,
-  ];
-  for (const p of patterns) {
-    const m = message.match(p);
-    if (m) return parseInt(m[1]);
-  }
-  return null;
 }
 
 function detectErrorType(stderr, compileError, exitCode) {
@@ -203,7 +177,13 @@ function getStarterProblemType(topics: string[]) {
   return "class";
 }
 
-export default function Compiler({ problemId, problem }: { problemId?: string; problem?: any } = {}) {
+type CompilerProps={problemId?:string;problem?:any};
+export default function Compiler(props:CompilerProps={}){
+ const owner=useAuthStore(s=>s.user?.id??null);
+ return <CompilerSession key={JSON.stringify([owner,props.problemId??null])} {...props} owner={owner}/>;
+}
+function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|null}){
+  const CodeCache=useMemo(()=>{let storage:Storage|null=null;try{storage=window.localStorage}catch{/* restricted browsing */}return createCodeCache({owner,storage,currentOwner:()=>useAuthStore.getState().user?.id??null})},[owner]);
   const isProblemMode = Boolean(problemId);
   const langs = isProblemMode ? PROBLEM_LANGUAGES : LANGUAGES;
 
@@ -238,6 +218,21 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   const [viewMode, setViewMode] = useState("editor"); // "editor" | "visualizer"
   const [traceData, setTraceData] = useState<TraceData | null>(null);
   const [traceLoading, setTraceLoading] = useState(false);
+  const traceEpoch = useRef(0);
+  const practiceEpoch=useRef(0);
+  const practiceIdentity=runIdentity(language,code,stdin,testCases);
+  const currentPractice=useRef(practiceIdentity);
+  currentPractice.current=practiceIdentity;
+  useEffect(()=>{
+    practiceEpoch.current++;
+    localRunRef.current?.abort();
+    setResults(null);setExecutionTime(null);setMemoryUsage(null);setError(null);
+    return()=>{practiceEpoch.current++;};
+  },[practiceIdentity]);
+  useEffect(() => {
+    traceEpoch.current++; setTraceData(null); setTraceLoading(false);
+    return () => {traceEpoch.current++};
+  }, [code, language, stdin]);
 
   // Editor settings
   const [fontSize, setFontSize] = useState(14);
@@ -298,11 +293,11 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   // Auto-save
   const autoSaveCode = useCallback(() => {
     if (code && code !== DEFAULT_CODE[language]) {
-      CodeCache.save(problemId, language, code);
+      if(!CodeCache.save(problemId, language, code))return;
       setSavedIndicator(true);
       setTimeout(() => setSavedIndicator(false), 2000);
     }
-  }, [code, language, problemId]);
+  }, [code, language, problemId, CodeCache]);
 
   useEffect(() => {
     const t = setTimeout(autoSaveCode, 3000);
@@ -369,6 +364,8 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
 
   const handleRun = async () => {
     if (loading || localRunRef.current) return;
+    const epoch=++practiceEpoch.current,identity=practiceIdentity;
+    const current=()=>practiceEpoch.current===epoch&&currentPractice.current===identity;
     const controller = browserCompilerEnabled(language) ? new AbortController() : null;
     localRunRef.current = controller;
     setLoading(true);
@@ -383,16 +380,18 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
         run: () => api.executeCompilerCode({ code, language, stdin, timeout: 10 }),
         submitAsync: () => api.executeCompilerCode({ code, language, stdin, timeout: 10, async_mode: true }),
       });
+      if(!current())return;
       if (data.success) {
         setResults(data);
         setExecutionTime(data.execution_time);
         setMemoryUsage(data.memory_usage);
         setActiveTab("console");
-        setStatusNote(`${data.source === "browser-practice" ? "Local practice" : "Run"} finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
+        setStatusNote(`${data.output_truncated?"Output incomplete — ": ""}${data.source === "browser-practice" ? "Local practice" : "Run"} finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
         playSound.success();
       } else {
         playSound.error();
-        const errType = detectErrorType(data.stderr, data.compile_error, data.exit_code);
+        const diagnosis=data.source==="browser-practice"?diagnoseObservation(data,language,code):null;
+        const errType = diagnosis?.kind==="timeout"?"tle":diagnosis?.kind==="compile"?"compile":diagnosis?"runtime":detectErrorType(data.stderr,data.compile_error,data.exit_code);
         setError({
           message: data.compile_error || data.stderr || data.error || "Execution failed",
           type: errType,
@@ -400,12 +399,13 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
           isRuntimeError: errType === "runtime",
           isTimeout: errType === "tle" || errType === "mle",
           stderr: data.stderr,
-          hint: data.hint,
-          line: parseErrorLine(data.compile_error || data.stderr),
+          hint: diagnosis?.hint??data.hint,
+          line: diagnosis?diagnosis.line??undefined:undefined,
         });
         setActiveTab("console");
       }
     } catch (err) {
+      if(!current())return;
       playSound.error();
       setError({
         message: err.message,
@@ -429,6 +429,8 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       setStatusNote("Add a visible test case to run against");
       return;
     }
+    const epoch=++practiceEpoch.current,identity=practiceIdentity;
+    const current=()=>practiceEpoch.current===epoch&&currentPractice.current===identity;
     const controller = browserCompilerEnabled(language) ? new AbortController() : null;
     localRunRef.current = controller;
     setLoading(true);
@@ -443,6 +445,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
         run: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10 }),
         submitAsync: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10, async_mode: true }),
       });
+      if(!current())return;
       setResults(data);
       const totalTime = data.results?.reduce((a, r) => a + (r.execution_time || 0), 0) || 0;
       setExecutionTime(totalTime);
@@ -451,6 +454,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       if (data.all_passed) playSound.success();
       else playSound.error();
     } catch (err) {
+      if(!current())return;
       playSound.error();
       setError({
         message: err.message,
@@ -465,37 +469,31 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   };
 
   const handleTraceCode = async () => {
+    if (traceLoading || !code.trim()) return;
+    const epoch = ++traceEpoch.current;
     setTraceLoading(true);
     setError(null);
     try {
-      const data = await api.traceCompilerCode({ code, language, stdin });
-      if (data.success) {
+      const data = await compilerApi.analyzeSource({code,language}) as TraceData;
+      if (epoch !== traceEpoch.current) return;
+      const normalized = normalizeTrace(data, code.split("\n").length);
+      // The common review component handles syntax errors and static structure.
+      if (normalized.steps.length || normalized.diagnostic) {
         setTraceData(data);
         setViewMode("visualizer");
         setActiveTab("console");
-        setStatusNote(
-          data.source === "ast_trace"
-            ? "Live Python trace generated from AST instrumentation"
-            : data.source === "ai_trace"
-              ? "AI-generated execution trace ready"
-              : "Fallback execution trace ready"
-        );
-        playSound.badge();
+        setStatusNote(normalized.message);
       } else {
-        playSound.error();
-        setError({ message: data.error || "Trace generation failed", type: "runtime" });
+        setTraceData(null);
+        setError({ message: normalized.message, type: "analysis" });
         setActiveTab("console");
       }
     } catch (err) {
-      playSound.error();
-      setError({
-        message: err.message,
-        type: "network",
-        explanation: err.error_explanation || null,
-      });
+      if (epoch !== traceEpoch.current) return;
+      setError({message: err instanceof Error ? err.message : "Analysis unavailable", type: "network"});
       setActiveTab("console");
     } finally {
-      setTraceLoading(false);
+      if (epoch === traceEpoch.current) setTraceLoading(false);
     }
   };
 
@@ -849,7 +847,7 @@ text-brand-dim hover:text-brand-primary" title="Fullscreen">
       {/* Main Content: Resizable split or Visualizer */}
       {viewMode === "visualizer" ? (
            <div className="flex-1 overflow-y-auto p-4 bg-surface-base">
-          <AlgorithmVisualizer traceData={traceData} code={code} language={language} />
+          {traceLoading?<p role="status">Opening code analysis…</p>:traceData?<><CodeTracer code={code} language={language} stdin={stdin} providedTrace={traceData}/>{normalizeTrace(traceData,code.split("\n").length).kind==="recorded"&&<AlgorithmVisualizer traceData={traceData} code={code} language={language}/>}</>:<p role="status">Request analysis to inspect the current source.</p>}
         </div>
       ) : (
         <div ref={splitRef} className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
@@ -1138,6 +1136,7 @@ text-brand-dim hover:text-brand-primary" title="Fullscreen">
 
             {activeTab === "console" && (
               <div className="p-3">
+                {results?.source==="browser-practice"&&<p className="mb-2 text-xs text-text-secondary">Observed browser output for this exact source and input. Not an official grade or runtime variable trace.{results.output_truncated?" Output is incomplete; comparison is unavailable.":""}</p>}
                  <div className="bg-surface-card rounded-lg p-3 font-mono text-xs min-h-[200px] max-h-[400px] overflow-y-auto">
                    {/* Loading */}
                    {loading && (
@@ -1181,6 +1180,7 @@ text-brand-dim hover:text-brand-primary" title="Fullscreen">
                                <p className="text-[10px] text-brand-secondary whitespace-pre-wrap">{error.explanation}</p>
                             </div>
                           )}
+                          <DiagnosticHints key={error.type+":"+error.message} kind={error.type}/>
                           {error.hint && (
                              <p className="mt-2 text-[10px] text-brand-dim italic">{error.hint}</p>
                            )}

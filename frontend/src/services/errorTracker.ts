@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || "";
+import {diagnosticCategory,safeLocation} from "../utils/diagnosticPrivacy.mjs";
 const MAX_KEEP = 50;
 const STORAGE_KEY = "pp_debug_errors";
 const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
@@ -17,6 +17,7 @@ function persist() {
 }
 
 function addError(entry) {
+  entry={...entry,message:diagnosticCategory(entry.message),stack:"",url:safeLocation(entry.url)};
   errors.unshift(entry);
   if (errors.length > MAX_KEEP) errors.length = MAX_KEEP;
   persist();
@@ -79,7 +80,8 @@ export function installGlobalErrorTracker() {
 
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    if (Array.isArray(stored)) errors = stored.map((e) => ({ ...e, level: "stored" }));
+    if (Array.isArray(stored)) errors = stored.slice(0,20).map((e) => ({ message:diagnosticCategory(e?.message),component:"stored",url:safeLocation(e?.url),at:typeof e?.at==="string"?e.at.slice(0,32):"",level:"stored" }));
+    persist();
   } catch {}
 
   window.addEventListener(

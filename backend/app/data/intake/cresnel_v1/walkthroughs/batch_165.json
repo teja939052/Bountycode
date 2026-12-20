@@ -1,0 +1,2609 @@
+{
+  "schema": 1,
+  "source_blob": "9b57ff8d294791801f585b09ff6d13ebd1f83f8e",
+  "source_batch": 165,
+  "family": "parametric:stack-postfix-evaluation",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "2 2 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "2"
+              },
+              {
+                "label": "stack",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "2"
+              },
+              {
+                "label": "stack",
+                "value": "2, 2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "2"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "result",
+                "value": "4"
+              },
+              {
+                "label": "stack",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "12"
+              },
+              {
+                "label": "stack",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "3 3 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "3, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "3"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "6"
+              },
+              {
+                "label": "stack",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "6, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "18"
+              },
+              {
+                "label": "stack",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "4 4 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "4"
+              },
+              {
+                "label": "stack",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "4"
+              },
+              {
+                "label": "stack",
+                "value": "4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "4"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "result",
+                "value": "8"
+              },
+              {
+                "label": "stack",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "8, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "24"
+              },
+              {
+                "label": "stack",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "5 5 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "5"
+              },
+              {
+                "label": "stack",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "5"
+              },
+              {
+                "label": "stack",
+                "value": "5, 5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "5"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "result",
+                "value": "10"
+              },
+              {
+                "label": "stack",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "10, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "30"
+              },
+              {
+                "label": "stack",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "6 6 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "6"
+              },
+              {
+                "label": "stack",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "6"
+              },
+              {
+                "label": "stack",
+                "value": "6, 6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "6"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "result",
+                "value": "12"
+              },
+              {
+                "label": "stack",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "12, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "36"
+              },
+              {
+                "label": "stack",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "7 2 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "7"
+              },
+              {
+                "label": "stack",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "2"
+              },
+              {
+                "label": "stack",
+                "value": "7, 2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "7"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "result",
+                "value": "9"
+              },
+              {
+                "label": "stack",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "9, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "27"
+              },
+              {
+                "label": "stack",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "8 3 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "8"
+              },
+              {
+                "label": "stack",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "8, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "8"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "11"
+              },
+              {
+                "label": "stack",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "11, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "33"
+              },
+              {
+                "label": "stack",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "39",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "9 4 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "9"
+              },
+              {
+                "label": "stack",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "4"
+              },
+              {
+                "label": "stack",
+                "value": "9, 4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "9"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "result",
+                "value": "13"
+              },
+              {
+                "label": "stack",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "13, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "39"
+              },
+              {
+                "label": "stack",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "10 5 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "10"
+              },
+              {
+                "label": "stack",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "5"
+              },
+              {
+                "label": "stack",
+                "value": "10, 5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "10"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "result",
+                "value": "15"
+              },
+              {
+                "label": "stack",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "15, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "45"
+              },
+              {
+                "label": "stack",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "51",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "11 6 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "11"
+              },
+              {
+                "label": "stack",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "6"
+              },
+              {
+                "label": "stack",
+                "value": "11, 6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "11"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "result",
+                "value": "17"
+              },
+              {
+                "label": "stack",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "17, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "51"
+              },
+              {
+                "label": "stack",
+                "value": "51"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "51"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "42",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "12 2 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "12"
+              },
+              {
+                "label": "stack",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "2"
+              },
+              {
+                "label": "stack",
+                "value": "12, 2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "12"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "result",
+                "value": "14"
+              },
+              {
+                "label": "stack",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "14, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "42"
+              },
+              {
+                "label": "stack",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "48",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "13 3 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "13"
+              },
+              {
+                "label": "stack",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "13, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "13"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "16"
+              },
+              {
+                "label": "stack",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "16, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "48"
+              },
+              {
+                "label": "stack",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "48"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "54",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "14 4 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "14"
+              },
+              {
+                "label": "stack",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "4"
+              },
+              {
+                "label": "stack",
+                "value": "14, 4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "14"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "result",
+                "value": "18"
+              },
+              {
+                "label": "stack",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "18, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "54"
+              },
+              {
+                "label": "stack",
+                "value": "54"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "54"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "60",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "15 5 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "15"
+              },
+              {
+                "label": "stack",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "5"
+              },
+              {
+                "label": "stack",
+                "value": "15, 5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "15"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "result",
+                "value": "20"
+              },
+              {
+                "label": "stack",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "20, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "60"
+              },
+              {
+                "label": "stack",
+                "value": "60"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "60"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "66",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "16 6 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "16"
+              },
+              {
+                "label": "stack",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "6"
+              },
+              {
+                "label": "stack",
+                "value": "16, 6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "16"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "result",
+                "value": "22"
+              },
+              {
+                "label": "stack",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "22, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "22"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "66"
+              },
+              {
+                "label": "stack",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "66"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "57",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "17 2 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "17"
+              },
+              {
+                "label": "stack",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "2"
+              },
+              {
+                "label": "stack",
+                "value": "17, 2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "17"
+              },
+              {
+                "label": "right",
+                "value": "2"
+              },
+              {
+                "label": "result",
+                "value": "19"
+              },
+              {
+                "label": "stack",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "19, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "57"
+              },
+              {
+                "label": "stack",
+                "value": "57"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "57"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "63",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "18 3 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "18"
+              },
+              {
+                "label": "stack",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "18, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "18"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "21"
+              },
+              {
+                "label": "stack",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "21, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "21"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "63"
+              },
+              {
+                "label": "stack",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "63"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "69",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "19 4 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "19"
+              },
+              {
+                "label": "stack",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "4"
+              },
+              {
+                "label": "stack",
+                "value": "19, 4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "19"
+              },
+              {
+                "label": "right",
+                "value": "4"
+              },
+              {
+                "label": "result",
+                "value": "23"
+              },
+              {
+                "label": "stack",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "23, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "23"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "69"
+              },
+              {
+                "label": "stack",
+                "value": "69"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "69"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "75",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "20 5 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "20"
+              },
+              {
+                "label": "stack",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "5"
+              },
+              {
+                "label": "stack",
+                "value": "20, 5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "20"
+              },
+              {
+                "label": "right",
+                "value": "5"
+              },
+              {
+                "label": "result",
+                "value": "25"
+              },
+              {
+                "label": "stack",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "25, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "25"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "75"
+              },
+              {
+                "label": "stack",
+                "value": "75"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "75"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-postfix-evaluation-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack postfix evaluation",
+        "answer": "81",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Tokens",
+                "value": "21 6 + 3 *"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "21"
+              },
+              {
+                "label": "stack",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "6"
+              },
+              {
+                "label": "stack",
+                "value": "21, 6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "+"
+              },
+              {
+                "label": "left",
+                "value": "21"
+              },
+              {
+                "label": "right",
+                "value": "6"
+              },
+              {
+                "label": "result",
+                "value": "27"
+              },
+              {
+                "label": "stack",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Push the operand.",
+            "cells": [
+              {
+                "label": "token",
+                "value": "3"
+              },
+              {
+                "label": "stack",
+                "value": "27, 3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Pop right then left; apply the operator.",
+            "cells": [
+              {
+                "label": "operator",
+                "value": "*"
+              },
+              {
+                "label": "left",
+                "value": "27"
+              },
+              {
+                "label": "right",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "81"
+              },
+              {
+                "label": "stack",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Operand order matters for subtraction and division.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "81"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "n valid postfix tokens."
+        }
+      }
+    }
+  ]
+}

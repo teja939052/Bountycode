@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 174,
+  "family": "parametric:pseudo-scope-shadow-local",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=2. F declares LOCAL x=7, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "12",
+        "20",
+        "7",
+        "13"
+      ],
+      "correct_index": 0,
+      "correct_answer": "12",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "2"
+            },
+            {
+              "label": "Local",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "2"
+              },
+              {
+                "label": "Local",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=2. F declares LOCAL x=7, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Global x=2. F declares LOCAL x=7, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "12",
+                    "20",
+                    "7",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=3. F declares LOCAL x=8, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Global x=3. F declares LOCAL x=8, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "22",
+                    "9",
+                    "15",
+                    "14"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=3. F declares LOCAL x=8, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "22",
+        "9",
+        "15",
+        "14"
+      ],
+      "correct_index": 3,
+      "correct_answer": "14",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "3"
+            },
+            {
+              "label": "Local",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "3"
+              },
+              {
+                "label": "Local",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=3. F declares LOCAL x=8, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "Global x=3. F declares LOCAL x=8, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "22",
+                    "9",
+                    "15",
+                    "14"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=4. F declares LOCAL x=9, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Global x=4. F declares LOCAL x=9, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "11",
+                    "17",
+                    "16",
+                    "24"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=4. F declares LOCAL x=9, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "11",
+        "17",
+        "16",
+        "24"
+      ],
+      "correct_index": 2,
+      "correct_answer": "16",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "4"
+            },
+            {
+              "label": "Local",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "4"
+              },
+              {
+                "label": "Local",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=4. F declares LOCAL x=9, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "Global x=4. F declares LOCAL x=9, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "11",
+                    "17",
+                    "16",
+                    "24"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=5. F declares LOCAL x=10, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Global x=5. F declares LOCAL x=10, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "19",
+                    "18",
+                    "26",
+                    "13"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=5. F declares LOCAL x=10, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "19",
+        "18",
+        "26",
+        "13"
+      ],
+      "correct_index": 1,
+      "correct_answer": "18",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "5"
+            },
+            {
+              "label": "Local",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "5"
+              },
+              {
+                "label": "Local",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=5. F declares LOCAL x=10, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "Global x=5. F declares LOCAL x=10, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "19",
+                    "18",
+                    "26",
+                    "13"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=6. F declares LOCAL x=11, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Global x=6. F declares LOCAL x=11, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "20",
+                    "28",
+                    "15",
+                    "21"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=6. F declares LOCAL x=11, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "20",
+        "28",
+        "15",
+        "21"
+      ],
+      "correct_index": 0,
+      "correct_answer": "20",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "6"
+            },
+            {
+              "label": "Local",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "6"
+              },
+              {
+                "label": "Local",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=6. F declares LOCAL x=11, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Global x=6. F declares LOCAL x=11, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "20",
+                    "28",
+                    "15",
+                    "21"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=7. F declares LOCAL x=12, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Global x=7. F declares LOCAL x=12, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "30",
+                    "17",
+                    "23",
+                    "22"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=7. F declares LOCAL x=12, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "30",
+        "17",
+        "23",
+        "22"
+      ],
+      "correct_index": 3,
+      "correct_answer": "22",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "7"
+            },
+            {
+              "label": "Local",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "7"
+              },
+              {
+                "label": "Local",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=7. F declares LOCAL x=12, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "Global x=7. F declares LOCAL x=12, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "30",
+                    "17",
+                    "23",
+                    "22"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=8. F declares LOCAL x=13, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Global x=8. F declares LOCAL x=13, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "19",
+                    "25",
+                    "24",
+                    "32"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=8. F declares LOCAL x=13, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "19",
+        "25",
+        "24",
+        "32"
+      ],
+      "correct_index": 2,
+      "correct_answer": "24",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "8"
+            },
+            {
+              "label": "Local",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "8"
+              },
+              {
+                "label": "Local",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=8. F declares LOCAL x=13, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "Global x=8. F declares LOCAL x=13, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "19",
+                    "25",
+                    "24",
+                    "32"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "24"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=9. F declares LOCAL x=14, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Global x=9. F declares LOCAL x=14, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "27",
+                    "26",
+                    "34",
+                    "21"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=9. F declares LOCAL x=14, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "27",
+        "26",
+        "34",
+        "21"
+      ],
+      "correct_index": 1,
+      "correct_answer": "26",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "9"
+            },
+            {
+              "label": "Local",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "9"
+              },
+              {
+                "label": "Local",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=9. F declares LOCAL x=14, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "Global x=9. F declares LOCAL x=14, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "27",
+                    "26",
+                    "34",
+                    "21"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "26"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=10. F declares LOCAL x=15, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Global x=10. F declares LOCAL x=15, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "28",
+                    "36",
+                    "23",
+                    "29"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=10. F declares LOCAL x=15, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "28",
+        "36",
+        "23",
+        "29"
+      ],
+      "correct_index": 0,
+      "correct_answer": "28",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "10"
+            },
+            {
+              "label": "Local",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "10"
+              },
+              {
+                "label": "Local",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=10. F declares LOCAL x=15, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "Global x=10. F declares LOCAL x=15, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "28",
+                    "36",
+                    "23",
+                    "29"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "28"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=11. F declares LOCAL x=16, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Global x=11. F declares LOCAL x=16, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "38",
+                    "25",
+                    "31",
+                    "30"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=11. F declares LOCAL x=16, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "38",
+        "25",
+        "31",
+        "30"
+      ],
+      "correct_index": 3,
+      "correct_answer": "30",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "11"
+            },
+            {
+              "label": "Local",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "11"
+              },
+              {
+                "label": "Local",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=11. F declares LOCAL x=16, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "Global x=11. F declares LOCAL x=16, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "38",
+                    "25",
+                    "31",
+                    "30"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "30"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=12. F declares LOCAL x=17, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Global x=12. F declares LOCAL x=17, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "27",
+                    "33",
+                    "32",
+                    "40"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=12. F declares LOCAL x=17, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "27",
+        "33",
+        "32",
+        "40"
+      ],
+      "correct_index": 2,
+      "correct_answer": "32",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "12"
+            },
+            {
+              "label": "Local",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "12"
+              },
+              {
+                "label": "Local",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=12. F declares LOCAL x=17, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "Global x=12. F declares LOCAL x=17, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "27",
+                    "33",
+                    "32",
+                    "40"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=13. F declares LOCAL x=18, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Global x=13. F declares LOCAL x=18, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "35",
+                    "34",
+                    "42",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=13. F declares LOCAL x=18, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "35",
+        "34",
+        "42",
+        "29"
+      ],
+      "correct_index": 1,
+      "correct_answer": "34",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "13"
+            },
+            {
+              "label": "Local",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "13"
+              },
+              {
+                "label": "Local",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=13. F declares LOCAL x=18, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "Global x=13. F declares LOCAL x=18, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "35",
+                    "34",
+                    "42",
+                    "29"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "34"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=14. F declares LOCAL x=19, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Global x=14. F declares LOCAL x=19, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "36",
+                    "44",
+                    "31",
+                    "37"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=14. F declares LOCAL x=19, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "36",
+        "44",
+        "31",
+        "37"
+      ],
+      "correct_index": 0,
+      "correct_answer": "36",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "14"
+            },
+            {
+              "label": "Local",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "14"
+              },
+              {
+                "label": "Local",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=14. F declares LOCAL x=19, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "Global x=14. F declares LOCAL x=19, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "36",
+                    "44",
+                    "31",
+                    "37"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=15. F declares LOCAL x=20, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Global x=15. F declares LOCAL x=20, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "46",
+                    "33",
+                    "39",
+                    "38"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=15. F declares LOCAL x=20, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "46",
+        "33",
+        "39",
+        "38"
+      ],
+      "correct_index": 3,
+      "correct_answer": "38",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "15"
+            },
+            {
+              "label": "Local",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "15"
+              },
+              {
+                "label": "Local",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=15. F declares LOCAL x=20, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Global x=15. F declares LOCAL x=20, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "46",
+                    "33",
+                    "39",
+                    "38"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "38"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=16. F declares LOCAL x=21, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Global x=16. F declares LOCAL x=21, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "35",
+                    "41",
+                    "40",
+                    "48"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=16. F declares LOCAL x=21, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "35",
+        "41",
+        "40",
+        "48"
+      ],
+      "correct_index": 2,
+      "correct_answer": "40",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "16"
+            },
+            {
+              "label": "Local",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "16"
+              },
+              {
+                "label": "Local",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=16. F declares LOCAL x=21, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Global x=16. F declares LOCAL x=21, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "35",
+                    "41",
+                    "40",
+                    "48"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "40"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=17. F declares LOCAL x=22, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Global x=17. F declares LOCAL x=22, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "43",
+                    "42",
+                    "50",
+                    "37"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=17. F declares LOCAL x=22, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "43",
+        "42",
+        "50",
+        "37"
+      ],
+      "correct_index": 1,
+      "correct_answer": "42",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "17"
+            },
+            {
+              "label": "Local",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "17"
+              },
+              {
+                "label": "Local",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=17. F declares LOCAL x=22, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Global x=17. F declares LOCAL x=22, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "43",
+                    "42",
+                    "50",
+                    "37"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=18. F declares LOCAL x=23, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Global x=18. F declares LOCAL x=23, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "44",
+                    "52",
+                    "39",
+                    "45"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "44"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=18. F declares LOCAL x=23, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "44",
+        "52",
+        "39",
+        "45"
+      ],
+      "correct_index": 0,
+      "correct_answer": "44",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "18"
+            },
+            {
+              "label": "Local",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "18"
+              },
+              {
+                "label": "Local",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=18. F declares LOCAL x=23, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Global x=18. F declares LOCAL x=23, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "44",
+                    "52",
+                    "39",
+                    "45"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "44"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=19. F declares LOCAL x=24, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "Global x=19. F declares LOCAL x=24, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "54",
+                    "41",
+                    "47",
+                    "46"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "46"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=19. F declares LOCAL x=24, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "54",
+        "41",
+        "47",
+        "46"
+      ],
+      "correct_index": 3,
+      "correct_answer": "46",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "19"
+            },
+            {
+              "label": "Local",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "19"
+              },
+              {
+                "label": "Local",
+                "value": "24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=19. F declares LOCAL x=24, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "Global x=19. F declares LOCAL x=24, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "54",
+                    "41",
+                    "47",
+                    "46"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "46"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=20. F declares LOCAL x=25, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Global x=20. F declares LOCAL x=25, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "43",
+                    "49",
+                    "48",
+                    "56"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=20. F declares LOCAL x=25, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "43",
+        "49",
+        "48",
+        "56"
+      ],
+      "correct_index": 2,
+      "correct_answer": "48",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "20"
+            },
+            {
+              "label": "Local",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "20"
+              },
+              {
+                "label": "Local",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=20. F declares LOCAL x=25, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Global x=20. F declares LOCAL x=25, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "43",
+                    "49",
+                    "48",
+                    "56"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "48"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=21. F declares LOCAL x=26, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "Global x=21. F declares LOCAL x=26, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "51",
+                    "50",
+                    "58",
+                    "45"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "50"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-scope-shadow-local-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "scope_parameter_behavior",
+      "difficulty": "medium",
+      "question": "Global x=21. F declares LOCAL x=26, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+      "title": "pseudo scope shadow local",
+      "options": [
+        "51",
+        "50",
+        "58",
+        "45"
+      ],
+      "correct_index": 1,
+      "correct_answer": "50",
+      "explanation": "Returning local x does not modify global x.",
+      "hints": [
+        "The local declaration creates a separate variable."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.scope_parameter_behavior",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-scope-shadow-local",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.scope_parameter_behavior",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Global",
+              "value": "21"
+            },
+            {
+              "label": "Local",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "The local declaration creates a separate variable.",
+            "cells": [
+              {
+                "label": "Global",
+                "value": "21"
+              },
+              {
+                "label": "Local",
+                "value": "26"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo scope shadow local",
+          "goal": "Returning local x does not modify global x.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Global x=21. F declares LOCAL x=26, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "Global x=21. F declares LOCAL x=26, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "51",
+                    "50",
+                    "58",
+                    "45"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "50"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Global x=2. F declares LOCAL x=7, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Global",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Local",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Global x=2. F declares LOCAL x=7, then sets local x=x+3 and returns it. PRINT F()+global x. Local shadows global. Output?",
+                  "options": [
+                    "12",
+                    "20",
+                    "7",
+                    "13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returning local x does not modify global x.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

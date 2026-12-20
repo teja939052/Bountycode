@@ -1,4 +1,6 @@
-const CACHE_VERSION="bountycode-cache-v4";
+const CACHE_VERSION="bountycode-cache-v5";
+const MAX_ASSETS=160;
+const MAX_ASSET_BYTES=8*1024*1024;
 const ASSET_CACHE=CACHE_VERSION+"-assets";
 self.addEventListener("install",event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>(key.startsWith("bountycode-cache-")||key==="bountycode-v1")&&key!==ASSET_CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
@@ -11,15 +13,20 @@ self.addEventListener("fetch",event=>{
   // non-versioned scripts, or return an HTML fallback to an asset request.
   if(request.mode==="navigate"||!/^\/assets\/.+-[A-Za-z0-9_-]{8,}\.(js|css|woff2?|svg|png|jpe?g|webp|gif)$/.test(url.pathname))return;
   if(request.cache==="reload"||request.cache==="no-store")return;
-  event.respondWith(caches.open(ASSET_CACHE).then(async cache=>{
-    const hit=await cache.match(request);
-    if(hit)return hit;
+  event.respondWith((async()=>{
+    let cache;
+    try{cache=await caches.open(ASSET_CACHE);const hit=await cache.match(request);if(hit)return hit;}catch{/* storage failure must not block loading */}
     const response=await fetch(request);
-    if(response.ok&&!response.redirected&&!/text\/html/i.test(response.headers.get("content-type")||"")){
-      try{await cache.put(request,response.clone())}catch{/* quota or cache unavailable */}
+    const type=response.headers.get("content-type")||"";
+    const size=Number(response.headers.get("content-length"));
+    const control=response.headers.get("cache-control")||"";
+    if(cache&&response.ok&&response.status===200&&!response.redirected&&
+       Number.isFinite(size)&&size>0&&size<=MAX_ASSET_BYTES&&
+       !/private|no-store/i.test(control)&&/^(?:application\/(?:javascript|font-woff)|text\/(?:javascript|css)|font\/|image\/)/i.test(type)){
+      try{await cache.put(request,response.clone());const keys=await cache.keys();await Promise.all(keys.slice(0,Math.max(0,keys.length-MAX_ASSETS)).map(k=>cache.delete(k)));}catch{/* quota or cache unavailable */}
     }
     return response;
-  }).catch(()=>fetch(request)));
+  })());
 });
 self.addEventListener("push", (event) => {
   let data = {};
