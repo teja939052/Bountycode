@@ -62,25 +62,27 @@ addEventListener("message", (event) => {
     const started=performance.now();
     let profile={programCacheHit:0},guestStarted=false;
     const sendProfile=()=>send(origin,{id:m.id,type:"runtime-profile",language:m.language,phases:profile});
-    const end=(message,dropCompiler=false)=>{
-      if(finished)return;finished=true;clearTimeout(timer);ccGuest?.terminate();ccGuest=undefined;
+    const end=(message,dropCompiler=false,dropGuest=false)=>{
+      if(finished)return;finished=true;clearTimeout(timer);
+      if (dropGuest) { ccGuest?.terminate(); ccGuest=undefined; }
       if(dropCompiler)discardCcCompiler();
+      if(ccGuest){ccGuest.onmessage=null;ccGuest.onerror=ccGuest.onmessageerror=null;}
       if(ccCompiler){ccCompiler.onmessage=null;ccCompiler.onerror=ccCompiler.onmessageerror=()=>discardCcCompiler();}
       active=false;sendProfile();
       if(message.result)message.result.execution_time=(performance.now()-started)/1000;
       send(origin,{id:m.id,...message});
     };
-    const timeout=(execution)=>end({type:"result",result:{success:false,stdout:"",stderr:execution?"Time Limit: execution exceeded 10 seconds":"Time Limit: compiler preparation exceeded its deadline",exit_code:124,execution_time:0,cc_guest_timeout:execution}},!execution);
+    const timeout=(execution)=>end({type:"result",result:{success:false,stdout:"",stderr:execution?"Time Limit: execution exceeded 10 seconds":"Time Limit: compiler preparation exceeded its deadline",exit_code:124,execution_time:0,cc_guest_timeout:execution}},!execution,true);
     const runGuest=bytes=>{
       if(finished)return;
       try{
         if(!validProgram(bytes))throw Error("Invalid compiler output");
-        ccGuest=new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"});
-        ccGuest.onerror=ccGuest.onmessageerror=()=>end({type:"unavailable"});
+        ccGuest??=new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"});
+        ccGuest.onerror=ccGuest.onmessageerror=()=>end({type:"unavailable"},false,true);
         ccGuest.onmessage=({data})=>{
           if(finished)return;
           if(data?.type==="running"&&!guestStarted){guestStarted=true;clearTimeout(timer);timer=setTimeout(()=>timeout(true),10000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
-          else if(data?.type==="result")end(guestStarted?data:{type:"unavailable"});
+          else if(data?.type==="result")end(guestStarted?data:{type:"unavailable"},false,!guestStarted);
         };
         const copy=bytes.slice();ccGuest.postMessage({bytes:copy,stdin:m.stdin},[copy.buffer]);
       }catch{end({type:"unavailable"});}

@@ -29,7 +29,7 @@ const repackParents=(process.env.BOUNTYFORGE_REPACK_PARENTS||"").split(",").map(
 for(const value of repackParents){const url=new URL(value);assert.equal(url.protocol,"https:");assert.equal(url.href,url.origin+"/");}
 const javaBridgeAsset=original.find(entry=>entry.path.startsWith("ristretto/assets/")&&entry.path.endsWith(".js")&&readFileSync(join(source,entry.path),"utf8").includes("javaSplitWorkers"));
 assert.ok(javaBridgeAsset,"Could not locate the generated Java bridge bundle");
-const allowed=new Set(["bountyforge/frame.mjs","bountyforge/worker.mjs","bountyforge/native-stream.mjs",
+const allowed=new Set(["bountyforge/frame.mjs","bountyforge/worker.mjs","bountyforge/cc-guest.mjs","bountyforge/native-stream.mjs",
  "bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs",
  "bountyforge/vendor/browsercc/dist/bountyforge-sysroot.mjs",javaBridgeAsset.path,
  "bountyforge/config.mjs","host-policy.json","_headers"]);
@@ -68,6 +68,7 @@ writeFileSync(javaBridgePath,javaBridgeSource);
 for(const [from,to] of [
  ["host/bountyforge/frame.mjs","bountyforge/frame.mjs"],
  ["host/bountyforge/worker.mjs","bountyforge/worker.mjs"],
+ ["host/bountyforge/cc-guest.mjs","bountyforge/cc-guest.mjs"],
  ["host/bountyforge/native-stream.mjs","bountyforge/native-stream.mjs"],
  ["sysroot-index.mjs","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs"],
  ["sysroot-reader.mjs","bountyforge/vendor/browsercc/dist/bountyforge-sysroot.mjs"]

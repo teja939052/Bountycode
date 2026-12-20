@@ -1,8 +1,8 @@
 const BASE_RUNTIME_VERSION = "e7e4755bc3f673d38d46496c87f70d6a2fd65560720a61621bb9bdcf967c7eeb";
 const BASE_RUNTIME_PREFIX = `versions/${BASE_RUNTIME_VERSION}/`;
-const PREVIOUS_RUNTIME_VERSION = "d6065aee8303858d56e9dc0ec589db7d66a077451a494b356f9e96937deb419b";
+const PREVIOUS_RUNTIME_VERSION = "801a6e0afa935e421680150ac9b8460d0d6e61c94b9f66e2fa3eff531fa2d681";
 const PREVIOUS_RUNTIME_PREFIX = `versions/${PREVIOUS_RUNTIME_VERSION}/`;
-const RUNTIME_VERSION = "0c80e3d5abc2d8a21bd456aacdc09fd43903f5e005eb179434caceb16acf8428";
+const RUNTIME_VERSION = "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
 const RUNTIME_PREFIX = `versions/${RUNTIME_VERSION}/`;
 const PARENTS = [
   "https://bountycode.pages.dev",
@@ -11,6 +11,7 @@ const PARENTS = [
   "https://release-bountyforge-integrat-z4lu.bountycode.pages.dev",
   "https://codex-runtime-worker-product.bountycode.pages.dev",
   "https://codex-runtime-worker-product-slx9.bountycode.pages.dev",
+  "https://codex-runtime-worker-guest-r.bountycode.pages.dev",
 ];
 const CORS_HEADERS = "Origin, Range, If-None-Match, If-Modified-Since";
 const CORS_EXPOSE = "Content-Length, Content-Range, ETag, Content-Type, Cache-Control";
