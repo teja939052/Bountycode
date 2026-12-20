@@ -56,7 +56,7 @@ it("cancels superseded draft compilation instead of blocking the next run", asyn
     vi.unstubAllEnvs();
   }
 });
-import { compilerPoolKey, compilerOrigin, normalizePracticeResult, supportsBrowserLanguage, visiblePracticeCases, isStandaloneProgram } from "./browserCompiler";
+import { compilerBaseUrl, compilerPoolKey, compilerOrigin, normalizePracticeResult, supportsBrowserLanguage, visiblePracticeCases, isStandaloneProgram } from "./browserCompiler";
 describe("browser compiler trust boundary", () => {
   it("admits exactly the four curriculum languages", () => {
     for (const lang of ["c","cpp","java","python"]) expect(supportsBrowserLanguage(lang)).toBe(true);
@@ -78,7 +78,8 @@ describe("browser compiler trust boundary", () => {
   });
   it("requires a separate HTTPS origin", () => {
     expect(compilerOrigin("https://runner.example.net", "https://app.example.com")).toBe("https://runner.example.net");
-    for (const value of [undefined, "https://app.example.com", "http://runner.example.net", "https://runner.example.net/path"]) {
+    expect(compilerBaseUrl("https://runner.example.net/releases/9faf1070/", "https://app.example.com")).toBe("https://runner.example.net/releases/9faf1070/");
+    for (const value of [undefined, "https://app.example.com", "http://runner.example.net", "https://runner.example.net/path", "https://runner.example.net/releases/../", "https://runner.example.net/releases//9faf/"]) {
       expect(() => compilerOrigin(value, "https://app.example.com")).toThrow();
     }
   });

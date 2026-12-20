@@ -14,14 +14,23 @@ export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initi
 export type RuntimeProfile = { language: BrowserLanguage; phases: Record<string, number> };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
-export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
+export function compilerBaseUrl(raw: string | undefined, appOrigin: string): string {
   if (!raw) throw new Error("Browser compiler host is not configured.");
-  const url = new URL(raw);
-  if (url.protocol !== "https:" || url.origin === appOrigin || url.username || url.password ||
-      url.pathname !== "/" || url.search || url.hash) {
-    throw new Error("Browser compiler requires a separate HTTPS origin.");
+  const rawPath = raw.replace(/^[a-z]+:\/\/[^/]*(?=\/|$)/i, "").split(/[?#]/, 1)[0];
+  if (rawPath.includes("//") || rawPath.includes("/./") || rawPath.includes("/../") || rawPath.endsWith("/..") || rawPath.endsWith("/.")) {
+    throw new Error("Browser compiler requires a normalized base path.");
   }
-  return url.origin;
+  const url = new URL(raw);
+  const segments = url.pathname.split("/").filter(Boolean);
+  if (url.protocol !== "https:" || url.origin === appOrigin || url.username || url.password ||
+      url.search || url.hash || !url.pathname.endsWith("/") ||
+      segments.some(segment => !/^[A-Za-z0-9_-]+$/.test(segment))) {
+    throw new Error("Browser compiler requires a separate HTTPS origin and safe base path.");
+  }
+  return url.origin + url.pathname;
+}
+export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
+  return new URL(compilerBaseUrl(raw, appOrigin)).origin;
 }
 export function browserCompilerEnabled(language: string) {
   return supportsBrowserLanguage(language) && import.meta.env.VITE_BROWSER_COMPILER_ENABLED === "true";
@@ -59,24 +68,25 @@ function preconnectCompiler(origin: string) {
 export function compilerPoolKey(origin: string, language: BrowserLanguage): string {
   return origin + ":" + (language === "c" || language === "cpp" ? "native" : language);
 }
-function newFrame(origin: string, language: BrowserLanguage) {
+function newFrame(base: string, language: BrowserLanguage) {
   const frame = document.createElement("iframe");
   frame.sandbox.add("allow-scripts", "allow-same-origin");
-  frame.src = origin + (language === "java" ? "/ristretto/bountyforge/" : "/bountyforge/");
+  frame.src = base + (language === "java" ? "ristretto/bountyforge/index.html" : "bountyforge/index.html");
   frame.referrerPolicy = "no-referrer";
   frame.title = "Isolated practice compiler";
   frame.hidden = true;
   return frame;
 }
-function disposeFrame(frame: HTMLIFrameElement, origin: string) {
-  frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "dispose", id: crypto.randomUUID() }, origin);
+function disposeFrame(frame: HTMLIFrameElement, base: string) {
+  frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "dispose", id: crypto.randomUUID() }, new URL(base).origin);
 }
-function acquireFrame(origin: string, language: BrowserLanguage, reusable: boolean, signal?: AbortSignal): Promise<FrameLease> {
+function acquireFrame(base: string, language: BrowserLanguage, reusable: boolean, signal?: AbortSignal): Promise<FrameLease> {
+  const origin = new URL(base).origin;
   if (!reusable) {
-    const frame = newFrame(origin, language);
-    return Promise.resolve({frame, created: true, release: () => { disposeFrame(frame, origin); frame.remove(); }});
+    const frame = newFrame(base, language);
+    return Promise.resolve({frame, created: true, release: () => { disposeFrame(frame, base); frame.remove(); }});
   }
-  const key = compilerPoolKey(origin, language);
+  const key = compilerPoolKey(base, language);
   let entry = framePool.get(key);
   if (!entry) { entry = {busy: false, waiters: []}; framePool.set(key, entry); }
   return new Promise((resolve, reject) => {
@@ -90,7 +100,7 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
         if (entry!.idleTimer !== undefined) window.clearTimeout(entry!.idleTimer);
         entry!.idleTimer = window.setTimeout(() => {
           if (!entry!.busy && !entry!.waiters.length) {
-            if (entry!.frame) disposeFrame(entry!.frame, origin);
+            if (entry!.frame) disposeFrame(entry!.frame, base);
             entry!.frame?.remove();
             framePool.delete(key);
           }
@@ -105,14 +115,14 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
       }
       if (entry!.idleTimer !== undefined) window.clearTimeout(entry!.idleTimer);
       const created = !entry!.frame || !entry!.frame.isConnected;
-      if (created) entry!.frame = newFrame(origin, language);
+      if (created) entry!.frame = newFrame(base, language);
       entry!.busy = true;
       let released = false;
       resolve({frame: entry!.frame!, created, release: (discard = false) => {
         if (released) return;
         released = true;
         if (discard) {
-          if (entry!.frame) disposeFrame(entry!.frame, origin);
+          if (entry!.frame) disposeFrame(entry!.frame, base);
           entry!.frame?.remove();
           entry!.frame = undefined;
         }
@@ -141,10 +151,11 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
 export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
   if (language !== "c" && language !== "cpp" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
-  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const base = compilerBaseUrl(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const origin = new URL(base).origin;
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
-  return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
+  return acquireFrame(base, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
     let settled = false;
     let sent = false;
     const hello=()=>{if(!sent&&!settled&&(!lease.created||!lease.frame.contentDocument))lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"},origin);};
@@ -200,10 +211,11 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
   if ((language !== "c" && language !== "cpp") || !isStandaloneProgram(language, code)) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   if (code.length > 120000) return Promise.resolve();
-  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const base = compilerBaseUrl(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const origin = new URL(base).origin;
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
-  return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
+  return acquireFrame(base, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
     let settled = false;
     let sent = false;
     let handshakeTimer: number | undefined;
@@ -270,10 +282,11 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
-  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const base = compilerBaseUrl(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const origin = new URL(base).origin;
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
-  const lease = await acquireFrame(origin, language, language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true"), signal);
+  const lease = await acquireFrame(base, language, language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true"), signal);
   const {frame} = lease;
   return new Promise((resolve, reject) => {
     let sent = false;

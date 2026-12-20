@@ -424,6 +424,31 @@ try {
       writeFileSync(languagesPath,fullLanguages);
     }
     cpSync(join(web,"dist"),join(out,"ristretto"),{recursive:true});
+    // The Java bridge is served below an immutable runtime prefix. Vite emits
+    // root-absolute asset URLs by default, which makes r2.dev/Pages versioned
+    // prefixes request /ristretto/assets/* from the bucket root. Keep the
+    // entrypoint prefix-relative so the same package works from any approved
+    // HTTPS base URL without weakening origin checks.
+    const javaEntrypoint=join(out,"ristretto/bountyforge/index.html");
+    if(existsSync(javaEntrypoint)){
+      const html=readFileSync(javaEntrypoint,"utf8");
+      writeFileSync(javaEntrypoint,html.replaceAll('src="/ristretto/assets/','src="../assets/').replaceAll('href="/ristretto/assets/','href="../assets/'));
+    }
+    const javaAssets=join(out,"ristretto/assets");
+    if(existsSync(javaAssets)){
+      for(const name of readdirSync(javaAssets)){
+        if(!name.endsWith(".js")) continue;
+        const file=join(javaAssets,name);
+        const source=readFileSync(file,"utf8");
+        const relative=source
+          .replaceAll('`/ristretto/assets/','`../assets/')
+          .replaceAll('"/ristretto/assets/','"../assets/')
+          .replaceAll('`/ristretto/runtime/','`../runtime/')
+          .replaceAll('"/ristretto/runtime/','"../runtime/');
+        const fixed=relative.replaceAll('new URL(`../runtime/`,location.origin)','new URL("../runtime/",import.meta.url)');
+        if(fixed!==source) writeFileSync(file,fixed);
+      }
+    }
     if(staticCandidate)installCertifiedCompiler(staticCandidate,join(out,"ristretto/bountyforge"),join(root,"alternatives/teavm-compile-worker.mjs"));
     cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
     required.push("ristretto/bountyforge/index.html");

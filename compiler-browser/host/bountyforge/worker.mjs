@@ -10,6 +10,7 @@ let runtimeProgress;
 let pyodidePromise;
 let browserCcPromise;
 let wasiPromise;
+const runtimeRootPath = new URL("./", self.location.href).pathname;
 const preparedNative = new Set();
 const CACHE_BUDGET_MS = 1000;
 const NATIVE_PREFETCH_SOURCE = {
@@ -101,8 +102,10 @@ async function installChunkedRuntimeFetch() {
       const requestUrl = input instanceof URL ? input : new URL(typeof input === "string" ? input : request?.url, self.location.href);
       const method = String(init?.method || request?.method || "GET").toUpperCase();
       if (requestUrl.origin !== self.location.origin || method !== "GET") return originalFetch(input, init);
-      const assetPath = requestUrl.pathname.replace(/^\/bountyforge\//, "");
-      const asset = assets.get(assetPath);
+      const assetPath = requestUrl.pathname.startsWith(runtimeRootPath)
+        ? requestUrl.pathname.slice(runtimeRootPath.length)
+        : null;
+      const asset = assetPath ? assets.get(assetPath) : null;
       if (!asset) {
         if (init?.bountyforgeExpectedSha256 !== undefined) throw Error("Compiler asset missing from verified chunk manifest");
         return originalFetch(input, init);
