@@ -102,4 +102,3 @@ addEventListener("message", async (event: MessageEvent) => {
     worker.postMessage({request,assets}, transfer);
   } catch { finish("unavailable"); }
 });
-for(const origin of allowedParents) parent.postMessage({protocol,type:"ready"},origin);

@@ -1,14 +1,16 @@
 const BASE_RUNTIME_VERSION = "e7e4755bc3f673d38d46496c87f70d6a2fd65560720a61621bb9bdcf967c7eeb";
 const BASE_RUNTIME_PREFIX = `versions/${BASE_RUNTIME_VERSION}/`;
-const PREVIOUS_RUNTIME_VERSION = "005e3f255740af28fcc4c1aed321a9bfc5d14dd2a51f1e129132b8e54b520225";
+const PREVIOUS_RUNTIME_VERSION = "d6065aee8303858d56e9dc0ec589db7d66a077451a494b356f9e96937deb419b";
 const PREVIOUS_RUNTIME_PREFIX = `versions/${PREVIOUS_RUNTIME_VERSION}/`;
-const RUNTIME_VERSION = "cd5bfbb68b5483630611856c76a601ce775a25ae45f9d9ce1ccc900748c70af9";
+const RUNTIME_VERSION = "0c80e3d5abc2d8a21bd456aacdc09fd43903f5e005eb179434caceb16acf8428";
 const RUNTIME_PREFIX = `versions/${RUNTIME_VERSION}/`;
 const PARENTS = [
+  "https://bountycode.pages.dev",
   "https://release-bountyforge-integrat.bountycode.pages.dev",
   "https://release-bountyforge-integrat-bcjs.bountycode.pages.dev",
   "https://release-bountyforge-integrat-z4lu.bountycode.pages.dev",
   "https://codex-runtime-worker-product.bountycode.pages.dev",
+  "https://codex-runtime-worker-product-slx9.bountycode.pages.dev",
 ];
 const CORS_HEADERS = "Origin, Range, If-None-Match, If-Modified-Since";
 const CORS_EXPOSE = "Content-Length, Content-Range, ETag, Content-Type, Cache-Control";
@@ -51,17 +53,26 @@ function headersFor(request, path, object) {
     ].join("; "));
     headers.set("X-Robots-Tag", "noindex");
   }
-  const origin = request.headers.get("Origin");
-  if (origin && PARENTS.includes(origin)) {
-    headers.set("Access-Control-Allow-Origin", origin);
-    headers.set("Access-Control-Allow-Methods", "GET, HEAD");
-    headers.set("Access-Control-Allow-Headers", CORS_HEADERS);
-    headers.set("Access-Control-Expose-Headers", CORS_EXPOSE);
-    headers.set("Access-Control-Max-Age", "86400");
-    headers.append("Vary", "Origin");
-  }
   if (object?.httpEtag) headers.set("ETag", object.httpEtag);
   return headers;
+}
+
+function addCorsHeaders(headers, origin) {
+  if (!origin || !PARENTS.includes(origin)) return headers;
+  headers.set("Access-Control-Allow-Origin", origin);
+  headers.set("Access-Control-Allow-Methods", "GET, HEAD");
+  headers.set("Access-Control-Allow-Headers", CORS_HEADERS);
+  headers.set("Access-Control-Expose-Headers", CORS_EXPOSE);
+  headers.set("Access-Control-Max-Age", "86400");
+  headers.append("Vary", "Origin");
+  return headers;
+}
+
+function isImmutableRequest(request, asset) {
+  const pathname = new URL(request.url).pathname;
+  return pathname.startsWith("/versions/") &&
+    asset.path !== "runtime-inventory.json" &&
+    !asset.path.endsWith("index.html");
 }
 
 function resolveAsset(pathname) {
@@ -95,7 +106,7 @@ function jsonError(status, message) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin");
     const selfOrigin = new URL(request.url).origin;
     const sameOriginAssetRequest = origin === selfOrigin && request.method !== "OPTIONS";
@@ -114,6 +125,17 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") return jsonError(405, "Method not allowed");
     const asset = resolveAsset(new URL(request.url).pathname);
     if (!asset) return jsonError(404, "Runtime asset not found");
+
+    const immutable = isImmutableRequest(request, asset);
+    const cacheKey = immutable ? new Request(new URL(request.url).toString(), {method: "GET"}) : null;
+    if (cacheKey && typeof caches !== "undefined" && caches.default) {
+      const cached = await caches.default.match(cacheKey);
+      if (cached) {
+        const headers = addCorsHeaders(new Headers(cached.headers), origin);
+        headers.set("X-BountyForge-Cache", "HIT");
+        return new Response(cached.body, {status: cached.status, headers});
+      }
+    }
     let object = await env.RUNTIME.get(asset.key);
     if (!object && asset.version === RUNTIME_VERSION) {
       object = await env.RUNTIME.get(`${PREVIOUS_RUNTIME_PREFIX}${asset.path}`);
@@ -123,8 +145,13 @@ export default {
     }
     if (!object) return jsonError(404, "Runtime asset not found");
     const headers = headersFor(request, asset.path, object);
-    if (request.method === "HEAD") return new Response(null, {status: 200, headers});
-    return new Response(object.body, {status: 200, headers});
+    headers.set("X-BountyForge-Cache", immutable ? "MISS" : "BYPASS");
+    const response = new Response(request.method === "HEAD" ? null : object.body, {status: 200, headers});
+    if (cacheKey && typeof caches !== "undefined" && caches.default && ctx?.waitUntil) {
+      ctx.waitUntil(caches.default.put(cacheKey, response.clone()));
+    }
+    addCorsHeaders(response.headers, origin);
+    return response;
   },
 };
 

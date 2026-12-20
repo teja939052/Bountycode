@@ -21,6 +21,17 @@ function request(path, init = {}) {
   return new Request(`https://runtime.example${path}`, init);
 }
 
+function cacheApi() {
+  const entries = new Map();
+  return {
+    default: {
+      async match(request) { return entries.get(request.url) ?? undefined; },
+      async put(request, response) { entries.set(request.url, response); },
+    },
+    entries,
+  };
+}
+
 test("resolves root and immutable versioned directory entrypoints", () => {
   assert.equal(resolveAsset("/bountyforge/").key, `${RUNTIME_PREFIX}bountyforge/index.html`);
   assert.equal(resolveAsset(`/versions/${RUNTIME_PREFIX.split("/")[1]}/ristretto/bountyforge/`).path, "ristretto/bountyforge/index.html");
@@ -72,6 +83,46 @@ test("uses safe runtime MIME types when R2 metadata is generic", async () => {
   assert.match(response.headers.get("Content-Type"), /javascript/i);
 });
 
+test("edge-caches only immutable versioned assets and reapplies request CORS", async () => {
+  const previousCaches = globalThis.caches;
+  const cache = cacheApi();
+  globalThis.caches = cache;
+  try {
+    let reads = 0;
+    const path = `/versions/${RUNTIME_VERSION}/bountyforge/frame.mjs`;
+    const env = {RUNTIME: {get: async key => {
+      reads++;
+      return new R2Object(`export const read = ${reads};`);
+    }}};
+    const ctx = {waitUntil(promise) { this.pending = promise; }};
+    const first = await worker.fetch(request(path, {headers: {Origin: app}}), env, ctx);
+    await ctx.pending;
+    const second = await worker.fetch(request(path, {headers: {Origin: PARENTS[1]}}), env, ctx);
+    assert.equal(reads, 1);
+    assert.equal(first.headers.get("X-BountyForge-Cache"), "MISS");
+    assert.equal(second.headers.get("X-BountyForge-Cache"), "HIT");
+    assert.equal(second.headers.get("Access-Control-Allow-Origin"), PARENTS[1]);
+    assert.equal(await second.text(), "export const read = 1;");
+  } finally {
+    globalThis.caches = previousCaches;
+  }
+});
+
+test("does not edge-cache mutable root aliases", async () => {
+  const previousCaches = globalThis.caches;
+  const cache = cacheApi();
+  globalThis.caches = cache;
+  try {
+    const env = envFor({[`${RUNTIME_PREFIX}bountyforge/frame.mjs`]: "export {};"});
+    const response = await worker.fetch(request("/bountyforge/frame.mjs", {headers: {Origin: app}}), env, {waitUntil() { throw Error("root alias must not cache"); }});
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("X-BountyForge-Cache"), "BYPASS");
+    assert.equal(cache.entries.size, 0);
+  } finally {
+    globalThis.caches = previousCaches;
+  }
+});
+
 test("keeps the base package addressable while resolving the overlay version", () => {
   const oldAsset = resolveAsset("/versions/" + BASE_RUNTIME_VERSION + "/bountyforge/frame.mjs");
   const previousAsset = resolveAsset("/versions/" + PREVIOUS_RUNTIME_VERSION + "/bountyforge/frame.mjs");
@@ -118,4 +169,15 @@ test("allows the focused Pages preview origin in CSP and CORS", async () => {
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), appOrigin);
   assert.ok(response.headers.get("Content-Security-Policy").includes(appOrigin));
+});
+
+test("allows the documented production Pages origin without allowing lookalikes", async () => {
+  const production = "https://bountycode.pages.dev";
+  assert.ok(PARENTS.includes(production));
+  assert.ok(!PARENTS.includes("https://bountycode.pages.dev.evil.example"));
+  const response = await worker.fetch(request("/bountyforge/", {headers: {Origin: production}}),
+    envFor({[RUNTIME_PREFIX + "bountyforge/index.html"]: html}));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), production);
+  assert.ok(response.headers.get("Content-Security-Policy").includes(production));
 });

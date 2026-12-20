@@ -1,5 +1,5 @@
 import {createHash} from "node:crypto";
-import {readFileSync,readdirSync,writeFileSync} from "node:fs";
+import {existsSync,readFileSync,writeFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 
 const [packageArg,...parentArgs]=process.argv.slice(2);
@@ -13,14 +13,14 @@ const parents=parentArgs.map(value=>{
 const json=path=>JSON.parse(readFileSync(join(root,path),"utf8"));
 const policy=json("host-policy.json");
 const previous=policy.parents;
-const javaEntryPoints=readdirSync(join(root,"ristretto/assets"))
-  .filter(name=>/^index-[^/]+\.js$/.test(name))
-  .filter(name=>{
-    const source=readFileSync(join(root,"ristretto/assets",name),"utf8");
-    return source.includes("var n=[")&&source.includes("bountyforge-v1");
-  });
-if(javaEntryPoints.length!==1)throw Error(`Expected one hashed Java bridge entrypoint, found ${javaEntryPoints.length}`);
-const jsFile=join(root,"ristretto/assets",javaEntryPoints[0]);
+const javaHtml=readFileSync(join(root,"ristretto/bountyforge/index.html"),"utf8");
+const javaEntryName=javaHtml.match(/\.\.\/assets\/(index-[^"']+\.js)/)?.[1];
+if(!javaEntryName)throw Error("Could not determine the Java bridge entrypoint from ristretto/bountyforge/index.html");
+if(!/^index-[^/]+\.js$/.test(javaEntryName))throw Error(`Unsafe Java bridge entrypoint: ${javaEntryName}`);
+const jsFile=join(root,"ristretto/assets",javaEntryName);
+if(!existsSync(jsFile))throw Error(`Missing Java bridge entrypoint: ${javaEntryName}`);
+const javaEntrySource=readFileSync(jsFile,"utf8");
+if(!javaEntrySource.includes("var n=[")||!javaEntrySource.includes("bountyforge-v1"))throw Error(`Unexpected Java bridge entrypoint: ${javaEntryName}`);
 let source=readFileSync(jsFile,"utf8");
 const marker="var n=[";
 const start=source.indexOf(marker);
@@ -30,6 +30,19 @@ const old=source.slice(start+marker.length,end).match(/`https:\/\/[^`]+`/g)?.map
 if(!old.length||old.some(value=>!previous.includes(value)))throw Error("Java bridge allowlist contains an unexpected parent origin");
 source=source.slice(0,start)+marker+parents.map(value=>"`"+value+"`").join(",")+source.slice(end);
 writeFileSync(jsFile,source);
+
+// The bridge answers an authenticated hello from its actual parent. An eager
+// broadcast to every historical parent produces cross-origin console errors
+// and is unnecessary for startup, especially when the package is delivered
+// from a versioned R2 prefix.
+const readyBroadcast=/for\(let [A-Za-z_$][\\w$]* of [A-Za-z_$][\\w$]*\)[A-Za-z_$][\\w$]*\([A-Za-z_$][\\w$]*,\{type:`ready`,javaSplitWorkers:!0,javaFreshReactor:[A-Za-z_$][\\w$]*,javaSharedModules:[A-Za-z_$][\\w$]*,javaResourceLimits:[A-Za-z_$][\\w$]*,javaStaticCompiler:!0\}\);/g;
+const readyBroadcastMatches=source.match(readyBroadcast)||[];
+if(readyBroadcastMatches.length===1) {
+  source=source.replace(readyBroadcast,"void 0;");
+  writeFileSync(jsFile,source);
+} else if(readyBroadcastMatches.length!==0) {
+  throw Error("Unexpected Java ready broadcast shape");
+}
 
 policy.parents=parents;
 policy.csp=policy.csp.replace(/frame-ancestors[^;]+;/,`frame-ancestors ${parents.join(" ")};`);
