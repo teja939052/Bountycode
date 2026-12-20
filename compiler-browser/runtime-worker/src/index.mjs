@@ -1,12 +1,15 @@
 const BASE_RUNTIME_VERSION = "e7e4755bc3f673d38d46496c87f70d6a2fd65560720a61621bb9bdcf967c7eeb";
 const BASE_RUNTIME_PREFIX = `versions/${BASE_RUNTIME_VERSION}/`;
-const RUNTIME_VERSION = "005e3f255740af28fcc4c1aed321a9bfc5d14dd2a51f1e129132b8e54b520225";
+const PREVIOUS_RUNTIME_VERSION = "005e3f255740af28fcc4c1aed321a9bfc5d14dd2a51f1e129132b8e54b520225";
+const PREVIOUS_RUNTIME_PREFIX = `versions/${PREVIOUS_RUNTIME_VERSION}/`;
+const RUNTIME_VERSION = "cd5bfbb68b5483630611856c76a601ce775a25ae45f9d9ce1ccc900748c70af9";
 const RUNTIME_PREFIX = `versions/${RUNTIME_VERSION}/`;
 const PARENTS = [
   "https://release-bountyforge-integrat.bountycode.pages.dev",
   "https://release-bountyforge-integrat-bcjs.bountycode.pages.dev",
   "https://release-bountyforge-integrat-z4lu.bountycode.pages.dev",
   "https://codex-runtime-worker-production-readiness.bountycode.pages.dev",
+  "https://codex-runtime-worker-product.bountycode.pages.dev",
 ];
 const CORS_HEADERS = "Origin, Range, If-None-Match, If-Modified-Since";
 const CORS_EXPOSE = "Content-Length, Content-Range, ETag, Content-Type, Cache-Control";
@@ -29,8 +32,8 @@ function headersFor(request, path, object) {
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "no-referrer");
   headers.set("Cross-Origin-Resource-Policy", "cross-origin");
-  const versioned = request.url.includes(`/versions/${RUNTIME_VERSION}/`) ||
-    request.url.includes(`/versions/${BASE_RUNTIME_VERSION}/`);
+  const versioned = [RUNTIME_VERSION, PREVIOUS_RUNTIME_VERSION, BASE_RUNTIME_VERSION]
+    .some(version => request.url.includes(`/versions/${version}/`));
   const cacheable = versioned && !path.endsWith("index.html") && path !== "runtime-inventory.json";
   headers.set("Cache-Control", cacheable ? "public, max-age=31536000, immutable" : "no-store");
   if (path.endsWith("index.html")) {
@@ -71,9 +74,10 @@ function resolveAsset(pathname) {
   let prefix = RUNTIME_PREFIX;
   if (path.startsWith("versions/")) {
     const parts = path.split("/");
-    if (parts.length < 3 || ![RUNTIME_VERSION, BASE_RUNTIME_VERSION].includes(parts[1])) return null;
+    if (parts.length < 3 || ![RUNTIME_VERSION, PREVIOUS_RUNTIME_VERSION, BASE_RUNTIME_VERSION].includes(parts[1])) return null;
     version = parts[1];
-    prefix = version === RUNTIME_VERSION ? RUNTIME_PREFIX : BASE_RUNTIME_PREFIX;
+    prefix = version === RUNTIME_VERSION ? RUNTIME_PREFIX :
+      version === PREVIOUS_RUNTIME_VERSION ? PREVIOUS_RUNTIME_PREFIX : BASE_RUNTIME_PREFIX;
     path = parts.slice(2).join("/");
   }
   if (path.endsWith("/")) path += "index.html";
@@ -112,7 +116,12 @@ export default {
     const asset = resolveAsset(new URL(request.url).pathname);
     if (!asset) return jsonError(404, "Runtime asset not found");
     let object = await env.RUNTIME.get(asset.key);
-    if (!object && asset.version === RUNTIME_VERSION) object = await env.RUNTIME.get(`${BASE_RUNTIME_PREFIX}${asset.path}`);
+    if (!object && asset.version === RUNTIME_VERSION) {
+      object = await env.RUNTIME.get(`${PREVIOUS_RUNTIME_PREFIX}${asset.path}`);
+    }
+    if (!object && asset.version !== BASE_RUNTIME_VERSION) {
+      object = await env.RUNTIME.get(`${BASE_RUNTIME_PREFIX}${asset.path}`);
+    }
     if (!object) return jsonError(404, "Runtime asset not found");
     const headers = headersFor(request, asset.path, object);
     if (request.method === "HEAD") return new Response(null, {status: 200, headers});
@@ -120,4 +129,4 @@ export default {
   },
 };
 
-export {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset};
+export {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PREVIOUS_RUNTIME_PREFIX, PREVIOUS_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset};
