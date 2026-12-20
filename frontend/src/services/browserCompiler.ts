@@ -149,7 +149,7 @@ function acquireFrame(base: string, language: BrowserLanguage, reusable: boolean
   });
 }
 export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
-  if (language !== "c" && language !== "cpp" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
+  if (language !== "c" && language !== "cpp" && !(language === "python" && import.meta.env.VITE_BROWSER_PYTHON_PREWARM === "true") && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   const base = compilerBaseUrl(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   const origin = new URL(base).origin;
@@ -175,6 +175,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
     const receive = (event: MessageEvent) => {
       if (event.origin !== origin || event.source !== lease.frame.contentWindow || event.data?.protocol !== "bountyforge-v1") return;
       if (event.data.type === "ready" && !sent) {
+        if (language === "python" && event.data.pythonPrewarm !== true) { finish(new Error("Python preparation is unavailable.")); return; }
         if (language === "java" && event.data.javaSplitWorkers !== true) { finish(new Error("Java preparation requires the split runtime.")); return; }
         sent = true;
         window.clearInterval(retry);
@@ -286,7 +287,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   const origin = new URL(base).origin;
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
-  const lease = await acquireFrame(base, language, language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true"), signal);
+  const lease = await acquireFrame(base, language, (language === "python" && import.meta.env.VITE_BROWSER_PYTHON_PREWARM === "true") || language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true"), signal);
   const {frame} = lease;
   return new Promise((resolve, reject) => {
     let sent = false;
@@ -310,7 +311,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     const finish = (error?: Error, result?: PracticeResult) => {
       if (settled) return;
       settled = true;
-      cleanup(Boolean(error) || result?.exit_code === 124);
+      cleanup(language === "python" || Boolean(error) || result?.exit_code === 124);
       if (error) reject(error); else resolve(result!);
     };
     const cancel = () => finish(new Error("Run cancelled."));

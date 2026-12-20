@@ -26,18 +26,19 @@ addEventListener("message", (event) => {
     return;
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "hello") {
-    send(event.origin, {type:"ready",ccSplitWorkers:splitCc});
+    send(event.origin, {type:"ready",ccSplitWorkers:splitCc,pythonPrewarm:true});
     return;
   }
-  if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "prefetch" && ["c","cpp"].includes(m.language) && typeof m.id === "string") {
+  if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "prefetch" && ["c","cpp","python"].includes(m.language) && typeof m.id === "string") {
     const origin = event.origin;
     active=true;
+    const nativeSplit=splitCc && m.language!=="python";
     let target,settled=false,timer;
-    const complete=ok=>{if(settled)return;settled=true;clearTimeout(timer);active=false;if(target){target.onmessage=null;target.onerror=target.onmessageerror=null;}if(!ok){if(splitCc)discardCcCompiler();else{worker?.terminate();worker=undefined;}}send(origin,{id:m.id,type:ok?"prefetch-ready":"prefetch-failed",language:m.language});};
+    const complete=ok=>{if(settled)return;settled=true;clearTimeout(timer);active=false;if(target){target.onmessage=null;target.onerror=target.onmessageerror=null;}if(!ok){if(nativeSplit)discardCcCompiler();else{worker?.terminate();worker=undefined;}}send(origin,{id:m.id,type:ok?"prefetch-ready":"prefetch-failed",language:m.language});};
     try {
-      if (splitCc) ccCompiler??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
+      if (nativeSplit) ccCompiler??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
       else worker??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
-      target=splitCc?ccCompiler:worker;
+      target=nativeSplit?ccCompiler:worker;
       timer=setTimeout(()=>complete(false),240000);
       target.onmessage = ({data}) => {
         if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") complete(data.type==="prefetch-ready");
@@ -128,7 +129,7 @@ addEventListener("message", (event) => {
     send(origin, {id:m.id, type:"phase", phase:"initializing"});
     timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: browser runtime exceeded its deadline", exit_code:124, execution_time:240}}, true), 240000);
     worker.onmessage = ({data}) => {
-      if (data?.type === "result" || data?.type === "unavailable") finish(data);
+      if (data?.type === "result" || data?.type === "unavailable") finish(data, m.language === "python");
       else if (data?.type === "runtime-progress") send(origin, {id:m.id, ...data});
       else if (data?.type === "runtime-metrics") send(origin, {id:m.id, ...data});
       else if (data?.type === "runtime-profile") send(origin, {id:m.id, ...data});
@@ -150,4 +151,4 @@ addEventListener("message", (event) => {
 // The parent sends hello retries, so a missing ancestor-origin hint remains
 // recoverable without weakening the allowlist.
 const ancestorOrigin = globalThis.location?.ancestorOrigins?.[0] || "";
-if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc});
+if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc,pythonPrewarm:true});

@@ -80,6 +80,17 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const draftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [plainEditor, setPlainEditor] = useState(() => typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches);
   const executionRef = useRef(0);
+  const [pythonRuns, setPythonRuns] = useState(0);
+
+  useEffect(() => {
+    if (examplesPage || language !== "python" || !browserCompilerEnabled(language) ||
+        import.meta.env.VITE_BROWSER_PYTHON_PREWARM !== "true") return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      void prepareBrowserRuntime(language, controller.signal).catch(() => {});
+    }, 300);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [examplesPage, language, pythonRuns]);
 
   const updateCode = (value: string) => {
     if (value !== latestDraft.current) precompileRef.current?.abort("draft-edited");
@@ -161,7 +172,12 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       setOutput(result.stdout || "(program completed with no output)");
       if (result.stderr || result.compile_error || result.exit_code !== 0) setError(result.compile_error || result.stderr || `Program exited with code ${result.exit_code}.`);
     } catch (err) { if (!controller.signal.aborted && executionId === executionRef.current) { setPhase("failed"); setError(err instanceof Error ? err.message : "The browser runtime could not execute this program."); } }
-    finally { if (!controller.signal.aborted && executionId === executionRef.current) setRunning(false); }
+    finally {
+      if (!controller.signal.aborted && executionId === executionRef.current) {
+        setRunning(false);
+        if (language === "python") setPythonRuns(count => count + 1);
+      }
+    }
   };
   const stop = () => { executionRef.current += 1; abortRef.current?.abort(); javaPrepareRef.current?.abort(); precompileRef.current?.abort(); setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setPhase("cancelled"); };
   const reset = () => { stop(); updateCode(meta.starter); setStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };

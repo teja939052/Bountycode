@@ -8,6 +8,10 @@ let chunkRuntimePromise;
 let runtimeCachePromise;
 let runtimeProgress;
 let pyodidePromise;
+function preparePython() {
+  return pyodidePromise ??= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
+    loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
+}
 let browserCcPromise;
 let wasiPromise;
 const runtimeRootPath = new URL("./", self.location.href).pathname;
@@ -162,6 +166,11 @@ async function installChunkedRuntimeFetch() {
   return chunkRuntimePromise;
 }
 self.onmessage = async ({data:{type,language,code,stdin}}) => {
+  if (type === "prefetch" && language === "python") {
+    try { await preparePython(); send({type:"prefetch-ready", language}); }
+    catch { send({type:"prefetch-failed", language}); }
+    return;
+  }
   if (type === "prefetch" && (language === "c" || language === "cpp")) {
     try {
       if (preparedNative.has(language)) { send({type:"prefetch-ready",language}); return; }
@@ -209,12 +218,11 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
     send({type:"phase", phase:"initializing"});
     if (language === "python") {
       send({type:"phase", phase:"initializing"});
-      pyodidePromise ||= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
-        loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
+      const prepared = Boolean(pyodidePromise);
       const initStart = performance.now();
-      const py = await pyodidePromise;
+      const py = await preparePython();
       profile.phases.runtimeInitializationMs = Math.round(performance.now() - initStart);
-      send({type:"runtime-metrics", language, reused:false, initializationCount:1});
+      send({type:"runtime-metrics", language, reused:prepared, initializationCount:prepared ? 0 : 1});
       const bytes = new TextEncoder().encode(stdin);
       let offset = 0;
       py.setStdin({read(buffer) {
