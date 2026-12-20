@@ -53,3 +53,12 @@ test("rejects unauthorized origins, writes and traversal", async () => {
   assert.equal((await worker.fetch(request("/bountyforge/../secret"), env)).status, 404);
   assert.equal((await worker.fetch(request("/bountyforge/", {method: "OPTIONS", headers: {Origin: "https://evil.example"}}), env)).status, 403);
 });
+
+test("allows same-origin module asset reads without widening parent CORS", async () => {
+  const env = envFor({[`${RUNTIME_PREFIX}bountyforge/frame.mjs`]: "export {};"});
+  const response = await worker.fetch(new Request("https://runtime.example/bountyforge/frame.mjs", {
+    headers: {Origin: "https://runtime.example"},
+  }), env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), null);
+});

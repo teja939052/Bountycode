@@ -88,7 +88,9 @@ function jsonError(status, message) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin");
-    if (origin && !PARENTS.includes(origin)) return jsonError(403, "Origin is not authorized");
+    const selfOrigin = new URL(request.url).origin;
+    const sameOriginAssetRequest = origin === selfOrigin && request.method !== "OPTIONS";
+    if (origin && !PARENTS.includes(origin) && !sameOriginAssetRequest) return jsonError(403, "Origin is not authorized");
     if (request.method === "OPTIONS") {
       if (!origin || !PARENTS.includes(origin)) return jsonError(403, "Origin is not authorized");
       const headers = new Headers({
