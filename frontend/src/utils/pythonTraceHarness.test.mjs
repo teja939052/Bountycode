@@ -4,9 +4,10 @@ import {spawnSync} from "node:child_process";
 import {buildPythonTraceProgram,parsePythonTrace} from "./pythonTraceHarness.mjs";
 import {normalizeBrowserObservation} from "./runtimeEvidence.mjs";
 const nonce="a".repeat(32);
+const pythonCommand = process.platform === "win32" ? "python" : "python3";
 // Only these fixed authored fixtures run locally; never call this from an API or execute user input on a host.
 function fixture(code,input=""){
- const p=spawnSync("python3",["-I","-c",buildPythonTraceProgram(code,nonce)],{input,encoding:"utf8",timeout:5000,maxBuffer:100000});
+ const p=spawnSync(pythonCommand,["-I","-c",buildPythonTraceProgram(code,nonce)],{input,encoding:"utf8",timeout:5000,maxBuffer:100000});
  assert.equal(p.status,0,p.stderr);
  const result=normalizeBrowserObservation({success:true,stdout:p.stdout,stderr:p.stderr,exit_code:0,execution_time:0});
  return {result,trace:parsePythonTrace(result,nonce,code.split("\n").length)};

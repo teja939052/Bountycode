@@ -63,6 +63,15 @@ test("allows same-origin module asset reads without widening parent CORS", async
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), null);
 });
 
+test("uses safe runtime MIME types when R2 metadata is generic", async () => {
+  const object = new R2Object("export {};" );
+  object.httpMetadata.contentType = "application/octet-stream";
+  const env = {RUNTIME: {get: async () => object}};
+  const response = await worker.fetch(request("/bountyforge/config.mjs"), env);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("Content-Type"), /javascript/i);
+});
+
 test("keeps the base package addressable while resolving the overlay version", () => {
   const oldAsset = resolveAsset("/versions/" + BASE_RUNTIME_VERSION + "/bountyforge/frame.mjs");
   const previousAsset = resolveAsset("/versions/" + PREVIOUS_RUNTIME_VERSION + "/bountyforge/frame.mjs");

@@ -14,7 +14,6 @@ const CORS_HEADERS = "Origin, Range, If-None-Match, If-Modified-Since";
 const CORS_EXPOSE = "Content-Length, Content-Range, ETag, Content-Type, Cache-Control";
 
 function contentType(path, object) {
-  if (object?.httpMetadata?.contentType) return object.httpMetadata.contentType;
   if (path.endsWith(".html")) return "text/html; charset=utf-8";
   if (path.endsWith(".js") || path.endsWith(".mjs")) return "text/javascript; charset=utf-8";
   if (path.endsWith(".json") || path.endsWith(".map")) return "application/json; charset=utf-8";
@@ -22,6 +21,7 @@ function contentType(path, object) {
   if (path.endsWith(".wasm")) return "application/wasm";
   if (path.endsWith(".svg")) return "image/svg+xml";
   if (path.endsWith(".zip")) return "application/zip";
+  if (object?.httpMetadata?.contentType) return object.httpMetadata.contentType;
   return "application/octet-stream";
 }
 
