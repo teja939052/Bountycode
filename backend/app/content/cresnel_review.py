@@ -118,7 +118,7 @@ def prediction_options_valid(draft, options, key):
             and len(set(options)) == len(options) and options[key] == expected.rstrip("\r\n"))
 
 
-def project_draft(draft, package, blob_sha):
+def project_draft(draft, package, blob_sha, *, quality=None):
     if not isinstance(draft, dict) or not isinstance(package, dict):
         return None
     if (draft.get("status") != "UNVERIFIED" or draft.get("publication_status") != "UNPUBLISHED"
@@ -165,7 +165,7 @@ def project_draft(draft, package, blob_sha):
         return None
     def string(value):
         return value if isinstance(value, str) else None
-    return {
+    projected = {
         "lesson_id": package["lesson_id"], "version": package["content_version"],
         "title": draft["title"], "objective": draft["objective"],
         "theme": draft.get("theme") if draft.get("theme") in THEMES else "iris",
@@ -181,6 +181,15 @@ def project_draft(draft, package, blob_sha):
         "visual_lab_available": package["lesson_id"] in LAB_IDS,
         "review_only": True,
     }
+    if quality is not None:
+        projected["scenes"] = [{**scene, **enriched} for scene, enriched in zip(projected["scenes"], quality["scenes"])]
+        projected["example"]["authored_trace"] = quality["example_trace"]
+        if quality.get("transfer_program"):
+            projected["transfer"].update(code=quality["transfer_program"]["code"],
+                                         expected=quality["transfer_program"]["expected_stdout"])
+        projected["transfer"]["authored_trace"] = quality["transfer_trace"]
+        projected["interview"] = quality["interview"]
+    return projected
 
 
 def load_review(slug: str, *, root=ROOT):
@@ -194,6 +203,7 @@ def load_review(slug: str, *, root=ROOT):
         if len(matches) != 1 or not slug or not all(c.isascii() and (c.isalnum() or c in "._-") for c in slug) or ".." in slug:
             return None
         raw = (root / "content/lesson_packages" / (slug + ".json")).read_bytes()
-        return project_draft(matches[0], json.loads(raw), git_blob_hash(raw))
+        from app.content.cresnel_quality import quality_for
+        return project_draft(matches[0], json.loads(raw), git_blob_hash(raw), quality=quality_for(root, matches[0]))
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         return None

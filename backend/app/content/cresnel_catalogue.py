@@ -34,8 +34,8 @@ SKILL_CORRECTIONS = {
 }
 
 
-def make_candidate(draft, package, blob_sha, check):
-    story = project_draft(draft, package, blob_sha)
+def make_candidate(draft, package, blob_sha, check, *, quality=None):
+    story = project_draft(draft, package, blob_sha, quality=quality)
     if story is None or not isinstance(check, dict) or check.get("kind") != "formative_only":
         return None
     original_skill = package.get("skill_id")
@@ -71,6 +71,8 @@ def make_candidate(draft, package, blob_sha, check):
         step = {"step_id": f"{slug}:cresnel:{phase}", "step_number": i+1,
                 "step_type": "explain", "title": phase.title(),
                 "content": scene["narration"], "cresnel_phase": phase}
+        if scene.get("hints"):
+            step["hints"] = scene["hints"]
         if phase == "predict":
             p = story["prediction"]
             step.update(step_type="practice", prompt=p["prompt"], options=p["options"],
@@ -82,17 +84,26 @@ def make_candidate(draft, package, blob_sha, check):
                 step["content"] += "\n\nIllustrative result: " + example["expected"]
             if story["visual_lab_available"]:
                 step["cresnel_lab"] = True
+            if example.get("authored_trace"):
+                step.update(code=example["code"], language=language, authored_trace=example["authored_trace"])
         if phase == "transfer" and story["transfer"]["prompt"]:
             step["content"] += "\n\n" + story["transfer"]["prompt"]
         if phase == "transfer" and story["transfer"]["code"]:
             step.update(code=story["transfer"]["code"], language=language)
+            if story["transfer"].get("authored_trace"):
+                step["authored_trace"] = story["transfer"]["authored_trace"]
         if phase == "return" and story["transfer"]["expected"]:
             step["content"] += "\n\nTransfer reference: " + story["transfer"]["expected"]
+        if phase == "return" and story.get("interview"):
+            step["interview_practice"] = story["interview"]
         steps.append(step)
-    source = lesson_digest({"draft": draft, "package_blob": blob_sha, "check": check,
+    source_data = {"draft": draft, "package_blob": blob_sha, "check": check,
                             "adapter": ("cresnel-canonical-v1-transfer-code-v1" if story["transfer"]["code"]
                                         else "cresnel-canonical-v1"), "resolved_skill": skill,
-                            "prerequisites": prerequisites})
+                            "prerequisites": prerequisites}
+    if quality is not None:
+        source_data["quality_enrichment"] = quality
+    source = lesson_digest(source_data)
     candidate = {"id": slug, "slug": slug, "lesson_id": slug, "skill_id": skill,
                  "authoring_schema": "cresnel-canonical-v1",
                  "source_revision": source, "source_skill_id": original_skill, "content_version": "cresnel-v1-" + source[:24],
@@ -134,7 +145,12 @@ def load_candidates(root=ROOT):
                     return {}
                 seen.add(slug)
                 raw = (root / "content/lesson_packages" / (slug + ".json")).read_bytes()
-                candidate = make_candidate(draft, json.loads(raw), git_blob_hash(raw), doc["checks"].get(slug))
+                from app.content.cresnel_quality import quality_for
+                try:
+                    quality = quality_for(root, draft)
+                except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                    continue
+                candidate = make_candidate(draft, json.loads(raw), git_blob_hash(raw), doc["checks"].get(slug), quality=quality)
                 if candidate is not None:
                     result[slug] = candidate
         return result

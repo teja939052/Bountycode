@@ -1,5 +1,7 @@
 import GuideCreature from "../components/learning/GuideCreature";
 import CresnelRoute from "../components/learning/CresnelRoute";
+import AuthoredLessonTrace from "../components/learning/AuthoredLessonTrace";
+import InterviewRecall from "../components/learning/InterviewRecall";
 import CresnelDoubts from "../components/learning/CresnelDoubts";
 import {contextFacts} from "../utils/cresnelContext.mjs";
 import {publicContent} from "../utils/publicContent.mjs";
@@ -71,6 +73,8 @@ type Step = {
   step_id?: string;
   cresnel_phase?: string;
   cresnel_lab?: boolean;
+  authored_trace?: unknown;
+  interview_practice?: {prompt:string;reference:string};
   step_number: number;
   step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario" | "ct_interactive";
   title: string;
@@ -931,15 +935,17 @@ export default function LessonPlayer() {
 
           {currentStep===0 && searchParams.get("cresnel_review")==="1" && <Suspense fallback={<p role="status">Loading Cresnel review…</p>}><CresnelReview key={lessonSlug} lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           {step.cresnel_lab && <Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
-          <CresnelDoubts key={lessonSlug+":"+currentStep} lessonSlug={lessonSlug} title={step.title} facts={contextFacts(step,showExplanation?answerResult?.explanation:undefined,revealHints(step.hints,hintsRevealed))} feedback={answerResult?.correct}/>
+          <CresnelDoubts key={lessonSlug+":"+currentStep} lessonSlug={lessonSlug} title={step.title} facts={contextFacts(step,showExplanation?answerResult?.explanation:undefined,revealHints(step.hints,hintsRevealed))} feedback={answerResult?.correct} teachingStepId={phase==="learn"&&["explain","discover","intuition","teach","demonstrate"].includes(step.step_type)?step.step_id:undefined}/>
           {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/>}
 
-          {step.code && !step.language_lenses && !step.teaching_cases?.length && (
+          {step.code && !step.language_lenses && !step.teaching_cases?.length && !(step.cresnel_phase==="build"&&step.authored_trace) && (
             step.cresnel_phase === "transfer" && ["c", "cpp", "python", "java"].includes(step.language || "") ?
               <Suspense fallback={<p role="status">Opening notebook…</p>}><NotebookProgram key={lessonSlug + ":" + currentStep} source={step.code} language={step.language || "python"}/></Suspense> :
               <pre className="mb-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#101820] p-4 text-sm leading-6 text-slate-100"><code>{step.code}</code></pre>
           )}
 
+          {step.code && step.authored_trace!=null && <AuthoredLessonTrace key={lessonSlug+":"+currentStep} source={step.code} raw={step.authored_trace}/>}
+          {step.interview_practice && <InterviewRecall key={lessonSlug+":"+currentStep} practice={step.interview_practice}/>}
           {step.formula && (
             <div className="rounded-xl border border-brand-sky/30 bg-brand-sky/10 p-4 mb-4">
               <p className="text-sm font-mono text-brand-sky">{step.formula}</p>

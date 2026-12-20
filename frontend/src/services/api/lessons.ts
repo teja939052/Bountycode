@@ -56,15 +56,16 @@ export type LessonLearningContext = {
   concept_assessment_available?: number;
   mastery: {level:string; recorded_attempts:number} | null;
   open_repair_count: number;
+  checkpoint?:{group_id:string;status:"available"|"coverage_gap";modules:{lesson_id:string;skill_id:string|null;title:string;available:number;status:"available"|"no_eligible_check"|"unreleased"}[]}|null;
 };
 
 export const lessonsApi = {
   // Read-only public presentation, never used for graded lesson sessions.
   getPublic: (id:string) => publicContent.get("lesson",id),
   prefetchPublic: (id:string) => publicContent.prefetch("lesson",id),
-  learningContext: (lessonId:string) =>
+  learningContext: (lessonId:string,includeCheckpoint=false) =>
     requestWithRetry<LessonLearningContext>(
-      `/api/v1/lessons/${encodeURIComponent(lessonId)}/learning-context`, {cache:"no-store"}
+      `/api/v1/lessons/${encodeURIComponent(lessonId)}/learning-context${includeCheckpoint?"?include_checkpoint=true":""}`, {cache:"no-store"}
     ),
 
   list: (track?: string) =>

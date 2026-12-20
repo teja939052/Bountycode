@@ -38,3 +38,35 @@ async def read_context(session, uid: UUID, skill_id: str | None, *, released: bo
     if state is not None:
         context["mastery"] = {"level": state.mastery_level, "recorded_attempts": state.total_attempts}
     return context
+
+
+async def read_five_module_checkpoint(session, uid: UUID, lesson_id: str):
+    """Expose the authored group only at its final module.
+
+    Existing exact-concept assessment scopes determine eligible unused items.
+    This is a read-only handoff to the canonical assessment engine, not a
+    competing grader or a claim the student completed the five modules.
+    """
+    from app.content.cresnel_quality import QUALITY_GROUPS
+    from app.content.curriculum.registry import get_lesson_dict
+    from app.content.lesson_access import lesson_available, lesson_skill_id
+
+    match = next(((group_id, ids) for group_id, (_, ids) in QUALITY_GROUPS.items()
+                  if lesson_id == ids[-1]), None)
+    if match is None:
+        return None
+    group_id, ids = match
+    items = []
+    for slug in ids:
+        raw = get_lesson_dict(slug)
+        skill = lesson_skill_id(raw)
+        title = (raw or {}).get("title", slug)
+        count = 0
+        eligible = lesson_available(raw, slug, preview=False)
+        if eligible and skill:
+            rows = await released_assessment.catalog(session, uid, skill_id=skill, lesson_id=slug)
+            count = next((row["available"] for row in rows if row["skill_id"] == skill), 0)
+        items.append({"lesson_id": slug, "skill_id": skill, "title": title, "available": count,
+                      "status": "available" if count else "no_eligible_check" if eligible else "unreleased"})
+    return {"group_id": group_id, "status": "available" if all(x["available"] for x in items) else "coverage_gap",
+            "modules": items}

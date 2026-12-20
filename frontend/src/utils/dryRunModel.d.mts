@@ -1,5 +1,5 @@
 export type DryCell={label:string;value:string};
-export type DryFrame={caption:string;layout:"array"|"flow"|"relation"|"timeline"|"passage";cells:DryCell[]};
+export type DryFrame={caption:string;sourceLine?:number;layout:"array"|"flow"|"relation"|"timeline"|"passage";cells:DryCell[]};
 export type DryRun={title:string;scenarios:{label:string;frames:DryFrame[]}[];complexity:{time:string;space:string;assumptions:string}|null};
 export function reviewedRun(raw:unknown):DryRun|null;
 export function labRuns(raw:unknown):DryRun|null;

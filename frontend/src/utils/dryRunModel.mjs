@@ -7,10 +7,10 @@ const cellsOk=cells=>Array.isArray(cells)&&cells.length>=1&&cells.length<=12&&ce
 const clone=cells=>cells.map(({label,value})=>({label,value}));
 export function reviewedRun(raw){
  if(!plain(raw)||raw.version!=="practice-walkthrough-v1"||raw.provenance!=="authored_model"||raw.execution_verified!==false||!nonblank(raw.title,120)||!Array.isArray(raw.frames)||raw.frames.length<2||raw.frames.length>80)return null;
- if(raw.frames.some(f=>!plain(f)||!layouts.has(f.layout)||!nonblank(f.caption,500)||!cellsOk(f.cells)))return null;
+ if(raw.frames.some(f=>!plain(f)||!layouts.has(f.layout)||!nonblank(f.caption,500)||!cellsOk(f.cells)||(f.source_line!==undefined&&(!Number.isSafeInteger(f.source_line)||f.source_line<1))))return null;
  const c=raw.complexity;
  if(c!==null&&(!plain(c)||Object.keys(c).length!==3||!["time","space","assumptions"].every(k=>nonblank(c[k],240))))return null;
- return {title:raw.title,scenarios:[{label:"Worked example",frames:raw.frames.map(f=>({caption:f.caption,layout:f.layout,cells:clone(f.cells)}))}],complexity:c?{...c}:null};
+ return {title:raw.title,scenarios:[{label:"Worked example",frames:raw.frames.map(f=>({caption:f.caption,layout:f.layout,cells:clone(f.cells),...(f.source_line===undefined?{}:{sourceLine:f.source_line})}))}],complexity:c?{...c}:null};
 }
 export function labRuns(lab){
  if(!plain(lab)||lab.version!=="guided-trace-v1"||!nonblank(lab.title,120)||!Array.isArray(lab.scenarios)||lab.scenarios.length<1||lab.scenarios.length>4)return null;

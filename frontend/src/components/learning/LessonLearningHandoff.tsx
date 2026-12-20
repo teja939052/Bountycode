@@ -8,7 +8,7 @@ export default function LessonLearningHandoff({lessonSlug,saved,entry="check"}:{
  const [context,setContext]=useState<LessonLearningContext|null>(null);
  const [error,setError]=useState(false),[retry,setRetry]=useState(0);
  useEffect(()=>{let active=true;setContext(null);setError(false);
-   lessonsApi.learningContext(lessonSlug).then(data=>{if(active)setContext(data)})
+   lessonsApi.learningContext(lessonSlug,true).then(data=>{if(active)setContext(data)})
      .catch(()=>{if(active)setError(true)});
    return()=>{active=false};
  },[lessonSlug,retry]);
@@ -19,6 +19,11 @@ export default function LessonLearningHandoff({lessonSlug,saved,entry="check"}:{
  {context.mastery&&<p className="mt-3 text-sm">Recorded skill level: {context.mastery.level.replaceAll("_"," ")} · {context.mastery.recorded_attempts} recorded attempts</p>}
  {context.skill_id&&(context.concept_assessment_available??0)>0&&<Link className="mt-3 block rounded border border-[#146b43] bg-[#146b43] text-white px-4 py-3 text-sm font-semibold" to={"/prepare/assessment/"+encodeURIComponent(context.skill_id)+"?lesson="+encodeURIComponent(lessonSlug)}>Independent concept challenge ({context.concept_assessment_available} available)</Link>}
  {context.status==="available"&&context.skill_id&&context.assessment_available>0?<Link className="mt-3 inline-block rounded border border-[#146b43] bg-[#146b43] text-white px-4 py-3 text-sm font-semibold" to={"/prepare/assessment/"+encodeURIComponent(context.skill_id)}>Start or resume independent check ({context.assessment_available} available)</Link>:<p className="mt-3 text-sm">{context.status==="preview_only"?"Review-only lesson; independent checks are not attached to draft content.":context.status==="skill_not_installed"?"This skill is not installed in the learning database yet.":context.status==="unmapped"?"A canonical assessment mapping is not available for this lesson.":"No unused released assessment is available for this skill."}</p>}
+ {context.checkpoint&&<section className="mt-4 rounded-lg border p-3">
+  <h4 className="font-semibold">Five-module checkpoint</h4>
+  <p className="text-sm">{context.checkpoint.status==="available"?"Independent concept checks are available for each module.":"Some modules still require release, completed formative work, or eligible independent questions."} These are separate server-graded checks, not a combined score.</p>
+  <ul className="mt-2 space-y-2 text-sm">{context.checkpoint.modules.map(m=><li key={m.lesson_id}>{m.available>0&&m.skill_id?<Link className="underline" to={"/prepare/assessment/"+encodeURIComponent(m.skill_id)+"?lesson="+encodeURIComponent(m.lesson_id)}>{m.title} · {m.available} available</Link>:<span>{m.title} · {m.status==="unreleased"?"Awaiting review":"No eligible check yet"}</span>}</li>)}</ul>
+ </section>}
  {!!context.open_repair_count&&context.skill_id&&<Link className="mt-3 block text-sm underline" to={"/repair/"+encodeURIComponent(context.skill_id)}>View {context.open_repair_count} open repair {context.open_repair_count===1?"mission":"missions"}</Link>}
  </>}
  <NextMission excludePath={"/lessons/"+encodeURIComponent(lessonSlug)}/>
