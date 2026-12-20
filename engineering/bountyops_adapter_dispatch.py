@@ -12,6 +12,8 @@ from bountyops_authority import canonical
 from bountyops_adapter_registry import CapabilitySnapshot, TrustedAdapterRegistry
 from bountyops_behavior_exec import (ExecutionBundle, PythonPlan,
                                      ReceiptBoundPythonExecutor, MAX_AGE)
+from bountyops_repo_test_exec import (RepositoryPythonPlan,
+                                      ReceiptBoundRepositoryPythonExecutor)
 from bountyops_check_catalog import digest
 from bountyops_repository import Candidate
 from bountyops_workspace import CandidateWorkspace
@@ -28,21 +30,26 @@ class DispatchBundle:
 
 class TrustedAdapterDispatcher:
     """Controller-owned selection-to-executor bridge; never release authority."""
-    def __init__(self,key,*,registry,capabilities,python_executor=None):
+    def __init__(self,key,*,registry,capabilities,python_executor=None,repository_python_executor=None):
         if type(key) is not bytes or len(key)<32: raise ValueError("Dispatch key too short")
         if type(registry) is not TrustedAdapterRegistry or type(capabilities) is not CapabilitySnapshot:
             raise ValueError("Trusted registry and capability snapshot required")
         if python_executor is not None and type(python_executor) is not ReceiptBoundPythonExecutor:
             raise ValueError("Trusted Python executor required")
-        if python_executor is not None and python_executor._catalog.sha256 != registry.catalog.sha256:
-            raise ValueError("Executor/catalog mismatch")
+        if repository_python_executor is not None and type(repository_python_executor) is not ReceiptBoundRepositoryPythonExecutor:
+            raise ValueError("Trusted repository Python executor required")
+        for executor in (python_executor, repository_python_executor):
+            if executor is not None and executor._catalog.sha256 != registry.catalog.sha256:
+                raise ValueError("Executor/catalog mismatch")
         self._key=key; self._registry=registry; self._capabilities=capabilities
-        self._python=python_executor
+        self._python=python_executor; self._repo_python=repository_python_executor
         self._policy=digest(canonical({
             "schema":SCHEMA,"version":DISPATCH_VERSION,
             "registry_sha256":registry.sha256,"catalog_sha256":registry.catalog.sha256,
             "capability_sha256":capabilities.sha256,
-            "implementations":{"isolated-python-tests": None if python_executor is None else python_executor._policy},
+            "implementations":{"isolated-python-tests":{
+                "single_file":None if python_executor is None else python_executor._policy,
+                "repository_graph":None if repository_python_executor is None else repository_python_executor._policy}},
             "candidate_commands":False,"release_authority":False,
         }))
     def _mac(self,report): return hmac.new(self._key,report,hashlib.sha256).hexdigest()
@@ -60,15 +67,20 @@ class TrustedAdapterDispatcher:
         if selection.status=="UNSUPPORTED": status,reason="UNSUPPORTED","trusted_capability_missing"
         elif selection.status=="BLOCKED": status,reason="BLOCKED","catalog_adapter_disabled"
         elif selection.adapter=="isolated-python-tests":
-            if type(plan) is not PythonPlan or plan.check_id!=check_id:
-                status,reason="BLOCKED","trusted_plan_kind_mismatch"
-            elif self._python is None:
-                status,reason="UNSUPPORTED","trusted_implementation_missing"
+            executor=None
+            if type(plan) is PythonPlan and plan.check_id==check_id:
+                executor=self._python
+            elif type(plan) is RepositoryPythonPlan and plan.check_id==check_id:
+                executor=self._repo_python
             else:
-                child_policy=self._python._policy
+                status,reason="BLOCKED","trusted_plan_kind_mismatch"
+            if executor is None and reason!="trusted_plan_kind_mismatch":
+                status,reason="UNSUPPORTED","trusted_implementation_missing"
+            elif executor is not None:
+                child_policy=executor._policy
                 try:
-                    child=self._python.execute(workspace,candidate,plan,issued_at=stamp)
-                    authenticated=self._python.inspect(workspace,candidate,plan,child,now=stamp)
+                    child=executor.execute(workspace,candidate,plan,issued_at=stamp)
+                    authenticated=executor.inspect(workspace,candidate,plan,child,now=stamp)
                     if type(child) is not ExecutionBundle or authenticated is None: raise ValueError("Unauthenticated child")
                     status=authenticated["status"]
                     reason="trusted_child_"+status.lower()
