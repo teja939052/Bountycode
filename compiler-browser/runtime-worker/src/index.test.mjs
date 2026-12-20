@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset} from "./index.mjs";
+import worker, {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PREVIOUS_RUNTIME_PREFIX, PREVIOUS_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset} from "./index.mjs";
 
 const app = PARENTS[0];
 const html = "<!doctype html><title>runtime</title>";
@@ -65,10 +65,21 @@ test("allows same-origin module asset reads without widening parent CORS", async
 
 test("keeps the base package addressable while resolving the overlay version", () => {
   const oldAsset = resolveAsset("/versions/" + BASE_RUNTIME_VERSION + "/bountyforge/frame.mjs");
+  const previousAsset = resolveAsset("/versions/" + PREVIOUS_RUNTIME_VERSION + "/bountyforge/frame.mjs");
   const newAsset = resolveAsset("/versions/" + RUNTIME_VERSION + "/bountyforge/frame.mjs");
   assert.equal(oldAsset.key, BASE_RUNTIME_PREFIX + "bountyforge/frame.mjs");
+  assert.equal(previousAsset.key, PREVIOUS_RUNTIME_PREFIX + "bountyforge/frame.mjs");
   assert.equal(newAsset.key, RUNTIME_PREFIX + "bountyforge/frame.mjs");
   assert.equal(resolveAsset("/versions/unknown/bountyforge/frame.mjs"), null);
+});
+
+test("serves current overlay assets from the previous immutable layer", async () => {
+  const path = "/versions/" + RUNTIME_VERSION + "/bountyforge/frame.mjs";
+  const env = envFor({[PREVIOUS_RUNTIME_PREFIX + "bountyforge/frame.mjs"]: "export const layer = 1;"});
+  const response = await worker.fetch(request(path), env);
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "export const layer = 1;");
+  assert.equal(response.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
 });
 
 test("serves unchanged overlay assets from the verified base with immutable headers", async () => {
@@ -81,8 +92,9 @@ test("serves unchanged overlay assets from the verified base with immutable head
 });
 
 test("allows the focused Pages preview origin in CSP and CORS", async () => {
-  const appOrigin = "https://codex-runtime-worker-production-readiness.bountycode.pages.dev";
+  const appOrigin = "https://codex-runtime-worker-product.bountycode.pages.dev";
   assert.ok(PARENTS.includes(appOrigin));
+  assert.ok(!PARENTS.includes("https://codex-runtime-worker-production-readiness.bountycode.pages.dev"));
   const response = await worker.fetch(request("/bountyforge/", {headers: {Origin: appOrigin}}),
     envFor({[RUNTIME_PREFIX + "bountyforge/index.html"]: html}));
   assert.equal(response.status, 200);
