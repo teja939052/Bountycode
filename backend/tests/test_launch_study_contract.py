@@ -75,9 +75,13 @@ async def test_actual_weekly_kernel_reuses_snapshot(monkeypatch):
     assert [d["scheduled_minutes"] for d in result] == [15,0,0,0,0,0,0]
     assert result[0]["next_action_id"] == rec.action_id
     assert result[0]["missions"][0]["to"] == "/lessons/fixture"
-    assert result[1]["status"] == "awaiting_progress"
-    assert result[1]["forecast_only"] is True
-    assert result[-1]["status"] == "rest_day"
+    assert [d["status"] for d in result] == [
+        "ready", "awaiting_progress", "awaiting_progress", "awaiting_progress",
+        "awaiting_progress", "rest_day", "rest_day",
+    ]
+    assert all(d["forecast_only"] is True for d in result[1:])
+    assert all(d["accounted_minutes"] == 0 for d in result)
+    assert all(d["next_action_id"] is None for d in result[1:])
 
 
 @pytest.mark.asyncio
@@ -90,6 +94,10 @@ async def test_empty_catalog_is_not_learner_failure(monkeypatch):
     assert result["status"]=="no_released_content"
     assert result["unallocated_minutes"]==60
     assert result["next_action_id"] is None
+    snapshot["preferences"]["weekday_minutes"] = [30, 30, 30, 30, 30, 0, 0]
+    monkeypatch.setattr(dp.daily_planner, "load_snapshot", AsyncMock(return_value=snapshot))
+    week = await dp.get_weekly_plan("student", date(2026, 12, 7))
+    assert [d["status"] for d in week] == ["no_released_content"] * 5 + ["rest_day"] * 2
 
 
 @pytest.mark.asyncio
