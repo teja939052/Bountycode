@@ -82,6 +82,15 @@ test("serves current overlay assets from the previous immutable layer", async ()
   assert.equal(response.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
 });
 
+test("keeps the previous pinned package available through base fallback", async () => {
+  const path = "/versions/" + PREVIOUS_RUNTIME_VERSION + "/bountyforge/frame.mjs";
+  const env = envFor({[BASE_RUNTIME_PREFIX + "bountyforge/frame.mjs"]: "export const base = true;"});
+  const response = await worker.fetch(request(path), env);
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "export const base = true;");
+  assert.equal(response.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
+});
+
 test("serves unchanged overlay assets from the verified base with immutable headers", async () => {
   const path = "/versions/" + RUNTIME_VERSION + "/bountyforge/frame.mjs";
   const env = envFor({[BASE_RUNTIME_PREFIX + "bountyforge/frame.mjs"]: "export {};"}); 
