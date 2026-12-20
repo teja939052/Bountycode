@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker, {PARENTS, RUNTIME_PREFIX, resolveAsset} from "./index.mjs";
+
+const app = PARENTS[0];
+const html = "<!doctype html><title>runtime</title>";
+function envFor(objects = {}) {
+  return {RUNTIME: {get: async key => {
+    const value = objects[key];
+    return value === undefined ? null : new R2Object(value);
+  }}};
+}
+class R2Object {
+  constructor(value) {
+    this.body = new Response(value).body;
+    this.httpMetadata = {};
+    this.httpEtag = '"test-etag"';
+  }
+}
+function request(path, init = {}) {
+  return new Request(`https://runtime.example${path}`, init);
+}
+
+test("resolves root and immutable versioned directory entrypoints", () => {
+  assert.equal(resolveAsset("/bountyforge/").key, `${RUNTIME_PREFIX}bountyforge/index.html`);
+  assert.equal(resolveAsset(`/versions/${RUNTIME_PREFIX.split("/")[1]}/ristretto/bountyforge/`).path, "ristretto/bountyforge/index.html");
+  assert.equal(resolveAsset("/runtime-inventory.json").key, `${RUNTIME_PREFIX}runtime-inventory.json`);
+  assert.equal(resolveAsset("/versions/other/bountyforge/index.html"), null);
+  assert.equal(resolveAsset("/bountyforge/../runtime-inventory.json"), null);
+});
+
+test("serves the inventory at the root and emits strict cache/CSP headers", async () => {
+  const response = await worker.fetch(request("/runtime-inventory.json", {headers: {Origin: app}}), envFor({[`${RUNTIME_PREFIX}runtime-inventory.json`]: "[]"}));
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "[]");
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), app);
+  assert.equal(response.headers.get("Cache-Control"), "no-store");
+
+  const htmlResponse = await worker.fetch(request("/bountyforge/", {headers: {Origin: app}}), envFor({[`${RUNTIME_PREFIX}bountyforge/index.html`]: html}));
+  assert.equal(htmlResponse.status, 200);
+  const csp = htmlResponse.headers.get("Content-Security-Policy");
+  assert.match(csp, /frame-ancestors/);
+  assert.doesNotMatch(csp, /(?:^|[;\s])unsafe-eval(?:[;\s]|$)/);
+  assert.equal(htmlResponse.headers.get("Cache-Control"), "no-store");
+});
+
+test("rejects unauthorized origins, writes and traversal", async () => {
+  const env = envFor({[`${RUNTIME_PREFIX}bountyforge/index.html`]: html});
+  assert.equal((await worker.fetch(request("/bountyforge/", {headers: {Origin: "https://evil.example"}}), env)).status, 403);
+  assert.equal((await worker.fetch(request("/bountyforge/", {method: "POST"}), env)).status, 405);
+  assert.equal((await worker.fetch(request("/bountyforge/../secret"), env)).status, 404);
+  assert.equal((await worker.fetch(request("/bountyforge/", {method: "OPTIONS", headers: {Origin: "https://evil.example"}}), env)).status, 403);
+});

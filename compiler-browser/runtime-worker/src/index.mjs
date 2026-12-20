@@ -1,0 +1,113 @@
+const RUNTIME_VERSION = "e7e4755bc3f673d38d46496c87f70d6a2fd65560720a61621bb9bdcf967c7eeb";
+const RUNTIME_PREFIX = `versions/${RUNTIME_VERSION}/`;
+const PARENTS = [
+  "https://release-bountyforge-integrat.bountycode.pages.dev",
+  "https://release-bountyforge-integrat-bcjs.bountycode.pages.dev",
+  "https://release-bountyforge-integrat-z4lu.bountycode.pages.dev",
+];
+const CORS_HEADERS = "Origin, Range, If-None-Match, If-Modified-Since";
+const CORS_EXPOSE = "Content-Length, Content-Range, ETag, Content-Type, Cache-Control";
+
+function contentType(path, object) {
+  if (object?.httpMetadata?.contentType) return object.httpMetadata.contentType;
+  if (path.endsWith(".html")) return "text/html; charset=utf-8";
+  if (path.endsWith(".js") || path.endsWith(".mjs")) return "text/javascript; charset=utf-8";
+  if (path.endsWith(".json") || path.endsWith(".map")) return "application/json; charset=utf-8";
+  if (path.endsWith(".css")) return "text/css; charset=utf-8";
+  if (path.endsWith(".wasm")) return "application/wasm";
+  if (path.endsWith(".svg")) return "image/svg+xml";
+  if (path.endsWith(".zip")) return "application/zip";
+  return "application/octet-stream";
+}
+
+function headersFor(request, path, object) {
+  const headers = new Headers();
+  headers.set("Content-Type", contentType(path, object));
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "no-referrer");
+  headers.set("Cross-Origin-Resource-Policy", "cross-origin");
+  const cacheable = request.url.includes(`/versions/${RUNTIME_VERSION}/`) &&
+    !path.endsWith("index.html") && path !== "runtime-inventory.json";
+  headers.set("Cache-Control", cacheable ? "public, max-age=31536000, immutable" : "no-store");
+  if (path.endsWith("index.html")) {
+    headers.set("Content-Security-Policy", [
+      "default-src 'none'",
+      "script-src 'self' 'wasm-unsafe-eval'",
+      "worker-src 'self' blob:",
+      "connect-src 'self'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data:",
+      "frame-src 'self'",
+      `frame-ancestors ${PARENTS.join(" ")}`,
+      "base-uri 'none'",
+      "form-action 'none'",
+      "object-src 'none'",
+    ].join("; "));
+    headers.set("X-Robots-Tag", "noindex");
+  }
+  const origin = request.headers.get("Origin");
+  if (origin && PARENTS.includes(origin)) {
+    headers.set("Access-Control-Allow-Origin", origin);
+    headers.set("Access-Control-Allow-Methods", "GET, HEAD");
+    headers.set("Access-Control-Allow-Headers", CORS_HEADERS);
+    headers.set("Access-Control-Expose-Headers", CORS_EXPOSE);
+    headers.set("Access-Control-Max-Age", "86400");
+    headers.append("Vary", "Origin");
+  }
+  if (object?.httpEtag) headers.set("ETag", object.httpEtag);
+  return headers;
+}
+
+function resolveAsset(pathname) {
+  let path;
+  try { path = decodeURIComponent(pathname); } catch { return null; }
+  if (!path || path.includes("\\") || path.includes("\0")) return null;
+  path = path.replace(/^\/+/, "");
+  let version = RUNTIME_VERSION;
+  if (path.startsWith("versions/")) {
+    const parts = path.split("/");
+    if (parts.length < 3 || parts[1] !== RUNTIME_VERSION) return null;
+    version = parts[1];
+    path = parts.slice(2).join("/");
+  }
+  if (path.endsWith("/")) path += "index.html";
+  if (!path || path.split("/").some(part => !part || part === "." || part === "..")) return null;
+  if (!(path === "runtime-inventory.json" || path === "host-policy.json" ||
+      path.startsWith("bountyforge/") || path.startsWith("ristretto/"))) return null;
+  return {path, key: `${RUNTIME_PREFIX}${path}`, version};
+}
+
+function jsonError(status, message) {
+  return new Response(JSON.stringify({error: message}), {
+    status,
+    headers: {"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"},
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin");
+    if (origin && !PARENTS.includes(origin)) return jsonError(403, "Origin is not authorized");
+    if (request.method === "OPTIONS") {
+      if (!origin || !PARENTS.includes(origin)) return jsonError(403, "Origin is not authorized");
+      const headers = new Headers({
+        "Access-Control-Allow-Origin": origin,
+        "Access-Control-Allow-Methods": "GET, HEAD",
+        "Access-Control-Allow-Headers": CORS_HEADERS,
+        "Access-Control-Max-Age": "86400",
+        "Vary": "Origin",
+      });
+      return new Response(null, {status: 204, headers});
+    }
+    if (request.method !== "GET" && request.method !== "HEAD") return jsonError(405, "Method not allowed");
+    const asset = resolveAsset(new URL(request.url).pathname);
+    if (!asset) return jsonError(404, "Runtime asset not found");
+    const object = await env.RUNTIME.get(asset.key);
+    if (!object) return jsonError(404, "Runtime asset not found");
+    const headers = headersFor(request, asset.path, object);
+    if (request.method === "HEAD") return new Response(null, {status: 200, headers});
+    return new Response(object.body, {status: 200, headers});
+  },
+};
+
+export {PARENTS, RUNTIME_PREFIX, resolveAsset};
