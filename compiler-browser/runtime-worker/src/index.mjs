@@ -8,7 +8,6 @@ const PARENTS = [
   "https://release-bountyforge-integrat.bountycode.pages.dev",
   "https://release-bountyforge-integrat-bcjs.bountycode.pages.dev",
   "https://release-bountyforge-integrat-z4lu.bountycode.pages.dev",
-  "https://codex-runtime-worker-production-readiness.bountycode.pages.dev",
   "https://codex-runtime-worker-product.bountycode.pages.dev",
 ];
 const CORS_HEADERS = "Origin, Range, If-None-Match, If-Modified-Since";
