@@ -25,6 +25,8 @@ test("resolves root and immutable versioned directory entrypoints", () => {
   assert.equal(resolveAsset("/bountyforge/").key, `${RUNTIME_PREFIX}bountyforge/index.html`);
   assert.equal(resolveAsset(`/versions/${RUNTIME_PREFIX.split("/")[1]}/ristretto/bountyforge/`).path, "ristretto/bountyforge/index.html");
   assert.equal(resolveAsset("/runtime-inventory.json").key, `${RUNTIME_PREFIX}runtime-inventory.json`);
+  assert.equal(resolveAsset("/_headers").key, `${RUNTIME_PREFIX}_headers`);
+  assert.equal(resolveAsset("/serve-host.mjs").key, `${RUNTIME_PREFIX}serve-host.mjs`);
   assert.equal(resolveAsset("/versions/other/bountyforge/index.html"), null);
   assert.equal(resolveAsset("/bountyforge/../runtime-inventory.json"), null);
 });

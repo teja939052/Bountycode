@@ -72,7 +72,8 @@ function resolveAsset(pathname) {
   }
   if (path.endsWith("/")) path += "index.html";
   if (!path || path.split("/").some(part => !part || part === "." || part === "..")) return null;
-  if (!(path === "runtime-inventory.json" || path === "host-policy.json" ||
+  if (!(path === "_headers" || path === "serve-host.mjs" ||
+      path === "runtime-inventory.json" || path === "host-policy.json" ||
       path.startsWith("bountyforge/") || path.startsWith("ristretto/"))) return null;
   return {path, key: `${RUNTIME_PREFIX}${path}`, version};
 }
