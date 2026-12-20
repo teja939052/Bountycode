@@ -1,0 +1,117 @@
+{
+  "program": "BountyCode autonomous learning production",
+  "tracker_version": 1,
+  "started_at": "2026-12-11",
+  "starting_commit": "00a319a8",
+  "current_commit": "00a319a8",
+  "current_branch": "codex/runtime-worker-production-readiness",
+  "requested_reference_branch": "feature/learning-missions-quality-batch-01",
+  "reference_branch_available": false,
+  "scope_exclusion": ["BountyOps"],
+  "target": {
+    "modules": 2000,
+    "checkpoints": 400,
+    "micro_batch_size": 5,
+    "batch_size": 50
+  },
+  "batch": {
+    "current": "000",
+    "status": "AUDIT_COMPLETE",
+    "completed_micro_batches": [],
+    "next_executable_action": "Repair the first eligible five-module foundation group only after the release contract and assessment coverage blockers are resolved."
+  },
+  "inventory": {
+    "versioned_lesson_package_files": 548,
+    "registered_or_staged_lesson_identities": 2433,
+    "staged_kinetic_records": 2204,
+    "unregistered_staged_records": 0,
+    "production_gate_open": 0,
+    "automated_checks_clear": 0,
+    "release_candidates_certified": 0,
+    "versioned_package_schema_valid": 544,
+    "versioned_package_canonical_contract_valid": 337,
+    "versioned_package_automated_checks_clear": 337,
+    "versioned_package_human_reviewed": 0,
+    "versioned_package_release_eligible": 0,
+    "cresnel_story_sidecar_batches": 8,
+    "cresnel_story_sidecar_lessons": 70,
+    "legacy_inventory_total_rows": 1112,
+    "legacy_inventory_template_filler_rows": 1023,
+    "legacy_inventory_broken_prerequisite_links": 1013
+  },
+  "status_totals": {
+    "authored": 2433,
+    "enriched": 0,
+    "content_validated": 0,
+    "execution_validated": 0,
+    "integration_validated": 0,
+    "human_review_pending": 2271,
+    "approved": 0,
+    "release_eligible": 0,
+    "deployed": 0
+  },
+  "audit": {
+    "release_audit_scope": "Canonical lesson registry/world slugs and consolidated Kinetic staged lesson JSON",
+    "blockers": {
+      "canonical_skill_missing_or_invalid": 137,
+      "production_gate_closed": 2433,
+      "runtime_adapter_rejected": 51,
+      "independent_review_not_recorded": 2271,
+      "practice_assessment_exact_reuse": 1,
+      "interactive_activity_spec_only": 150,
+      "four_language_instruction_missing": 4
+    },
+    "findings": {
+      "choice_hint_missing": 175,
+      "interactive_lab_requires_browser_verification": 113,
+      "cross_lesson_exact_prompt_reuse": 800,
+      "worked_code_execution_contract_incomplete": 38,
+      "worked_example_reused_as_practice": 246
+    },
+    "focused_tests": {
+      "tests/test_lesson_release_audit.py": "passed",
+      "tests/test_lesson_package_contract.py": "passed",
+      "tests/test_curriculum_quality.py": "passed",
+      "tests/test_cresnel_catalogue.py": "passed",
+      "tests/test_golden20_review_candidates.py": "passed",
+      "backend/scripts/verify_java_cresnel_examples.py": "blocked: javac unavailable",
+      "backend/scripts/verify_programming_cresnel_examples.py": "blocked: gcc and g++ unavailable"
+    }
+  },
+  "blockers": [
+    {
+      "id": "missing-quality-rollout-document",
+      "severity": "high",
+      "evidence": "docs/content/QUALITY_MISSION_ROLLOUT.md is absent from the checkout",
+      "status": "needs-owner-resolution",
+      "resolution": "Use the existing authoritative contracts and do not invent rollout policy."
+    },
+    {
+      "id": "wrong-starting-branch",
+      "severity": "medium",
+      "evidence": "The requested feature/learning-missions-quality-batch-01 branch is not present locally or under origin; current checkout is codex/runtime-worker-production-readiness",
+      "status": "documented",
+      "resolution": "Continue on the current checkout without destructive switching; preserve unrelated working-tree changes."
+    },
+    {
+      "id": "release-approval",
+      "severity": "high",
+      "evidence": "The read-only release audit reports production_gate_open=0 and release_candidates_certified=0",
+      "status": "blocking-publication",
+      "resolution": "Do not promote staged content. Repair and validate candidates, then require human review."
+    },
+    {
+      "id": "native-toolchain-unavailable",
+      "severity": "high",
+      "evidence": "The pinned Java and programming Cresnel verifiers cannot start javac, gcc, or g++ on this machine",
+      "status": "blocking-execution-validation",
+      "resolution": "Run the pinned verifiers in a toolchain-enabled CI or development environment before changing candidate verification state."
+    }
+  ],
+  "working_tree": {
+    "dirty_before_program": true,
+    "unrelated_changes_preserved": true,
+    "note": "Runtime-browser modifications, generated evidence directories, and the java-notebook-v2 preview predate this rollout and are intentionally not rewritten by the curriculum program."
+  },
+  "last_updated": "2026-12-11"
+}
