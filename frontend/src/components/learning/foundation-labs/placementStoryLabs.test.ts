@@ -21,6 +21,20 @@ describe("Placement story models",()=>{
   for(const [slug,id] of Object.entries(placementStoryBindings))expect(demoForLesson(slug)?.id).toBe(id);
   expect(placementStoryLabs.map(d=>d.trace(Object.fromEntries(d.controls.map(c=>[c.key,c.initial]))).at(-1)?.output)).toEqual(["30","25%","1210","4","2 hours","1/4","6","16","3 m","is"]);
  });
+ it("replays the five aptitude mission transfer inputs",()=>{
+  const cases = [
+   ["aptitude.percentage.fundamentals.01", {rate:25}, "50"],
+   ["aptitude.profit_loss.01", {selling:240}, "20%"],
+   ["aptitude.compound_interest.01", {rate:20}, "1440"],
+   ["aptitude.combined_work.01", {workers:4}, "3"],
+   ["aptitude.relative_speed.01", {distance:3}, "3 hours"],
+  ] as const;
+  for(const [slug,patch,expected] of cases){
+   const demo=demoForLesson(slug)!;
+   const values={...Object.fromEntries(demo.controls.map(c=>[c.key,c.initial])),...patch};
+   expect(demo.trace(values).at(-1)?.output,slug).toBe(expected);
+  }
+ });
  it("checks all default and endpoint combinations against reference calculations",()=>{
   for(const d of placementStoryLabs){
    let cases:Record<string,number>[]=[{}];

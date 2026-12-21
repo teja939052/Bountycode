@@ -15,16 +15,22 @@ DSA_QUALITY_IDS = (
     "dsa.arrays.traversal.01", "dsa.prefix_sum.01", "dsa.hashing.frequency.01",
     "dsa.sliding_window.max_sum.01", "dsa.binary_search.01",
 )
-QUALITY_IDS = JAVA_QUALITY_IDS + DSA_QUALITY_IDS
+APTITUDE_QUALITY_IDS = (
+    "aptitude.percentage.fundamentals.01", "aptitude.profit_loss.01",
+    "aptitude.compound_interest.01", "aptitude.combined_work.01", "aptitude.relative_speed.01",
+)
+QUALITY_IDS = JAVA_QUALITY_IDS + DSA_QUALITY_IDS + APTITUDE_QUALITY_IDS
 QUALITY_GROUPS = {
     "java-foundations-01": ("java_foundations_quality_01.json", JAVA_QUALITY_IDS),
     "dsa-patterns-01": ("dsa_patterns_quality_01.json", DSA_QUALITY_IDS),
+    "aptitude-foundations-01": ("aptitude_foundations_quality_01.json", APTITUDE_QUALITY_IDS),
 }
 # Allocation domain is explicit: skill namespaces can cross subject boundaries,
 # so neither the lesson slug nor the skill ID is a reliable domain classifier.
 QUALITY_GROUP_DOMAINS = {
     "java-foundations-01": "Java",
     "dsa-patterns-01": "DSA",
+    "aptitude-foundations-01": "Quantitative aptitude",
 }
 LAYOUTS = {"array", "flow", "relation", "timeline", "passage"}
 
@@ -100,7 +106,13 @@ def quality_for(root, draft):
                 or not _text(program["code"], 20000) or not _text(program["expected_stdout"], 2000)):
             raise ValueError("Invalid authored transfer program")
         transfer_code = program["code"]
-    if not valid_trace(item.get("example_trace"), draft["example"]["code"]) or not valid_trace(
+    if draft["example"].get("language") == "conceptual" and draft["example"].get("code") is None and transfer_code is None:
+        if "example_trace" in item or "transfer_trace" in item or "transfer_program" in item:
+            raise ValueError("Conceptual enrichment cannot claim executable traces")
+        from .cresnel_review import LAB_IDS
+        if slug not in LAB_IDS:
+            raise ValueError("Conceptual enrichment requires an existing visual lab")
+    elif not valid_trace(item.get("example_trace"), draft["example"].get("code")) or not valid_trace(
             item.get("transfer_trace"), transfer_code):
         raise ValueError("Invalid or stale authored trace")
     interview = item.get("interview")

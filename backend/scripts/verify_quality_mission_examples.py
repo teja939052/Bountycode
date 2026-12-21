@@ -26,10 +26,14 @@ def verify():
         if hashlib.sha256(raw).hexdigest() != expected:
             raise ValueError(f"Unreviewed change to pinned execution fixture: {name}")
     results = []
+    conceptual = []
     for slug in QUALITY_IDS:
         story = load_review(slug)
         if not story or not story["review_only"]:
             raise ValueError(f"Cannot resolve review story: {slug}")
+        if story["example"]["language"] == "conceptual" and story["example"]["code"] is None and story["transfer"]["code"] is None:
+            conceptual.append(slug)
+            continue
         for case_name in ("example", "transfer"):
             case = story[case_name]
             code, expected = case["code"], case["expected"]
@@ -52,7 +56,7 @@ def verify():
                 results.append({"lesson_id": slug, "case": case_name, "language": language,
                                 "source_sha256": trace["source_sha256"], "status": "PASS"})
     return {"status":"PASS", "count":len(results), "scope":"native stdout only", "release_authorized":False,
-            "cases":results}
+            "cases":results, "non_executable_lessons": conceptual}
 
 
 if __name__ == "__main__":

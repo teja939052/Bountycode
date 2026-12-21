@@ -1,0 +1,332 @@
+{
+  "schema": "cresnel_quality_enrichment/1",
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "group_id": "aptitude-foundations-01",
+  "lessons": {
+    "aptitude.percentage.fundamentals.01": {
+      "base_story_sha256": "ea2ab9071fe47b8155759d5297c959cb585722cf3ac80242e9e1aa3c1f935af9",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "A shop advertises 15% off. To know the reduction you need both the rate and the original price. Percent means parts out of one hundred, not an absolute amount.",
+          "hints": [
+            "Find the quantity representing the whole.",
+            "Imagine dividing that whole into 100 equal pieces."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "For a whole of 200, one percent is 200 ÷ 100 = 2. Multiply the one-percent amount by the chosen rate. The base has units; the percentage itself is a ratio.",
+          "hints": [
+            "Write 200 as 100 equally sized parts.",
+            "Separate the rate 15 from the amount of each part."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Before calculating, estimate: 15% is between 10% and 20%, so the result should lie between 20 and 40.",
+          "hints": [
+            "Calculate 10% as one tenth of the base.",
+            "Add half of that 10% amount."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Use the percentage lab to vary the rate and base. At base 200, each percentage point adds 2 units. At 15 points, the part is 30. The unused portion is 170.",
+          "hints": [
+            "Observe the part and the remainder separately.",
+            "Check that part plus remainder equals the base."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "15% of 200 is not 15 units; that would only hold for a base of 100. Subtracting 15 directly also confuses a rate with a quantity.",
+          "hints": [
+            "Ask what unit each number represents.",
+            "Convert the rate into an amount before subtracting."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Change the rate to 25% while keeping base 200. A quarter of the whole is a useful mental shortcut. Predict first, then inspect the visual result.",
+          "hints": [
+            "Recognize 25/100 as a fraction.",
+            "Split the base into four equal groups."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Remember part = base × rate/100. If the base doubles at fixed rate, the part doubles. If both change, recompute rather than reuse an old part.",
+          "hints": [
+            "Recall the formula from the meaning of percent.",
+            "Explain the difference between 25% and 25 units."
+          ]
+        }
+      ],
+      "interview": {
+        "prompt": "Explain why 15% of 200 is not 15.",
+        "reference": "Percent expresses a proportion of the specified base. Each percent of 200 equals 2, so fifteen such parts equal 30."
+      }
+    },
+    "aptitude.profit_loss.01": {
+      "base_story_sha256": "a50e9a871e201942cb081b6895091f5390cca9c868816909579dafd4b43fd6dd",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "A vendor buys an item for 200 and sells it for 250. The business question is how much return the original investment earned, rather than what share of the revenue is profit.",
+          "hints": [
+            "Identify the original investment.",
+            "Find the difference between money received and money spent."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "Profit is selling price minus cost price, here 50. Profit percentage is profit divided by cost multiplied by 100. Profit margin instead divides by selling price.",
+          "hints": [
+            "Label cost as the reference base.",
+            "Keep profit percentage and margin distinct."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Predict the profit percentage before revealing the answer. Compare the gain to the amount originally spent.",
+          "hints": [
+            "Find the gain first.",
+            "How many equal gains fit into the original cost?"
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "In the profit lab, compare cost 200 and selling price 250. A difference of 50 is one quarter of cost, so the return is 25%. On revenue the same difference is 20%.",
+          "hints": [
+            "Observe which bar is the denominator.",
+            "A ratio of 1 to 4 corresponds to 25%."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "Using selling price gives 20%, a valid margin but the wrong answer to profit percentage. If the selling price is below cost, the difference is negative and the magnitude gives the loss percentage.",
+          "hints": [
+            "Read the exact requested metric.",
+            "Use cost for standard profit or loss questions."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Hold cost at 200 and reduce selling price to 240. The gain changes to 40, but the denominator stays 200. Predict the new percent.",
+          "hints": [
+            "Only the difference changes.",
+            "Compare 40 with one fifth of 200."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Always identify the reference quantity before dividing. A 25% markup followed by a 20% discount returns to the original cost because the second percentage uses a different base.",
+          "hints": [
+            "Recall which quantity remains fixed in the transfer.",
+            "Explain why equal numerical percentage changes may not cancel."
+          ]
+        }
+      ],
+      "interview": {
+        "prompt": "Distinguish profit percentage from profit margin.",
+        "reference": "Profit percentage divides profit by cost; margin divides the same profit by selling price. With cost 200 and sale 250, the two are 25% and 20%."
+      }
+    },
+    "aptitude.compound_interest.01": {
+      "base_story_sha256": "b0632ea0977914632c820e5b41f6e4aeb7ff374a36662d2c7e005b1ad7a159ce",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Interest can accumulate on earlier interest. A balance of 1000 grows at 10% once per year; after year one the account holds more money on which the next year's interest can be calculated.",
+          "hints": [
+            "Which balance exists at the start of year two?",
+            "Consider whether earlier interest stays in the account."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "Each annual compounding step multiplies the current balance by 1 + r/100. At 10% that factor is 1.1. With no additions or withdrawals, two years multiply by 1.1 twice.",
+          "hints": [
+            "Convert 10% to 0.10.",
+            "Add one to preserve the original balance."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Predict the balance after two years. Calculate the first year's balance before finding the next interest amount.",
+          "hints": [
+            "Year one adds 100 to 1000.",
+            "The next 10% applies to the new balance."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "In the compounding lab, start at 1000, move to 1100, then to 1210. Year-two interest is 110, which includes 10 earned on the earlier 100.",
+          "hints": [
+            "Inspect the balance at each boundary.",
+            "Compare the two annual additions of interest."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "Simple interest uses the original principal each year and gives 1200 in this example. Compounding gives 1210. The distinction matters only when the interest is retained and the stated compounding schedule applies.",
+          "hints": [
+            "Locate the denominator or base each year.",
+            "Check whether the rate is annual or per compounding period."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Change annual interest to 20%, leaving principal and term unchanged. The factor is now 1.2; apply it twice and compare the two intermediate balances.",
+          "hints": [
+            "Calculate 1000 × 1.2 first.",
+            "Multiply the updated balance by the same factor."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "For n equal periods at rate r per period, the balance is P(1+r)^n with r expressed as a decimal. This assumes a constant rate and no other cash flows.",
+          "hints": [
+            "Recall what the exponent counts.",
+            "State the assumptions before using the formula."
+          ]
+        }
+      ],
+      "interview": {
+        "prompt": "Why does compound interest differ from simple interest after two years?",
+        "reference": "Compound interest applies the rate to the updated balance, including retained prior interest. Simple interest repeatedly uses the initial principal."
+      }
+    },
+    "aptitude.combined_work.01": {
+      "base_story_sha256": "435526e0d41c0a9f8265d30d885dae4bc81e97ffe2103f5b70df2caeb249b655",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Suppose one worker completes an entire job in 12 days. Adding equally productive workers should shorten the duration if work can be shared without interference.",
+          "hints": [
+            "Think in units of work rather than days alone.",
+            "What changes when another worker joins?"
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "Represent the job as 12 worker-days. One equal worker finishes one worker-day per calendar day; three finish three worker-days per day. Duration equals work divided by team rate.",
+          "hints": [
+            "Keep total work fixed.",
+            "The team rate grows with worker count."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Predict how long three identical workers need. The answer should be below 12 days and greater than zero.",
+          "hints": [
+            "Divide total work into equal daily chunks.",
+            "Do not add completion times."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "Use the workers lab to compare the daily progress of teams. At three workers, the progress is 3, 6, 9, then 12 worker-days after four days.",
+          "hints": [
+            "Watch the accumulated work each day.",
+            "Stop when all 12 units have been completed."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "Multiplying 12 by 3 treats the worker count as a slowdown rather than added capacity. Real jobs can have dependencies or overhead; inverse proportionality assumes equal rates and divisible work.",
+          "hints": [
+            "Check the units of your equation.",
+            "Ask whether workers can operate independently."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Change the team size to four. Predict how many equal daily chunks cover 12 worker-days, then compare to the three-worker case.",
+          "hints": [
+            "Daily progress becomes four units.",
+            "The job must still total 12 units."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "For different workers, add their individual work rates, not their completion times. In the equal-rate case, duration is inversely proportional to team size.",
+          "hints": [
+            "State the rate of one worker in jobs per day.",
+            "Explain why the equal-rate shortcut has assumptions."
+          ]
+        }
+      ],
+      "interview": {
+        "prompt": "Why is adding individual completion times incorrect?",
+        "reference": "Completion times describe durations at separate rates. Parallel workers contribute progress simultaneously, so rates add and total work divided by that rate gives the time."
+      }
+    },
+    "aptitude.relative_speed.01": {
+      "base_story_sha256": "bb94caa76595cc2e9567d6742e5a816c0cccc4457597a37e2b38b73044c33f6f",
+      "scenes": [
+        {
+          "phase": "feel",
+          "narration": "Two travelers start 120 km apart and move toward each other. The useful quantity is their separation, which shrinks because both travelers move.",
+          "hints": [
+            "Draw their starting locations.",
+            "Identify whether each traveler closes or widens the gap."
+          ]
+        },
+        {
+          "phase": "discover",
+          "narration": "A speed of 20 km/h from one end and 40 km/h from the other closes 60 km in one hour. Relative closing speed depends on direction.",
+          "hints": [
+            "Use the same time unit for both speeds.",
+            "Add contributions that shrink the same gap."
+          ]
+        },
+        {
+          "phase": "predict",
+          "narration": "Predict the meeting time. Compare the initial gap with the distance closed in one hour.",
+          "hints": [
+            "Calculate the combined closing rate.",
+            "Time has units of distance divided by speed."
+          ]
+        },
+        {
+          "phase": "build",
+          "narration": "In the relative-speed lab, the gap is 120 km at time zero, 60 km after one hour, and zero at two hours. Distances traveled are 40 and 80 km at meeting.",
+          "hints": [
+            "Track each traveler separately.",
+            "Their distances traveled should sum to 120 km."
+          ]
+        },
+        {
+          "phase": "break",
+          "narration": "Subtracting 40 and 20 would model a same-direction chase with the faster traveler behind. Opposite-direction motion toward one another requires addition. If either traveler stops, only the other contributes.",
+          "hints": [
+            "Look at the arrows before choosing an operation.",
+            "Check whether the result predicts a shrinking gap."
+          ]
+        },
+        {
+          "phase": "transfer",
+          "narration": "Increase initial separation to 180 km while retaining both speeds and directions. Predict how many one-hour closing intervals are required.",
+          "hints": [
+            "The gap still shrinks 60 km per hour.",
+            "Compare 180 with the original separation."
+          ]
+        },
+        {
+          "phase": "return",
+          "narration": "Meeting time equals initial gap divided by positive closing speed. For same-direction pursuit, subtract speeds only if the gap is actually decreasing. State the directions and constant-speed assumption.",
+          "hints": [
+            "Recall the two different motion scenarios.",
+            "Describe when a meeting never occurs."
+          ]
+        }
+      ],
+      "interview": {
+        "prompt": "Explain when relative speed is a sum and when it is a difference.",
+        "reference": "For travelers approaching from opposite directions, closing speeds add. For a same-direction chase, closing speed is the trailing speed minus the leading speed; it must be positive to meet under constant speeds."
+      }
+    }
+  }
+}

@@ -183,11 +183,14 @@ def project_draft(draft, package, blob_sha, *, quality=None):
     }
     if quality is not None:
         projected["scenes"] = [{**scene, **enriched} for scene, enriched in zip(projected["scenes"], quality["scenes"])]
-        projected["example"]["authored_trace"] = quality["example_trace"]
+        if "example_trace" in quality:
+            projected["example"]["authored_trace"] = quality["example_trace"]
+        projected["prediction"]["hints"] = quality["scenes"][2]["hints"]
         if quality.get("transfer_program"):
             projected["transfer"].update(code=quality["transfer_program"]["code"],
                                          expected=quality["transfer_program"]["expected_stdout"])
-        projected["transfer"]["authored_trace"] = quality["transfer_trace"]
+        if "transfer_trace" in quality:
+            projected["transfer"]["authored_trace"] = quality["transfer_trace"]
         projected["interview"] = quality["interview"]
     return projected
 

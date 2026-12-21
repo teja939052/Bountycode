@@ -12,9 +12,9 @@ from app.services.lesson_learning_context import read_five_module_checkpoint
 from scripts.audit_quality_mission_coverage import audit
 
 
-def test_ten_existing_missions_have_complete_source_bound_formative_contract():
+def test_existing_missions_have_complete_source_bound_formative_contract():
     rows = load_candidates()
-    assert len(QUALITY_IDS) == len(set(QUALITY_IDS)) == 10
+    assert len(QUALITY_IDS) == len(set(QUALITY_IDS)) == 15
     for slug in QUALITY_IDS:
         row, review = rows[slug], load_review(slug)
         assert row["publication_status"] == "UNPUBLISHED"
@@ -25,13 +25,19 @@ def test_ten_existing_missions_have_complete_source_bound_formative_contract():
         assert all(len(s["hints"]) == 2 for s in row["steps"])
         assert all(len(s["hints"]) == 2 for s in review["scenes"])
         assert row["steps"][-1]["interview_practice"]["prompt"]
+        assert row["steps"][2]["hints"] == review["scenes"][2]["hints"]
+        public = public_lesson_content(row)
+        assert "correct_index" not in str(public)
+        assert "assessment_ref" not in str(public)
+        if review["example"]["language"] == "conceptual":
+            assert row["steps"][3]["cresnel_lab"] is True
+            assert "authored_trace" not in row["steps"][3]
+            assert "authored_trace" not in row["steps"][5]
+            continue
         for step in (row["steps"][3], row["steps"][5]):
             assert valid_trace(step["authored_trace"], step["code"])
             assert step["authored_trace"]["execution_verified"] is False
             assert not valid_trace(step["authored_trace"], step["code"] + " ")
-        public = public_lesson_content(row)
-        assert "correct_index" not in str(public)
-        assert "assessment_ref" not in str(public)
         assert "authored_trace" in public["steps"][3]
         assert "authored_trace" in public["steps"][5]
 
@@ -52,10 +58,10 @@ def test_invalid_trace_rejected():
 def test_plan_has_400_five_module_checkpoints_without_promoting_records():
     report = audit()
     assert report["target_modules"] == 2000 and report["target_checkpoints"] == 400
-    assert report["quality_enriched_modules"] == 10 and report["quality_enriched_groups"] == 2
+    assert report["quality_enriched_modules"] == 15 and report["quality_enriched_groups"] == 3
     assert report["approved_enriched_modules"] == 0
-    assert sum(d["remaining_quality_target"] for d in report["domains"]) == 1990
-    assert report["resolved_enriched_modules"] == 10
+    assert sum(d["remaining_quality_target"] for d in report["domains"]) == 1985
+    assert report["resolved_enriched_modules"] == 15
     assert report["issues"] == []
 
 
@@ -75,7 +81,7 @@ def test_rollout_audit_counts_new_groups_by_explicit_allocation_domain(monkeypat
     domains = {row["domain"]: row for row in report["domains"]}
     assert domains["C"]["quality_enriched_existing_modules"] == 5
     assert domains["C"]["remaining_quality_target"] == 95
-    assert report["quality_enriched_modules"] == report["resolved_enriched_modules"] == 15
+    assert report["quality_enriched_modules"] == report["resolved_enriched_modules"] == 20
 
 
 def test_rollout_audit_reports_unresolved_candidate_without_counting_it(monkeypatch):
@@ -87,8 +93,8 @@ def test_rollout_audit_reports_unresolved_candidate_without_counting_it(monkeypa
     monkeypatch.setattr(coverage, "load_candidates", lambda: candidates)
     report = coverage.audit()
     java = next(row for row in report["domains"] if row["domain"] == "Java")
-    assert report["quality_enriched_modules"] == 10
-    assert report["resolved_enriched_modules"] == 9
+    assert report["quality_enriched_modules"] == 15
+    assert report["resolved_enriched_modules"] == 14
     assert java["quality_enriched_existing_modules"] == 4
     assert {"group_id": "java-foundations-01", "lesson_id": missing, "issue": "candidate_unresolved"} in report["issues"]
     assert report["approved_enriched_modules"] == 0

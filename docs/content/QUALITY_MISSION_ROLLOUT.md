@@ -111,3 +111,18 @@ Current evidence: ten enriched draft candidates, twenty native-output cases
 (Java source launcher in Java 21 and Python isolated subprocess), and targeted
 contract/UI tests. No live PostgreSQL quota migration, external NLP provider,
 human approval, production compiler browser-parity run or deployment is claimed.
+
+## Aptitude foundation group
+
+The next source-bound group reuses the existing percentage, profit, compound
+interest, combined work and relative-speed visual labs. Each lesson has seven
+substantive scenes, two authored hints per scene, its existing formative
+prediction and transfer, and interview self-explanation. No compiler trace is
+invented for concepts that have no executable source. The existing visual
+reducers are exercised with both the original and changed inputs.
+
+The audit now counts 15 registered and resolved enriched candidates in three
+groups on this branch. It reports zero approved. This scope is separate from
+unavailable local-only rollout work. The new group is still draft; its
+checkpoint uses the same canonical eligibility resolver and cannot invent
+independent assessment supply.
