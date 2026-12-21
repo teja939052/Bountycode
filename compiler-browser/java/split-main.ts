@@ -5,6 +5,7 @@ import type { Event, Request } from "../shared/protocol";
 const allowedParents: string[] = __BOUNTYFORGE_PARENTS__;
 const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
+const prepareSingleUse = false;
 const freshReactor: boolean = __BOUNTYFORGE_FRESH_REACTOR__;
 const shareModules: boolean = __BOUNTYFORGE_SHARE_MODULES__;
 const persistentAssetWorker: boolean = __BOUNTYFORGE_PERSISTENT_ASSETS__;
@@ -22,6 +23,7 @@ let busy = false;
 let compiler: Worker | undefined;
 let compilerRuns = 0;
 let executionWorker: Worker | undefined;
+let spare: {worker: Worker; ready: boolean} | undefined;
 let nextId = 0;
 let idle: ReturnType<typeof setTimeout> | undefined;
 let retained: Promise<[string, Assets]> | undefined;
@@ -37,6 +39,8 @@ function discardCompiler() {
   compilerRuns = 0;
 }
 function discardExecutionWorker() {
+  spare?.worker.terminate();
+  spare = undefined;
   executionWorker?.terminate();
   executionWorker = undefined;
 }
@@ -61,6 +65,30 @@ function rememberClassFiles(key: string, files: ClassFiles) {
 }
 function send(origin: string, message: object) { parent.postMessage({protocol, ...message}, origin); }
 function startWorker(url: string) { return new Worker(url, {type:"module"}); }
+function scheduleExecutor(current: Promise<[string, Assets]>) {
+  setTimeout(() => {
+    if (current !== retained || busy) return;
+    void current.then(([url, assets]) => {
+      if (current === retained && !busy) prepareExecutor(url, assets);
+    }, () => {});
+  }, 0);
+}
+function prepareExecutor(url: string, assets: Assets) {
+  if (!staticCompilerPath || persistentAssetWorker || spare ||
+      document.hidden || ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 4) < 4) return;
+  try {
+    const worker = startWorker(url);
+    spare = {worker, ready:false};
+    const reject = () => { if (spare?.worker === worker) discardExecutionWorker(); };
+    worker.onerror = worker.onmessageerror = reject;
+    worker.onmessage = ({data}) => {
+      if (spare?.worker !== worker) return;
+      if (data?.type === "executor-ready") spare.ready = true;
+      if (data?.type === "error") reject();
+    };
+    worker.postMessage({prepare:true,assets});
+  } catch { discardExecutionWorker(); }
+}
 function post(worker: Worker, request: Request, assets?: Assets) {
   // Do not transfer the retained original. Each worker receives its own buffers,
   // and the execution worker cannot mutate the compiler's assets or filesystem.
@@ -125,6 +153,9 @@ addEventListener("message", async (event: MessageEvent) => {
     phaseChange("finished");
     busy=false;
     idle=setTimeout(()=>{discardCompiler();discardExecutionWorker();retained=undefined;immutableModules.clear();clearClassCache();},60000);
+    if (prepareSingleUse && type === "result" && exit === 0 && retained && staticCompilerPath && !persistentAssetWorker) {
+      scheduleExecutor(retained);
+    }
     send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:profile});
     if(prefetch) send(origin,{type:type==="result"&&exit===0?"prefetch-ready":"prefetch-failed",id:m.id});
     else send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes}});
@@ -239,8 +270,11 @@ addEventListener("message", async (event: MessageEvent) => {
       if (compiler) compiler.onmessage=null;
       if (freshReactor) discardCompiler();
       phaseChange("executionLoading","initializing"); deadline(240000);
-      const hadExecutionWorker = Boolean(executionWorker);
-      execution = persistentAssetWorker ? (executionWorker ??= startWorker(url)) : startWorker(url);
+      const prepared = spare;
+      spare = undefined;
+      profile.executorPrepared = prepared?.ready ? 1 : 0;
+      const hadExecutionWorker = Boolean(executionWorker || prepared);
+      execution = prepared?.worker ?? (persistentAssetWorker ? (executionWorker ??= startWorker(url)) : startWorker(url));
       const runId=++nextId;
       let running=false;
       wire(execution,runId,r=>{

@@ -7,7 +7,9 @@ const entry = {size:good.length,sha256:createHash('sha256').update(good).digest(
 const base={entry,url:'https://runtime.example/asset',cacheBudgetMs:20,idleMs:25,totalMs:100};
 const hanging=()=>new Response(new ReadableStream({pull(){return new Promise(()=>{});}}));
 test('verified cache avoids network',async()=>{
- const r=await readVerifiedRuntimeAsset({...base,cachedResponse:new Response(good),fetchImpl:()=>assert.fail('network')});
+ // Exercise the production cache budget here. Only the stall cases need
+ // accelerated deadlines, which can race Node's first crypto initialization.
+ const r=await readVerifiedRuntimeAsset({entry,url:base.url,cachedResponse:new Response(good),fetchImpl:()=>assert.fail('network')});
  assert.equal(r.cached,true);assert.deepEqual(r.bytes,good);
 });
 test('stuck cache body falls back to verified network',async()=>{

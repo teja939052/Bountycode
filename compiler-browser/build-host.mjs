@@ -19,6 +19,7 @@ const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
 const persistentJavaAssets=process.env.BOUNTYFORGE_JAVA_PERSISTENT_ASSETS==="true";
+const prepareJavaExecutor=process.env.BOUNTYFORGE_JAVA_PREPARE_EXECUTOR==="true";
 const limitJava=process.env.BOUNTYFORGE_JAVA_RESOURCE_LIMITS==="true";
 if(limitJava && (!splitJava || skipJava)) throw Error("Java resource-limit experiment requires split workers");
 const shareJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
@@ -35,6 +36,7 @@ const noJshellGuard=reuseJdkImage || process.env.BOUNTYFORGE_JAVA_NO_JSHELL==="t
 if(reuseJdkImage && reuseRistrettoRuntime) throw Error("JDK-only reuse requires rebuilding the WASM runtime");
 if(splitJava && skipJava) throw Error("Split Java requires Java runtime");
 const staticCertDir=process.env.BOUNTYFORGE_TEAVM_CERT_DIR;
+if (prepareJavaExecutor && (!staticCertDir || persistentJavaAssets)) throw Error("Executor preparation requires static Java and disposable workers");
 if(staticCertDir&&(!splitJava||skipJava||freshJava||shareJavaModules||profileJava||reuseJavaFileManager))throw Error("Static compiler requires persistent split Java without legacy compiler experiments");
 const staticCandidate=staticCertDir?loadCertifiedCompiler(staticCertDir,process.env.BOUNTYFORGE_NATIVE_ORACLE,process.env.BOUNTYFORGE_TEAVM_SDK_SHA256):null;
 const staticCompilerPath=staticCandidate?"./teavm-"+staticCandidate.inventorySha256+"/worker.mjs":null;
@@ -244,6 +246,9 @@ try {
         // IndexedDB structured cloning on every request.
         cpSync(join(root,"java/fresh-worker.ts"),join(web,"shared/runner.worker.ts"));
       }
+      if (prepareJavaExecutor) {
+        cpSync(join(root,"java/single-use-worker.ts"),join(web,"shared/runner.worker.ts"));
+      }
       // Compile-only workers never execute student bytecode. A disposable second
       // worker loads verified class bytes into a fresh VM and virtual filesystem.
       const protocolPath=join(web,"shared/protocol.ts");
@@ -319,6 +324,7 @@ try {
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
       writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_PERSISTENT_ASSETS__",JSON.stringify(persistentJavaAssets)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)));
+    if (prepareJavaExecutor) replaceOnce(join(entry,"main.ts"),"const prepareSingleUse = false;","const prepareSingleUse = true;");
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,process.platform==="win32"?"node_modules/.bin/tsc.cmd":"node_modules/.bin/tsc"))) run(npmCommand,[...npmPrefix,"ci"],web);
