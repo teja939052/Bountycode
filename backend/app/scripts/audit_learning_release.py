@@ -65,8 +65,10 @@ def inspect_lesson(slug, row, *, registered, source):
         blockers.append("production_gate_closed")
     if row.get("review_state") == "unverified" or row.get("trust_status") == "UNVERIFIED":
         blockers.append("independent_review_not_recorded")
+    adapted = None
     try:
-        public = public_lesson_content(adapt_for_lesson_player(row, slug))
+        adapted = adapt_for_lesson_player(row, slug)
+        public = public_lesson_content(adapted)
         if list(private_paths(public)):
             blockers.append("structured_private_data_in_public_projection")
     except (ValueError, TypeError, KeyError, AttributeError, IndexError):
@@ -109,7 +111,16 @@ def inspect_lesson(slug, row, *, registered, source):
     if prompts["interactive_practice"] & prompts["assessment"]:
         blockers.append("practice_assessment_exact_reuse")
     if text_key(example.get("problem")) in prompts["interactive_practice"]:
-        findings.append("worked_example_reused_as_practice")
+        steps = adapted.get("steps", []) if adapted else []
+        prediction = next((i for i, step in enumerate(steps)
+                           if step.get("step_type") == "practice" and
+                           text_key(step.get("prompt")) == text_key(example.get("problem"))), None)
+        reveal = next((i for i, step in enumerate(steps)
+                       if step.get("step_id") == slug + ":example"), None)
+        if prediction is not None and reveal is not None and prediction < reveal:
+            findings.append("worked_example_prediction_before_reveal")
+        else:
+            findings.append("worked_example_reused_as_practice")
     if text_key(example.get("problem")) in prompts["assessment"]:
         blockers.append("worked_example_reused_as_assessment")
     return {

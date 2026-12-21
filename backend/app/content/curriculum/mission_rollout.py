@@ -16,14 +16,13 @@ MANIFESTS = {
     2: MANIFEST.with_name("rollout_400_java_dsa_checkpoint_02.json"),
     3: MANIFEST.with_name("rollout_400_foundations_checkpoint_03.json"),
     4: MANIFEST.with_name("rollout_400_systems_checkpoint_04.json"),
-    5: MANIFEST.with_name("rollout_partial_placement_checkpoint_05.json"),
+    5: MANIFEST.with_name("rollout_400_placement_checkpoint_05.json"),
 }
 EXPECTED_COUNTS = {1: {"c": 100, "cpp": 120, "python": 110, "java": 70},
                    2: {"java": 50, "dsa": 350},
                    3: {"ct": 90, "pseudocode": 90, "dsa": 50, "quant": 80, "verbal": 90},
                    4: {"sql": 75, "dbms": 55, "os": 60, "cn": 60, "oop": 60, "git_se": 60, "quant": 30},
-                   # Explicit partial intake, not a completed 400-module batch.
-                   5: {"quant": 65, "reasoning": 115, "interview": 75}}
+                   5: {"quant": 70, "reasoning": 140, "interview": 90, "java": 10, "ct": 60, "pseudocode": 30}}
 
 
 def validate_checkpoint_batch(document, records, *, batch=1):

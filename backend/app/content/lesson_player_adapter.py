@@ -75,12 +75,28 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
               "step_type": "explain", "title": concept.get("title") or raw.get("title") or slug,
               "content": concept["text"], "formula": concept.get("key_formula")}]
     example = raw.get("worked_example")
+    practices = raw.get("interactive_practice", [])
+    prediction_indices = set()
+    # Exact same-prompt exercises are predictions, not post-explanation practice.
+    # Only reorder Kinetic authored lessons with a worked answer and no existing step contract.
+    # This is formative sequencing, never independent evidence.
+    if raw.get("planning_id") and isinstance(example, dict):
+        def prompt_key(value):
+            return " ".join(str(value or "").casefold().split())
+        key = prompt_key(example.get("problem"))
+        explanation = example.get("explanation")
+        if (key and isinstance(explanation, str) and explanation.strip()
+                and explanation.strip() not in concept["text"]):
+            for index, item in enumerate(practices):
+                if prompt_key(item.get("question") or item.get("prompt")) == key:
+                    prediction_indices.add(index)
+                    steps.append(_choice(item, len(steps)+1, "prediction"))
     if isinstance(example, dict):
         body = example.get("explanation")
         if not isinstance(body, str):
             body = "\n".join(x for x in example.get("steps", []) if isinstance(x, str))
         if body or example.get("code"):
-            steps.append({"step_id": lesson_id + ":example", "step_number": 2,
+            steps.append({"step_id": lesson_id + ":example", "step_number": len(steps)+1,
                           "step_type": "explain", "title": example.get("title") or "Worked example",
                           "content": body, "code": example.get("code"),
                           "example": example.get("problem")})
@@ -111,8 +127,9 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
         if raw.get("language") not in lenses or steps[-1].get("teaching_cases") != lenses[raw["language"]]["teaching_cases"]:
             raise ValueError("Reference teaching cases must match their language lens")
         steps[-1]["language_lenses"] = lenses
-    for item in raw.get("interactive_practice", []):
-        steps.append(_choice(item, len(steps)+1, "practice"))
+    for index, item in enumerate(practices):
+        if index not in prediction_indices:
+            steps.append(_choice(item, len(steps)+1, "practice"))
     if raw.get("planning_id"):
         transfer = raw.get("transfer_task")
         if isinstance(transfer, dict) and isinstance(transfer.get("problem"), str):

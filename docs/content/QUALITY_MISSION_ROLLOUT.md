@@ -265,3 +265,14 @@ registered; all 1,855 remain unpublished. See
 [continuation status](production-rollout/STATUS.md) and the
 [execution tracker](production-rollout/EXECUTION_TRACKER.json) for the exact
 identities, allocation gaps, verification and remaining release work.
+
+## Batch 005 completion — source-bound draft scope
+
+The final 145 candidate slots are now integrated (138 newly authored formative
+drafts, seven already existing source records); all 2,000 allocation slots and
+400 checkpoint groups resolve. Four DSA language instruction gaps and two
+comparator tests are corrected. The shared player places 246 same-prompt
+predictions before the worked reveal. See [current status](production-rollout/STATUS.md)
+and the [tracker](production-rollout/EXECUTION_TRACKER.json) for verified scope
+and remaining production blockers. No canonical bank questions or approval
+records were changed.

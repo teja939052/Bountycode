@@ -619,7 +619,7 @@
     "lesson_id": "kinetic.dsa.007.v1",
     "slug": "kinetic.dsa.007.v1",
     "planning_id": "plan.dsa.007",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "dsa.difference_array",
     "srs_concept_tag": "dsa.difference_array",
     "title": "Difference arrays",
@@ -641,9 +641,128 @@
     "worked_example": {
       "title": "Trace the mechanism",
       "problem": "Start [0,0,0,0,0]; add 3 on [1,3]. Difference [0,3,0,0,-3].",
-      "explanation": "Running totals give [0,3,3,3,0]. The negative boundary cancels the addition after the range."
+      "explanation": "Running totals give [0,3,3,3,0]. The negative boundary cancels the addition after the range.",
+      "code": "n,l,r,v = [5, 1, 3, 3]\nd=[0]*(n+1)\nd[l]+=v\nd[r+1]-=v\ns=0\nout=[]\nfor i in range(n):\n    s+=d[i]\n    out.append(s)\nprint(*out)\n",
+      "expected_stdout": "0 3 3 3 0\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "n,l,r,v = [5, 1, 3, 3]\nd=[0]*(n+1)\nd[l]+=v\nd[r+1]-=v\ns=0\nout=[]\nfor i in range(n):\n    s+=d[i]\n    out.append(s)\nprint(*out)\n",
+          "illustrative_output": "0 3 3 3 0\n",
+          "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+        },
+        {
+          "label": "Case B",
+          "code": "n,l,r,v = [4, 0, 3, -2]\nd=[0]*(n+1)\nd[l]+=v\nd[r+1]-=v\ns=0\nout=[]\nfor i in range(n):\n    s+=d[i]\n    out.append(s)\nprint(*out)\n",
+          "illustrative_output": "-2 -2 -2 -2\n",
+          "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions.",
+          "library": "Fixed-size arrays for these bounded examples and stdio.h for output.",
+          "complexity": "O(n+q) time for q updates and O(n) auxiliary storage.",
+          "pitfall": "Allocate n+1 boundary cells so an update ending at n-1 can cancel at n safely.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\n\nint main(void){int n=5,l=1,r=3,v=3;int d[6]={0}; d[l]+=v; d[r+1]-=v; int sum=0;for(int i=0;i<n;i++){sum+=d[i];printf(\"%s%d\",i?\" \":\"\",sum);} puts(\"\");return 0;}\n",
+              "illustrative_output": "0 3 3 3 0\n",
+              "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\n\nint main(void){int n=4,l=0,r=3,v=-2;int d[6]={0}; d[l]+=v; d[r+1]-=v; int sum=0;for(int i=0;i<n;i++){sum+=d[i];printf(\"%s%d\",i?\" \":\"\",sum);} puts(\"\");return 0;}\n",
+              "illustrative_output": "-2 -2 -2 -2\n",
+              "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions.",
+          "library": "std::vector for sized mutable storage and iostream for output.",
+          "complexity": "O(n+q) time for q updates and O(n) auxiliary storage.",
+          "pitfall": "Allocate n+1 boundary cells so an update ending at n-1 can cancel at n safely.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main(){int n=5,l=1,r=3,v=3;std::vector<int> d(n+1);d[l]+=v;d[r+1]-=v;int sum=0;for(int i=0;i<n;i++){sum+=d[i];std::cout<<(i?\" \":\"\")<<sum;}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "0 3 3 3 0\n",
+              "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main(){int n=4,l=0,r=3,v=-2;std::vector<int> d(n+1);d[l]+=v;d[r+1]-=v;int sum=0;for(int i=0;i<n;i++){sum+=d[i];std::cout<<(i?\" \":\"\")<<sum;}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "-2 -2 -2 -2\n",
+              "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions.",
+          "library": "List storage and built-in iteration; integer arithmetic is arbitrary precision.",
+          "complexity": "O(n+q) time for q updates and O(n) auxiliary storage.",
+          "pitfall": "Allocate n+1 boundary cells so an update ending at n-1 can cancel at n safely.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "n,l,r,v = [5, 1, 3, 3]\nd=[0]*(n+1)\nd[l]+=v\nd[r+1]-=v\ns=0\nout=[]\nfor i in range(n):\n    s+=d[i]\n    out.append(s)\nprint(*out)\n",
+              "illustrative_output": "0 3 3 3 0\n",
+              "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+            },
+            {
+              "label": "Case B",
+              "code": "n,l,r,v = [4, 0, 3, -2]\nd=[0]*(n+1)\nd[l]+=v\nd[r+1]-=v\ns=0\nout=[]\nfor i in range(n):\n    s+=d[i]\n    out.append(s)\nprint(*out)\n",
+              "illustrative_output": "-2 -2 -2 -2\n",
+              "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions.",
+          "library": "Primitive arrays and System.out for output.",
+          "complexity": "O(n+q) time for q updates and O(n) auxiliary storage.",
+          "pitfall": "Allocate n+1 boundary cells so an update ending at n-1 can cancel at n safely.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {public static void main(String[] args){int n=5,l=1,r=3,v=3;int[] d=new int[n+1];d[l]+=v;d[r+1]-=v;int sum=0;for(int i=0;i<n;i++){sum+=d[i];if(i>0)System.out.print(\" \");System.out.print(sum);}System.out.println();}}\n",
+              "illustrative_output": "0 3 3 3 0\n",
+              "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {public static void main(String[] args){int n=4,l=0,r=3,v=-2;int[] d=new int[n+1];d[l]+=v;d[r+1]-=v;int sum=0;for(int i=0;i<n;i++){sum+=d[i];if(i>0)System.out.print(\" \");System.out.print(sum);}System.out.println();}}\n",
+              "illustrative_output": "-2 -2 -2 -2\n",
+              "reasoning": "Add delta at l and subtract it at r+1; the prefix accumulation restores all affected positions."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
+      {
+        "id": "kinetic.dsa.007.v1.language-transfer",
+        "question": "Case B starts with four zeros and adds -2 on [0,3]. What is the output?",
+        "options": [
+          "-2 -2 -2 -2",
+          "-2 0 0 0",
+          "0 0 0 0",
+          "2 2 2 2"
+        ],
+        "correct_index": 0,
+        "explanation": "Carry the -2 prefix across every included index.",
+        "hints": [
+          "The cancellation marker is at the index just after the range.",
+          "Trace each input operation before predicting stdout."
+        ]
+      },
       {
         "id": "kinetic.dsa.007.v1.practice",
         "question": "What is the value at index 4?",
@@ -689,13 +808,14 @@
     },
     "review_state": "unverified",
     "teaching_mode": "interactive_lab",
-    "formative_acknowledgment": "feedback_only"
+    "formative_acknowledgment": "feedback_only",
+    "language": "python"
   },
   {
     "lesson_id": "kinetic.dsa.047.v1",
     "slug": "kinetic.dsa.047.v1",
     "planning_id": "plan.dsa.047",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "dsa.topological_sort",
     "srs_concept_tag": "dsa.topological_sort",
     "title": "Topological sort",
@@ -717,9 +837,128 @@
     "worked_example": {
       "title": "Trace the mechanism",
       "problem": "Edges A→C, B→C, C→D. Initial indegrees A=0 B=0 C=2 D=1.",
-      "explanation": "A and B may be emitted in either order. C becomes ready only after both; D follows C."
+      "explanation": "A and B may be emitted in either order. C becomes ready only after both; D follows C.",
+      "code": "n,m,*edges = [4, 3, 0, 2, 1, 2, 2, 3]\ng=[[0]*n for _ in range(n)]\ndeg=[0]*n\nused=set()\nout=[]\nfor i in range(m):\n    u,v=edges[2*i:2*i+2]\n    g[u][v]=1\n    deg[v]+=1\nwhile len(out)<n:\n    u=next((i for i in range(n) if i not in used and deg[i]==0),None)\n    if u is None: break\n    used.add(u)\n    out.append(u)\n    for v in range(n):\n        if g[u][v]:deg[v]-=1\nif len(out)<n:print(\"cycle\")\nelse:print(*out)\n",
+      "expected_stdout": "0 1 2 3\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "n,m,*edges = [4, 3, 0, 2, 1, 2, 2, 3]\ng=[[0]*n for _ in range(n)]\ndeg=[0]*n\nused=set()\nout=[]\nfor i in range(m):\n    u,v=edges[2*i:2*i+2]\n    g[u][v]=1\n    deg[v]+=1\nwhile len(out)<n:\n    u=next((i for i in range(n) if i not in used and deg[i]==0),None)\n    if u is None: break\n    used.add(u)\n    out.append(u)\n    for v in range(n):\n        if g[u][v]:deg[v]-=1\nif len(out)<n:print(\"cycle\")\nelse:print(*out)\n",
+          "illustrative_output": "0 1 2 3\n",
+          "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+        },
+        {
+          "label": "Case B",
+          "code": "n,m,*edges = [3, 3, 0, 1, 1, 2, 2, 0]\ng=[[0]*n for _ in range(n)]\ndeg=[0]*n\nused=set()\nout=[]\nfor i in range(m):\n    u,v=edges[2*i:2*i+2]\n    g[u][v]=1\n    deg[v]+=1\nwhile len(out)<n:\n    u=next((i for i in range(n) if i not in used and deg[i]==0),None)\n    if u is None: break\n    used.add(u)\n    out.append(u)\n    for v in range(n):\n        if g[u][v]:deg[v]-=1\nif len(out)<n:print(\"cycle\")\nelse:print(*out)\n",
+          "illustrative_output": "cycle\n",
+          "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle.",
+          "library": "Fixed-size arrays for these bounded examples and stdio.h for output.",
+          "complexity": "For this matrix-based teaching implementation, O(V²+E) time and O(V²) matrix storage.",
+          "pitfall": "A node is ready only at indegree zero; do not present a partial order as a valid topological order when a cycle remains.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\n\nint main(void){int n=4,m=3;int edges[]={ 0,2,1,2,2,3 };int g[4][4]={0},deg[4]={0},used[4]={0},out[4],count=0;for(int i=0;i<m;i++){int u=edges[2*i],v=edges[2*i+1];g[u][v]=1;deg[v]++;}while(count<n){int u=-1;for(int i=0;i<n;i++)if(!used[i]&&deg[i]==0){u=i;break;}if(u<0)break;used[u]=1;out[count++]=u;for(int v=0;v<n;v++)if(g[u][v])deg[v]--;}if(count<n)puts(\"cycle\");else{for(int i=0;i<n;i++)printf(\"%s%d\",i?\" \":\"\",out[i]);puts(\"\");}return 0;}\n",
+              "illustrative_output": "0 1 2 3\n",
+              "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\n\nint main(void){int n=3,m=3;int edges[]={ 0,1,1,2,2,0 };int g[4][4]={0},deg[4]={0},used[4]={0},out[4],count=0;for(int i=0;i<m;i++){int u=edges[2*i],v=edges[2*i+1];g[u][v]=1;deg[v]++;}while(count<n){int u=-1;for(int i=0;i<n;i++)if(!used[i]&&deg[i]==0){u=i;break;}if(u<0)break;used[u]=1;out[count++]=u;for(int v=0;v<n;v++)if(g[u][v])deg[v]--;}if(count<n)puts(\"cycle\");else{for(int i=0;i<n;i++)printf(\"%s%d\",i?\" \":\"\",out[i]);puts(\"\");}return 0;}\n",
+              "illustrative_output": "cycle\n",
+              "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle.",
+          "library": "std::vector for sized mutable storage and iostream for output.",
+          "complexity": "For this matrix-based teaching implementation, O(V²+E) time and O(V²) matrix storage.",
+          "pitfall": "A node is ready only at indegree zero; do not present a partial order as a valid topological order when a cycle remains.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main(){int n=4,m=3;std::vector<int> edges={ 0,2,1,2,2,3 };std::vector<std::vector<int>> g(n,std::vector<int>(n));std::vector<int> deg(n),used(n),out;for(int i=0;i<m;i++){int u=edges[2*i],v=edges[2*i+1];g[u][v]=1;deg[v]++;}while((int)out.size()<n){int u=-1;for(int i=0;i<n;i++)if(!used[i]&&deg[i]==0){u=i;break;}if(u<0)break;used[u]=1;out.push_back(u);for(int v=0;v<n;v++)if(g[u][v])deg[v]--;}if((int)out.size()<n)std::cout<<\"cycle\\n\";else{for(int i=0;i<n;i++)std::cout<<(i?\" \":\"\")<<out[i];std::cout<<\"\\n\";}}\n",
+              "illustrative_output": "0 1 2 3\n",
+              "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main(){int n=3,m=3;std::vector<int> edges={ 0,1,1,2,2,0 };std::vector<std::vector<int>> g(n,std::vector<int>(n));std::vector<int> deg(n),used(n),out;for(int i=0;i<m;i++){int u=edges[2*i],v=edges[2*i+1];g[u][v]=1;deg[v]++;}while((int)out.size()<n){int u=-1;for(int i=0;i<n;i++)if(!used[i]&&deg[i]==0){u=i;break;}if(u<0)break;used[u]=1;out.push_back(u);for(int v=0;v<n;v++)if(g[u][v])deg[v]--;}if((int)out.size()<n)std::cout<<\"cycle\\n\";else{for(int i=0;i<n;i++)std::cout<<(i?\" \":\"\")<<out[i];std::cout<<\"\\n\";}}\n",
+              "illustrative_output": "cycle\n",
+              "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle.",
+          "library": "List storage and built-in iteration; integer arithmetic is arbitrary precision.",
+          "complexity": "For this matrix-based teaching implementation, O(V²+E) time and O(V²) matrix storage.",
+          "pitfall": "A node is ready only at indegree zero; do not present a partial order as a valid topological order when a cycle remains.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "n,m,*edges = [4, 3, 0, 2, 1, 2, 2, 3]\ng=[[0]*n for _ in range(n)]\ndeg=[0]*n\nused=set()\nout=[]\nfor i in range(m):\n    u,v=edges[2*i:2*i+2]\n    g[u][v]=1\n    deg[v]+=1\nwhile len(out)<n:\n    u=next((i for i in range(n) if i not in used and deg[i]==0),None)\n    if u is None: break\n    used.add(u)\n    out.append(u)\n    for v in range(n):\n        if g[u][v]:deg[v]-=1\nif len(out)<n:print(\"cycle\")\nelse:print(*out)\n",
+              "illustrative_output": "0 1 2 3\n",
+              "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+            },
+            {
+              "label": "Case B",
+              "code": "n,m,*edges = [3, 3, 0, 1, 1, 2, 2, 0]\ng=[[0]*n for _ in range(n)]\ndeg=[0]*n\nused=set()\nout=[]\nfor i in range(m):\n    u,v=edges[2*i:2*i+2]\n    g[u][v]=1\n    deg[v]+=1\nwhile len(out)<n:\n    u=next((i for i in range(n) if i not in used and deg[i]==0),None)\n    if u is None: break\n    used.add(u)\n    out.append(u)\n    for v in range(n):\n        if g[u][v]:deg[v]-=1\nif len(out)<n:print(\"cycle\")\nelse:print(*out)\n",
+              "illustrative_output": "cycle\n",
+              "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle.",
+          "library": "Primitive arrays and System.out for output.",
+          "complexity": "For this matrix-based teaching implementation, O(V²+E) time and O(V²) matrix storage.",
+          "pitfall": "A node is ready only at indegree zero; do not present a partial order as a valid topological order when a cycle remains.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {public static void main(String[] args){int n=4,m=3;int[] edges={ 0,2,1,2,2,3 };int[][] g=new int[n][n];int[] deg=new int[n];boolean[] used=new boolean[n];int[] out=new int[n];int count=0;for(int i=0;i<m;i++){int u=edges[2*i],v=edges[2*i+1];g[u][v]=1;deg[v]++;}while(count<n){int u=-1;for(int i=0;i<n;i++)if(!used[i]&&deg[i]==0){u=i;break;}if(u<0)break;used[u]=true;out[count++]=u;for(int v=0;v<n;v++)if(g[u][v]!=0)deg[v]--;}if(count<n)System.out.println(\"cycle\");else{for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(out[i]);}System.out.println();}}}\n",
+              "illustrative_output": "0 1 2 3\n",
+              "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {public static void main(String[] args){int n=3,m=3;int[] edges={ 0,1,1,2,2,0 };int[][] g=new int[n][n];int[] deg=new int[n];boolean[] used=new boolean[n];int[] out=new int[n];int count=0;for(int i=0;i<m;i++){int u=edges[2*i],v=edges[2*i+1];g[u][v]=1;deg[v]++;}while(count<n){int u=-1;for(int i=0;i<n;i++)if(!used[i]&&deg[i]==0){u=i;break;}if(u<0)break;used[u]=true;out[count++]=u;for(int v=0;v<n;v++)if(g[u][v]!=0)deg[v]--;}if(count<n)System.out.println(\"cycle\");else{for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(out[i]);}System.out.println();}}}\n",
+              "illustrative_output": "cycle\n",
+              "reasoning": "Choose the smallest currently zero-indegree vertex, remove its outgoing edges, and repeat. Fewer than n emitted vertices proves a directed cycle."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
+      {
+        "id": "kinetic.dsa.047.v1.language-transfer",
+        "question": "Case B contains 0→1→2→0. What does the topological routine print?",
+        "options": [
+          "cycle",
+          "0 1 2",
+          "2 1 0",
+          "1 2 0"
+        ],
+        "correct_index": 0,
+        "explanation": "Each vertex has a predecessor, so no zero-indegree vertex starts the traversal.",
+        "hints": [
+          "Count emitted vertices and compare with n.",
+          "Trace each input operation before predicting stdout."
+        ]
+      },
       {
         "id": "kinetic.dsa.047.v1.practice",
         "question": "Which vertex must occur after both A and B?",
@@ -765,7 +1004,8 @@
     },
     "review_state": "unverified",
     "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only"
+    "formative_acknowledgment": "feedback_only",
+    "language": "python"
   },
   {
     "lesson_id": "kinetic.pseudocode.010.v1",
@@ -2527,7 +2767,7 @@
     "lesson_id": "kinetic.dsa.009.v1",
     "slug": "kinetic.dsa.009.v1",
     "planning_id": "plan.dsa.009",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "dsa.fixed_sliding_window",
     "srs_concept_tag": "dsa.fixed_sliding_window",
     "title": "Fixed sliding window",
@@ -2549,9 +2789,128 @@
     "worked_example": {
       "title": "Trace the mechanism",
       "problem": "a=[2,5,1,4], k=2. Sums 7,6,5.",
-      "explanation": "The second window replaces 2 with 1, so 7−2+1=6. Maximum sum is 7."
+      "explanation": "The second window replaces 2 with 1, so 7−2+1=6. Maximum sum is 7.",
+      "code": "n,k,*a = [4, 2, 2, 5, 1, 4]\ns=sum(a[:k])\nbest=s\nfor i in range(k,n):\n    s+=a[i]-a[i-k]\n    best=max(best,s)\nprint(best)\n",
+      "expected_stdout": "7\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "n,k,*a = [4, 2, 2, 5, 1, 4]\ns=sum(a[:k])\nbest=s\nfor i in range(k,n):\n    s+=a[i]-a[i-k]\n    best=max(best,s)\nprint(best)\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+        },
+        {
+          "label": "Case B",
+          "code": "n,k,*a = [4, 2, -5, -2, -7, -3]\ns=sum(a[:k])\nbest=s\nfor i in range(k,n):\n    s+=a[i]-a[i-k]\n    best=max(best,s)\nprint(best)\n",
+          "illustrative_output": "-7\n",
+          "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum.",
+          "library": "Fixed-size arrays for these bounded examples and stdio.h for output.",
+          "complexity": "O(n) time and O(1) additional state beyond input.",
+          "pitfall": "Do not initialize the maximum to zero when every full window may have negative sum. Require 1<=k<=n.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\n\nint main(void){int n=4,k=2;int a[]={ 2,5,1,4 };int sum=0;for(int i=0;i<k;i++)sum+=a[i];int best=sum;for(int i=k;i<n;i++){sum+=a[i]-a[i-k];if(sum>best)best=sum;}printf(\"%d\\n\",best);return 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\n\nint main(void){int n=4,k=2;int a[]={ -5,-2,-7,-3 };int sum=0;for(int i=0;i<k;i++)sum+=a[i];int best=sum;for(int i=k;i<n;i++){sum+=a[i]-a[i-k];if(sum>best)best=sum;}printf(\"%d\\n\",best);return 0;}\n",
+              "illustrative_output": "-7\n",
+              "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum.",
+          "library": "std::vector for sized mutable storage and iostream for output.",
+          "complexity": "O(n) time and O(1) additional state beyond input.",
+          "pitfall": "Do not initialize the maximum to zero when every full window may have negative sum. Require 1<=k<=n.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main(){int n=4,k=2;std::vector<int> a={ 2,5,1,4 };int sum=0;for(int i=0;i<k;i++)sum+=a[i];int best=sum;for(int i=k;i<n;i++){sum+=a[i]-a[i-k];best=std::max(best,sum);}std::cout<<best<<\"\\n\";}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main(){int n=4,k=2;std::vector<int> a={ -5,-2,-7,-3 };int sum=0;for(int i=0;i<k;i++)sum+=a[i];int best=sum;for(int i=k;i<n;i++){sum+=a[i]-a[i-k];best=std::max(best,sum);}std::cout<<best<<\"\\n\";}\n",
+              "illustrative_output": "-7\n",
+              "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum.",
+          "library": "List storage and built-in iteration; integer arithmetic is arbitrary precision.",
+          "complexity": "O(n) time and O(1) additional state beyond input.",
+          "pitfall": "Do not initialize the maximum to zero when every full window may have negative sum. Require 1<=k<=n.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "n,k,*a = [4, 2, 2, 5, 1, 4]\ns=sum(a[:k])\nbest=s\nfor i in range(k,n):\n    s+=a[i]-a[i-k]\n    best=max(best,s)\nprint(best)\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+            },
+            {
+              "label": "Case B",
+              "code": "n,k,*a = [4, 2, -5, -2, -7, -3]\ns=sum(a[:k])\nbest=s\nfor i in range(k,n):\n    s+=a[i]-a[i-k]\n    best=max(best,s)\nprint(best)\n",
+              "illustrative_output": "-7\n",
+              "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum.",
+          "library": "Primitive arrays and System.out for output.",
+          "complexity": "O(n) time and O(1) additional state beyond input.",
+          "pitfall": "Do not initialize the maximum to zero when every full window may have negative sum. Require 1<=k<=n.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {public static void main(String[] args){int n=4,k=2;int[] a={ 2,5,1,4 };int sum=0;for(int i=0;i<k;i++)sum+=a[i];int best=sum;for(int i=k;i<n;i++){sum+=a[i]-a[i-k];best=Math.max(best,sum);}System.out.println(best);}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {public static void main(String[] args){int n=4,k=2;int[] a={ -5,-2,-7,-3 };int sum=0;for(int i=0;i<k;i++)sum+=a[i];int best=sum;for(int i=k;i<n;i++){sum+=a[i]-a[i-k];best=Math.max(best,sum);}System.out.println(best);}}\n",
+              "illustrative_output": "-7\n",
+              "reasoning": "Initialize the first full window; subtract the departing value and add the incoming value. Track the largest actual window sum."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
+      {
+        "id": "kinetic.dsa.009.v1.language-transfer",
+        "question": "Case B uses [-5,-2,-7,-3] with k=2. What is the maximum full-window sum?",
+        "options": [
+          "-7",
+          "0",
+          "-9",
+          "-10"
+        ],
+        "correct_index": 0,
+        "explanation": "Initialize the best from the first full window, not zero.",
+        "hints": [
+          "Compare sums -7, -9 and -10.",
+          "Trace each input operation before predicting stdout."
+        ]
+      },
       {
         "id": "kinetic.dsa.009.v1.practice",
         "question": "What is the third window sum?",
@@ -2597,13 +2956,14 @@
     },
     "review_state": "unverified",
     "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only"
+    "formative_acknowledgment": "feedback_only",
+    "language": "python"
   },
   {
     "lesson_id": "kinetic.dsa.051.v1",
     "slug": "kinetic.dsa.051.v1",
     "planning_id": "plan.dsa.051",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "dsa.union_find",
     "srs_concept_tag": "dsa.union_find",
     "title": "Union find",
@@ -2625,9 +2985,128 @@
     "worked_example": {
       "title": "Trace the mechanism",
       "problem": "Initially {0},{1},{2},{3}; union(0,1); union(2,3); union(1,2).",
-      "explanation": "The final union connects the two groups, leaving one component."
+      "explanation": "The final union connects the two groups, leaving one component.",
+      "code": "n,m,*edges = [4, 3, 0, 1, 2, 3, 1, 2]\np=list(range(n))\nsz=[1]*n\ndef find(x):\n    while p[x]!=x:\n        p[x]=p[p[x]]\n        x=p[x]\n    return x\ncount=n\nfor i in range(m):\n    a,b=find(edges[2*i]),find(edges[2*i+1])\n    if a==b:continue\n    if sz[a]<sz[b]:a,b=b,a\n    p[b]=a\n    sz[a]+=sz[b]\n    count-=1\nprint(count)\n",
+      "expected_stdout": "1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "n,m,*edges = [4, 3, 0, 1, 2, 3, 1, 2]\np=list(range(n))\nsz=[1]*n\ndef find(x):\n    while p[x]!=x:\n        p[x]=p[p[x]]\n        x=p[x]\n    return x\ncount=n\nfor i in range(m):\n    a,b=find(edges[2*i]),find(edges[2*i+1])\n    if a==b:continue\n    if sz[a]<sz[b]:a,b=b,a\n    p[b]=a\n    sz[a]+=sz[b]\n    count-=1\nprint(count)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+        },
+        {
+          "label": "Case B",
+          "code": "n,m,*edges = [4, 3, 0, 1, 1, 0, 2, 2]\np=list(range(n))\nsz=[1]*n\ndef find(x):\n    while p[x]!=x:\n        p[x]=p[p[x]]\n        x=p[x]\n    return x\ncount=n\nfor i in range(m):\n    a,b=find(edges[2*i]),find(edges[2*i+1])\n    if a==b:continue\n    if sz[a]<sz[b]:a,b=b,a\n    p[b]=a\n    sz[a]+=sz[b]\n    count-=1\nprint(count)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge.",
+          "library": "Fixed-size arrays for these bounded examples and stdio.h for output.",
+          "complexity": "Near-constant amortized operations with path compression and union by size; O(n) parent and size arrays.",
+          "pitfall": "Repeated or self unions must not decrement component count.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint find(int p[],int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}\nint main(void){int n=4,m=3;int edges[]={ 0,1,2,3,1,2 };int p[4],sz[4],count=n;for(int i=0;i<n;i++){p[i]=i;sz[i]=1;}for(int i=0;i<m;i++){int a=find(p,edges[2*i]),b=find(p,edges[2*i+1]);if(a==b)continue;if(sz[a]<sz[b]){int t=a;a=b;b=t;}p[b]=a;sz[a]+=sz[b];count--;}printf(\"%d\\n\",count);return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint find(int p[],int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}\nint main(void){int n=4,m=3;int edges[]={ 0,1,1,0,2,2 };int p[4],sz[4],count=n;for(int i=0;i<n;i++){p[i]=i;sz[i]=1;}for(int i=0;i<m;i++){int a=find(p,edges[2*i]),b=find(p,edges[2*i+1]);if(a==b)continue;if(sz[a]<sz[b]){int t=a;a=b;b=t;}p[b]=a;sz[a]+=sz[b];count--;}printf(\"%d\\n\",count);return 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge.",
+          "library": "std::vector for sized mutable storage and iostream for output.",
+          "complexity": "Near-constant amortized operations with path compression and union by size; O(n) parent and size arrays.",
+          "pitfall": "Repeated or self unions must not decrement component count.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint find(std::vector<int>& p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}\nint main(){int n=4,m=3;std::vector<int> edges={ 0,1,2,3,1,2 };std::vector<int> p(n),sz(n,1);for(int i=0;i<n;i++)p[i]=i;int count=n;for(int i=0;i<m;i++){int a=find(p,edges[2*i]),b=find(p,edges[2*i+1]);if(a==b)continue;if(sz[a]<sz[b])std::swap(a,b);p[b]=a;sz[a]+=sz[b];count--;}std::cout<<count<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint find(std::vector<int>& p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}\nint main(){int n=4,m=3;std::vector<int> edges={ 0,1,1,0,2,2 };std::vector<int> p(n),sz(n,1);for(int i=0;i<n;i++)p[i]=i;int count=n;for(int i=0;i<m;i++){int a=find(p,edges[2*i]),b=find(p,edges[2*i+1]);if(a==b)continue;if(sz[a]<sz[b])std::swap(a,b);p[b]=a;sz[a]+=sz[b];count--;}std::cout<<count<<\"\\n\";}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge.",
+          "library": "List storage and built-in iteration; integer arithmetic is arbitrary precision.",
+          "complexity": "Near-constant amortized operations with path compression and union by size; O(n) parent and size arrays.",
+          "pitfall": "Repeated or self unions must not decrement component count.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "n,m,*edges = [4, 3, 0, 1, 2, 3, 1, 2]\np=list(range(n))\nsz=[1]*n\ndef find(x):\n    while p[x]!=x:\n        p[x]=p[p[x]]\n        x=p[x]\n    return x\ncount=n\nfor i in range(m):\n    a,b=find(edges[2*i]),find(edges[2*i+1])\n    if a==b:continue\n    if sz[a]<sz[b]:a,b=b,a\n    p[b]=a\n    sz[a]+=sz[b]\n    count-=1\nprint(count)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+            },
+            {
+              "label": "Case B",
+              "code": "n,m,*edges = [4, 3, 0, 1, 1, 0, 2, 2]\np=list(range(n))\nsz=[1]*n\ndef find(x):\n    while p[x]!=x:\n        p[x]=p[p[x]]\n        x=p[x]\n    return x\ncount=n\nfor i in range(m):\n    a,b=find(edges[2*i]),find(edges[2*i+1])\n    if a==b:continue\n    if sz[a]<sz[b]:a,b=b,a\n    p[b]=a\n    sz[a]+=sz[b]\n    count-=1\nprint(count)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge.",
+          "library": "Primitive arrays and System.out for output.",
+          "complexity": "Near-constant amortized operations with path compression and union by size; O(n) parent and size arrays.",
+          "pitfall": "Repeated or self unions must not decrement component count.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {static int find(int[] p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}public static void main(String[] args){int n=4,m=3;int[] edges={ 0,1,2,3,1,2 };int[] p=new int[n],sz=new int[n];for(int i=0;i<n;i++){p[i]=i;sz[i]=1;}int count=n;for(int i=0;i<m;i++){int a=find(p,edges[2*i]),b=find(p,edges[2*i+1]);if(a==b)continue;if(sz[a]<sz[b]){int t=a;a=b;b=t;}p[b]=a;sz[a]+=sz[b];count--;}System.out.println(count);}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {static int find(int[] p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}public static void main(String[] args){int n=4,m=3;int[] edges={ 0,1,1,0,2,2 };int[] p=new int[n],sz=new int[n];for(int i=0;i<n;i++){p[i]=i;sz[i]=1;}int count=n;for(int i=0;i<m;i++){int a=find(p,edges[2*i]),b=find(p,edges[2*i+1]);if(a==b)continue;if(sz[a]<sz[b]){int t=a;a=b;b=t;}p[b]=a;sz[a]+=sz[b];count--;}System.out.println(count);}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Find the roots of both vertices, merge distinct roots using size, and decrement component count exactly once per successful merge."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
+      {
+        "id": "kinetic.dsa.051.v1.language-transfer",
+        "question": "Case B has four nodes; union(0,1), union(1,0), union(2,2). Final component count?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "4"
+        ],
+        "correct_index": 0,
+        "explanation": "Only distinct roots reduce the count.",
+        "hints": [
+          "The repeated union and self-union leave the partition unchanged.",
+          "Trace each input operation before predicting stdout."
+        ]
+      },
       {
         "id": "kinetic.dsa.051.v1.practice",
         "question": "How many components remain?",
@@ -2673,7 +3152,8 @@
     },
     "review_state": "unverified",
     "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only"
+    "formative_acknowledgment": "feedback_only",
+    "language": "python"
   },
   {
     "lesson_id": "kinetic.pseudocode.004.v1",

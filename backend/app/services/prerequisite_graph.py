@@ -1751,6 +1751,9 @@ SKILL_PREREQUISITES.update({
 })
 
 
+SKILL_PREREQUISITES.update({"interview.tradeoff_reasoning": {"title": "Trade-off reasoning", "prerequisites": ["technical_interview.complexity_explanation"]}})
+
+
 def validate_prerequisite_graph(
     graph: Mapping[str, Mapping[str, Any]] = SKILL_PREREQUISITES,
 ) -> List[str]:

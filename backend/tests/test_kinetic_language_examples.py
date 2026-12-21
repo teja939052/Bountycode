@@ -120,10 +120,14 @@ def test_multilingual_dsa_coverage_and_parity():
     from app.content.lesson_public import public_lesson_content
     from app.content.lesson_access import lesson_available
     assert len(coverage["language_contract"]["first_enriched_lesson_ids"]) == 10
-    assert len(LENS_EXAMPLES) == 3360
+    assert len(LENS_EXAMPLES) == 3360 + 32
     all_lens_ids = {slug for slug, row in LESSONS.items() if row.get("worked_example", {}).get("language_lenses")}
     assert set(coverage["language_contract"]["first_enriched_lesson_ids"]) <= all_lens_ids
-    assert len(all_lens_ids) == (PLAN["progress"]["dsa_prerequisite_four_language_lessons"] + PLAN["progress"]["dsa_pattern_four_language_lessons"]) == 420
+    base_count = PLAN["progress"]["dsa_prerequisite_four_language_lessons"] + PLAN["progress"]["dsa_pattern_four_language_lessons"]
+    closure_ids = {"kinetic.dsa.007.v1", "kinetic.dsa.009.v1", "kinetic.dsa.047.v1", "kinetic.dsa.051.v1"}
+    assert closure_ids <= all_lens_ids
+    assert len(all_lens_ids - closure_ids) == base_count == 420
+    assert len(all_lens_ids) == 424
     for slug in sorted(all_lens_ids):
         row = LESSONS[slug]
         lenses = row["worked_example"]["language_lenses"]
@@ -296,3 +300,17 @@ public class Main{public static void main(String[] args){
 ])
 def test_authored_runner_delivers_stdin_in_every_language(language, standard, code, tmp_path):
     run_language_example(language, standard, code, "42\n", tmp_path, "41\n")
+
+
+CLOSURE_JAVA_EXAMPLES = [
+    (slug, i, case["code"], case["illustrative_output"])
+    for slug, row in ALL_LESSONS.items() if slug.startswith("kinetic.rollout-closure.java.")
+    for i, case in enumerate(row["worked_example"]["teaching_cases"])
+]
+
+
+@pytest.mark.parametrize("slug,index,code,expected", CLOSURE_JAVA_EXAMPLES,
+                         ids=[f"{s}-case{i}" for s,i,_,_ in CLOSURE_JAVA_EXAMPLES])
+def test_closure_java_example(slug, index, code, expected, tmp_path):
+    assert len(CLOSURE_JAVA_EXAMPLES) == 20
+    run_language_example("java", "java17", code, expected, tmp_path)

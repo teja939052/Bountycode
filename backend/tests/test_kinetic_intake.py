@@ -272,6 +272,12 @@ def test_draft_curriculum_identity_and_release_boundary():
     extra2 = json.loads((INTAKE / "kinetic_expansion02_systems_and_reasoning.json").read_text(encoding="utf-8"))
     assert len(extra2) == 20
     extra.extend(extra2)
+    closure = json.loads((INTAKE / "kinetic_rollout_closure_v1.json").read_text(encoding="utf-8"))
+    assert len(closure) == 138
+    assert Counter(row["domain"] for row in closure) == {
+        "ct": 60, "pseudocode": 30, "quant": 2, "reasoning": 23, "interview": 13, "java": 10,
+    }
+    extra.extend(closure)
     for row in extra:
         assert row["planning_id"] not in expected
         expected[row["planning_id"]] = {"topic": row["title"], "domain": row["domain"]}
@@ -302,10 +308,13 @@ def test_draft_curriculum_identity_and_release_boundary():
             assert "explanation" not in question
             assert "hints" not in question
         for question in row["interactive_practice"] + row["assessment"]:
-            assert len(question["options"]) == len(set(question["options"])) == 4
+            # Original four-choice contract stays intact. New closure drafts use
+            # explicit paired alternatives as low-stakes formative decisions.
+            count = 2 if slug.startswith("kinetic.rollout-closure.") else 4
+            assert len(question["options"]) == len(set(question["options"])) == count
             assert len(question["hints"]) >= 2
             assert all(h.strip() for h in question["hints"])
-            for index in range(4):
+            for index in range(count):
                 correct, _ = _grade_step_answer(question, str(index))
                 assert correct is (index == question["correct_index"])
 
