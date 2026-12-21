@@ -58,3 +58,27 @@ def unique_discovery(items):
                 continue
             seen.add(identity)
         yield item
+
+
+def unique_assessment_choices(items):
+    """Collapse interchangeable literal choices in one eligible reservation pool.
+
+    Use after authorization and exact scope filtering. Preserve the caller's
+    reviewed priority ordering. An ambiguous key excludes the entire group.
+    Explicit active-session lookup is deliberately not subject to this filter.
+    """
+    items = list(items)
+    identities = [choice_identity(q) for q in items]
+    answers = {}
+    for q, identity in zip(items, identities):
+        if identity is not None:
+            key = (q.get("skill_id"), identity[0])
+            answers.setdefault(key, set()).add(identity[1])
+    seen = set()
+    for q, identity in zip(items, identities):
+        if identity is not None:
+            key = (q.get("skill_id"), identity[0])
+            if key in seen or len(answers[key]) != 1:
+                continue
+            seen.add(key)
+        yield q

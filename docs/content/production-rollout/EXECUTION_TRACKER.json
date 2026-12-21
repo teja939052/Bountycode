@@ -3025,7 +3025,7 @@
     "docs/content/production-rollout/STATUS.md",
     "docs/content/production-rollout/EXECUTION_TRACKER.json"
   ],
-  "next_action": "Review duplicate/answer conflict queues and missing/invalid bank source, retain source provenance and human-controlled grading keys. Close existing independent supply, topic review, real-browser/physical-mobile lab and compiler certification, live migration/reconciliation and production approval gates.",
+  "next_action": "Complete cross-browser and physical-device lab/compiler certification; human review of source-hashed duplicate and invalid-bank queues, independent question supply and topic depth; verify live migration and release gates. Chromium component smoke is already passed.",
   "new_authored_formative_drafts": 138,
   "existing_unassigned_domain_candidates_integrated": 7,
   "formative_guidance_continuation": {
@@ -3503,6 +3503,30 @@
     "tests_passed_targeted_final": 62,
     "preexisting_legacy_failures_reproduced": 34,
     "source_mutations": 0,
+    "production_approval": "not granted"
+  },
+  "real_browser_and_reservation_continuation": {
+    "parent_remote_checkpoint": "6335d47b5ec1e07303d5dafc2bb3cf01d4d4c230",
+    "chromium_version": "158.0.8127.0",
+    "distinct_models": 128,
+    "desktop_1280x900_passes": 128,
+    "mobile_viewport_390x844_passes": 128,
+    "total_browser_component_smoke_passes": 256,
+    "mobile_viewport_preference": "reduced motion",
+    "page_errors": 0,
+    "page_horizontal_overflow_failures": 0,
+    "full_browser_device_compiler_certification": "pending",
+    "exact_reserved_formative_choice_overlap_groups": 0,
+    "within_lesson_repeated_ids": 0,
+    "cross_lesson_conflicting_answer_groups": 11,
+    "fresh_reservation_pool_deduplicated": true,
+    "ambiguous_reservation_choices_omitted": true,
+    "source_hash_review_queue": true,
+    "backend_focused_tests_passed": 4095,
+    "final_duplicate_audit_tests_passed": 13,
+    "typescript": "passed",
+    "known_candidate_bank_failure": "concept.interview.expand.sql.020.v1 duplicate case-insensitive option text",
+    "production_approved_modules": 0,
     "production_approval": "not granted"
   }
 }

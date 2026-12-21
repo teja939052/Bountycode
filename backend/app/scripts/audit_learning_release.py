@@ -17,6 +17,7 @@ from app.content.rollout_activity import activity_model
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content, _PRIVATE_KEYS
 from app.services.skill_taxonomy import is_canonical
+from app.services.question_identity import choice_identity
 
 
 def text_key(value):
@@ -98,12 +99,27 @@ def inspect_lesson(slug, row, *, registered, source):
         findings.append("interactive_lab_requires_browser_verification")
     groups = choice_groups(row)
     prompts = {}
+    seen_ids, seen_choices = set(), {}
     for kind, questions in groups.items():
         prompts[kind] = set()
         for q in questions:
             if not isinstance(q, dict):
                 blockers.append("invalid_choice_record")
                 continue
+            item_id = q.get("id")
+            if isinstance(item_id, str) and item_id:
+                if item_id in seen_ids:
+                    blockers.append("duplicate_choice_id_within_lesson")
+                seen_ids.add(item_id)
+            identity = choice_identity(q)
+            if identity:
+                key, answer = identity
+                if key in seen_choices:
+                    blockers.append("duplicate_choice_within_lesson")
+                    if seen_choices[key] != answer:
+                        blockers.append("conflicting_choice_key_within_lesson")
+                else:
+                    seen_choices[key] = answer
             prompt = text_key(q.get("question") or q.get("prompt"))
             if prompt:
                 prompts[kind].add(prompt)

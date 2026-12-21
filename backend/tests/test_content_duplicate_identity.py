@@ -97,3 +97,34 @@ async def test_assessment_reservation_rejects_already_seen_choice(monkeypatch):
         await checks.start(session, uuid4(), "coding.variables")
     assert error.value.status_code == 409
     lookup.assert_not_awaited()
+
+
+def test_reserved_choices_count_once_preserve_priority_and_fail_closed_on_conflict():
+    from app.services.question_identity import unique_assessment_choices
+    primary = item(id="priority")
+    alias = item(id="alias", options=["2", "1"], correct_index=1)
+    separate = item(id="unrelated", question="What is x--?")
+    assert [q["id"] for q in unique_assessment_choices([primary, alias, separate])] == ["priority", "unrelated"]
+    conflict = item(id="conflict", correct_index=1)
+    assert [q["id"] for q in unique_assessment_choices([primary, alias, conflict, separate])] == ["unrelated"]
+
+
+@pytest.mark.asyncio
+async def test_catalog_counts_unique_reserved_choices_and_excludes_ambiguous_keys(monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    from uuid import uuid4
+    from app.services import released_assessment as checks
+    skill = "coding.variables"
+    candidates = [item(skill_id=skill, version="v1", assessment_only=True)]
+    candidates += [{**candidates[0], "id": "alias", "options": ["2", "1"], "correct_index": 1}]
+    monkeypatch.setattr(checks, "_sessions", AsyncMock(return_value=[]))
+    monkeypatch.setattr(checks, "_seen", AsyncMock(return_value=set()))
+    monkeypatch.setattr(checks, "_seen_families", AsyncMock(return_value=(set(), set())))
+    supply = AsyncMock(return_value=candidates)
+    monkeypatch.setattr(checks, "reserved_assessment_items", supply)
+    session = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(
+        scalars=lambda: SimpleNamespace(all=lambda:[skill]))))
+    assert await checks.catalog(session, uuid4()) == [{"skill_id": skill, "available": 1, "next_kind": "ordinary"}]
+    supply.return_value = [*candidates, {**candidates[0], "id": "conflict", "correct_index": 1}]
+    assert await checks.catalog(session, uuid4()) == []

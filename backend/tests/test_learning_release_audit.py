@@ -32,3 +32,13 @@ def test_draft_cannot_be_certified_and_missing_cases_are_flagged():
             "interactive_activity_spec_only", "practice_assessment_exact_reuse",
             "worked_example_reused_as_assessment"} <= set(result["blockers"])
     assert "worked_example_reused_as_practice" in result["findings"]
+
+
+def test_within_lesson_duplicate_identity_and_answer_conflict_are_blockers():
+    first = {"id": "shared", "question": "Which value?", "options": ["A", "B"], "correct_index": 0}
+    second = {**first, "options": ["B", "A"], "correct_index": 0}
+    row = {"lesson_id": "kinetic.fixture", "skill_id": "coding.variables",
+           "interactive_practice": [first, second], "assessment": []}
+    result = inspect_lesson("kinetic.fixture", row, registered=False, source="fixture")
+    assert {"duplicate_choice_id_within_lesson", "duplicate_choice_within_lesson",
+            "conflicting_choice_key_within_lesson"} <= set(result["blockers"])

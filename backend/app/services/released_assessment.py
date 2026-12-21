@@ -15,6 +15,7 @@ from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
 from app.services.cognitive_evidence import record_exposure, observed_families, family_available, observed_choice_identities, exact_choice_available
 from app.services.cognitive_checks import reservation, priority, check_mapping
+from app.services.question_identity import unique_assessment_choices
 from app.services.cognitive_check_runtime import history as check_history
 from app.services.concept_assessment_scope import passed_scope, matches_scope, session_scope_valid, valid_scope
 
@@ -64,6 +65,7 @@ async def catalog(session, uid, skill_id=None, *, lesson_id=None):
     groups = {}
     history = await check_history(session, uid) if any("cognitive_check" in q for q in items) else []
     now = datetime.now(timezone.utc)
+    eligible = []
     for q in items:
         skill = q["skill_id"]
         if skill not in installed or not is_canonical(skill) or not _valid(q, skill) or not matches_scope(q, scope):
@@ -80,6 +82,14 @@ async def catalog(session, uid, skill_id=None, *, lesson_id=None):
         elif q["id"] in seen or q["id"] in used or not family_available(q, families) or not exact_choice_available(q, exact_choices) or (
                 "cognitive_check" in q and reservation(q, history, families, now) is None):
             continue
+        eligible.append(q)
+    # Existing sessions must remain resumable. Fresh pools count one literal choice,
+    # not every source alias, respecting the same priority as start().
+    active_items = [q for q in eligible if q["skill_id"] in active]
+    fresh = sorted((q for q in eligible if q["skill_id"] not in active),
+                   key=lambda q: (priority(q), q["id"]))
+    for q in [*active_items, *unique_assessment_choices(fresh)]:
+        skill = q["skill_id"]
         rank = priority(q)
         entry = groups.setdefault(skill, {"skill_id":skill,"available":0,"next_kind":"ordinary","_rank":4})
         entry["available"] += 1
@@ -205,9 +215,14 @@ async def start(session, uid, skill, *, repair_mission_id=None, lesson_id=None):
     reserved = await reserved_assessment_items(session, skill)
     history = await check_history(session, uid, installed) if any("cognitive_check" in q for q in reserved) else []
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
-    for candidate in sorted(reserved,key=lambda q:(priority(q),q["id"])):
-        if candidate["id"] in seen or candidate["id"] in used or not family_available(candidate, families) or not exact_choice_available(candidate, exact_choices):
-            continue
+    now = datetime.now(timezone.utc)
+    eligible = sorted((q for q in reserved if _valid(q, skill) and matches_scope(q, scope)
+        and q["id"] not in seen and q["id"] not in used and family_available(q, families)
+        and exact_choice_available(q, exact_choices)
+        and ("cognitive_check" not in q or (repair_mission_id is None
+             and reservation(q, history, families, now) is not None))),
+        key=lambda q: (priority(q), q["id"]))
+    for candidate in unique_assessment_choices(eligible):
         q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True, allow_reserved=True, allow_cognitive_check=True)
         if not _valid(q,skill) or not family_available(q, families) or not exact_choice_available(q, exact_choices) or not matches_scope(q, scope):
             continue
