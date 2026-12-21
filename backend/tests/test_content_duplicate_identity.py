@@ -128,3 +128,13 @@ async def test_catalog_counts_unique_reserved_choices_and_excludes_ambiguous_key
     assert await checks.catalog(session, uuid4()) == [{"skill_id": skill, "available": 1, "next_kind": "ordinary"}]
     supply.return_value = [*candidates, {**candidates[0], "id": "conflict", "correct_index": 1}]
     assert await checks.catalog(session, uuid4()) == []
+
+def test_hint_guard_drops_explicit_choice_declarations_but_keeps_learning_guidance():
+    from app.services.formative_hints import formative_hint_indices, formative_hint_ladder
+    q={"options":[{"text":"Binary search"},{"text":"Linear search"}],"correct_index":0,
+       "hints":["Inspect sortedness.","Binary search","Correct answer: Binary search.",
+                "The answer is option A because the range halves.","Correct option: B.",
+                "Compare the answer choices.","Consider how the answer is computed.",
+                "The answer is not obvious; inspect the invariant."]}
+    assert formative_hint_indices(q)==[0,5,6,7]
+    assert formative_hint_ladder(q)==[q["hints"][i] for i in [0,5,6,7]]

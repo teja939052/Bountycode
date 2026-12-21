@@ -5,36 +5,51 @@ import {lessonsApi,type LessonLearningContext} from "../../services/api/lessons"
 import {requestWithRetry} from "../../services/api/request";
 import "./cresnelGuide.css";
 
-export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnly=false,scope="lesson",teachingStepId,hintProgress}:{lessonSlug:string;title:string;facts:GuideFact[];feedback?:boolean|null;reviewOnly?:boolean;scope?:"lesson"|"practice";teachingStepId?:string;hintProgress?:{revealed:number;total:number;onReveal:()=>void}}){
+export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnly=false,scope="lesson",teachingStepId,visibleStepId,hintProgress}:{lessonSlug:string;title:string;facts:GuideFact[];feedback?:boolean|null;reviewOnly?:boolean;scope?:"lesson"|"practice";teachingStepId?:string;visibleStepId?:string;hintProgress?:{revealed:number;total:number;onReveal:()=>void}}){
  const [open,setOpen]=useState(false),[question,setQuestion]=useState(""),[result,setResult]=useState<{scope:string;answer:ReturnType<typeof answerDoubt>}|null>(null);
  const [context,setContext]=useState<LessonLearningContext|null>(null),[status,setStatus]=useState("idle");
  const uid=useId();
  const [aiQuestion,setAiQuestion]=useState(""),[aiMessage,setAiMessage]=useState(""),[remaining,setRemaining]=useState<number|null>(null),[asking,setAsking]=useState(false);
  const pending=useRef<AbortController|null>(null);
- useEffect(()=>()=>pending.current?.abort(),[lessonSlug,teachingStepId]);
- const canAskAI=!reviewOnly&&scope==="lesson"&&!!teachingStepId&&status==="ready"&&!!context&&context.status!=="preview_only";
+ // Explanations belong to a particular visible lesson/step, whereas the
+ // allowance belongs to the module. Cancel stale requests and clear their
+ // UI state before allowing another step to ask.
+ const aiScope=JSON.stringify([lessonSlug,teachingStepId,visibleStepId,scope,reviewOnly]);
+ const [activeAiScope,setActiveAiScope]=useState(aiScope);
+ const contextLesson=useRef<string|null>(null);
+ const interruptedAllowance=useRef(false);
+ useEffect(()=>{
+  setActiveAiScope(aiScope);setAiQuestion("");setAiMessage("");setAsking(false);
+  // A canceled client request might already have consumed server allowance.
+  if(interruptedAllowance.current){setRemaining(null);interruptedAllowance.current=false}
+  return()=>{if(pending.current){interruptedAllowance.current=true;pending.current.abort();pending.current=null}};
+ },[aiScope]);
+ useEffect(()=>{setRemaining(null)},[lessonSlug]);
+ useEffect(()=>{setOpen(false);setQuestion("");setResult(null)},[visibleStepId]);
+ const canAskAI=activeAiScope===aiScope&&!reviewOnly&&scope==="lesson"&&!!teachingStepId&&status==="ready"&&contextLesson.current===lessonSlug&&!!context&&context.status!=="preview_only";
  const askAI=async()=>{
   if(!canAskAI||!aiQuestion.trim()||pending.current||remaining===0)return;
   const controller=new AbortController();pending.current=controller;setAsking(true);setAiMessage("");
   try{
    const data=await requestWithRetry<{message:string;status:string;remaining_requests:number}>("/api/v1/captain-byte/lesson-explanation",{method:"POST",body:JSON.stringify({lesson_id:lessonSlug,step_id:teachingStepId,student_message:aiQuestion.trim()}),signal:controller.signal,timeoutMs:25000},0);
-   if(controller.signal.aborted)return;
+   if(controller.signal.aborted||pending.current!==controller)return;
    setAiMessage(data.message);setRemaining(data.remaining_requests);
   }catch(error){
-   if(controller.signal.aborted)return;
+   if(controller.signal.aborted||pending.current!==controller)return;
    if((error as {status?:number})?.status===429){setRemaining(0);setAiMessage("Your three AI requests for this module are used. The authored hints remain available.")}
    else setAiMessage("AI guidance is unavailable. You can still use the authored explanation and hints.");
-  }finally{if(pending.current===controller)pending.current=null;if(!controller.signal.aborted)setAsking(false)}
+  }finally{if(pending.current===controller){pending.current=null;setAsking(false)}}
  };
  const factSignature=JSON.stringify([lessonSlug,title,feedback,facts]);
  useEffect(()=>{setResult(null)},[feedback,title,factSignature]);
  useEffect(()=>{
   if(!open||reviewOnly||scope==="practice")return;
-  let active=true;setContext(null);setStatus("loading");
-  lessonsApi.learningContext(lessonSlug).then(data=>{if(active){setContext(data);setStatus("ready")}}).catch(()=>{if(active)setStatus("unavailable")});
+  let active=true;contextLesson.current=null;setContext(null);setStatus("loading");
+  lessonsApi.learningContext(lessonSlug).then(data=>{if(active){contextLesson.current=lessonSlug;setContext(data);setStatus("ready")}}).catch(()=>{if(active)setStatus("unavailable")});
   return()=>{active=false};
  },[open,lessonSlug,reviewOnly,scope]);
- const focus=guideFocus(reviewOnly||scope==="practice"?{status:"preview_only"}:context,feedback);
+ const currentContext=contextLesson.current===lessonSlug?context:null;
+ const focus=guideFocus(reviewOnly||scope==="practice"?{status:"preview_only"}:currentContext,feedback);
  const ask=(kind:string)=>setResult({scope:factSignature,answer:answerDoubt(facts,question,kind)});
  const currentAnswer=result?.scope===factSignature?result.answer:null;
  return <aside className="cresnel-doubts" aria-label="Cresnel doubts">
@@ -47,7 +62,7 @@ export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnl
    <p>{scope==="practice"&&feedback==null?"Read the question and use only the hints you have revealed. Your answer is still checked by the server.":focus.text}</p>
    {status==="loading"&&<small role="status">Checking recorded learning context…</small>}
    {status==="unavailable"&&<small role="status">Recorded context is unavailable. Lesson references still work.</small>}
-   {!reviewOnly&&context?.mastery&&status==="ready"&&<small>Recorded level: {context.mastery.level.replaceAll("_"," ")} · {context.mastery.recorded_attempts} attempts</small>}
+   {!reviewOnly&&currentContext?.mastery&&status==="ready"&&<small>Recorded level: {currentContext.mastery.level.replaceAll("_"," ")} · {currentContext.mastery.recorded_attempts} attempts</small>}
    <div className="cresnel-doubt-actions">
     {scope==="lesson"&&hintProgress&&hintProgress.revealed<hintProgress.total&&<button type="button" onClick={()=>{hintProgress.onReveal();setResult(null)}}>Reveal next hint ({hintProgress.revealed+1}/{hintProgress.total})</button>}
     {facts.some(f=>f.id==="concept")&&<button type="button" onClick={()=>ask("concept")}>{scope==="practice"?"Revisit question":"Revisit idea"}</button>}
