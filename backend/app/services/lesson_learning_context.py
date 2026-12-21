@@ -54,6 +54,9 @@ async def read_five_module_checkpoint(session, uid: UUID, lesson_id: str):
     match = next(((group_id, ids) for group_id, (_, ids) in QUALITY_GROUPS.items()
                   if lesson_id == ids[-1]), None)
     if match is None:
+        from app.content.curriculum.mission_rollout import checkpoint_for
+        match = checkpoint_for(lesson_id)
+    if match is None:
         return None
     group_id, ids = match
     items = []

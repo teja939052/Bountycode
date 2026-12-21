@@ -126,3 +126,41 @@ groups on this branch. It reports zero approved. This scope is separate from
 unavailable local-only rollout work. The new group is still draft; its
 checkpoint uses the same canonical eligibility resolver and cannot invent
 independent assessment supply.
+
+## 400-module language checkpoint batch (review scope)
+
+The source-bound manifest `rollout_400_language_checkpoint_01.json` selects
+100 C, 120 C++, 110 Python and the first 70 Java units from the existing
+language plan. It preserves exact Kinetic identities, source digests and
+domain order, dividing them into 80 groups. This is integration of existing
+candidate drafts, not 400 newly authored or human-reviewed modules; do not
+add the count to other overlapping curriculum inventories.
+
+The checkpoint service uses the existing exact-concept eligibility resolver
+at each group's final lesson. No new grader, bank or learner-state writer is
+created. Lesson teaching cases can open an editable BountyForge notebook
+with existing diagnostics and trace tools, in addition to their authored
+comparison. Unsupported compiler contexts retain the existing teaching
+experience.
+
+Run `python -m scripts.audit_mission_rollout` from backend to inspect every
+source-bound candidate. The audit separates graph prerequisites from
+explicit lesson prerequisites; the planner keeps its existing graph authority.
+The original lesson sources and approvals are untouched. The static audit
+reports 400 registered candidates, 80 checkpoints, 353 records with skills in
+the canonical prerequisite graph, zero explicit lesson prerequisite lists,
+and zero release candidates. The remaining review, independent question
+supply, browser/runtime, pedagogical depth and live-state certification
+requirements are unchanged.
+
+Verification for this checkpoint: 405 source-bound rollout tests passed,
+including a preview/projection check for each candidate and checkpoint
+fail-closed checks. The combined focused backend regression run passed
+480 tests before the additional audit-count test was added. All 14 focused
+frontend interaction tests and TypeScript checking passed. Of 668 authored
+stdout fixture cases, 96 C, 228 C++ and 212 Python passed through the native
+harness; 132 Java cases passed with the Java 21 source launcher. Strict
+Java 17 compilation remains unverified because javac is unavailable.
+This is not browser/compiler parity or a live staging certification.
+The audit flagged seven interactive labs for browser verification and
+47 records whose skills are absent from the canonical prerequisite graph.

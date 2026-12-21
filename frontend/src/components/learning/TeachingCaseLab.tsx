@@ -1,4 +1,5 @@
-import {useState} from "react";
+import {lazy,Suspense,useState} from "react";
+const NotebookProgram=lazy(()=>import("./NotebookProgram"));
 import ContrastReasoningLab from "./ContrastReasoningLab";
 import {validContrastPair} from "./contrastModel";
 
@@ -7,11 +8,16 @@ export function normalizeTeachingOutput(value:string){
  return value.replace(/\r\n/g,"\n").trim().split(/\n/).map(line=>line.trim()).join("\n");
 }
 /** A bounded authored experiment, not an arbitrary code execution service. */
-export default function TeachingCaseLab({cases,contrast=false}:{cases:TeachingCase[];contrast?:boolean}){
- if(contrast&&validContrastPair(cases))return <ContrastReasoningLab cases={[cases[0],cases[1]]}/>;
- return <SingleCaseLab cases={cases}/>;
+export default function TeachingCaseLab({cases,contrast=false,language}:{cases:TeachingCase[];contrast?:boolean;language?:string}){
+ if(contrast&&validContrastPair(cases))return <><ContrastReasoningLab cases={[cases[0],cases[1]]}/><CaseNotebook cases={cases} language={language}/></>;
+ return <SingleCaseLab cases={cases} language={language}/>;
 }
-function SingleCaseLab({cases}:{cases:TeachingCase[]}){
+function CaseNotebook({cases,language}:{cases:TeachingCase[];language?:string}){
+ const [choice,setChoice]=useState<number|null>(null);
+ if(!language||!["c","cpp","python","java"].includes(language))return null;
+ return <div className="my-3 space-y-2"><div className="flex flex-wrap gap-2">{cases.map((item,index)=><button key={item.label} type="button" className="rounded border border-emerald-700 px-3 py-2 text-sm" aria-pressed={choice===index} onClick={()=>setChoice(old=>old===index?null:index)}>{choice===index?"Close notebook: ":"Try in notebook: "}{item.label}</button>)}</div>{choice!==null&&cases[choice]&&<Suspense fallback={<p role="status">Opening notebook…</p>}><NotebookProgram key={language+":"+choice} source={cases[choice].code} language={language}/></Suspense>}</div>;
+}
+function SingleCaseLab({cases,language}:{cases:TeachingCase[];language?:string}){
  const [selected,setSelected]=useState(0),[prediction,setPrediction]=useState(""),[revealed,setRevealed]=useState(false),[explored,setExplored]=useState<string[]>([]);
  const current=cases[selected];
  if(!current)return null;
@@ -28,6 +34,7 @@ function SingleCaseLab({cases}:{cases:TeachingCase[]}){
   {selected!==0&&changed.some(Boolean)&&<p className="text-xs font-medium text-emerald-800">Highlighted lines differ from the first example. Compare what changed before predicting.</p>}<label className="block text-sm font-medium">Your predicted output<textarea value={prediction} onChange={e=>{setPrediction(e.target.value);setRevealed(false)}} rows={2} placeholder="Write the output here" spellCheck={false} className="mt-2 block w-full rounded-lg border border-[#d7e5dc] bg-white p-3 font-mono text-sm"/></label>
   <button type="button" onClick={()=>{setRevealed(true);if(attempted&&matches)setExplored(old=>old.includes(current.label)?old:[...old,current.label])}} className="min-h-11 rounded-lg border border-[#17231c] bg-[#dcefe0] px-4 py-2 text-sm font-semibold">{attempted?"Compare prediction":"Reveal teaching result"}</button>
   {revealed&&<div className="space-y-2 rounded-lg border border-[#d7e5dc] bg-[#edf6ef] p-3 motion-safe:animate-[appear_180ms_ease-out]" aria-live="polite"><p className="text-sm font-semibold">{attempted?(matches?"Correct prediction.":"Not quite. Compare your prediction with the authored output."):"Authored example output"}</p><pre className="overflow-x-auto whitespace-pre-wrap rounded bg-[#ffffff] p-2 font-mono text-sm">{current.illustrative_output}</pre>{attempted&&!matches&&<pre className="overflow-x-auto whitespace-pre-wrap rounded border bg-white p-2 font-mono text-xs">Your prediction: {prediction}</pre>}<p className="text-sm leading-relaxed">{current.reasoning}</p></div>}
-  <p className="text-xs">These are authored examples, not a live compiler. Prediction and comparison are formative only and do not award mastery or XP.</p>
+  <p className="text-xs">The compared outputs are authored teaching examples. Prediction and comparison are formative only and do not award mastery or XP.</p>
+  <CaseNotebook cases={cases} language={language}/>
  </section>;
 }
