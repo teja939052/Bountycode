@@ -272,6 +272,33 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         for model in (LearningAttempt, LearningEvidence, BKTObservation):
                             assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 3
 
+                    # A real exact-version concept check remains represented
+                    # when its reserved item is exhausted. Other users and
+                    # subsequent lesson versions must not inherit that pass.
+                    from app.content.curriculum import registry
+                    from app.services.concept_assessment_scope import lesson_identity
+                    lesson_raw["planning_id"] = "fixture-concept"
+                    monkeypatch.setattr(registry, "get_lesson_dict", lookup)
+                    scope = lesson_identity(lesson_raw, lesson_slug, skill.name)
+                    q = {"id":"fixture-exact-concept", "type":"mcq", "topic":"variables",
+                         "difficulty":"medium", "question":"Which value can a variable name?",
+                         "options":["An integer", "Only a keyword"], "correct_index":0,
+                         "assessment_only":True, "explanation":"Variables can name integer values.",
+                         "lesson_scope":scope}
+                    fixtures[q["id"]] = q
+                    db.add(QuestionMetadata(question_id=q["id"], topic=q["topic"],difficulty=q["difficulty"],
+                        trust_status="TRUSTED",serving_status="PUBLISHED",is_active=True,content_bank="fixture",
+                        content_version="v1",content_hash=digest(q),canonical_skill_id=skill.name,estimated_minutes=2))
+                    await db.flush()
+                    assert await checks.completed_concept_checks(db,user.id,{lesson_slug:scope}) == {}
+                    exact = await checks.start(db,user.id,skill.name,lesson_id=lesson_slug)
+                    outcome = await checks.answer(db,user.id,__import__("uuid").UUID(exact["session_id"]),uuid4(),"0","v1")
+                    assert outcome["result"]["correct"] is True
+                    assert await checks.catalog(db,user.id,skill.name,lesson_id=lesson_slug) == []
+                    assert await checks.completed_concept_checks(db,user.id,{lesson_slug:scope}) == {lesson_slug:"passed"}
+                    assert await checks.completed_concept_checks(db,other.id,{lesson_slug:scope}) == {}
+                    assert await checks.completed_concept_checks(db,user.id,{lesson_slug:{**scope,"version":"v2"}}) == {}
+
                     await db.commit()
                 await outer.rollback()
     finally:

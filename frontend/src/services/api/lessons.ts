@@ -56,7 +56,7 @@ export type LessonLearningContext = {
   concept_assessment_available?: number;
   mastery: {level:string; recorded_attempts:number} | null;
   open_repair_count: number;
-  checkpoint?:{group_id:string;status:"available"|"coverage_gap";modules:{lesson_id:string;skill_id:string|null;title:string;available:number;status:"available"|"no_eligible_check"|"unreleased"}[]}|null;
+  checkpoint?:{group_id:string;status:"available"|"coverage_gap"|"completed";passed_modules?:number;modules:{lesson_id:string;skill_id:string|null;title:string;available:number;status:"available"|"no_eligible_check"|"unreleased"|"passed"|"fresh_check_needed"}[]}|null;
 };
 
 export const lessonsApi = {

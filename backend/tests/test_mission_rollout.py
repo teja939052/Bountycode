@@ -65,7 +65,7 @@ async def test_checkpoint_reuses_eligible_question_resolver():
     async def eligible(session, uid, *, skill_id, lesson_id):
         assert lesson_id in rows and rows[lesson_id]["skill_id"] == skill_id
         return [{"skill_id": skill_id, "available": 1}]
-    with patch("app.content.curriculum.registry.get_lesson_dict", side_effect=rows.get), patch("app.services.released_assessment.catalog", side_effect=eligible) as catalog:
+    with patch("app.content.curriculum.registry.get_lesson_dict", side_effect=rows.get), patch("app.services.released_assessment.completed_concept_checks", new_callable=AsyncMock, return_value={}), patch("app.services.released_assessment.catalog", side_effect=eligible) as catalog:
         result = await read_five_module_checkpoint(AsyncMock(), uuid4(), ids[-1])
         assert result["status"] == "available"
         assert catalog.await_count == 5
@@ -89,6 +89,47 @@ def test_rollout_audit_distinguishes_registered_content_from_release():
     report = audit()
     assert report["modules"] == report["registered"] == 400
     assert report["checkpoint_groups"] == 80
+    assert report["skills_in_canonical_prerequisite_graph"] == 400
+    assert not report["prerequisite_graph_errors"]
+    inventory = report["assessment_draft_inventory"]
+    assert inventory["structurally_valid_draft_items"] == 242
+    assert inventory["modules_with_draft_items"] == 242
+    assert len(inventory["modules_without_valid_draft_items"]) == 158
+    assert inventory["live_eligible_question_supply"] == "not_verified"
     assert report["domains"] == {"c": 100, "cpp": 120, "python": 110, "java": 70}
     assert report["release_eligible"] == report["production_gate_open"] == 0
     assert report["blockers"]["independent_review_not_recorded"] == 400
+
+@pytest.mark.parametrize("slug", IDS)
+def test_each_module_has_canonical_prerequisite_plan(slug):
+    from app.content.lesson_access import lesson_skill_id
+    from app.services.prerequisite_graph import SKILL_PREREQUISITES, build_prerequisite_plan
+    skill = lesson_skill_id(get_lesson_dict(slug))
+    assert skill in SKILL_PREREQUISITES
+    plan = build_prerequisite_plan(skill)
+    assert plan["status"] in {"ready", "prerequisites_unassessed"}
+    assert all(item["status"] == "not_assessed" for item in plan["prerequisites"])
+    assert all(item["attempts"] == 0 for item in plan["prerequisites"])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("outcome,availability,expected,passed", [
+    ("passed", 0, "completed", 5),
+    ("attempted", 0, "coverage_gap", 0),
+    ("attempted", 1, "available", 0),
+])
+async def test_checkpoint_keeps_accepted_outcomes_when_bank_is_exhausted(outcome, availability, expected, passed):
+    gid, ids = next(iter(GROUPS.items()))
+    rows = {s: {**get_lesson_dict(s), "trust_status": "TRUSTED", "publication_status": "PUBLISHED"} for s in ids}
+    async def catalog(session, uid, *, skill_id, lesson_id):
+        return [{"skill_id": skill_id, "available": availability}]
+    with patch("app.content.curriculum.registry.get_lesson_dict", side_effect=rows.get), \
+         patch("app.services.released_assessment.completed_concept_checks", new_callable=AsyncMock, return_value={s:outcome for s in ids}), \
+         patch("app.services.released_assessment.catalog", side_effect=catalog) as check:
+        result = await read_five_module_checkpoint(AsyncMock(), uuid4(), ids[-1])
+    assert result["status"] == expected and result["passed_modules"] == passed
+    if outcome == "passed":
+        assert all(m["status"] == "passed" for m in result["modules"])
+        check.assert_not_awaited()
+    elif not availability:
+        assert all(m["status"] == "fresh_check_needed" for m in result["modules"])

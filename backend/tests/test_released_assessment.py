@@ -82,3 +82,57 @@ async def test_incorrect_assessment_does_not_award_reward(context):
     result=await assessment.answer(session,uid,row.id,uuid4(),"0","1")
     assert writer.call_args.kwargs["award_reward"] is False
     assert result["result"]["xp_awarded"]==0
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mutation, expected", [
+    (None, {"module": "passed"}),
+    ("wrong", {"module": "attempted"}),
+    ("stale_scope", {}),
+    ("unaccepted", {}),
+    ("mismatched_attempt", {}),
+    ("mismatched_encounter", {}),
+    ("mismatched_skill", {}),
+    ("untrusted", {}),
+    ("stale_question_version", {}),
+])
+async def test_completed_concept_checks_only_projects_accepted_exact_scope(mutation, expected):
+    uid = uuid4()
+    scope = {"slug":"module", "version":"2", "planning_id":"plan", "skill_id":"coding.variables"}
+    attempt = SimpleNamespace(id=uuid4(), encounter_id=uuid4(), passed=True, question_id="reserved",
+        attempt_metadata={"source":"released_assessment", "server_graded":True,
+                          "trust_status":"TRUSTED", "content_version":"1"})
+    row = SimpleNamespace(lesson_id=assessment.PREFIX+"reserved", content_version="1",
+        simulation_states={"lesson_scope":dict(scope),"encounter_id":str(attempt.encounter_id)},
+        step_results={"result":{"status":"accepted","attempt_id":str(attempt.id),"correct":True}})
+    skill = scope["skill_id"]
+    result = row.step_results["result"]
+    if mutation == "wrong":
+        attempt.passed = result["correct"] = False
+    if mutation == "stale_scope":
+        row.simulation_states["lesson_scope"]["version"] = "1"
+    if mutation == "unaccepted":
+        result["status"] = "pending"
+    if mutation == "mismatched_attempt":
+        result["attempt_id"] = str(uuid4())
+    if mutation == "mismatched_encounter":
+        row.simulation_states["encounter_id"] = str(uuid4())
+    if mutation == "mismatched_skill":
+        skill = "coding.types"
+    if mutation == "untrusted":
+        attempt.attempt_metadata["server_graded"] = False
+    if mutation == "stale_question_version":
+        attempt.attempt_metadata["content_version"] = "0"
+    session = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(all=lambda:[(row,attempt,skill)])))
+    assert await assessment.completed_concept_checks(session, uid, {"module":scope}) == expected
+    from sqlalchemy.dialects.postgresql import dialect
+    stmt = session.execute.call_args.args[0].compile(dialect=dialect())
+    sql = str(stmt)
+    assert "learning_sessions.user_id =" in sql and "learning_attempts.user_id =" in sql
+    assert "learning_attempts.evidence_type =" in sql and "learning_attempts.attempt_number =" in sql
+    assert "independent" in stmt.params.values() and uid in stmt.params.values()
+
+@pytest.mark.asyncio
+async def test_no_released_scope_never_queries_history():
+    session = AsyncMock()
+    assert await assessment.completed_concept_checks(session, uuid4(), {}) == {}
+    session.execute.assert_not_awaited()

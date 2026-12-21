@@ -8,7 +8,7 @@ from uuid import UUID
 from fastapi import HTTPException
 from sqlalchemy import select
 from app.models.identity import User
-from app.models.learning import LearningSession, QuestionEncounter, Skill, RepairMission
+from app.models.learning import LearningSession, QuestionEncounter, Skill, RepairMission, LearningAttempt
 from app.services.question_store import reserved_assessment_items, get_grading_question
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
@@ -16,7 +16,7 @@ from app.services.skill_taxonomy import is_canonical
 from app.services.cognitive_evidence import record_exposure, observed_families, family_available
 from app.services.cognitive_checks import reservation, priority, check_mapping
 from app.services.cognitive_check_runtime import history as check_history
-from app.services.concept_assessment_scope import passed_scope, matches_scope, session_scope_valid
+from app.services.concept_assessment_scope import passed_scope, matches_scope, session_scope_valid, valid_scope
 
 PREFIX = "released-assessment:"
 STATE = "independent_assessment"
@@ -88,6 +88,56 @@ async def catalog(session, uid, skill_id=None, *, lesson_id=None):
     for entry in groups.values():
         entry.pop("_rank")
     return sorted(groups.values(), key=lambda x:x["skill_id"])
+
+async def completed_concept_checks(session, uid, scopes):
+    """Project accepted first-attempt outcomes for current, exact lesson scopes.
+
+    An exhausted question catalogue does not erase already demonstrated
+    understanding. Neither a formative pass nor an unverified session is
+    independent evidence. No new score, diagnosis, or reward is computed.
+    """
+    if not scopes:
+        return {}
+    rows = (await session.execute(
+        select(LearningSession, LearningAttempt, Skill.name)
+        .join(LearningAttempt, LearningAttempt.assessment_session_id == LearningSession.id)
+        .join(Skill, Skill.id == LearningAttempt.skill_id)
+        .where(LearningSession.user_id == uid, LearningAttempt.user_id == uid,
+               LearningSession.state == STATE, LearningSession.completed.is_(True),
+               LearningSession.lesson_id.startswith(PREFIX),
+               LearningAttempt.activity_type == "assessment",
+               LearningAttempt.evidence_type == "independent",
+               LearningAttempt.attempt_number == 1,
+               LearningAttempt.encounter_id.is_not(None),
+               Skill.is_active.is_(True),
+               LearningSession.simulation_states["lesson_scope"]["slug"].astext.in_(list(scopes)))
+    )).all()
+    completed = {}
+    for row, attempt, skill in rows:
+        states = row.simulation_states or {}
+        scope = states.get("lesson_scope")
+        if not valid_scope(scope):
+            continue
+        slug = scope.get("slug")
+        if not isinstance(slug, str) or scopes.get(slug) != scope or scope.get("skill_id") != skill:
+            continue
+        result = (row.step_results or {}).get("result") or {}
+        metadata = attempt.attempt_metadata or {}
+        if (result.get("status") != "accepted" or result.get("attempt_id") != str(attempt.id)
+                or type(result.get("correct")) is not bool or result["correct"] != attempt.passed
+                or not attempt.encounter_id or states.get("encounter_id") != str(attempt.encounter_id)
+                or attempt.question_id != row.lesson_id.removeprefix(PREFIX)
+                or metadata.get("content_version") != row.content_version
+                or metadata.get("source") != "released_assessment"
+                or metadata.get("server_graded") is not True
+                or metadata.get("trust_status") != "TRUSTED"):
+            continue
+        if result["correct"]:
+            completed[slug] = "passed"
+        elif slug not in completed:
+            completed[slug] = "attempted"
+    return completed
+
 
 def _valid(q, skill):
     return bool(q and q.get("assessment_only") is True and q.get("format") == "single" and q.get("skill_id") == skill

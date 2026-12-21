@@ -1594,6 +1594,26 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
 }
 
 
+
+# Existing language-intake identities absent from the original graph.
+# These are conservative concept prerequisites, not inferred learner mastery.
+# Keep distinct canonical identities; do not silently merge historical evidence.
+SKILL_PREREQUISITES.update({
+    "coding.booleans": {"title": "Booleans and short-circuit logic", "prerequisites": ["coding.types", "coding.conditions"]},
+    "coding.input_output": {"title": "Input and output", "prerequisites": ["coding.types", "coding.variables"]},
+    "coding.error_handling": {"title": "Error handling", "prerequisites": ["coding.conditions", "coding.return"]},
+    "coding.conditionals": {"title": "Conditional control flow", "prerequisites": ["coding.conditions"]},
+    "coding.data_structures": {"title": "Language data structures", "prerequisites": ["coding.lists"]},
+    "coding.testing": {"title": "Testing and assertions", "prerequisites": ["coding.conditions", "coding.functions"]},
+    "coding.dicts": {"title": "Dictionaries and mappings", "prerequisites": ["coding.lists"]},
+    "coding.exceptions": {"title": "Exceptions", "prerequisites": ["coding.error_handling"]},
+    "coding.type_checking": {"title": "Type checking", "prerequisites": ["coding.types", "coding.functions"]},
+    "coding.json": {"title": "JSON parsing", "prerequisites": ["coding.strings", "coding.dicts"]},
+    "dsa.sorting": {"title": "Sorting and ordering", "prerequisites": ["dsa.arrays", "coding.comparisons"]},
+    "cs_fundamentals.concurrency": {"title": "Concurrent execution", "prerequisites": ["coding.functions", "coding.error_handling"]},
+})
+
+
 def validate_prerequisite_graph(
     graph: Mapping[str, Mapping[str, Any]] = SKILL_PREREQUISITES,
 ) -> List[str]:

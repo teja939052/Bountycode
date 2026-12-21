@@ -164,3 +164,39 @@ Java 17 compilation remains unverified because javac is unavailable.
 This is not browser/compiler parity or a live staging certification.
 The audit flagged seven interactive labs for browser verification and
 47 records whose skills are absent from the canonical prerequisite graph.
+
+## Intelligence hardening — batch 001
+
+The existing canonical graph now includes twelve previously unmapped skill
+identities, covering the 47 missing language candidates. The conservative
+concept dependencies are explicit, acyclic, canonical, and still subject
+to curriculum review; they do not infer mastery or change evidence thresholds.
+All 400 candidates now resolve in the graph (390 have dependencies). The
+400 per-lesson graph tests verify missing evidence is not treated as mastery.
+
+The checkpoint projection joins owned completed assessment sessions with
+accepted independent attempts, the matching encounter, canonical skill
+and exact current lesson identity. It exposes only a pass/attempt state;
+neither a formative pass nor a failed or stale independent check is a
+mastery label. An already passed concept check is preserved when question
+supply is exhausted; attempted but not passed checks require a fresh eligible
+item. The canonical assessment, repair, spaced-retrieval and reward writers
+remain unchanged. The UI renders the actual five-check progress rather than
+inferring completion from the number of unused questions.
+
+The rollout audit also inventories exact-scope draft assessment candidates:
+242 of 400 have one structurally valid candidate each, 158 have none.
+These are unverified/unpublished candidates, not live eligible question
+supply. The independent bank remains unchanged. No release or review flags
+were edited. All 400 still have the production gate closed.
+
+Verification: 921 backend tests passed, plus 125 subtests, and one existing
+bank validation test failed. The failing draft is
+`concept.interview.expand.sql.020.v1` (outside this 400) due to duplicate
+case-insensitive options; its source remains unchanged and it cannot pass the
+canonical release resolver. Nine focused frontend tests and TypeScript
+checking passed. An isolated PostgreSQL regression for exact-scope
+checkpoint history, cross-user isolation and stale versions was added to the
+existing independent-assessment journey, but not executed because an
+isolated PostgreSQL instance is unavailable in this environment. No live
+question inventory, release review, or deployment was certified.

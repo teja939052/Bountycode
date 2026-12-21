@@ -59,17 +59,35 @@ async def read_five_module_checkpoint(session, uid: UUID, lesson_id: str):
     if match is None:
         return None
     group_id, ids = match
+    from app.services.concept_assessment_scope import lesson_identity
+
+    records = {slug: get_lesson_dict(slug) for slug in ids}
+    scopes = {}
+    for slug, raw in records.items():
+        if lesson_available(raw, slug, preview=False):
+            scope = lesson_identity(raw, slug, lesson_skill_id(raw))
+            if scope is not None:
+                scopes[slug] = scope
+    completed = await released_assessment.completed_concept_checks(session, uid, scopes)
     items = []
     for slug in ids:
-        raw = get_lesson_dict(slug)
+        raw = records[slug]
         skill = lesson_skill_id(raw)
         title = (raw or {}).get("title", slug)
         count = 0
         eligible = lesson_available(raw, slug, preview=False)
-        if eligible and skill:
+        outcome = completed.get(slug)
+        if eligible and skill and outcome != "passed":
             rows = await released_assessment.catalog(session, uid, skill_id=skill, lesson_id=slug)
             count = next((row["available"] for row in rows if row["skill_id"] == skill), 0)
+        status = ("unreleased" if not eligible else "passed" if outcome == "passed"
+                  else "available" if count else "fresh_check_needed" if outcome == "attempted"
+                  else "no_eligible_check")
         items.append({"lesson_id": slug, "skill_id": skill, "title": title, "available": count,
-                      "status": "available" if count else "no_eligible_check" if eligible else "unreleased"})
-    return {"group_id": group_id, "status": "available" if all(x["available"] for x in items) else "coverage_gap",
+                      "status": status})
+    passed = sum(item["status"] == "passed" for item in items)
+    status = ("completed" if passed == len(items) else
+              "available" if all(item["status"] in {"available", "passed"} for item in items)
+              else "coverage_gap")
+    return {"group_id": group_id, "status": status, "passed_modules": passed,
             "modules": items}
