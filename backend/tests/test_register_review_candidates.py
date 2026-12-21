@@ -96,8 +96,9 @@ async def test_partial_apply_writes_only_unverified_metadata_and_audit(monkeypat
     from unittest.mock import AsyncMock,MagicMock
     from app import database
     from app.models.content import QuestionMetadata,TrustRecord
-    records=[raw(),{**raw(),"id":"bad","options":["a","a"]}]
+    records=[raw(),{**raw(),"id":"bad","options":["a","a"]},{**raw(),"id":["not-a-string"]}]
     plan=build_eligible_plan(BANK,records)
+    assert len(plan["excluded"]) == 2
     def result(rows):
         return SimpleNamespace(scalars=lambda:SimpleNamespace(all=lambda:rows))
     session=SimpleNamespace(execute=AsyncMock(side_effect=[result(["aptitude.quantitative"]),result([])]),

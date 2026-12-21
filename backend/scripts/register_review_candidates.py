@@ -133,7 +133,7 @@ async def apply_plan(bank, records, expected, actor, reason):
     items = current["items"]
     selected = {item["id"] for item in items}
     by_id = {q["id"]: normalize_question(q) for q in records
-             if isinstance(q, dict) and q.get("id") in selected}
+             if isinstance(q, dict) and isinstance(q.get("id"), str) and q["id"] in selected}
     async with get_session_factory()() as session:
         ids = [x["id"] for x in items]
         skill_ids = sorted({x["skill_id"] for x in items})
