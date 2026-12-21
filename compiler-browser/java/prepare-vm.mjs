@@ -1,9 +1,20 @@
 import {readFileSync, writeFileSync} from "node:fs";
 import assert from "node:assert/strict";
 
-export function prepareVm(path) {
+export function prepareVm(path, {warmStandardLibrary = false} = {}) {
   let src = readFileSync(path,"utf8").replaceAll("\r\n","\n");
-  const insert = readFileSync(new URL("./prepared-vm.rs",import.meta.url),"utf8");
+  let insert = readFileSync(new URL("./prepared-vm.rs",import.meta.url),"utf8");
+  if (warmStandardLibrary) {
+    const marker = "    Ok(PreparedVm {";
+    assert.equal(insert.split(marker).length,2);
+    insert = insert.replace(marker,`    // Initialize only JDK classes, before mounting any student bytecode or stdin.
+    // The temporary scanner reads an independent empty String and is closed.
+    vm.class("java.lang.invoke.StringConcatFactory").await?;
+    let scanner = vm.object("java.util.Scanner", "Ljava/lang/String;", &[""]).await?;
+    vm.try_invoke("java.util.Scanner", "hasNextInt()Z", &[scanner.clone()]).await?;
+    vm.invoke("java.util.Scanner", "close()V", &[scanner]).await?;
+` + marker);
+  }
   const begin = src.indexOf("    if request.action == Action::Run && !request.class_bytes.is_empty() {");
   const end = src.indexOf('        emit(&json!({"id": id, "type": "worker-stage", "stage": "execution-vm-ready"}))?;',begin);
   assert(begin>0 && end>begin && src.includes("enum Action {\n    Compile,"));

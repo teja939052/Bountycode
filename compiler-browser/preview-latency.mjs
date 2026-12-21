@@ -3,14 +3,16 @@ import assert from "node:assert/strict";
 
 const executor = process.env.BOUNTYFORGE_EXECUTOR_PREVIEW === "true";
 const preview = executor ? "https://codex-runtime-worker-product.bountycode.pages.dev" : "https://codex-runtime-worker-guest-r.bountycode.pages.dev";
-const runtime = executor ? "https://3629b407-bountycode-compiler-runtime.sridevi72901.workers.dev" : "https://bountycode-compiler-runtime.sridevi72901.workers.dev";
-const version = executor ? "ab02e46268aaee21de1bdbd160d5a156b5dbe077c860abccfd03d2ab7c3bfaa2" : "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
+const runtime = executor ? "https://fbe9dee0-bountycode-compiler-runtime.sridevi72901.workers.dev" : "https://bountycode-compiler-runtime.sridevi72901.workers.dev";
+const version = executor ? "7726fdb3a929e0135a82f957851153f50e9f5a8f3a6e7db33a18d931d259d702" : "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
 const pause = Number(process.env.BOUNTYFORGE_EDIT_MS ?? 3800);
 assert(Number.isSafeInteger(pause) && pause>=0 && pause<=30000);
 console.log({preview,runtime,version,pause});
 const rawInput = process.env.BOUNTYFORGE_RAW_STDIN === "true";
 const isolation = process.env.BOUNTYFORGE_CHECK_FILES === "true";
-console.log({rawInput,isolation});
+const edges = process.env.BOUNTYFORGE_JAVA_EDGES === "true";
+assert(!edges || (!rawInput && !isolation), "Select one Java workload");
+console.log({rawInput,isolation,edges});
 const programs = {
   java: rawInput ? `public class Main {
   static int count;
@@ -40,6 +42,38 @@ if (isolation) {
     f.write("private")
 ` + programs.python;
 }
+// Native OpenJDK 21 reference cases cover signed boundaries, dynamic String
+// identity, non-ASCII recipes, object side effects, lambdas, EOF and file isolation.
+const edgeInputs = [
+  ["-2147483648 9223372036854775807",0,-1],
+  ["2147483647 -9223372036854775808",-1,0],
+  [" 0\t17",0,17],
+  ["-21 345",-21,345],
+].map(([stdin,b,s])=>{
+  const [x,y] = stdin.trim().split(/\s+/);
+  return {stdin,expected:`[${x}][${y}]\n表:${x}界\n😀${x}\u0001x\nval=${b}/${s}/A/${+x<0}\n${x}:ok:1\n[${x}]\nfalse`};
+});
+if (edges) programs.java = String.raw`import java.util.*;
+import java.nio.file.*;
+public class Main {
+ static int calls;
+ static class Label { public String toString(){calls++;return "ok";} }
+ public static void main(String[] args) throws Exception {
+   Scanner s=new Scanner(System.in);
+   int x=s.nextInt(); long y=s.nextLong();
+   String a="[" + x + "][" + y + "]";
+   String b="[" + x + "][" + y + "]";
+   if(a==b || !a.equals(b))throw new AssertionError("identity");
+   System.out.println(a);
+   System.out.println("表:"+x+"界");
+   System.out.println("😀"+x+"\u0001x");
+   System.out.println("val="+(byte)x+"/"+(short)y+"/"+(char)65+"/"+(x<0));
+   System.out.println(x+":"+new Label()+":"+calls);
+   System.out.println(Optional.of(x).map(n->"["+n+"]").orElse("?"));
+   System.out.println(s.hasNext());
+   Files.createFile(Path.of("/tmp/java-warm-state"));
+ }
+}`;
 const browser = await chromium.launch();
 try {
   const requested = process.argv.slice(2);
@@ -78,10 +112,13 @@ try {
     }, runtime);
     const count = Number(process.env.BOUNTYFORGE_WARM_RUNS ?? 3);
     assert(Number.isInteger(count) && count>=1 && count<=100);
-    for (const input of Array.from({length:count+1},(_,i)=>[41,98,23,73][i] ?? 100+i)) {
+    const cases = edges && language==="java" ? edgeInputs : Array.from({length:count+1},(_,i)=>{
+      const input = [41,98,23,73][i] ?? 100+i;
+      return {stdin:String(input),expected:(input+1)+"/1"};
+    });
+    for (const {stdin,expected} of cases) {
       if (samples.length) await page.waitForTimeout(pause);
-      const expected = (input+1)+"/1";
-      await page.locator("#compiler-stdin").fill(input+"\n");
+      await page.locator("#compiler-stdin").fill(stdin+"\n");
       await page.getByRole("button",{name:"Run code",exact:true}).evaluate((button,expected)=>{
         button.addEventListener("click",()=>{
           window.metrics = {expected,start:performance.now(),prepared:Boolean(window.readyAt)};
@@ -104,7 +141,12 @@ try {
       }
       samples.push(measurement.ms);
     }
-    console.log(language, {firstMs:samples[0],warmMs:samples.slice(1)});
+    const warmMs = samples.slice(1);
+    const sorted = [...warmMs].sort((a,b)=>a-b);
+    const n = warmMs.length;
+    console.log(language, {firstMs:samples[0],warmMs,
+      medianMs:(sorted[Math.floor((n-1)/2)]+sorted[Math.floor(n/2)])/2,
+      p95Ms:sorted[Math.ceil(n*0.95)-1],underOneSecond:warmMs.filter(ms=>ms<1000).length});
     await page.close();
   }
 } finally { await browser.close(); }

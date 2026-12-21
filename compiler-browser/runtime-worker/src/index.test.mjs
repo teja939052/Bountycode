@@ -3,6 +3,21 @@ import assert from "node:assert/strict";
 import worker, {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PREVIOUS_RUNTIME_PREFIX, PREVIOUS_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset} from "./index.mjs";
 
 const app = PARENTS[0];
+test("JDK warmup preview cannot serve an earlier VM core or fall back for changed assets", async () => {
+  const prefix = "/versions/7726fdb3a929e0135a82f957851153f50e9f5a8f3a6e7db33a18d931d259d702/";
+  assert.equal(resolveAsset(prefix+"ristretto/runtime/a58ab04bbbc7b0da-runner.core.wasm"),null);
+  for (const path of [
+    "ristretto/BOUNTYFORGE-modified-runner.rs",
+    "ristretto/BOUNTYFORGE-integer-concat.patch",
+    "ristretto/assets/index-output-recovery.js",
+    "ristretto/assets/runtime-DA37AFVc.js",
+    "ristretto/runtime/991ca995e3b3cc96-runner.core.wasm",
+    "runtime-inventory.json"
+  ]) {
+    assert.equal(resolveAsset(prefix+path).key,prefix.slice(1)+path);
+    assert.equal((await worker.fetch(request(prefix+path),envFor({[RUNTIME_PREFIX+path]:"stale"}))).status,404);
+  }
+});
 test("image preview pins the two Java scripts and never falls back to stale ones", async () => {
   const prefix = "/versions/ab02e46268aaee21de1bdbd160d5a156b5dbe077c860abccfd03d2ab7c3bfaa2/";
   for (const path of ["runtime-inventory.json","ristretto/assets/index-output-recovery.js","ristretto/assets/runner.worker-obtgtqwn.js"]) {

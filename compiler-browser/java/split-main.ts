@@ -24,7 +24,21 @@ let busy = false;
 let compiler: Worker | undefined;
 let compilerRuns = 0;
 let executionWorker: Worker | undefined;
-let spare: {worker: Worker; ready: boolean; image: boolean} | undefined;
+type Spare = {worker: Worker; ready: boolean; image: boolean};
+const spares: Spare[] = [];
+const parallelBoot = false;
+function bootLimit() {
+  const memory = (navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 4;
+  if (memory < 4 || document.hidden) return 0;
+  return parallelBoot && memory >= 8 && navigator.hardwareConcurrency >= 8 ? 3 : 1;
+}
+function takeExecutor() {
+  const firstReady = spares.findIndex(item=>item.ready);
+  return spares.splice(Math.max(firstReady,0),1)[0];
+}
+function discardSpares() {
+  for (const entry of spares.splice(0)) entry.worker.terminate();
+}
 let compilingModules: Promise<void> | undefined;
 // Bind the preview cache to this exact ZIP and its decoded module image.
 // Only the frame owns the clean bytes. postMessage copies them into each VM.
@@ -78,8 +92,7 @@ function discardCompiler() {
   compilerRuns = 0;
 }
 function discardExecutionWorker() {
-  spare?.worker.terminate();
-  spare = undefined;
+  discardSpares();
   executionWorker?.terminate();
   executionWorker = undefined;
 }
@@ -113,26 +126,36 @@ function scheduleExecutor(current: Promise<[string, Assets]>) {
   }, 0);
 }
 function prepareExecutor(url: string, assets: Assets) {
-  if (!staticCompilerPath || persistentAssetWorker || spare ||
-      document.hidden || ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 4) < 4) return;
-  try {
-    const worker = startWorker(url);
-    spare = {worker, ready:false, image:false};
-    const reject = () => { if (spare?.worker === worker) discardExecutionWorker(); };
-    worker.onerror = worker.onmessageerror = reject;
-    worker.onmessage = ({data}) => {
-      if (spare?.worker !== worker) return;
-      if (data?.type === "executor-ready") spare.ready = true;
-      if (data?.type === "error") reject();
-    };
+  if (!staticCompilerPath || persistentAssetWorker) return;
+  // Never decompress several JDKs concurrently. Wait for the verified image
+  // before filling the additional slots, and keep the first VM independent.
+  const limit = moduleImage ? bootLimit() : Math.min(1,bootLimit());
+  while (spares.length < limit) {
     try {
-      const image = imageOwner===retained ? moduleImage : undefined;
-      worker.postMessage({prepare:true,assets:image ? [...assets,["jdk.modules",image]] : assets,
-        modules:[...immutableModules]});
-      spare.image = Boolean(image);
-    }
-    catch { worker.postMessage({prepare:true,assets}); }
-  } catch { discardExecutionWorker(); }
+      const worker = startWorker(url);
+      const spare = {worker, ready:false, image:false};
+      spares.push(spare);
+      const reject = () => {
+        const index = spares.indexOf(spare);
+        if (index < 0) return;
+        spares.splice(index,1);
+        worker.terminate();
+      };
+      worker.onerror = worker.onmessageerror = reject;
+      worker.onmessage = ({data}) => {
+        if (!spares.includes(spare)) return;
+        if (data?.type === "executor-ready") spare.ready = true;
+        if (data?.type === "error") reject();
+      };
+      try {
+        const image = imageOwner===retained ? moduleImage : undefined;
+        worker.postMessage({prepare:true,assets:image ? [...assets,["jdk.modules",image]] : assets,
+          modules:[...immutableModules]});
+        spare.image = Boolean(image);
+      }
+      catch { worker.postMessage({prepare:true,assets}); }
+    } catch { discardExecutionWorker(); return; }
+  }
 }
 function post(worker: Worker, request: Request, assets?: Assets) {
   // Do not transfer the retained original. Each worker receives its own buffers,
@@ -149,6 +172,9 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   }
   worker.postMessage({request, assets:copies}, transfers);
 }
+if (parallelBoot) document.addEventListener("visibilitychange", () => {
+  if (document.hidden) discardSpares();
+});
 addEventListener("pagehide", () => { discardCompiler(); discardExecutionWorker(); retained=undefined;moduleImage=undefined;imageOwner=undefined; compilingModules=undefined; immutableModules.clear(); clearClassCache(); });
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
@@ -300,7 +326,10 @@ addEventListener("message", async (event: MessageEvent) => {
     if(finished)return;
     if (prepareSingleUse && staticCompilerPath) {
       retainRuntimeModules(assets);
-      void prepareImage(assets).catch(()=>{}); // Standard verified ZIP loader remains available.
+      const owner = retained;
+      if (imageOwner !== owner) void prepareImage(assets).then(()=>{
+        if (parallelBoot && owner===retained && moduleImage && !finished) prepareExecutor(url,assets);
+      }).catch(()=>{}); // Standard verified ZIP loader remains available.
       if (cacheJdkImage) prepareExecutor(url,assets);
     }
     profile.immutableModuleCount=immutableModules.size;
@@ -321,8 +350,8 @@ addEventListener("message", async (event: MessageEvent) => {
       if (compiler) compiler.onmessage=null;
       if (freshReactor) discardCompiler();
       phaseChange("executionLoading","initializing"); deadline(240000);
-      const prepared = spare;
-      spare = undefined;
+      profile.readyBeforeClaim = spares.filter(s=>s.ready).length;
+      const prepared = takeExecutor();
       profile.executorPrepared = prepared?.ready ? 1 : 0;
       profile.executionJdkImageHit = prepared?.image ? 1 : 0;
       const hadExecutionWorker = Boolean(executionWorker || prepared);
@@ -336,7 +365,7 @@ addEventListener("message", async (event: MessageEvent) => {
         else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
       });
       post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},hadExecutionWorker ? undefined : assets);
-      if (prepareSingleUse && navigator.hardwareConcurrency >= 4 && ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 0) >= 4)
+      if (prepareSingleUse && !parallelBoot && navigator.hardwareConcurrency >= 4 && ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 0) >= 4)
         prepareExecutor(url, assets);
     };
     if (cached) { profile.compilerReused=0; runExecution(cached.files); return; }

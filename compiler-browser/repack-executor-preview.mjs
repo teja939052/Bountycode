@@ -9,6 +9,8 @@ import {PARENTS, RUNTIME_VERSION} from "./runtime-worker/src/index.mjs";
 import {prepareVm} from "./java/prepare-vm.mjs";
 
 const [src, dest, vmDir] = process.argv.slice(2);
+const warmStandardLibrary = process.argv[5] === "--jdk-warmup";
+assert(process.argv.length <= 5 || (process.argv.length === 6 && vmDir && warmStandardLibrary));
 assert(src && dest && !existsSync(dest));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const inventory = readFileSync(join(src,"runtime-inventory.json"));
@@ -31,6 +33,7 @@ const compile = source => transformSync(source,{loader:"ts",format:"esm",
   define:Object.fromEntries(Object.entries(flags).map(([name,value])=>["__BOUNTYFORGE_"+name+"__",JSON.stringify(value)]))}).code;
 const read = path => readFileSync(new URL(path,import.meta.url),"utf8").replaceAll("\r\n","\n");
 const bridge = compile(read("java/split-main.ts")
+  .replace("const parallelBoot = false;", "const parallelBoot = "+warmStandardLibrary+";")
   .replace('import { loadRuntime } from "../shared/runtime";','import {t as loadRuntime,n as loadWorker} from "./runtime-DA37AFVc.js";')
   .replace('import { loadWorker } from "../shared/worker-client";',"")
   .replace("const prepareSingleUse = false;", "const prepareSingleUse = true;")
@@ -57,7 +60,16 @@ assert(!resolve(dest).startsWith(resolve(src)));
 cpSync(src,dest,{recursive:true,force:false,errorOnExist:true});
 if (vmDir) {
   const rs = "ristretto/BOUNTYFORGE-modified-runner.rs";
-  prepareVm(join(dest,rs));
+  prepareVm(join(dest,rs),{warmStandardLibrary});
+  if (warmStandardLibrary) {
+    const dispatch = readFileSync(join(vmDir,"invokedynamic.rs"),"utf8").replaceAll("\r\n","\n");
+    assert.equal(sha(dispatch),"f25500ef94e1e11fd6ede64fb1e97000e17d2370ec483507c171583da8bee2b9",
+      "Expected the pinned VM with java/integer-concat.patch");
+    const path = "ristretto/BOUNTYFORGE-integer-concat.patch";
+    assert(!files.some(file=>file.path===path));
+    files.push({path});
+    updates.set(path,read("java/integer-concat.patch"));
+  }
   const source = readFileSync(join(dest,rs),"utf8").replaceAll("\r\n","\n");
   assert.equal(sha(source),sha(readFileSync(join(vmDir,"lib.rs"),"utf8").replaceAll("\r\n","\n")));
   updates.set(rs,source);
