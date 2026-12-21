@@ -1,206 +1,101 @@
-import asyncio
+"""Original mastery invariants, migrated from removed Mongo activity contracts.
 
-from app.routes import adaptive_learning as adaptive_routes
-from app.services import adaptive_learning as adaptive_service
-from app.services.adaptive_learning import (
-    _assessment_summary,
-    _calculate_mastery_score,
-    _is_mastery_evidence_activity,
-    record_learning_activity,
-)
-
-
-def test_only_server_graded_assessments_count_toward_mastery():
-    assert _is_mastery_evidence_activity({
-        "type": "quiz_answer",
-        "source": "server",
-        "success": True,
-    })
-    assert _is_mastery_evidence_activity({
-        "type": "lesson_assessment",
-        "source": "server",
-        "success": False,
-        "question_count": 10,
-        "correct_count": 4,
-    })
-    assert _is_mastery_evidence_activity({
-        "type": "diagnostic",
-        "source": "server",
-        "success": True,
-    })
+The current canonical reader is independent_summary and the BKT estimator;
+there is no client-owned mastery activity writer or Mongo skill cache.
+"""
+from types import SimpleNamespace
+from uuid import uuid4
+import pytest
+from app.routes import adaptive_learning as routes
+from app.content.curriculum_manifest import CURRICULUM_MANIFEST
+from app.services.evidence_aggregate import independent_summary
+from app.services.learner_state_engine import estimate_skill_state
 
 
-def test_engagement_and_client_telemetry_never_certify_mastery():
-    assert not _is_mastery_evidence_activity({"type": "lesson_step", "success": True})
-    # Legacy events without an explicit server provenance marker are not
-    # silently trusted: older clients could write arbitrary event types.
-    assert not _is_mastery_evidence_activity({"type": "quiz_answer", "success": True})
-    assert not _is_mastery_evidence_activity({"type": "lesson_complete", "success": True})
-    assert not _is_mastery_evidence_activity({
-        "type": "quiz_answer",
-        "source": "client_self_reported",
-        "success": True,
-    })
-    assert not _is_mastery_evidence_activity({"type": "self_reported", "success": True})
+def attempt(qid, **patch):
+    args=dict(question_id=qid,passed=True,evidence_type="independent",encounter_id=uuid4(),
+              assessment_session_id=uuid4(),attempt_number=1,
+              attempt_metadata={"server_graded":True,"trust_status":"TRUSTED","difficulty":"medium"})
+    args.update(patch)
+    return SimpleNamespace(**args)
 
 
-def test_mastery_requires_repeated_question_level_evidence():
-    one_lucky_answer = _calculate_mastery_score(1, 1)
-    five_correct_answers = _calculate_mastery_score(5, 5)
-    ten_correct_answers = _calculate_mastery_score(10, 10)
-
-    assert one_lucky_answer < 10
-    assert five_correct_answers < 50
-    assert ten_correct_answers == 45
-    assert _calculate_mastery_score(20, 20) == 100
-    assert _calculate_mastery_score(0, 10) == 5
-    assert _calculate_mastery_score(0, 0) == 0
+@pytest.mark.parametrize("patch",[
+    {"evidence_type":"assisted"},{"evidence_type":"formative"},
+    {"encounter_id":None},{"assessment_session_id":None},{"attempt_number":2},
+    {"attempt_metadata":{"server_graded":False,"trust_status":"TRUSTED"}},
+    {"attempt_metadata":{"server_graded":True,"trust_status":"UNVERIFIED"}},
+    {"passed":"true"},
+])
+def test_only_bound_independent_server_graded_evidence_counts(patch):
+    assert independent_summary([attempt("q",**patch)])["distinct_questions"]==0
 
 
-def test_mastery_score_clamps_invalid_counts():
-    assert _calculate_mastery_score(12, 10) == 45
-    assert _calculate_mastery_score(-3, 10) == 5
-    assert _calculate_mastery_score(0, -1) == 0
+def test_repeated_questions_and_families_do_not_inflate_mastery():
+    mapping={"family":"same","mapping_version":"v1"}
+    rows=[attempt("a",attempt_metadata={"server_graded":True,"trust_status":"TRUSTED","cognitive_mapping_snapshot":mapping}),
+          attempt("b",attempt_metadata={"server_graded":True,"trust_status":"TRUSTED","cognitive_mapping_snapshot":mapping}),
+          attempt("a")]
+    summary=independent_summary(rows)
+    assert summary["distinct_questions"]==1
+    assert estimate_skill_state("coding.variables",summary["observations"])["status"]=="insufficient_evidence"
 
 
-
-def test_public_activity_endpoint_discards_client_claimed_correctness(monkeypatch):
-    captured = {}
-
-    async def fake_record(_user_id, activity):
-        captured.update(activity)
-        return {"status": "success", "score_delta": 0}
-
-    monkeypatch.setattr(adaptive_routes, "record_learning_activity", fake_record)
-    response = asyncio.run(adaptive_routes.record_activity(
-        {
-            "domain_id": "sql",
-            "type": "quiz_answer",
-            "success": True,
-            "score_impact": 100,
-            "correct_count": 100,
-            "question_count": 100,
-        },
-        {"id": "learner-1"},
-    ))
-
-    assert response["mastery_updated"] is False
-    assert captured == {
-        "domain_id": "sql",
-        "type": "self_reported",
-        "success": False,
-        "score_impact": 0,
-        "source": "client_self_reported",
-    }
+def test_correct_answers_alone_do_not_certify_transfer_mastery():
+    assert independent_summary([attempt(str(i)) for i in range(20)])["level"]==4
+    assert independent_summary([])["score"]==0
 
 
-def test_activity_writer_rejects_untrusted_domain_paths():
-    result = asyncio.run(record_learning_activity(
-        "learner-1",
-        {"domain_id": "skills.$set.score", "type": "quiz_answer", "success": True},
-    ))
-    assert result["status"] == "error"
+@pytest.mark.asyncio
+async def test_public_activity_cannot_claim_grading_or_fake_persistence():
+    result=await routes.record_activity({"activity_type":"assessment","server_graded":True,
+          "score":100,"skill_id":"skills.$set.score"},{"id":"learner"})
+    assert result["recorded"] is False and result["mastery_updated"] is False
+    assert result["xp_earned"]==0 and "evidence_id" not in result
 
 
-
-def test_assessment_summary_separates_skill_score_from_domain_coverage():
-    summary = _assessment_summary({
-        "arrays_hashing": {"score": 70, "total_attempts": 10, "correct_count": 8},
-        "sql": {"score": 0, "total_attempts": 0, "correct_count": 0},
-    })
-
-    assert summary["overall_score"] == 70
-    assert summary["assessed_domains"] == 1
-    assert summary["domain_coverage_pct"] == 50
-    assert summary["total_attempts"] == 10
-    assert summary["overall_accuracy"] == 80
-
-
-def test_assessment_summary_handles_a_new_learner_without_evidence():
-    summary = _assessment_summary({
-        "arrays_hashing": {"score": 0, "total_attempts": 0, "correct_count": 0},
-        "sql": {"score": 0, "total_attempts": 0, "correct_count": 0},
-    })
-
-    assert summary["overall_score"] == 0
-    assert summary["assessed_domains"] == 0
-    assert summary["domain_coverage_pct"] == 0
+@pytest.mark.asyncio
+async def test_skill_projection_uses_canonical_evidence_and_keeps_unknown_separate(monkeypatch):
+    skill=CURRICULUM_MANIFEST.domains[0].topics[0].atomic_skills[0]
+    async def states(uid):
+        assert uid=="learner"
+        return [{"name":skill.id,"status":"developing","mastery_probability":0.45,
+                 "mastery_level":"level_1","distinct_questions":4}]
+    monkeypatch.setattr(routes.skill_assessment,"get_user_skills",states)
+    result=await routes.get_skill_assessment({"id":"learner"})
+    assert result["skills"][skill.id]["score"]==45
+    assert result["assessed_skills"]==1
+    assert (await routes.get_weak_areas({"id":"learner"}))["count"]==1
+    assert all(not s["assessed"] for k,s in result["skills"].items() if k!=skill.id)
 
 
-
-class _Cursor:
-    def __init__(self, documents):
-        self.documents = documents
-
-    async def to_list(self, _limit):
-        return list(self.documents)
-
-
-class _Collection:
-    def __init__(self, documents=None):
-        self.documents = documents or []
-
-    def find(self, _query):
-        return _Cursor(self.documents)
+@pytest.mark.asyncio
+async def test_no_evidence_does_not_make_every_domain_weak(monkeypatch):
+    async def states(uid):return []
+    monkeypatch.setattr(routes.skill_assessment,"get_user_skills",states)
+    assert (await routes.get_skill_assessment({"id":"learner"}))["assessed_skills"]==0
+    assert (await routes.get_weak_areas({"id":"learner"}))["weak_areas"]==[]
 
 
-class _Cache:
-    async def get(self, *_args):
-        return None
-
-    async def set(self, *_args, **_kwargs):
-        return None
-
-
-def test_assess_user_skills_ignores_lesson_completion_and_step_engagement(monkeypatch):
-    monkeypatch.setattr(adaptive_service, "cache", _Cache())
-    monkeypatch.setattr(adaptive_service, "solved_problems_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "submissions_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "question_answers_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "learning_progress_collection", _Collection([
-        {
-            "user_id": "learner-1",
-            "activities": [
-                {"domain_id": "arrays_hashing", "type": "lesson_step", "success": True},
-                {"domain_id": "arrays_hashing", "type": "lesson_complete", "success": True},
-                {"domain_id": "arrays_hashing", "type": "self_reported", "success": True},
-            ],
-        }
-    ]))
-
-    result = asyncio.run(adaptive_service.assess_user_skills("learner-1"))
-
-    skill = result["skills"]["arrays_hashing"]
-    assert skill["total_attempts"] == 0
-    assert skill["score"] == 0
-    assert result["assessed_domains"] == 0
-    assert result["domain_coverage_pct"] == 0
+@pytest.mark.asyncio
+async def test_compatibility_today_delegates_to_canonical_planner(monkeypatch):
+    async def plan(uid):
+        assert uid=="learner"
+        return {"status":"no_released_content","missions":[],"date":"2026-12-21","scheduled_minutes":0}
+    monkeypatch.setattr(routes.daily_planner,"get_daily_plan",plan)
+    result=await routes.get_daily_plan(user={"id":"learner"})
+    assert result["missions"]==[] and result["status"]=="no_released_content"
+    assert result["total_estimated_minutes"]==0
 
 
-def test_assess_user_skills_counts_server_graded_assessment_questions(monkeypatch):
-    monkeypatch.setattr(adaptive_service, "cache", _Cache())
-    monkeypatch.setattr(adaptive_service, "solved_problems_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "submissions_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "question_answers_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "learning_progress_collection", _Collection([
-        {
-            "user_id": "learner-1",
-            "activities": [{
-                "domain_id": "sql",
-                "type": "lesson_assessment",
-                "source": "server",
-                "success": True,
-                "question_count": 10,
-                "correct_count": 8,
-            }],
-        }
-    ]))
-
-    result = asyncio.run(adaptive_service.assess_user_skills("learner-1"))
-
-    skill = result["skills"]["sql"]
-    assert skill["total_attempts"] == 10
-    assert skill["correct_count"] == 8
-    assert skill["accuracy"] == 80
-    assert skill["score"] == 37
-    assert result["assessed_domains"] == 1
+@pytest.mark.asyncio
+async def test_high_bkt_probability_does_not_mark_transfer_mastery_complete(monkeypatch):
+    skill=CURRICULUM_MANIFEST.domains[0].topics[0].atomic_skills[0]
+    async def states(uid):
+        return [{"name":skill.id,"status":"mastered","mastery_probability":0.98,
+                 "mastery_level":"level_4","distinct_questions":20}]
+    monkeypatch.setattr(routes.skill_assessment,"get_user_skills",states)
+    result=await routes.get_skill_assessment({"id":"learner"})
+    assert result["skills"][skill.id]["mastery_verified"] is False
+    path=await routes.get_learning_path(user={"id":"learner"})
+    assert next(s for s in path["path"] if s["skill_id"]==skill.id)["status"]=="in_progress"

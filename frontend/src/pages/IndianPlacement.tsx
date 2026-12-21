@@ -369,7 +369,8 @@ function ReadinessTab({ companyId, readiness }) {
   }, [companyId]);
 
   const d = readiness?.data || readiness || {};
-  const overall = d.overall_readiness ?? d.overall ?? 0;
+  const overall = d.overall_readiness ?? d.overall ?? null;
+  const measuredCoverage = d.readiness?.measurement_coverage;
   const level = d.readiness_level || "";
   const categories = d.categories || d.category_scores || {};
   const target = d.target_readiness;
@@ -381,16 +382,18 @@ function ReadinessTab({ companyId, readiness }) {
       <Card rarity="rare" hoverEffect={false}>
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-display font-bold text-xs uppercase tracking-widest text-gray-500">Your Readiness</h3>
-          <span className="text-xs font-mono text-cyber-blue">{level || "Calculating..."}</span>
+          <span className="text-xs font-mono text-cyber-blue">{level === "blueprint_unverified" ? "Blueprint not verified" : level || "Not assessed"}</span>
         </div>
         <div className="mb-4">
           <div className="flex items-center justify-between text-sm mb-2">
-            <span className="text-4xl font-black stat-numeral text-text-primary">{Math.round(overall)}%</span>
+            <span className="text-4xl font-black stat-numeral text-text-primary">{typeof overall === "number" ? Math.round(overall) + "%" : "Not assessed"}</span>
             <span className="text-sm text-gray-500">Overall for {companyId?.toUpperCase()}</span>
           </div>
-          <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+          {typeof overall === "number" ? <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
             <div className="h-full rounded-full bg-cyber-blue transition-all duration-700 ease-out" style={{ width: `${Math.min(100, Math.max(0, overall))}%` }} />
-          </div>
+          </div> : typeof measuredCoverage === "number" ? <p className="text-sm text-gray-600">
+            {d.readiness.measured_skills} of {d.readiness.required_skills} relevant skills have evidence. This is coverage, not a company readiness score.
+          </p> : <p className="text-sm text-gray-600">No verified readiness score is available.</p>}
         </div>
         {blockers.length > 0 && (
           <div className="mb-4 rounded-xl border border-red-500/20 bg-red-500/10 p-4">

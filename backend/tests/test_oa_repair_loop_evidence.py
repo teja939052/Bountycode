@@ -25,6 +25,11 @@ import uuid
 import pytest
 from datetime import datetime, timezone
 from httpx import ASGITransport, AsyncClient
+# Historical Mongo-only evidence run. PostgreSQL canonical repair journey is
+# maintained in test_independent_assessment_postgres.py; timed mock runtime
+# coverage is test_company_mocks_runtime.py. Do not install a retired DB stack
+# merely to collect this obsolete test or treat it as a passing release gate.
+pytest.skip("Historical Mongo OA evidence harness; PostgreSQL OA parity remains unverified", allow_module_level=True)
 from mongomock_motor import AsyncMongoMockClient
 
 from app.database import (

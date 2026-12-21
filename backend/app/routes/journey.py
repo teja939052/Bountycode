@@ -47,7 +47,7 @@ async def get_journey_state(user=Depends(get_current_user)):
         "readiness": readiness,
         "next_action": next_action,
         "total_skills": len(skills),
-        "mastered_skills": sum(1 for s in skills if s.get("mastery_probability", 0) >= 0.80),
+        "mastered_skills": sum(1 for s in skills if s.get("status") != "insufficient_evidence" and s.get("mastery_level") == "level_5"),
         "assessed_skills": sum(1 for s in skills if s.get("status") != "insufficient_evidence"),
     }
 
@@ -78,9 +78,9 @@ async def get_roadmap(company: Optional[str] = None, user=Depends(get_current_us
             "skill_name": s["name"],
             "domain": s.get("topic", ""),
             "topic": s.get("topic", ""),
-            "current_score": round(s.get("mastery_probability", 0) * 100, 1),
+            "current_score": 0 if s.get("status") == "insufficient_evidence" else round(s.get("mastery_probability", 0) * 100, 1),
             "target_score": 80,
-            "status": "mastered" if s.get("mastery_probability", 0) >= 0.80
+            "status": "not_started" if s.get("status") == "insufficient_evidence" else "mastered" if s.get("mastery_level") == "level_5"
                        else ("developing" if s.get("mastery_probability", 0) >= 0.30
                             else ("assessed" if s.get("status") != "insufficient_evidence"
                                  else "not_started")),

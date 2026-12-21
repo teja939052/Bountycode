@@ -32,3 +32,22 @@ test("all existing authored question visual models are replayable by the shared 
  assert.equal(single,1129);
  assert.equal(walkthroughs,4969);
 });
+
+test("the source-derived private draft bundle is compatible with the visual model contract",async()=>{
+ const {gunzipSync}=await import("node:zlib");
+ const bundle=JSON.parse(gunzipSync(readFileSync(new URL("question_visual_drafts/rollout_v1.json.gz",root))));
+ let items=0,replays=0;
+ for(const b of bundle.batches)for(const item of b.items){
+  assert.equal(item.review_status,"UNVERIFIED");
+  assert.equal(item.publication_authorized,false);
+  assert.equal(item.execution_verified,false);
+  items++;
+  if(item.solution_frames.length>=2){
+   const run=reviewedRun({version:"practice-walkthrough-v1",title:"Draft explanation",frames:item.solution_frames,
+    complexity:null,provenance:"authored_model",execution_verified:false});
+   assert.ok(run,item.id);replays++;
+  }
+ }
+ assert.equal(items,5156);
+ assert.equal(replays,4383);
+});

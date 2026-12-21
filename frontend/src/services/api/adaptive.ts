@@ -26,7 +26,7 @@ export const adaptiveApi = {
     return request(`/api/v1/adaptive/learning-path${params}`);
   },
 
-  getReadinessScore(company: string | null = null): Promise<{ score: number }> {
+  getReadinessScore(company: string | null = null): Promise<{ score: number | null }> {
     const params = company ? `?company=${encodeURIComponent(company)}` : "";
     return request(`/api/v1/adaptive/readiness${params}`);
   },
