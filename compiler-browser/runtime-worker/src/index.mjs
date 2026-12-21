@@ -12,7 +12,8 @@ const JVM_PREVIEW = "9c857cc1340e48b50ae2f751f7abdc853a2201b101fa92819df8d836024
 const jvmChanges = new Set(["runtime-inventory.json", "ristretto/BOUNTYFORGE-modified-runner.rs",
   "ristretto/assets/runner.worker-obtgtqwn.js","ristretto/assets/runtime-DA37AFVc.js",
   "ristretto/runtime/a58ab04bbbc7b0da-runner.core.wasm"]);
-const versions = [JVM_PREVIEW, EXECUTOR_PREVIEW, RUNTIME_VERSION, PREVIOUS_RUNTIME_VERSION, BASE_RUNTIME_VERSION];
+const OVERLAP_PREVIEW = "adeadb16b9183f3d14ef034a903a865d2f63c6d2e80858340743211026ee874c";
+const versions = [OVERLAP_PREVIEW, JVM_PREVIEW, EXECUTOR_PREVIEW, RUNTIME_VERSION, PREVIOUS_RUNTIME_VERSION, BASE_RUNTIME_VERSION];
 const PARENTS = [
   "https://bountycode.pages.dev",
   "https://release-bountyforge-integrat.bountycode.pages.dev",
@@ -105,6 +106,10 @@ function resolveAsset(pathname) {
   if (!(path === "_headers" || path === "serve-host.mjs" ||
       path === "runtime-inventory.json" || path === "host-policy.json" ||
       path.startsWith("bountyforge/") || path.startsWith("ristretto/"))) return null;
+  if (version === OVERLAP_PREVIEW) {
+    if (changed.has(path)) return {path, key: `versions/${version}/${path}`, version};
+    version = JVM_PREVIEW;
+  }
   if (version === JVM_PREVIEW) {
     if (jvmChanges.has(path)) return {path, key: `versions/${version}/${path}`, version};
     if (path === "ristretto/runtime/5f65038c03163469-runner.core.wasm") return null;

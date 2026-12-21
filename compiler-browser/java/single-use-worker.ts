@@ -4,13 +4,16 @@ import type { Request } from "./protocol";
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
 type Assets = Parameters<typeof createEngine>[0];
-type Message = { prepare: true; assets: Assets } | { request: Request; assets?: Assets };
+type Modules = [string, WebAssembly.Module][];
+type Message = { prepare: true; assets: Assets; modules?: Modules } | { request: Request; assets?: Assets };
 let engine: ReturnType<typeof createEngine> | undefined;
 let consumed = false;
 const prepareJvm = false;
 
-async function initialize(assets: Assets, preparing: boolean) {
+let moduleHits = 0;
+async function initialize(assets: Assets, preparing: boolean, modules?: Modules) {
   let ready = false;
+  const known = new Map(modules);
   const instance = await createEngine(assets, event => {
     // Zero belongs to the empty, internal preparation request only.
     if (prepareJvm && preparing && event.id === 0) {
@@ -18,7 +21,12 @@ async function initialize(assets: Assets, preparing: boolean) {
       return;
     }
     scope.postMessage(event);
-  });
+  }, known.size ? async (name:string, bytes:Uint8Array<ArrayBuffer>) => {
+    const module = known.get(name);
+    if (!module) return WebAssembly.compile(bytes);
+    moduleHits++;
+    return module;
+  } : undefined);
   if (prepareJvm && preparing) {
     const init: Request = {id:0, action:"prepare", language:"java", javaVersion:21,
       className:"Main", source:"", stdin:""};
@@ -37,7 +45,7 @@ scope.onmessage = async ({ data }: MessageEvent<Message>) => {
     if (!preparing) consumed = true;
     if (!engine) {
       if (!data.assets) throw Error("Missing Java assets");
-      engine = initialize(data.assets, preparing);
+      engine = initialize(data.assets, preparing, preparing ? data.modules : undefined);
     }
     const instance = await engine;
     if (preparing) {
@@ -45,6 +53,7 @@ scope.onmessage = async ({ data }: MessageEvent<Message>) => {
       return;
     }
     if (data.request.action !== "run") throw Error("Only execution is supported");
+    if (moduleHits) scope.postMessage({id,type:"module-handoff-profile",hits:moduleHits,misses:0});
     await instance.execute(data.request);
   } catch (error) {
     scope.postMessage({ id, type: "error", fatal: true,

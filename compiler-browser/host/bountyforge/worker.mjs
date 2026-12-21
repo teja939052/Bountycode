@@ -8,9 +8,12 @@ let chunkRuntimePromise;
 let runtimeCachePromise;
 let runtimeProgress;
 let pyodidePromise;
-function preparePython() {
+let restoredPython = false;
+function preparePython(snapshot, capture = false) {
   return pyodidePromise ??= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
-    loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
+    loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href,
+      ...(snapshot ? {_loadSnapshot:snapshot} : capture ? {_makeSnapshot:true} : {})})
+    .then(py => { restoredPython = Boolean(snapshot); return py; }));
 }
 let browserCcPromise;
 let wasiPromise;
@@ -165,9 +168,20 @@ async function installChunkedRuntimeFetch() {
   })();
   return chunkRuntimePromise;
 }
-self.onmessage = async ({data:{type,language,code,stdin}}) => {
+self.onmessage = async ({data:{type,language,code,stdin,snapshot,capture}}) => {
   if (type === "prefetch" && language === "python") {
-    try { await preparePython(); send({type:"prefetch-ready", language}); }
+    try {
+      const py = await preparePython(snapshot,capture);
+      if (capture && !snapshot) {
+        // Only during trusted bootstrap, before the frame sends any student data.
+        try {
+          const bytes = py.makeMemorySnapshot();
+          if (bytes instanceof Uint8Array && bytes.byteLength <= 32*1024*1024)
+            send({type:"python-bootstrap",bytes}, [bytes.buffer]);
+        } catch { /* Snapshot support is optional. */ }
+      }
+      send({type:"prefetch-ready", language});
+    }
     catch { send({type:"prefetch-failed", language}); }
     return;
   }
@@ -221,6 +235,7 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       const prepared = Boolean(pyodidePromise);
       const initStart = performance.now();
       const py = await preparePython();
+      profile.phases.pythonSnapshotRestored = Number(restoredPython);
       profile.phases.runtimeInitializationMs = Math.round(performance.now() - initStart);
       send({type:"runtime-metrics", language, reused:prepared, initializationCount:prepared ? 0 : 1});
       const bytes = new TextEncoder().encode(stdin);

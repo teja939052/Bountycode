@@ -24,6 +24,16 @@ let compiler: Worker | undefined;
 let compilerRuns = 0;
 let executionWorker: Worker | undefined;
 let spare: {worker: Worker; ready: boolean} | undefined;
+let compilingModules: Promise<void> | undefined;
+// Capture only version-verified runtime bytes. Never accept executable modules
+// back from an execution worker or share an instance, memory, or a WASI root.
+function retainRuntimeModules(assets: Assets) {
+  compilingModules ??= Promise.all(assets.filter(([name])=>name.endsWith(".wasm"))
+    .map(async ([name, bytes]) => {
+      const module = await WebAssembly.compile(bytes);
+      if (retained) immutableModules.set(name,module);
+    })).then(()=>{},()=>{ compilingModules = undefined; });
+}
 let nextId = 0;
 let idle: ReturnType<typeof setTimeout> | undefined;
 let retained: Promise<[string, Assets]> | undefined;
@@ -86,7 +96,8 @@ function prepareExecutor(url: string, assets: Assets) {
       if (data?.type === "executor-ready") spare.ready = true;
       if (data?.type === "error") reject();
     };
-    worker.postMessage({prepare:true,assets});
+    try { worker.postMessage({prepare:true,assets,modules:[...immutableModules]}); }
+    catch { worker.postMessage({prepare:true,assets}); }
   } catch { discardExecutionWorker(); }
 }
 function post(worker: Worker, request: Request, assets?: Assets) {
@@ -104,7 +115,7 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   }
   worker.postMessage({request, assets:copies}, transfers);
 }
-addEventListener("pagehide", () => { discardCompiler(); discardExecutionWorker(); retained=undefined; immutableModules.clear(); clearClassCache(); });
+addEventListener("pagehide", () => { discardCompiler(); discardExecutionWorker(); retained=undefined; compilingModules=undefined; immutableModules.clear(); clearClassCache(); });
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
@@ -152,7 +163,8 @@ addEventListener("message", async (event: MessageEvent) => {
     }
     phaseChange("finished");
     busy=false;
-    idle=setTimeout(()=>{discardCompiler();discardExecutionWorker();retained=undefined;immutableModules.clear();clearClassCache();},60000);
+    idle=setTimeout(()=>{discardCompiler();discardExecutionWorker();retained=undefined;compilingModules=undefined;immutableModules.clear();clearClassCache();},60000);
+    if (type !== "result" || exit !== 0) discardExecutionWorker();
     if (prepareSingleUse && type === "result" && exit === 0 && retained && staticCompilerPath && !persistentAssetWorker) {
       scheduleExecutor(retained);
     }
@@ -211,7 +223,7 @@ addEventListener("message", async (event: MessageEvent) => {
         return;
       }
       if(raw.type==="module-handoff-profile"){
-        if(shareModules && Number.isSafeInteger(raw.hits) && raw.hits>=0 && raw.hits<=32 &&
+        if((shareModules || prepareSingleUse) && Number.isSafeInteger(raw.hits) && raw.hits>=0 && raw.hits<=32 &&
            Number.isSafeInteger(raw.misses) && raw.misses>=0 && raw.misses<=32){
           const prefix=worker===compiler?"compiler":"execution";
           profile[prefix+"ModuleHits"]=raw.hits;
@@ -252,6 +264,7 @@ addEventListener("message", async (event: MessageEvent) => {
     if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;throw e;});
     const [url,assets]=await retained;
     if(finished)return;
+    if (prepareSingleUse && staticCompilerPath) retainRuntimeModules(assets);
     profile.immutableModuleCount=immutableModules.size;
     if(freshReactor&&prefetch){finish("result",0);return;}
     profile.assetsMs=Math.round(performance.now()-started);
@@ -284,6 +297,8 @@ addEventListener("message", async (event: MessageEvent) => {
         else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
       });
       post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},hadExecutionWorker ? undefined : assets);
+      if (prepareSingleUse && navigator.hardwareConcurrency >= 4 && ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 0) >= 4)
+        prepareExecutor(url, assets);
     };
     if (cached) { profile.compilerReused=0; runExecution(cached.files); return; }
     if(compilerRuns>=20)discardCompiler();

@@ -250,6 +250,9 @@ try {
         cpSync(join(root,"java/fresh-worker.ts"),join(web,"shared/runner.worker.ts"));
       }
       if (prepareJavaExecutor) {
+        replaceOnce(engine,"export async function createEngine(assets: Assets, emit: (event: Event) => void) {",
+          "export async function createEngine(assets: Assets, emit: (event: Event) => void, getModule?: (name:string, bytes:Uint8Array<ArrayBuffer>) => Promise<WebAssembly.Module>) {");
+        replaceOnce(engine,"    return compileCachedModule(name, bytes);","    return getModule ? getModule(name, bytes) : compileCachedModule(name, bytes);");
         cpSync(join(root,"java/single-use-worker.ts"),join(web,"shared/runner.worker.ts"));
         replaceOnce(join(web,"shared/protocol.ts"),"action: 'compile' | 'check' | 'run' | 'jshell';","action: 'compile' | 'check' | 'run' | 'jshell' | 'prepare';");
       }

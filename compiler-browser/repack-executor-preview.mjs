@@ -37,9 +37,13 @@ const bridge = compile(read("java/split-main.ts")
 const handler = compile(read("java/single-use-worker.ts")
   .replace("const prepareJvm = false;", "const prepareJvm = "+Boolean(vmDir)+";")
   .replace('import { createEngine } from "./engine";','const createEngine = bf;'));
+const engine = original.toString().slice(0,start)
+  .replace("function bf(e,t){","function bf(e,t,getModule){")
+  .replace("return dr(e,t)","return getModule ? getModule(e,t) : dr(e,t)");
+assert(engine.includes("getModule(e,t)") && engine.includes("function bf(e,t,getModule)"));
 const updates = new Map([
   [main,bridge],
-  [runner,original.toString().slice(0,start)+"\n"+handler+"\nexport{o as t};\n"],
+  [runner,engine+"\n"+handler+"\nexport{o as t};\n"],
   ...["frame.mjs","worker.mjs"].map(file=>["bountyforge/"+file,read("host/bountyforge/"+file)])
 ]);
 assert(!resolve(dest).startsWith(resolve(src)));

@@ -64,7 +64,7 @@ function preconnectCompiler(origin: string) {
   preconnectedOrigin = origin;
 }
 // C and C++ share a trusted compiler and a language-keyed program cache.
-// Python is deliberately never pooled: its interpreter is guest-mutable.
+// Python may retain a frame with a pristine bootstrap image, never a used interpreter.
 export function compilerPoolKey(origin: string, language: BrowserLanguage): string {
   return origin + ":" + (language === "c" || language === "cpp" ? "native" : language);
 }
@@ -299,6 +299,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let executionTimer: number | undefined;
     let executionPhaseStarted = false;
     let ccSplitWorkers = false;
+    let disposablePython = false;
     const cleanup = (removeFrame = false) => {
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
       if (helloRetry !== undefined) clearInterval(helloRetry);
@@ -311,7 +312,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     const finish = (error?: Error, result?: PracticeResult) => {
       if (settled) return;
       settled = true;
-      cleanup(language === "python" || Boolean(error) || result?.exit_code === 124);
+      cleanup((language === "python" && !disposablePython) || Boolean(error) || result?.exit_code === 124);
       if (error) reject(error); else resolve(result!);
     };
     const cancel = () => finish(new Error("Run cancelled."));
@@ -322,6 +323,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       if (message.type === "ready" && !sent) {
         sent = true;
         ccSplitWorkers = (language === "c" || language === "cpp") && message.ccSplitWorkers === true;
+        disposablePython = language === "python" && message.pythonDisposable === true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         if (helloRetry !== undefined) clearInterval(helloRetry);
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);

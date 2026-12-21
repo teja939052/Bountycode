@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 
 const executor = process.env.BOUNTYFORGE_EXECUTOR_PREVIEW === "true";
 const preview = executor ? "https://codex-runtime-worker-product.bountycode.pages.dev" : "https://codex-runtime-worker-guest-r.bountycode.pages.dev";
-const runtime = executor ? "https://d97c2b1e-bountycode-compiler-runtime.sridevi72901.workers.dev" : "https://bountycode-compiler-runtime.sridevi72901.workers.dev";
-const version = executor ? "9c857cc1340e48b50ae2f751f7abdc853a2201b101fa92819df8d8360247a0fb" : "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
+const runtime = executor ? "https://cb610679-bountycode-compiler-runtime.sridevi72901.workers.dev" : "https://bountycode-compiler-runtime.sridevi72901.workers.dev";
+const version = executor ? "adeadb16b9183f3d14ef034a903a865d2f63c6d2e80858340743211026ee874c" : "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
 const pause = Number(process.env.BOUNTYFORGE_EDIT_MS ?? 3800);
 assert(Number.isSafeInteger(pause) && pause>=0 && pause<=30000);
 console.log({preview,runtime,version,pause});
@@ -76,7 +76,9 @@ try {
           window.metrics.ms ??= performance.now() - window.metrics.start;
       }).observe(output,{childList:true,subtree:true,characterData:true});
     }, runtime);
-    for (const input of [41,98,23,73]) {
+    const count = Number(process.env.BOUNTYFORGE_WARM_RUNS ?? 3);
+    assert(Number.isInteger(count) && count>=1 && count<=100);
+    for (const input of Array.from({length:count+1},(_,i)=>[41,98,23,73][i] ?? 100+i)) {
       if (samples.length) await page.waitForTimeout(pause);
       const expected = (input+1)+"/1";
       await page.locator("#compiler-stdin").fill(input+"\n");

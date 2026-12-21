@@ -3,11 +3,24 @@ import {createProgramCache,validProgram} from "./cc-program-cache.mjs";
 const protocol = "bountyforge-v1";
 let active = false;
 let worker;
+let pythonBootstrap;
+let captureAttempted = false;
+const canCapture = (navigator.deviceMemory ?? 4) >= 4;
+function bootstrapRequest() {
+  const capture = canCapture && !captureAttempted;
+  captureAttempted = true;
+  return {type:"prefetch",language:"python",capture,snapshot:pythonBootstrap};
+}
+function acceptBootstrap(data, request) {
+  if (request.capture && !pythonBootstrap && data.bytes instanceof Uint8Array &&
+      data.bytes.buffer instanceof ArrayBuffer && data.bytes.buffer.byteLength <= 32*1024*1024)
+    pythonBootstrap = data.bytes;
+}
 let ccCompiler;
 let ccGuest;
 const programs=createProgramCache();
 function discardCcCompiler(){ccGuest?.terminate();ccGuest=undefined;ccCompiler?.terminate();ccCompiler=undefined;}
-function disposeRuntime(){active=false;discardCcCompiler();programs.clear();worker?.terminate();worker=undefined;}
+function disposeRuntime(){active=false;pythonBootstrap=undefined;discardCcCompiler();programs.clear();worker?.terminate();worker=undefined;}
 addEventListener("pagehide",()=>disposeRuntime());
 function isAllowedParent(origin) {
   if (allowedParents.includes(origin)) return true;
@@ -26,7 +39,7 @@ addEventListener("message", (event) => {
     return;
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "hello") {
-    send(event.origin, {type:"ready",ccSplitWorkers:splitCc,pythonPrewarm:true});
+    send(event.origin, {type:"ready",ccSplitWorkers:splitCc,pythonPrewarm:true,pythonDisposable:true});
     return;
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "prefetch" && ["c","cpp","python"].includes(m.language) && typeof m.id === "string") {
@@ -39,13 +52,15 @@ addEventListener("message", (event) => {
       if (nativeSplit) ccCompiler??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
       else worker??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
       target=nativeSplit?ccCompiler:worker;
+      const request = m.language==="python" ? bootstrapRequest() : {type:"prefetch",language:m.language};
       timer=setTimeout(()=>complete(false),240000);
       target.onmessage = ({data}) => {
+        if (data?.type==="python-bootstrap") { acceptBootstrap(data,request); return; }
         if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") complete(data.type==="prefetch-ready");
         else if (["runtime-progress","runtime-stage","runtime-profile"].includes(data?.type)) send(origin, {id:m.id, ...data});
       };
       target.onerror=target.onmessageerror=()=>complete(false);
-      target.postMessage({type:"prefetch", language:m.language});
+      target.postMessage(request);
     } catch { complete(false); }
     return;
   }
@@ -125,10 +140,22 @@ addEventListener("message", (event) => {
     send(origin, {id:m.id, ...message});
   }
   try {
+    const bootstrap = !worker && m.language==="python" ? bootstrapRequest() : undefined;
     if (!worker) worker = new Worker(new URL("./worker.mjs", import.meta.url), {type:"module"});
+    const run = () => worker.postMessage({language:m.language, code:m.code, stdin:m.stdin});
+    let awaitingBootstrap = Boolean(bootstrap);
     send(origin, {id:m.id, type:"phase", phase:"initializing"});
     timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: browser runtime exceeded its deadline", exit_code:124, execution_time:240}}, true), 240000);
     worker.onmessage = ({data}) => {
+      if (awaitingBootstrap) {
+        if (data?.type==="python-bootstrap") acceptBootstrap(data,bootstrap);
+        if (data?.type==="prefetch-failed") {
+          pythonBootstrap=undefined;
+          finish({type:"unavailable"},true);
+        }
+        if (data?.type==="prefetch-ready") { awaitingBootstrap=false; run(); }
+        return;
+      }
       if (data?.type === "result" || data?.type === "unavailable") finish(data, m.language === "python");
       else if (data?.type === "runtime-progress") send(origin, {id:m.id, ...data});
       else if (data?.type === "runtime-metrics") send(origin, {id:m.id, ...data});
@@ -141,8 +168,9 @@ addEventListener("message", (event) => {
         send(origin, {id:m.id, type:"phase", phase:"executing"});
       }
     };
-    worker.onerror = () => { worker = undefined; finish({type:"unavailable"}); };
-    worker.postMessage({language:m.language, code:m.code, stdin:m.stdin});
+    worker.onerror = worker.onmessageerror = () => finish({type:"unavailable"},true);
+    if (bootstrap) worker.postMessage(bootstrap);
+    else run();
   } catch { finish({type:"unavailable"}); }
 });
 // Do not broadcast to every configured parent. Browsers report a
@@ -151,4 +179,4 @@ addEventListener("message", (event) => {
 // The parent sends hello retries, so a missing ancestor-origin hint remains
 // recoverable without weakening the allowlist.
 const ancestorOrigin = globalThis.location?.ancestorOrigins?.[0] || "";
-if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc,pythonPrewarm:true});
+if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc,pythonPrewarm:true,pythonDisposable:true});

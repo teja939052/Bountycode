@@ -3,6 +3,17 @@ import assert from "node:assert/strict";
 import worker, {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PREVIOUS_RUNTIME_PREFIX, PREVIOUS_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset} from "./index.mjs";
 
 const app = PARENTS[0];
+test("isolated worker preview pins all changed scripts and inherits only the pristine JVM core", async () => {
+  const prefix = "/versions/adeadb16b9183f3d14ef034a903a865d2f63c6d2e80858340743211026ee874c/";
+  const core = "ristretto/runtime/a58ab04bbbc7b0da-runner.core.wasm";
+  assert.equal(resolveAsset(prefix + core).version, "9c857cc1340e48b50ae2f751f7abdc853a2201b101fa92819df8d8360247a0fb");
+  for (const path of ["runtime-inventory.json","bountyforge/frame.mjs","bountyforge/worker.mjs",
+    "ristretto/assets/index-output-recovery.js","ristretto/assets/runner.worker-obtgtqwn.js"]) {
+    assert.equal(resolveAsset(prefix + path).key,prefix.slice(1) + path);
+    const env = envFor({[RUNTIME_PREFIX+path]:"stale"});
+    assert.equal((await worker.fetch(request(prefix+path),env)).status,404);
+  }
+});
 test("pristine VM preview cannot mix a new bridge with the old core", async () => {
   const prefix = "/versions/9c857cc1340e48b50ae2f751f7abdc853a2201b101fa92819df8d8360247a0fb/";
   const loader = "ristretto/assets/runtime-DA37AFVc.js";
