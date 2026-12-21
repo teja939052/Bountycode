@@ -52,7 +52,7 @@ def analyze_python_structure(code):
     except SyntaxError as exc:
         line = exc.lineno if isinstance(exc.lineno, int) else None
         return _failure("Python syntax could not be parsed.",
-                        {"kind": "syntax", "line": line, "message": str(exc.msg)[:240]})
+                        {"kind": "syntax", "line": line, "column": exc.offset if isinstance(exc.offset, int) and exc.offset > 0 else None, "message": str(exc.msg)[:240]})
     except (ValueError, RecursionError, MemoryError, UnicodeError):
         return _failure("Source cannot be parsed within analysis limits.")
 
@@ -74,10 +74,11 @@ def analyze_python_structure(code):
     if not nodes:
         return _failure("No statements were found.")
     steps = []
+    node_ids = {id(node): i for i, (node, _, _) in enumerate(nodes[:MAX_EVENTS], 1)}
     for i, (node, parent, depth) in enumerate(nodes[:MAX_EVENTS], 1):
         kind = type(node).__name__
         steps.append({"step": i, "line": node.lineno, "node_type": kind,
-                      "source_structure": {"depth": depth,
+                      "source_structure": {"node_id": i, "parent_id": node_ids.get(id(parent)), "depth": depth,
                           "end_line": node.end_lineno or node.lineno,
                           "parent_line": parent.lineno if parent is not None else None,
                           "parent_kind": type(parent).__name__ if parent is not None else None},

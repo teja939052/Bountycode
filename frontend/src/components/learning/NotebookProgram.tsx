@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from "react";
 import {browserCompilerEnabled, runBrowserCode, type PracticeResult} from "../../services/browserCompiler";
 import {diagnoseObservation} from "../../utils/runtimeEvidence.mjs";
 import CodeTracer from "./CodeTracer";
-import DiagnosticHints from "./DiagnosticHints";
+import BrowserDiagnosticReview from "./BrowserDiagnosticReview";
 import "./cresnelReview.css";
 
 /** Unscored transfer only. Never submit this observation to the assessment API. */
@@ -74,8 +74,7 @@ export default function NotebookProgram({source, language, illustrativeOutput}:{
         <pre className="cr-code">{[result.compile_error,result.stderr,result.stdout].filter(Boolean).join("\n") || "No output"}</pre>
         {result.output_truncated && <p>Output was truncated.</p>}
         {compareBaseline && <p>{normalize(result.stdout ?? "") === normalize(illustrativeOutput!) ? "Browser output matches the authored example." : "Browser output differs from the authored example; review the implementation and runtime."} This is formative feedback, not a trusted grade.</p>}
-        {diagnostic && <><p>{diagnostic.line && "Line " + diagnostic.line + " · "}{diagnostic.hint}</p>
-          <DiagnosticHints kind={diagnostic.kind}/></>}
+        {diagnostic && <BrowserDiagnosticReview diagnostic={diagnostic} code={code}/>}
       </>}
     </div>
     {inspect && <CodeTracer code={code} language={language} stdin={stdin}/>}

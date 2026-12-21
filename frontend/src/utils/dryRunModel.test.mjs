@@ -32,3 +32,12 @@ test("invalid nested fields, duplicate labels and unsupported complexity are rej
  assert.equal(reviewedRun({...raw,frames:[frame("Start",[...cells("1"),...cells("2")]),raw.frames[1]]}),null);
  assert.equal(reviewedRun({...raw,complexity:{time:"O(n)",space:"O(1)",assumptions:"known",grade:true}}),null);
 });
+
+test("reviewed source synchronized to valid line positions only",()=>{
+ const code={language:"python",code:"x=1\nx+=1"};
+ const linked={...raw,source:code,frames:raw.frames.map((f,i)=>({...f,source_line:i+1}))};
+ assert.equal(reviewedRun(linked).source.code,code.code);
+ assert.equal(reviewedRun(linked).scenarios[0].frames[1].sourceLine,2);
+ assert.equal(reviewedRun({...linked,source:{...code,hidden_tests:[]}}),null);
+ assert.equal(reviewedRun({...linked,source:{...code,code:"x=1"}}),null);
+});

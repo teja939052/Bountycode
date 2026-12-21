@@ -52,6 +52,8 @@ export function diagnosticHints(kind){
  case "syntax":return ["Read the parser message and inspect the reported line and the preceding line.","Check delimiters, indentation and the language syntax before requesting analysis again."];
  case "compile":return ["Read the first compiler error; later messages may be consequences.","Check the reported declaration, type or syntax against the language rules, then compile again."];
  case "runtime":return ["Identify the smallest input that reproduces the reported failure.","Inspect the state near the failing operation and test one correction at a time."];
+ case "output_limit":return ["Reduce the amount of printed output before comparing results.","Use a small input and print only the state needed to inspect the problem."];
+ case "timeout":
  case "tle":return ["Check whether the loop or recursion makes progress on every iteration.","Compare growth in operations as input size increases; do not infer complexity from a single timeout."];
  case "mle":return ["Check the size of allocated collections and recursive call depth.","Compare memory requirements with the stated limits using a smaller input."];
  case "network":return ["Check whether the execution or analysis service is reachable.","Retry only when the connection is available; a network error is not evidence of a code defect."];

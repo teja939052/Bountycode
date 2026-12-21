@@ -32,3 +32,12 @@ test("observed trace never becomes recorded grading evidence or static variables
  const lexical=normalizeTrace({...raw,source:"static_lexical"},1);
  assert.equal(lexical.kind,"static");assert.equal(lexical.output,null);assert.deepEqual(lexical.steps[0].cells,[]);
 });
+
+test("diagnostic report keeps Java guest stack and Python actual exception without inventing locations",()=>{
+ const java=diagnoseObservation({...sample,success:false,exit_code:1,stderr:'Exception in thread "main" java.lang.NullPointerException\n at Main.f(Main.java:2)\n at Main.main(Main.java:4)'},"java","a\nb\nc\nd");
+ assert.equal(java.reportedType,"java.lang.NullPointerException");
+ assert.deepEqual(java.locations,[{line:2,column:null},{line:4,column:null}]);
+ assert.match(java.hint,/reference/);
+ const py=diagnoseObservation({...sample,success:false,exit_code:1,stderr:'Traceback (most recent call last):\n File "main.py", line 3, in <module>\nZeroDivisionError: division by zero'},"python","a\nb\nc");
+ assert.equal(py.line,3);assert.match(py.hint,/divisor/);
+});

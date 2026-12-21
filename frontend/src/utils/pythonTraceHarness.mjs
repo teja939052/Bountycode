@@ -14,6 +14,7 @@ import builtins as _bc_b
 _bc_original_stdout = _bc_sys.stdout
 _bc_original_stderr = _bc_sys.stderr
 _bc_events = []
+_bc_frame_ids = {}
 _bc_truncated = False
 _bc_output_truncated = False
 _bc_error = None
@@ -53,6 +54,33 @@ def _bc_scalar(v):
             values.append(_bc_scalar(x) if type(x) in (str, int, float, bool, type(None)) else "<object>")
         return (("[" if t is list else "(") + ", ".join(values) + (", ..." if len(v)>6 else "") + ("]" if t is list else ")"))[:80]
     return "<object>"
+def _bc_frame_id(frame):
+    # Retain a bounded set of frame references until export so recursive
+    # activations and reused memory addresses cannot masquerade as one frame.
+    key = id(frame)
+    if key not in _bc_frame_ids:
+        if len(_bc_frame_ids) >= 640:
+            return None
+        _bc_frame_ids[key] = (len(_bc_frame_ids) + 1, frame)
+    return _bc_frame_ids[key][0]
+def _bc_stack(frame):
+    stack = []
+    curs = frame
+    truncated = False
+    scanned = 0
+    while curs is not None:
+        scanned += 1
+        if scanned > 64 or len(stack) >= 8:
+            truncated = curs is not None
+            break
+        if curs.f_code.co_filename == _bc_filename:
+            fid = _bc_frame_id(curs)
+            if fid is None:
+                truncated = True
+                break
+            stack.append({"id":fid,"line":curs.f_lineno,"scope":curs.f_code.co_name[:64]})
+        curs = curs.f_back
+    return list(reversed(stack)), truncated
 def _bc_trace(frame, event, arg):
     global _bc_truncated
     if frame.f_code.co_filename != _bc_filename:
@@ -69,8 +97,12 @@ def _bc_trace(frame, event, arg):
         variables[key] = _bc_scalar(value)
         if len(variables)>=5:
             break
+    stack, stack_truncated = _bc_stack(frame)
+    error_type = arg[0].__name__[:80] if event == "exception" else None
     _bc_events.append({"line":frame.f_lineno, "event":event,
-        "scope":frame.f_code.co_name[:64], "variables":variables})
+        "scope":frame.f_code.co_name[:64], "variables":variables,
+        "frame_id":_bc_frame_id(frame), "stack":stack, "stack_truncated":stack_truncated,
+        "exception_type":error_type})
     return _bc_trace
 try:
     _bc_compiled = compile(_bc_source, _bc_filename, "exec")
@@ -108,7 +140,13 @@ export function parsePythonTrace(result,nonce,lineCount){
   if(!e||!Number.isSafeInteger(e.line)||e.line<1||e.line>lineCount||!["line","return","exception"].includes(e.event)||typeof e.scope!=="string"||!e.scope||e.scope.length>64||!e.variables||typeof e.variables!=="object"||Array.isArray(e.variables))return unavailable("Invalid observed event.");
   const vars=Object.entries(e.variables);
   if(vars.length>5||vars.some(([k,v])=>!k||k.length>64||typeof v!=="string"||v.length>80))return unavailable("Invalid observed local values.");
-  steps.push({line:e.line,action:e.event==="line"?"Before line executes":e.event==="return"?"Frame exit event":"Exception event",explanation:"Scope: "+e.scope+". Captured by the instrumented browser run; not independent evidence.",variables:Object.fromEntries(vars)});
+  if(!Number.isSafeInteger(e.frame_id)||e.frame_id<1||e.frame_id>640||typeof e.stack_truncated!=="boolean"||
+   !Array.isArray(e.stack)||e.stack.length<1||e.stack.length>8||
+   e.stack.some(f=>!f||!Number.isSafeInteger(f.id)||f.id<1||f.id>640||!Number.isSafeInteger(f.line)||f.line<1||f.line>lineCount||typeof f.scope!=="string"||!f.scope||f.scope.length>64)||
+   new Set(e.stack.map(f=>f.id)).size!==e.stack.length||e.stack.at(-1).id!==e.frame_id||e.stack.at(-1).line!==e.line||
+   !(e.exception_type===null||typeof e.exception_type==="string"&&e.exception_type.length<=80))return unavailable("Invalid observed frame context.");
+  steps.push({observed_frame:e.frame_id,observed_stack:e.stack,observed_stack_truncated:e.stack_truncated,observed_event:e.event,
+   observed_exception:e.exception_type,line:e.line,action:e.event==="line"?"Before line executes":e.event==="return"?"Frame exit event":"Exception event",explanation:"Scope: "+e.scope+". Captured by the instrumented browser run; not independent evidence.",variables:Object.fromEntries(vars)});
  }
  return {success:true,source:"browser_instrumented",execution_verified:false,steps,stdout:p.stdout,
   truncated:p.truncated||p.output_truncated,guest_error:p.error,guest_stderr:p.stderr,output_truncated:p.output_truncated,message:"Instrumented Python practice. Line events show state before execution; instrumentation can change behavior and is not tamper-proof."};

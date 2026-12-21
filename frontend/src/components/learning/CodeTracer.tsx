@@ -53,7 +53,11 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
  }
  const steps=trace?.steps??[],step=steps[index],last=index>=steps.length-1;
  const previous=index>0?steps[index-1]:undefined;
- const comparable=trace?.kind==="recorded"&&previous&&step&&previous.cells.length>0&&step.cells.length>0;
+ const sameObservedFrame=trace?.kind==="observed"&&previous?.observation&&step?.observation&&
+  previous.observation.frameId===step.observation.frameId;
+ const comparable=(trace?.kind==="recorded"||sameObservedFrame)&&previous&&step&&previous.cells.length>0&&step.cells.length>0;
+ const parentStep=step?.structure?.parentId===undefined||step.structure.parentId===null?-1:
+  steps.findIndex(s=>s.structure?.nodeId===step.structure?.parentId);
  const cells=comparable?changedCells(previous.cells,step.cells):step?.cells??[];
  useEffect(()=>{
   if(!playing||!steps.length)return;
@@ -69,12 +73,23 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
    <pre className="cr-code max-h-[30rem] overflow-auto"><code>{lines.map((line,i)=><span key={i} className="block whitespace-pre" aria-current={(step?.line??trace?.diagnostic?.line)===i+1?"step":undefined} style={(step?.line??trace?.diagnostic?.line)===i+1?{background:"var(--cr-line,#c9bbd4)"}:undefined}><span className="mr-3 opacity-60">{i+1}</span>{line||" "}</span>)}</code></pre>
    {step&&<div className="min-w-0 space-y-3"><p className="text-sm">{trace?.kind==="observed"?"Observed event":trace?.kind==="illustrative"?"Suggested event":trace?.kind==="static"?(trace.source==="static_lexical"?"Source token":"Source statement"):"Recorded event"} {index+1} / {steps.length}{step.line?" · line "+step.line:""}</p>
     <div className="cr-narration"><GuideCreature state={playing?"speaking":"thinking"}/><div><strong>{step.action}</strong>{step.explanation!==step.action&&<p>{step.explanation}</p>}</div></div>
-    {step.structure&&<div className="rounded border p-3 text-sm space-y-1"><strong>Lexical structure</strong><p>{step.structure.parentKind===null?"Top-level statement":`Inside ${step.structure.parentKind} at line ${step.structure.parentLine}`} · depth {step.structure.depth}</p><p>Source span: line {step.line}{step.structure.endLine!==step.line?`–${step.structure.endLine}`:""}. This is source nesting, not a runtime call stack.</p></div>}
+    {step.structure&&<div className="rounded border p-3 text-sm space-y-1"><strong>Lexical structure</strong><p>{step.structure.parentKind===null?"Top-level statement":`Inside ${step.structure.parentKind} at line ${step.structure.parentLine}`} · depth {step.structure.depth}</p><p>Source span: line {step.line}{step.structure.endLine!==step.line?`–${step.structure.endLine}`:""}. This is source nesting, not a runtime call stack.</p>{parentStep>=0&&<button type="button" onClick={()=>move(parentStep)}>Inspect containing statement</button>}</div>}
+    {step.observation&&<section className="rounded border p-3 space-y-2" aria-label="Observed call stack">
+     <h3 className="font-semibold text-sm">Observed call stack</h3>
+     <VisualState layout="flow" label="Student frames, outermost to current" cells={step.observation.stack.map(f=>({label:f.scope+" · frame "+f.id,value:"Line "+f.line,active:f.id===step.observation?.frameId}))}/>
+     {step.observation.stackTruncated&&<p className="cr-note">Only the nearest captured frames are displayed.</p>}
+     {step.observation.exception&&<p role="status">Observed exception: {step.observation.exception}. It may be handled by the program.</p>}
+    </section>}
     {step.cells.length?<VisualState cells={cells} layout="relation" label={trace?.kind==="recorded"?"Recorded variable state":trace?.kind==="observed"?"Observed local values":"Illustrative variable state"}/>:<p className="cr-note">No runtime variable values are available for this item.</p>}
-    {comparable&&<SnapshotChanges before={previous.cells} after={step.cells} recorded/>}
+    {comparable&&<SnapshotChanges before={previous.cells} after={step.cells} recorded={trace?.kind==="recorded"||trace?.kind==="observed"}/>}
    </div>}
   </div>
-  {trace?.diagnostic&&<><p role="alert" className="cr-note">Syntax{trace.diagnostic.line?" · line "+trace.diagnostic.line:""}: {trace.diagnostic.message}</p><DiagnosticHints key={trace.diagnostic.line+":"+trace.diagnostic.message} kind="syntax"/></>}
+  {trace?.diagnostic&&<><p role="alert" className="cr-note">Syntax{trace.diagnostic.line?" · line "+trace.diagnostic.line:""}{trace.diagnostic.column?":"+trace.diagnostic.column:""}: {trace.diagnostic.message}</p><DiagnosticHints key={trace.diagnostic.line+":"+trace.diagnostic.message} kind="syntax"/></>}
+  {trace?.kind==="static"&&trace.source==="static_ast"&&steps.length>0&&<label className="block text-sm">Source statement
+   <select className="block w-full rounded border p-2" value={index} onChange={e=>move(Number(e.target.value))}>
+    {steps.map((s,i)=><option key={i} value={i}>{s.line!==null?"Line "+s.line+" · ":""}{s.action} ({i+1})</option>)}
+   </select>
+  </label>}
   <TraceControls index={index} length={steps.length} playing={playing} speed={speed} onSpeed={setSpeed} onMove={move} onReset={()=>move(0)} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setIndex(0);setPlaying(true)}}}/>
   {trace?.truncated&&<p className="cr-note">This trace is truncated; additional events or statements may not be shown.</p>}
   {trace?.guestError&&<p role="alert">Guest ended with {trace.guestError}. The observed events may be partial.</p>}

@@ -73,3 +73,21 @@ def test_alternative_requires_two_distinct_reviewed_models_for_same_answer():
                 {"frames":q["practice_walkthrough"]["frames"]}, {"private_tests":["hidden"]}):
         q["practice_optimized_walkthrough"] = {**alt, **bad}
         assert "optimized_walkthrough" not in practice_review(q, row)
+
+
+def test_reviewed_code_walkthrough_is_line_bound_and_only_post_answer():
+    q,row=fixture()
+    w=q["practice_walkthrough"]
+    w["source"]={"language":"python","code":"x = 1\nx += 1"}
+    for i,f in enumerate(w["frames"],1):f["source_line"]=i
+    projection=practice_review(q,row)["walkthrough"]
+    assert projection["source"]==w["source"]
+    assert projection["frames"][1]["source_line"]==2
+    assert projection["execution_verified"] is False
+    assert practice_review(q,SimpleNamespace(**{**vars(row),"completed":False})) is None
+    for patch in ({"source":{"language":"python","code":"x=1","hidden_tests":[]}},
+                  {"source":{"language":"python","code":"x=1"}},
+                  {"source":None},{"review_status":"UNVERIFIED"}):
+        assert validate_walkthrough({**w,**patch},"2") is None
+    w["frames"][0]["source_line"]=True
+    assert validate_walkthrough(w,"2") is None

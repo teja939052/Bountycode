@@ -64,3 +64,24 @@ def test_structure_limits_and_diagnostics():
     assert not inspect_structure("int x; "*1200, "c")["success"]
     capped = inspect_structure("int f(){ " + "x++;"*220 + "}", "cpp")
     assert capped["truncated"] and len(capped["steps"]) == 200
+
+
+def test_statement_identity_handles_multiple_nodes_on_same_line_and_syntax_location():
+    from app.services.source_analysis import inspect_structure
+    for language, source in [("python","if True: x=1; y=2"),
+            ("c","int f(){if(1){int x=1;return x;}}"),
+            ("cpp","int f(){if(1){int x=1;return x;}}"),
+            ("java","class A {int f(){if(true){int x=1;return x;}return 0;}}")]:
+        result=inspect_structure(source,language)
+        assert result["success"],result
+        nodes={s["source_structure"]["node_id"]:s for s in result["steps"]}
+        assert len(nodes)==len(result["steps"])
+        for s in result["steps"]:
+            st=s["source_structure"]
+            if st["parent_id"] is not None:
+                parent=nodes[st["parent_id"]]
+                assert parent["source_structure"]["depth"]==st["depth"]-1
+                assert parent["line"]==st["parent_line"]
+                assert parent["node_type"]==st["parent_kind"]
+    err=inspect_structure("if True\n    x=1","python")
+    assert err["diagnostic"]["line"]==1 and err["diagnostic"]["column"]>0

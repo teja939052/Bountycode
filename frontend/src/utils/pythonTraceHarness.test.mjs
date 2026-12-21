@@ -32,3 +32,13 @@ test("does not call user repr for captured objects",()=>{
  const {trace}=fixture("class X:\n    def __repr__(self):\n        raise RuntimeError('should not run')\nx=X()\nprint(1)");
  assert.equal(trace.guest_error,null);assert.equal(trace.stdout,"1\n");assert.ok(trace.steps.some(s=>s.variables.x==="<object>"));
 });
+
+test("recursive activations and caught exceptions carry bounded distinct frame identities",()=>{
+ const code="def f(n):\n    if n == 0:\n        raise ValueError('caught')\n    try:\n        return f(n-1)\n    except ValueError:\n        return 9\nprint(f(3))";
+ const {trace}=fixture(code);
+ assert.equal(trace.guest_error,null);assert.equal(trace.stdout,"9\n");
+ const failed=trace.steps.find(s=>s.observed_exception==="ValueError");
+ assert.ok(failed);assert.ok(failed.observed_stack.length>=4);
+ assert.equal(new Set(failed.observed_stack.map(f=>f.id)).size,failed.observed_stack.length);
+ assert.equal(failed.observed_stack.at(-1).id,failed.observed_frame);
+});

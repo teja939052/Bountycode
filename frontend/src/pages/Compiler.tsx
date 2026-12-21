@@ -4,7 +4,8 @@ import {createCodeCache} from "../utils/codeDraftCache.mjs";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../services/api";
 import {compilerApi} from "../services/api/coding";
-import {runIdentity,diagnoseObservation} from "../utils/runtimeEvidence.mjs";
+import {runIdentity,diagnoseObservation,type BrowserDiagnostic} from "../utils/runtimeEvidence.mjs";
+import BrowserDiagnosticReview from "../components/learning/BrowserDiagnosticReview";
 import Editor from "@monaco-editor/react";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import AlgorithmVisualizer from "../components/AlgorithmVisualizer";
@@ -51,6 +52,7 @@ interface ErrorInfo {
   hint?: string;
   line?: number;
   explanation?: string;
+  diagnostic?: BrowserDiagnostic;
 }
 
 interface SubmissionResultData {
@@ -401,6 +403,7 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
           stderr: data.stderr,
           hint: diagnosis?.hint??data.hint,
           line: diagnosis?diagnosis.line??undefined:undefined,
+          diagnostic:diagnosis??undefined,
         });
         setActiveTab("console");
       }
@@ -1180,8 +1183,8 @@ text-brand-dim hover:text-brand-primary" title="Fullscreen">
                                <p className="text-[10px] text-brand-secondary whitespace-pre-wrap">{error.explanation}</p>
                             </div>
                           )}
-                          <DiagnosticHints key={error.type+":"+error.message} kind={error.type}/>
-                          {error.hint && (
+                          {error.diagnostic?<BrowserDiagnosticReview diagnostic={error.diagnostic} code={code} onJump={(line,column)=>{editorRef.current?.setPosition({lineNumber:line,column});editorRef.current?.revealLineInCenter(line);editorRef.current?.focus()}}/>:<DiagnosticHints key={error.type+":"+error.message} kind={error.type}/>}
+                          {error.hint && !error.diagnostic && (
                              <p className="mt-2 text-[10px] text-brand-dim italic">{error.hint}</p>
                            )}
                          </div>

@@ -119,15 +119,15 @@ def inspect_structure(code, language):
     root = tree.root_node
     if root.descendant_count > MAX_NODES:
         return unavailable(language, "Source structure exceeds the node limit.")
-    stack = [(root, None, 0)]
+    stack = [(root, None, 0, None)]
     steps = []
     truncated = False
     while stack:
-        node, parent, depth = stack.pop()
+        node, parent, depth, parent_id = stack.pop()
         line = node.start_point.row + 1
         if node.is_error or node.is_missing:
             result = unavailable(language, "The parser could not resolve this source.")
-            result["diagnostic"] = {"kind": "syntax", "line": line,
+            result["diagnostic"] = {"kind": "syntax", "line": line, "column": node.start_point.column + 1 if code.isascii() else None,
                                     "message": "Check this line and the preceding delimiters. Compile to confirm."}
             return result
         if node.type in _LANDMARKS:
@@ -135,13 +135,15 @@ def inspect_structure(code, language):
                 steps.append({"step": len(steps)+1, "line": line, "node_type": node.type,
                               "action": node.type.replace("_", " ").capitalize(),
                               "explanation": _LANDMARKS[node.type], "variables": {},
-                              "source_structure": {"depth": depth, "end_line": node.end_point.row+1,
+                              "source_structure": {"node_id": len(steps)+1, "parent_id": parent_id, "depth": depth, "end_line": node.end_point.row+1,
                                   "parent_line": parent.start_point.row+1 if parent else None,
                                   "parent_kind": parent.type if parent else None}})
+                parent_id = len(steps)
             else:
                 truncated = True
+                parent_id = None
             parent, depth = node, depth + 1
-        stack.extend((child, parent, depth) for child in reversed(node.children))
+        stack.extend((child, parent, depth, parent_id) for child in reversed(node.children))
     if root.has_error or not steps:
         return unavailable(language, "No supported statement structure could be resolved.")
     return {"success": True, "source": "static_ast", "trace_kind": "static",

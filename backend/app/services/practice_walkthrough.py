@@ -8,9 +8,8 @@ MAX_FRAMES = 80
 
 
 def validate_walkthrough(raw, answer, *, expected_status="HUMAN_REVIEWED"):
-    if not isinstance(raw, dict) or set(raw) != {
-        "version", "review_status", "title", "answer", "frames", "complexity"
-    }:
+    required = {"version", "review_status", "title", "answer", "frames", "complexity"}
+    if not isinstance(raw, dict) or set(raw) not in (required, required | {"source"}):
         return None
     if (raw["version"] != VERSION or raw["review_status"] != expected_status
             or not text(raw["title"], 120) or not text(raw["answer"], 500)
@@ -19,7 +18,19 @@ def validate_walkthrough(raw, answer, *, expected_status="HUMAN_REVIEWED"):
     frames = raw["frames"]
     if not isinstance(frames, list) or not 2 <= len(frames) <= MAX_FRAMES:
         return None
-    if any(frame(f) is None for f in frames):
+    source = raw.get("source")
+    if "source" in raw:
+        if (not isinstance(source, dict) or set(source) != {"language", "code"}
+                or source["language"] not in ("c", "cpp", "python", "java")
+                or not text(source["code"], 20_000) or source["code"].count("\n") >= 500):
+            return None
+        line_count = source["code"].count("\n") + 1
+        for f in frames:
+            if (not isinstance(f,dict) or type(f.get("source_line")) is not int
+                    or not 1 <= f["source_line"] <= line_count
+                    or frame({k:v for k,v in f.items() if k != "source_line"}) is None):
+                return None
+    elif any(frame(f) is None for f in frames):
         return None
     complexity = raw["complexity"]
     if complexity is not None:
@@ -29,7 +40,7 @@ def validate_walkthrough(raw, answer, *, expected_status="HUMAN_REVIEWED"):
             return None
     return {"version": VERSION, "title": raw["title"], "frames": deepcopy(frames),
             "complexity": deepcopy(complexity), "provenance": "authored_model",
-            "execution_verified": False}
+            "execution_verified": False, **({"source": deepcopy(source)} if source else {})}
 
 
 def practice_review(q, row):

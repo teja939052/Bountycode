@@ -38,3 +38,16 @@ it("supports a one-case post-answer prediction without claiming transfer coverag
  expect(screen.getByText(/fresh question independently/)).toBeTruthy();
  expect(screen.getByText(/do not award XP/)).toBeTruthy();
 });
+
+it("synchronizes a post-answer source model with its replay frames",()=>{
+ const review:PracticeReview={selected:{id:"0",text:"One"},correct:{id:"1",text:"Two"},
+  walkthrough:{...walkthrough("Increment","Set x","Print x"),source:{language:"python",code:"x = 1\nprint(x + 1)"},
+   frames:[{caption:"Set x",layout:"relation",cells:[{label:"x",value:"1"}],source_line:1},
+    {caption:"Print x",layout:"relation",cells:[{label:"output",value:"2"}],source_line:2}]}};
+ render(<PracticeExplanation review={review}/>);
+ const source=screen.getByLabelText("Synchronized authored code");
+ expect(source.querySelector('[aria-current="step"]')?.textContent).toContain("x = 1");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(source.querySelector('[aria-current="step"]')?.textContent).toContain("print(x + 1)");
+ expect(screen.getByRole("button",{name:"Inspect solution source"})).toBeTruthy();
+});

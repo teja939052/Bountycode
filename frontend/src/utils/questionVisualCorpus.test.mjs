@@ -51,3 +51,16 @@ test("the source-derived private draft bundle is compatible with the visual mode
  assert.equal(items,5156);
  assert.equal(replays,4383);
 });
+
+test("all sixty bounded pseudocode teaching drafts render synchronized source lines",async()=>{
+ const {gunzipSync}=await import("node:zlib");
+ const bundle=JSON.parse(gunzipSync(readFileSync(new URL("question_visual_drafts/pseudocode_trace_v1.json.gz",root))));
+ assert.equal(bundle.items.length,60);
+ for(const item of bundle.items){
+  const w=item.proposed_practice_walkthrough;
+  assert.equal(w.review_status,"UNVERIFIED");
+  const run=reviewedRun({version:w.version,title:w.title,frames:w.frames,source:w.source,complexity:w.complexity,provenance:"authored_model",execution_verified:false});
+  assert.ok(run,item.id);
+  assert.ok(run.scenarios[0].frames.every(f=>f.sourceLine>=1&&f.sourceLine<=run.source.code.split("\n").length));
+ }
+});
