@@ -64,3 +64,24 @@ test("all sixty bounded pseudocode teaching drafts render synchronized source li
   assert.ok(run.scenarios[0].frames.every(f=>f.sourceLine>=1&&f.sourceLine<=run.source.code.split("\n").length));
  }
 });
+
+test("all 493 DSA workbook drafts replay source-synchronized state without granting release authority",async()=>{
+ const {gunzipSync}=await import("node:zlib");
+ const bundle=JSON.parse(gunzipSync(readFileSync(new URL("question_visual_drafts/dsa_workbook_trace_v1.json.gz",root))));
+ assert.equal(bundle.publication_authorized,false);
+ assert.equal(bundle.items.length,493);
+ assert.equal(bundle.blocked.length,7);
+ let count=0;
+ for(const item of bundle.items){
+  const w=item.proposed_practice_walkthrough;
+  assert.equal(w.review_status,"UNVERIFIED");
+  assert.equal(item.execution_verified,false);
+  const run=reviewedRun({version:w.version,title:w.title,frames:w.frames,source:w.source,complexity:w.complexity,provenance:"authored_model",execution_verified:false});
+  assert.ok(run,item.id);
+  for(const f of run.scenarios[0].frames){
+   assert.ok(f.sourceLine>=1&&f.sourceLine<=run.source.code.split("\n").length);
+   count++;
+  }
+ }
+ assert.equal(count,25586);
+});

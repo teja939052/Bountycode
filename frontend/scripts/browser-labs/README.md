@@ -17,3 +17,10 @@ feedback, page overflow and uncaught runtime errors. It is not exhaustive
 control coverage, user-code compiler execution, speech, authenticated
 lesson-player routing, visual-perception review, accessibility certification,
 Firefox/WebKit, or physical-device acceptance.
+
+For synthetic source-bound solution and diagnostic replay, use the same local
+Vite server and run `node scripts/browser-labs/verify-trace.mjs`. This checks
+active source-line visibility, navigation from the state table, reported error
+locations, overflow and browser exceptions at both viewports. It does not load
+any private workbook fixture or use a live grader. A missing browser executable
+is a blocked gate, not a pass.

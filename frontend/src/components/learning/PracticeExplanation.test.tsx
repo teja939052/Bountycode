@@ -46,8 +46,13 @@ it("synchronizes a post-answer source model with its replay frames",()=>{
     {caption:"Print x",layout:"relation",cells:[{label:"output",value:"2"}],source_line:2}]}};
  render(<PracticeExplanation review={review}/>);
  const source=screen.getByLabelText("Synchronized authored code");
+ // DOM geometry stand-in for a code line below a scroll container.
+ source.getBoundingClientRect=()=>({top:0,bottom:100,height:100} as DOMRect);
+ const second=source.querySelectorAll("code > span")[1] as HTMLElement;
+ second.getBoundingClientRect=()=>({top:240,bottom:260,height:20} as DOMRect);
  expect(source.querySelector('[aria-current="step"]')?.textContent).toContain("x = 1");
  fireEvent.click(screen.getByRole("button",{name:"Next"}));
  expect(source.querySelector('[aria-current="step"]')?.textContent).toContain("print(x + 1)");
+ expect(source.scrollTop).toBe(200);
  expect(screen.getByRole("button",{name:"Inspect solution source"})).toBeTruthy();
 });
