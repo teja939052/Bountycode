@@ -25,7 +25,7 @@ def frame(raw):
         return None
     return deepcopy(raw)
 
-def practice_visuals(q, *, hints_used, answered):
+def practice_visuals(q, *, hints_used, answered, hint_indices=None):
     if not isinstance(q,dict) or type(hints_used) is not int or hints_used < 0:
         return None
     if (q.get("assessment_only") is not False or q.get("format") != "single"
@@ -53,7 +53,10 @@ def practice_visuals(q, *, hints_used, answered):
         if solution is None:
             return None
     # No answer-bearing lab before a persisted accepted formative attempt.
-    result={"neutral":neutral,"hints":[frame(h) if h is not None else None for h in hints[:max(0,hints_used)]]}
+    indices = list(range(len(hints))) if hint_indices is None else hint_indices
+    if not isinstance(indices, list) or any(type(i) is not int or not 0 <= i < len(hints) for i in indices):
+        return None
+    result={"neutral":neutral,"hints":[frame(hints[i]) if hints[i] is not None else None for i in indices[:hints_used]]}
     if answered is True and solution is not None:
         result["solution"]=deepcopy(solution)
     return result

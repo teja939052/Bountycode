@@ -2,6 +2,7 @@
 from collections import defaultdict
 from datetime import datetime, timedelta
 from .cognitive_models import Observation, chronological
+from .question_identity import choice_identity
 
 
 def mapping_snapshot(question):
@@ -88,6 +89,11 @@ def record_exposure(state, question):
     snapshot=mapping_snapshot(question)
     state=dict(state or {})
     families=observed_families([state])
+    seen_choices = observed_choice_identities([state])
+    identity = choice_identity(question)
+    if identity is not None:
+        seen_choices.add(identity[0])
+        state["seen_exact_choice_identities"] = sorted(seen_choices)
     if snapshot is None:
         state.pop("cognitive_mapping",None)
         state["seen_cognitive_families"]=sorted(families)
@@ -108,6 +114,21 @@ def observed_families(states):
         if isinstance(history,list):
             families.update(f for f in history if isinstance(f,str) and f)
     return families
+
+
+def observed_choice_identities(states):
+    """Separate literal prompt exposure from human-reviewed cognitive families."""
+    result = set()
+    for state in states:
+        if isinstance(state, dict) and isinstance(state.get("seen_exact_choice_identities"), list):
+            result.update(v for v in state["seen_exact_choice_identities"]
+                          if isinstance(v, str) and len(v) == 64)
+    return result
+
+
+def exact_choice_available(question, seen):
+    identity = choice_identity(question)
+    return identity is None or identity[0] not in seen
 
 
 def family_available(question, seen):

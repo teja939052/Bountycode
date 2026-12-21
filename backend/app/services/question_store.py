@@ -19,6 +19,7 @@ from app.models.content import QuestionMetadata
 from app.services.question_governance import BANK_OWNERSHIP
 from app.services.question_release import normalize_tag, public_question, resolve_release
 from app.services.skill_taxonomy import is_canonical
+from app.services.question_identity import discovery_identity, unique_discovery
 
 logger = logging.getLogger(__name__)
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
@@ -164,8 +165,8 @@ async def find(query=None, *, session=None):
     for row in rows:
         q = _resolve(row)
         if q is not None and "cognitive_protocol" not in q and "cognitive_check" not in q and q.get("assessment_only") is not True and _matches(q, query):
-            result.append(public_question(q))
-    return result
+            result.append((public_question(q), discovery_identity(q)))
+    return list(unique_discovery(result))
 
 
 def _planner_projection(q):
@@ -204,7 +205,7 @@ def _immutable_planner_projection(key):
     if (q.get("format") != "single" or "cognitive_protocol" in q
             or "cognitive_check" in q or q.get("assessment_only") is True):
         return None
-    return _planner_projection(q)
+    return _planner_projection(q), discovery_identity(q)
 
 
 def _resolve_planner_rows(metadata_rows):
@@ -224,7 +225,7 @@ def _resolve_planner_rows(metadata_rows):
         if projection is not None:
             # Cached dictionaries must never be mutable through a consumer.
             result.append(deepcopy(projection))
-    return result
+    return list(unique_discovery(result))
 
 
 async def planner_catalog(*, session=None):

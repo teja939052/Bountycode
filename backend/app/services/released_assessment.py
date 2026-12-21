@@ -13,7 +13,7 @@ from app.services.question_store import reserved_assessment_items, get_grading_q
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
-from app.services.cognitive_evidence import record_exposure, observed_families, family_available
+from app.services.cognitive_evidence import record_exposure, observed_families, family_available, observed_choice_identities, exact_choice_available
 from app.services.cognitive_checks import reservation, priority, check_mapping
 from app.services.cognitive_check_runtime import history as check_history
 from app.services.concept_assessment_scope import passed_scope, matches_scope, session_scope_valid, valid_scope
@@ -43,7 +43,8 @@ async def _seen_families(session, uid, assessment_rows):
     practice_states = (await session.execute(select(LearningSession.simulation_states).where(
         LearningSession.user_id == uid, LearningSession.state != STATE
     ))).scalars().all()
-    return observed_families([r.simulation_states for r in assessment_rows] + list(practice_states))
+    states = [r.simulation_states for r in assessment_rows] + list(practice_states)
+    return observed_families(states), observed_choice_identities(states)
 
 
 async def catalog(session, uid, skill_id=None, *, lesson_id=None):
@@ -56,7 +57,7 @@ async def catalog(session, uid, skill_id=None, *, lesson_id=None):
     rows = await _sessions(session, uid)
     seen = await _seen(session, uid)
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
-    families = await _seen_families(session, uid, rows)
+    families, exact_choices = await _seen_families(session, uid, rows)
     active = {r.simulation_states.get("skill_id"): r
               for r in rows if not r.completed}
     installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
@@ -76,7 +77,7 @@ async def catalog(session, uid, skill_id=None, *, lesson_id=None):
                 continue
             if "cognitive_check" in q and (current.simulation_states.get("cognitive_check_basis") or {}).get("mapping") != check_mapping(q):
                 continue
-        elif q["id"] in seen or q["id"] in used or not family_available(q, families) or (
+        elif q["id"] in seen or q["id"] in used or not family_available(q, families) or not exact_choice_available(q, exact_choices) or (
                 "cognitive_check" in q and reservation(q, history, families, now) is None):
             continue
         rank = priority(q)
@@ -200,15 +201,15 @@ async def start(session, uid, skill, *, repair_mission_id=None, lesson_id=None):
             return _view(row,q)
         raise HTTPException(409, "Active assessment release changed; operator reconciliation required")
     seen = await _seen(session,uid)
-    families = await _seen_families(session, uid, rows)
+    families, exact_choices = await _seen_families(session, uid, rows)
     reserved = await reserved_assessment_items(session, skill)
     history = await check_history(session, uid, installed) if any("cognitive_check" in q for q in reserved) else []
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
     for candidate in sorted(reserved,key=lambda q:(priority(q),q["id"])):
-        if candidate["id"] in seen or candidate["id"] in used or not family_available(candidate, families):
+        if candidate["id"] in seen or candidate["id"] in used or not family_available(candidate, families) or not exact_choice_available(candidate, exact_choices):
             continue
         q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True, allow_reserved=True, allow_cognitive_check=True)
-        if not _valid(q,skill) or not family_available(q, families) or not matches_scope(q, scope):
+        if not _valid(q,skill) or not family_available(q, families) or not exact_choice_available(q, exact_choices) or not matches_scope(q, scope):
             continue
         basis = None
         if "cognitive_check" in q:

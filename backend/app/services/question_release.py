@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 from copy import deepcopy
+from app.services.formative_hints import formative_hint_ladder
 
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$")
 _TYPES = {"mcq", "aptitude", "logical", "reasoning", "verbal", "pseudocode", "coding", "sql", "interview", "behavioral", "hr", "short_answer"}
@@ -107,7 +108,7 @@ def public_question(q: dict) -> dict:
     result["companies"] = list(q.get("companies", []))
     result["company"] = list(result["companies"])
     result["options"] = list(q.get("options", [])) if q.get("format") == "single" else []
-    result["hint_count"] = len(q["hints"]) if isinstance(q.get("hints"), list) else 0
+    result["hint_count"] = len(formative_hint_ladder(q)) if q.get("format") == "single" else (len(q["hints"]) if isinstance(q.get("hints"), list) else 0)
     for key in ("sub_topic", "role", "language", "pattern"):
         if _text(q.get(key)):
             result[key] = q[key]

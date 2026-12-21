@@ -60,3 +60,13 @@ def test_non_null_invalid_lab_still_fails_closed():
     assert practice_visuals(q, hints_used=0, answered=False) is None
     q["practice_visuals"]["solution"] = {}
     assert practice_visuals(q, hints_used=2, answered=True) is None
+
+
+def test_duplicate_hint_frames_are_not_revealed_out_of_order():
+    from app.services.formative_hints import formative_hint_indices
+    q = item()
+    q["hints"] = ["Notice x", "notice x", "Compare"]
+    frame = q["practice_visuals"]["neutral"]
+    q["practice_visuals"]["hints"] = [frame, {**frame, "caption": "Repeated"}, None]
+    assert practice_visuals(q, hints_used=2, answered=False,
+        hint_indices=formative_hint_indices(q))["hints"] == [frame, None]

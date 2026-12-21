@@ -15,6 +15,7 @@ from app.services.question_release import public_question
 from app.services.cognitive_evidence import record_exposure
 from app.services.practice_visuals import practice_visuals
 from app.services.practice_walkthrough import practice_review
+from app.services.formative_hints import formative_hint_ladder, formative_hint_indices
 
 PREFIX = "released-practice:"
 STATE = "formative_practice"
@@ -35,10 +36,10 @@ def _eligible(q):
 def _view(row, q):
     public = public_question(q)
     used = int((row.hints_used or {}).get("count", 0))
-    hints = [h for h in q.get("hints", []) if isinstance(h, str) and h.strip()] if isinstance(q.get("hints"), list) else []
+    hints = formative_hint_ladder(q)
     result = (row.step_results or {}).get("verdict")
     review = practice_review(q, row)
-    visual = practice_visuals(q, hints_used=used, answered=review is not None)
+    visual = practice_visuals(q, hints_used=used, answered=review is not None, hint_indices=formative_hint_indices(q))
     return {
         **({"review":review} if review is not None else {}),
         **({"visuals":visual} if visual is not None else {}),

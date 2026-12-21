@@ -64,6 +64,7 @@ const RecoveredTransferLab=lazy(()=>import("../components/learning/TransferPract
 const RecoveredTopicExperiment=lazy(()=>import("../components/learning/TopicExperiment"));
 const RecoveredSimulationSlot=lazy(()=>import("../components/learning/foundation-labs/RecoveredSimulationSlot"));
 
+const RolloutActivitySlot = lazy(()=>import("../components/learning/foundation-labs/RolloutActivitySlot"));
 const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 const CresnelReview = lazy(() => import("../components/learning/CresnelReview"));
 const NotebookProgram = lazy(() => import("../components/learning/NotebookProgram"));
@@ -101,6 +102,7 @@ type Step = {
   request_preview?: string;
   log_output?: string;
   hints?: string[];
+  activity_model?: string;
   component_id?: string;
   props?: Record<string, any>;
   page_type?: PageType;
@@ -917,7 +919,7 @@ export default function LessonPlayer() {
             return binding&&transferAllowed(import.meta.env.VITE_ENABLE_TRANSFER_PRACTICE!=="false",phase,lesson,step,binding)
               ? <Suspense fallback={<p role="status">Opening transfer activity…</p>}><RecoveredTransferLab key={lessonSlug+":"+step.step_id+":"+lesson.version} mode={binding.mode}/></Suspense> : null;
           })()}
-          {phase==="learn"&&currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&(step.step_type==="explain"&&matchesLearningBinding(lesson,recoveredSimulationIdentity(lessonSlug))?<Suspense fallback={<p role="status">Opening subject simulation…</p>}><RecoveredSimulationSlot key={lessonSlug} lessonSlug={lessonSlug} lesson={lesson} preferredLanguage={preferredLanguage}/></Suspense>:matchesLearningBinding(lesson,rolloutDsaLabIdentity(lessonSlug))?<Suspense fallback={<p role="status">Opening algorithm experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>:experimentKind(lessonSlug,lesson.skill_id)?<Suspense fallback={<p role="status">Opening experiment…</p>}><RecoveredTopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/></Suspense>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
+          {phase==="learn"&&currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&(step.step_type==="explain"&&matchesLearningBinding(lesson,recoveredSimulationIdentity(lessonSlug))?<Suspense fallback={<p role="status">Opening subject simulation…</p>}><RecoveredSimulationSlot key={lessonSlug} lessonSlug={lessonSlug} lesson={lesson} preferredLanguage={preferredLanguage}/></Suspense>:experimentKind(lessonSlug,lesson.skill_id)?<Suspense fallback={<p role="status">Opening experiment…</p>}><RecoveredTopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/></Suspense>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
           {GoldenCTLab && !lesson.cresnel_theme && searchParams.get("golden")==="1" && currentStep===0 && lesson.skill_id && <Suspense fallback={<p>Loading formative developer preview…</p>}><GoldenCTLab key={lessonSlug} skill={lesson.skill_id} lesson={lesson.slug || lesson.id}/></Suspense>}
 
           {step.example && (
@@ -941,6 +943,8 @@ export default function LessonPlayer() {
           )}
 
           {currentStep===0 && searchParams.get("cresnel_review")==="1" && <Suspense fallback={<p role="status">Loading Cresnel review…</p>}><CresnelReview key={lessonSlug} lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          {step.step_id===lessonSlug+":example"&&matchesLearningBinding(lesson,rolloutDsaLabIdentity(lessonSlug))&&<Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          {step.activity_model && <Suspense fallback={<p role="status">Opening interactive activity…</p>}><RolloutActivitySlot key={lessonSlug+":"+step.step_id} modelId={step.activity_model} preferredLanguage={preferredLanguage}/></Suspense>}
           {step.cresnel_lab && <Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           <CresnelDoubts key={lessonSlug+":"+currentStep} lessonSlug={lessonSlug} title={step.title} facts={contextFacts(step,showExplanation?answerResult?.explanation:undefined,revealHints(step.hints,hintsRevealed))} feedback={answerResult?.correct} hintProgress={step.hints?.length?{revealed:hintsRevealed,total:step.hints.length,onReveal:()=>setHintsRevealed(count=>Math.min(count+1,step.hints!.length))}:undefined} teachingStepId={phase==="learn"&&["explain","discover","intuition","teach","demonstrate"].includes(step.step_type)?step.step_id:undefined}/>
           {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases} language={phase==="learn"?step.language||lesson.language:undefined} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/>}

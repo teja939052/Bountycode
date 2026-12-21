@@ -13,6 +13,7 @@ import re
 from app.content.curriculum.kinetic_intake import INTAKE, DRAFT_FILES
 from app.content.curriculum.registry import LESSON_SLUGS, get_lesson_dict
 from app.content.lesson_access import lesson_available
+from app.content.rollout_activity import activity_model
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content, _PRIVATE_KEYS
 from app.services.skill_taxonomy import is_canonical
@@ -87,7 +88,12 @@ def inspect_lesson(slug, row, *, registered, source):
                                 not isinstance(example.get("expected_stdout"), str)):
         findings.append("worked_code_execution_contract_incomplete")
     if row.get("activity_design", {}).get("status") == "SPEC_ONLY":
-        blockers.append("interactive_activity_spec_only")
+        model = activity_model(row, slug)
+        if model and adapted and any(s.get("activity_model") == model for s in adapted.get("steps", [])):
+            findings.append("interactive_activity_implemented_requires_browser_verification")
+            blockers.append("interactive_activity_browser_unverified")
+        else:
+            blockers.append("interactive_activity_spec_only")
     if row.get("teaching_mode") == "interactive_lab":
         findings.append("interactive_lab_requires_browser_verification")
     groups = choice_groups(row)

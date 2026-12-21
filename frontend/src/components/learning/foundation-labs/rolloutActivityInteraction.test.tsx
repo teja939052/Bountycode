@@ -1,0 +1,36 @@
+// @vitest-environment jsdom
+import React from "react";
+import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
+import {afterEach,expect,it,vi} from "vitest";
+import FoundationDemo from "./FoundationDemo";
+import {rolloutActivities} from "./rolloutActivityRegistry";
+import {rolloutDsaLabIdentities} from "./rolloutDsaLabIdentities";
+import {demoForLesson} from "./registry";
+import {initialValues,updateControl} from "./contracts";
+vi.mock("../GuideCreature",()=>({default:()=>null}));
+vi.mock("../useCresnelVoice",()=>({useCresnelVoice:()=>({localVoice:false,stop:()=>{}}),CresnelVoiceSelect:()=>null}));
+afterEach(cleanup);
+const enrolled=[...rolloutActivities.map(d=>[d.id,d] as const),...Object.keys(rolloutDsaLabIdentities).map(slug=>[slug,demoForLesson(slug)!] as const)];
+it.each(enrolled)("renders and exercises %s",(_id,demo)=>{
+ const {unmount}=render(<FoundationDemo demo={demo} preferredLanguage="python"/>);
+ const nav=screen.getByRole("navigation",{name:"Trace playback"});
+ const next=within(nav).getByRole("button",{name:"Next"});
+ const back=within(nav).getByRole("button",{name:"Back"});
+ expect(back).toBeDisabled();
+ fireEvent.click(next);
+ expect(back).not.toBeDisabled();
+ fireEvent.click(back);
+ expect(back).toBeDisabled();
+ const seek=within(nav).getByRole("slider",{name:"Seek trace frame"});
+ fireEvent.change(seek,{target:{value:demo.trace(initialValues(demo)).length-1}});
+ expect(next).toBeDisabled();
+ fireEvent.click(screen.getByRole("button",{name:"Experiment"}));
+ const c=demo.controls[0],value=c.initial===c.min?c.max:c.min;
+ const slider=screen.getAllByRole("slider").find(s=>s!==seek)!;
+ fireEvent.change(slider,{target:{value}});
+ const expected=demo.trace(updateControl(demo,initialValues(demo),c.key,value)).at(-1)?.output;
+ fireEvent.change(screen.getByLabelText("Predict the final output"),{target:{value:expected}});
+ fireEvent.click(screen.getByRole("button",{name:"Compare"}));
+ expect(screen.getByText("Matches the illustrative trace.")).toBeTruthy();
+ unmount();
+});

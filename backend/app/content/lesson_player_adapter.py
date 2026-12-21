@@ -6,6 +6,8 @@ Raw answer keys remain server-only. Call public_lesson_content on the result.
 from copy import deepcopy
 from typing import Any
 from app.content.lesson_access import lesson_skill_id
+from app.content.rollout_activity import activity_model
+from app.services.formative_hints import formative_hint_ladder
 
 
 DSA_LANGUAGES = ("c", "cpp", "python", "java")
@@ -40,31 +42,6 @@ def project_language_lenses(lenses: Any) -> dict[str, Any]:
         result[language] = {**{k: lens[k] for k in fields}, "compile_standard": lens["compile_standard"],
                             "teaching_cases": [{k: case[k] for k in keys} for case in cases]}
     return result
-
-def formative_hint_ladder(item: dict) -> list[str]:
-    """Deterministically omit literal answer/reveal duplicates from formative hints.
-
-    This is a narrow text guard, not semantic verification. Keep original
-    authored guidance in order. Independent assessment hints stay private.
-    """
-    def normalized(value):
-        return " ".join(str(value or "").casefold().split()).strip(" .!?")
-    options = item.get("options", [])
-    key = item.get("correct_index")
-    answer = normalized(options[key]) if type(key) is int and 0 <= key < len(options) else ""
-    explanation = normalized(item.get("explanation"))
-    seen = set()
-    result = []
-    for hint in item.get("hints", []):
-        if not isinstance(hint, str):
-            continue
-        text = normalized(hint)
-        if not text or text in seen or text == answer or text == explanation:
-            continue
-        seen.add(text)
-        result.append(hint)
-    return result
-
 
 def _choice(item: dict, number: int, prefix: str, *, guard_hints=False) -> dict:
     options = item.get("options")
@@ -162,6 +139,10 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
                           "step_type": "explain", "title": transfer.get("title") or "Transfer",
                           "content": "Apply the mechanism in a different situation. " + transfer["problem"] +
                                      "\n\nExplain your reasoning before checking understanding. This is ungraded practice."})
+    model = activity_model(raw, slug)
+    if model:
+        teaching_step = next((s for s in steps if s["step_id"] == lesson_id + ":example"), steps[0])
+        teaching_step["activity_model"] = model
     assessment = raw.get("assessment")
     questions = assessment.get("questions", []) if isinstance(assessment, dict) else assessment
     if not isinstance(questions, list) or not questions:

@@ -12,6 +12,7 @@ from app.scripts.audit_learning_release import inspect_lesson
 from app.services.prerequisite_graph import SKILL_PREREQUISITES, validate_prerequisite_graph
 from app.services.concept_assessment_scope import lesson_identity, matches_scope
 from app.services.question_release import normalize_question
+from app.services.content_duplicate_audit import audit_duplicates
 from pathlib import Path
 
 CONCEPT_BANK = Path(__file__).resolve().parents[1] / "app/data/releases/concept_interview_candidates.json"
@@ -165,6 +166,7 @@ def audit(batch=1):
         "assessment_draft_inventory": assessment_draft_inventory(ids, records),
         "formative_placement_inventory": formative_placement_inventory(ids, records, groups),
         "allocation_inventory": allocation_inventory(records, ids) if batch is None else None,
+        "duplicate_inventory": audit_duplicates(records, ids, CONCEPT_BANK.parents[3]) if batch is None else None,
         "blockers": dict(gaps), "findings": dict(findings),
         "modules_by_checkpoint": groups,
         "entries": rows,
