@@ -85,5 +85,60 @@
     "authored_system_trace_frames": 140
   },
   "release_eligibility_verified": 0,
-  "next_action": "Independent author/reviewer resolves missing sources, visual and solution drafts, and release gates. Re-run all five batches on source changes."
+  "next_action": "Independently review exact-source proposals, supply gaps, canonical skills and company provenance; certify authenticated browser/PostgreSQL, official judge and native runtime parity, then re-run all five batches on source changes.",
+  "visual_sequence_continuation": {
+    "base_commit": "baa7c3f8b3d67b839a0e5e461daa8af300193737",
+    "manifest": "backend/app/data/intake/cresnel_v1/question_visual_drafts/v2/manifest.json",
+    "manifest_file_sha256": "b36aa0c50ebb1b27d96bcbf19b7ea1190062283e367f020595556b5a04c5d9af",
+    "counts": {
+      "computed_reasoning": 1298,
+      "draft_v2": 5156,
+      "existing_v1": 4844,
+      "explicit_pseudocode": 100,
+      "hint_frames": 9529,
+      "missing_authored_hints": 1093,
+      "neutral_frames": 5736,
+      "private_trace_references": 367,
+      "single_frame_solution": 350,
+      "single_frame_with_multiframe_walkthrough": 20,
+      "solution_frames": 14707,
+      "static_ast_maps": 100,
+      "topic_hint_proposals": 1093
+    },
+    "changed_records_by_domain": {
+      "c": 52,
+      "cpp": 10,
+      "java": 1,
+      "logical": 76,
+      "networking": 6,
+      "pseudocode": 2,
+      "python": 1,
+      "quant": 65,
+      "sql_dbms": 8,
+      "verbal": 15
+    },
+    "remaining_single_frame_by_domain": {
+      "c": 7,
+      "cpp": 42,
+      "interview": 255,
+      "java": 16,
+      "pseudocode": 20,
+      "sql_dbms": 7,
+      "verbal": 3
+    },
+    "unchanged_source_identity_count": 10000,
+    "publication_authorized": false,
+    "limitations": [
+      "255 interview response scaffolds are not reference answers",
+      "20 pseudocode solutions have separate multi-frame walkthroughs",
+      "Other single-frame conceptual questions require appropriate pedagogical review, not fabricated execution",
+      "All models are source-bound review candidates, not native execution or independent human verification"
+    ],
+    "tests": {
+      "focused_backend_passed": 89,
+      "vitest_passed": 807,
+      "vitest_files_passed": 92,
+      "node_passed": 299
+    }
+  }
 }

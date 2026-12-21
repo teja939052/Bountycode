@@ -293,10 +293,384 @@ def numeric_templates(q):
     return None
 
 
-RECIPES=(positions,direction,ranking,letter,encoding,series,clock,calendar,percentage,numeric_templates)
+def extended_numeric_templates(q):
+    """Exact prompt grammars for previously one-frame calculation explanations."""
+    prompt=q["question"]
+    def numbers(pattern):
+        match=re.fullmatch(pattern,prompt)
+        if not match:return None
+        values=tuple(map(int,match.groups()))
+        return values if all(0<=n<=10**9 for n in values) else None
+    def result(kind,given,steps,actual):
+        check(q,actual)
+        return kind,[scene("Given quantities",given)],[scene(caption,cells) for caption,cells in steps]+[scene("Computed answer",[("Result",actual)])]
+    def decimal(value):
+        # Only finite decimals are supported; no approximate equality to a key.
+        from decimal import Decimal, localcontext
+        n,d=value.numerator,value.denominator
+        remaining=d
+        for factor in (2,5):
+            while remaining%factor==0:remaining//=factor
+        if remaining!=1:raise ModelMismatch("non-terminating decimal")
+        with localcontext() as ctx:
+            ctx.prec=max(50,len(str(abs(n)))+len(str(d))+10)
+            return format(Decimal(n)/Decimal(d),"f")
 
-def model(q):
+    if (v:=numbers(r"A price after a (\d+)% increase is Rs (\d+)\. Find the original price\.")):
+        p,final=v;factor=Fraction(100+p,100)
+        return result("reverse_percentage", [("Increase (%)",p),("Final price (Rs)",final)],
+            [("Convert the increase into a multiplier",[("Multiplier",factor)]),
+             ("Undo the increase by division",[("Final price",final),("Divide by",factor),("Original",Fraction(final)/factor)])],Fraction(final)/factor)
+    if (v:=numbers(r"Evaluate (\d+) × (\d+) \+ (\d+)²\.")):
+        a,b,c=v
+        return result("operator_precedence",[("Expression",f"{a} × {b} + {c}²")],
+            [("Calculate the power first",[("Square",c*c),("Expression",f"{a} × {b} + {c*c}")]),
+             ("Multiply before adding",[("Product",a*b),("Expression",f"{a*b} + {c*c}")])],a*b+c*c)
+    if (v:=numbers(r"Evaluate (\d+)/(\d+) \+ (\d+)/(\d+) exactly\.")):
+        a,b,c,d=v
+        if not b or not d:return None
+        den=math.lcm(b,d);left=a*(den//b);right=c*(den//d)
+        return result("fraction_addition",[("First",f"{a}/{b}"),("Second",f"{c}/{d}")],
+            [("Find a common denominator",[("LCM",den)]),
+             ("Scale both numerators",[("First",f"{left}/{den}"),("Second",f"{right}/{den}")]),
+             ("Add numerators and simplify",[("Unreduced",f"{left+right}/{den}")])],Fraction(left+right,den))
+    if (v:=numbers(r"Find simple interest on Rs (\d+) at (\d+)% per annum for (\d+) years\.")):
+        principal,rate,years=v;annual=Fraction(principal*rate,100)
+        return result("simple_interest",[("Principal (Rs)",principal),("Annual rate (%)",rate),("Years",years)],
+            [("Compute interest for one year",[("Principal × rate / 100",annual)]),
+             ("Multiply by years; no compounding",[("Annual interest",annual),("Years",years)])],annual*years)
+    if (v:=numbers(r"A machine multiplies its input by (\d+) and then adds (\d+)\. If the output is (\d+), what was the input\?")):
+        a,b,y=v
+        if not a:return None
+        x=Fraction(y-b,a)
+        return result("inverse_machine",[("First operation",f"Multiply by {a}"),("Second operation",f"Add {b}"),("Output",y)],
+            [("Undo the last operation first",[("Subtract",b),("Intermediate",y-b)]),
+             ("Undo multiplication",[("Intermediate",y-b),("Divide by",a),("Input",x)]),
+             ("Check by running forward",[("Input",x),("After multiplication",x*a),("Output",x*a+b)])],x)
+    if (v:=numbers(r"At (\d+) km/h a driver arrives (\d+) minutes late\. At (\d+) km/h the driver arrives (\d+) minutes early, taking the same route and departing at the same time\. What is the route length\?")):
+        slow,late,fast,early=v
+        if not 0<slow<fast:return None
+        dt=Fraction(late+early,60);factor=Fraction(1,slow)-Fraction(1,fast)
+        return result("travel_time_difference",[("Slower km/h",slow),("Late minutes",late),("Faster km/h",fast),("Early minutes",early)],
+            [("Find the difference in travel time",[("Difference (hours)",dt)]),
+             ("Express both times using the same distance d",[("Slow",f"d/{slow}"),("Fast",f"d/{fast}"),("Difference",f"{factor} × d")]),
+             ("Solve for distance",[("Time difference",dt),("Divide by",factor)])],dt/factor)
+    if (v:=numbers(r"A (\d+) m train travels at (\d+) km/h and overtakes a (\d+) m train travelling at (\d+) km/h in the same direction\. How many seconds elapse from the faster train reaching the slower train’s rear until it completely passes it\?")):
+        l1,s1,l2,s2=v
+        if s1<=s2:return None
+        speed=Fraction(s1-s2)*Fraction(5,18)
+        return result("train_overtaking",[("Faster length m",l1),("Faster km/h",s1),("Slower length m",l2),("Slower km/h",s2)],
+            [("Relative speed in the same direction",[("Difference km/h",s1-s2),("Difference m/s",speed)]),
+             ("The faster train must clear both lengths",[("Distance m",l1+l2)]),
+             ("Divide distance by relative speed",[("Distance",l1+l2),("Speed",speed)])],Fraction(l1+l2)/speed)
+    if prompt=="A vessel holds 40 L of pure juice. Ten litres are removed and replaced with water, then the mixture is stirred. The same removal and replacement is repeated once. How many litres of original juice remain?":
+        volume=40;removed=10;factor=Fraction(volume-removed,volume);first=volume*factor;second=first*factor
+        return result("repeated_replacement",[("Vessel volume L",volume),("Replace each time L",removed),("Rounds",2)],
+            [("After the first removal and refill",[("Juice L",first),("Water L",volume-first)]),
+             ("Stir: only the retained fraction of each ingredient survives",[("Retained fraction",factor),("Juice removed in second round",first*(1-factor))]),
+             ("After the second refill",[("Juice L",second),("Water L",volume-second)])],decimal(second)+" L")
+    if prompt=="Two fair six-sided dice are rolled independently. What is the probability that at least one shows a 6?":
+        outcomes=6*6;none=5*5;p=Fraction(outcomes-none,outcomes)
+        return result("dice_complement",[("Dice",2),("Faces per die",6),("Target","At least one 6")],
+            [("Count the ordered equally likely outcomes",[("Total",outcomes)]),
+             ("Count outcomes with no six on either die",[("Non-six choices per die",5),("Neither six",none)]),
+             ("Use the complement",[("Favorable",outcomes-none),("Total",outcomes)])],p)
+    if prompt=="A four-person committee is chosen from 5 engineers and 4 designers, all distinct. How many committees contain at least one member from each profession?":
+        all_count=math.comb(9,4);engineers=math.comb(5,4);designers=math.comb(4,4)
+        return result("committee_complement",[("Engineers",5),("Designers",4),("Committee size",4)],
+            [("Choose any four without regard to order",[("All committees",all_count)]),
+             ("Exclude committees drawn from a single profession",[("Only engineers",engineers),("Only designers",designers)])],all_count-engineers-designers)
+    match=re.fullmatch(r"A quality report shows: Line A produced (\d+) units with (\d+) defects; Line B produced (\d+) with (\d+) defects; Line C produced (\d{1,3}(?:,\d{3})*|\d+) with (\d+) defects\. What percentage of total units were defective\?",prompt)
+    v=tuple(int(x.replace(",","")) for x in match.groups()) if match else None
+    if v:a,da,b,db,c,dc=v
+    if v and prompt.startswith("A quality report shows:"):
+        if not a+b+c or da>a or db>b or dc>c:return None
+        pct=Fraction((da+db+dc)*100,a+b+c)
+        return result("pooled_defect_rate",[("Line A",f"{a} units, {da} defects"),("Line B",f"{b} units, {db} defects"),("Line C",f"{c} units, {dc} defects")],
+            [("Pool unit and defect counts",[("Units",a+b+c),("Defects",da+db+dc)]),("Divide total defects by total units and multiply by 100",[("Percent",decimal(pct))])],decimal(pct)+"%")
+    match=re.fullmatch(r"A invests Rs (\d+) for (\d+) months; B invests Rs (\d+) after the first (\d+|four) months\. If profit is Rs (\d+), find B’s share\.",prompt)
+    if match:
+        v=tuple(4 if n=="four" else int(n) for n in match.groups())
+        a,months,b,delay,profit=v
+        if delay>=months or not a*months+b*(months-delay):return None
+        wa=a*months;wb=b*(months-delay)
+        return result("capital_time_share",[("A capital",a),("Total months",months),("B capital",b),("B joins after months",delay),("Profit",profit)],
+            [("Convert time into capital-month weights",[("A",wa),("B",wb)]),("Allocate profit by weight",[("B fraction",Fraction(wb,wa+wb))])],Fraction(profit*wb,wa+wb))
+    if (v:=numbers(r"What is the remainder when (\d+)\^(\d+) is divided by (\d+)\?")):
+        base,exponent,modulus=v
+        if modulus<2:return None
+        acc=1%modulus;power=base%modulus;e=exponent;steps=[]
+        while e:
+            digit=e&1
+            if digit:acc=acc*power%modulus
+            steps.append(("Process one binary exponent digit",[("Remaining exponent",e),("Low bit",digit),("Base residue",power),("Accumulated residue",acc)]))
+            power=power*power%modulus;e//=2
+        return result("modular_exponentiation",[("Base",base),("Exponent",exponent),("Modulus",modulus)],steps,acc)
+    if (v:=numbers(r"A student spends (\d+)/(\d+) of a budget on books and (\d+)/(\d+) of the remainder on travel\. What fraction of the original budget remains\?")):
+        a,b,c,d=v
+        if not b or not d or a>b or c>d:return None
+        rem=1-Fraction(a,b);travel=rem*Fraction(c,d)
+        return result("fraction_of_remainder",[("Books fraction",Fraction(a,b)),("Travel fraction of remainder",Fraction(c,d))],
+            [("Find remaining budget after books",[("Remaining fraction",rem)]),("Travel is a fraction of that remainder, not the original",[("Travel fraction of original",travel)]),("Subtract travel from remainder",[("Before travel",rem),("Travel",travel)])],rem-travel)
+    return None
+
+
+def inferred_letter_step(q):
+    match=re.fullmatch(r"Find the next letter \(wrap after Z\): ([A-Z](?:, [A-Z]){2,10}), \?",q["question"])
+    if not match:return None
+    values=match[1].split(", ");indices=[ord(x)-65 for x in values]
+    steps=[(b-a)%26 for a,b in zip(indices,indices[1:])]
+    if len(set(steps))!=1:return None
+    result=chr((indices[-1]+steps[0])%26+65);check(q,result)
+    return "assumed_alphabet_step",[array("Given alphabet sequence",values+["?"])],[
+        array("Zero-based alphabet positions",indices),
+        array("Observed forward steps modulo 26",steps),
+        array("Assuming the fixed step continues",values+[result])]
+
+def networking_calculation(q):
+    """Source grammar + independent arithmetic, binary units, and IPv4 intervals."""
+    p=q["question"]
+    def seq(kind,given,steps):
+        return kind,[scene("Given network quantities",given)],[scene(c,pairs,layout) for c,pairs,layout in steps]
+    if p=="In a byte-stuffed protocol, escape both 0x7E and 0x7D by inserting 0x7D and XORing that byte with 0x20. Encode payload 11 7E 7D 22 (hex), excluding delimiters.":
+        data=[0x11,0x7e,0x7d,0x22];out=[];steps=[]
+        for b in data:
+            emitted=[0x7d,b^0x20] if b in (0x7e,0x7d) else [b]
+            out.extend(emitted)
+            steps.append(("Escape reserved byte" if len(emitted)==2 else "Copy ordinary byte",
+                          [("Input",f"{b:02X}"),("Emitted"," ".join(f"{x:02X}" for x in emitted)),("Output so far"," ".join(f"{x:02X}" for x in out))],"flow"))
+        encoded=" ".join(f"{x:02X}" for x in out)
+        check(q,f"{encoded}. 0x7E XOR 0x20 = 0x{0x7e^0x20:02X} and 0x7D XOR 0x20 = 0x{0x7d^0x20:02X}.")
+        return seq("byte_stuffing",[("Payload","11 7E 7D 22"),("Escape","7D"),("Reserved","7E, 7D")],steps)
+    if p=="A receiver has 128 KiB available for a constant 4 MiB/s input stream while its consumer pauses. How long can it pause from an empty buffer before the buffer becomes full?":
+        seconds=Fraction(128,4*1024)
+        check(q,f"{float(seconds*1000):g} ms. 128 KiB / 4096 KiB/s = {float(seconds):g} seconds.")
+        return seq("buffer_fill_time",[("Capacity","128 KiB"),("Input rate","4 MiB/s")],
+            [("Convert the input rate to KiB/s",[("Rate",4*1024)],"relation"),("Divide the capacity by the input rate",[("Time (s)",seconds),("Time (ms)",float(seconds*1000))],"relation")])
+    if p=="Two IPv4 subnets 10.12.16.0/20 and 10.12.28.0/22 are assigned to different teams. Are they disjoint? Give the overlap size.":
+        import ipaddress
+        a=ipaddress.ip_network("10.12.16.0/20");b=ipaddress.ip_network("10.12.28.0/22")
+        lo=max(int(a.network_address),int(b.network_address));hi=min(int(a.broadcast_address),int(b.broadcast_address));overlap=max(0,hi-lo+1)
+        check(q,f"They overlap by {overlap} addresses. /20 spans third octets 16–31, and /22 spans 28–31, entirely inside the /20.")
+        return seq("subnet_intersection",[("First",str(a)),("Second",str(b))],
+            [("Convert both CIDR ranges to inclusive endpoints",[("First start",a.network_address),("First end",a.broadcast_address),("Second start",b.network_address),("Second end",b.broadcast_address)],"relation"),
+             ("Intersect the address intervals",[("Overlap start",ipaddress.ip_address(lo)),("Overlap end",ipaddress.ip_address(hi)),("Addresses",overlap)],"relation")])
+    if p=="A FIFO queue holds 150 packets of exactly 1000 bytes ahead of a newly arriving packet on a 20 Mb/s link. Ignoring a packet already in service, what waiting time is caused by those queued packets?":
+        bits=150*1000*8;seconds=Fraction(bits,20_000_000)
+        check(q,f"{float(seconds*1000):g} ms. 150 × 1000 × 8 / 20,000,000 = {float(seconds):g} s.")
+        return seq("fifo_waiting_time",[("Packets ahead",150),("Bytes per packet",1000),("Link Mb/s",20)],
+            [("Convert queued bytes to bits",[("Bits ahead",bits)],"relation"),("Divide by link bit rate",[("Bit/s",20_000_000),("Seconds",seconds),("Milliseconds",float(seconds*1000))],"relation")])
+    if p=="A shaper serves a burst of 600 kB at 12 Mb/s. Assume the whole burst is queued initially, no further arrivals and decimal units. How long to drain it?":
+        bits=600*1000*8;seconds=Fraction(bits,12_000_000)
+        check(q,f"{float(seconds):g} seconds. 600,000 × 8 / 12,000,000 = {float(seconds):g}.")
+        return seq("burst_drain_time",[("Burst","600 kB"),("Rate","12 Mb/s")],
+            [("Use decimal unit conversion",[("Burst bits",bits),("Bit/s",12_000_000)],"relation"),("Divide bits by bit rate",[("Seconds",float(seconds))],"relation")])
+    if p=="A channel has bandwidth 1 MHz and linear signal-to-noise ratio 31. Apply Shannon capacity B log2(1+SNR).":
+        factor=1+31;exponent=factor.bit_length()-1
+        if 2**exponent!=factor:raise ModelMismatch("not exact logarithm")
+        capacity=1_000_000*exponent
+        check(q,f"1,000,000×log2(32) = {capacity:,} bit/s = {capacity//1_000_000} Mb/s, the theoretical capacity for the assumed channel model.")
+        return seq("shannon_capacity",[("Bandwidth","1 MHz"),("Linear SNR",31)],
+            [("Compute 1 + linear SNR",[("1 + SNR",factor),("log2",exponent)],"relation"),("Multiply by bandwidth in Hz",[("Capacity bit/s",capacity),("Capacity Mb/s",capacity//1_000_000)],"relation")])
+    return None
+
+
+def symbolic_complexity(q):
+    """Two exact symbolic work-count derivations, not execution traces."""
+    p=q["question"]
+    if p=="For i=0..n-1, an inner loop runs i times. Derive the exact body count and asymptotic time.":
+        check(q,"0+1+...+(n-1)=n(n-1)/2, Theta(n^2).")
+        return "triangular_work",[scene("Loop bounds",[("Outer index","0 through n−1"),("Inner count","i")])],[
+            array("Illustrative n=5: each outer iteration has a different cost",[0,1,2,3,4]),
+            scene("Pair forward and reversed sums",[("Each pair","n−1"),("Number of pairs","n"),("Twice the total","n(n−1)")]),
+            scene("Divide by two and retain leading growth",[("Exact count","n(n−1)/2"),("Asymptotic","Θ(n²)")])]
+    if p=="An outer index doubles from 1 while i<=n; the inner loop executes i times. Derive total work rather than multiplying worst-case bounds.":
+        check(q,"If k=floor(log2 n), work=2^(k+1)-1, between n and 2n for n>=1, hence Theta(n).")
+        return "geometric_work",[scene("Loop bounds",[("First index",1),("Next index","2i"),("Stop","i > n")])],[
+            array("Illustrative n=10: actual work per outer iteration",[1,2,4,8]),
+            scene("Sum the powers of two",[("Last exponent","k = floor(log₂ n)"),("Exact sum","2^(k+1)−1")]),
+            scene("Bound the sum for n≥1",[("Lower bound","n"),("Upper bound","< 2n"),("Asymptotic","Θ(n)")])]
+    return None
+
+def language_expression(q):
+    """Bounded, explicit language examples; not a native compiler trace."""
+    p=q["question"]
+    def result(kind,given,steps,actual):
+        check(q,actual)
+        return kind,[scene("Given expression",given)],[scene(c,v,layout) for c,v,layout in steps]
+    if m:=re.fullmatch(r"Given int a\[(\d+)\] = \{(\d+(?:, \d+){0,11})\}; what is \*\(a\+(\d+)\)\?",p):
+        n,k=int(m[1]),int(m[3]);values=list(map(int,m[2].split(", ")))
+        if n!=len(values) or k>=n or any(v>32767 for v in values):return None
+        return result("c_array_pointer",[("Array",m[2]),("Offset",k)],
+            [("Array elements indexed from zero",[(i,v) for i,v in enumerate(values)],"array"),
+             ("Pointer arithmetic advances by elements, not bytes",[("Base element",0),("Offset",k),("Target index",k)],"flow"),
+             ("Dereference the selected element",[("Index",k),("Value",values[k])],"relation")],values[k])
+    if m:=re.fullmatch(r"What is (\d+)u & (\d+)u\?",p):
+        a,b=map(int,m.groups())
+        if max(a,b)>65535:return None
+        width=max(1,a.bit_length(),b.bit_length());res=a&b
+        return result("c_unsigned_and",[("Left operand",a),("Right operand",b)],
+            [("Align the binary representations",[("Left",format(a,f"0{width}b")),("Right",format(b,f"0{width}b"))],"relation"),
+             ("AND retains positions where both bits are 1",[("Left",format(a,f"0{width}b")),("Right",format(b,f"0{width}b")),("Result",format(res,f"0{width}b"))],"relation"),
+             ("Convert binary result to decimal",[("Result",res)],"relation")],res)
+    if m:=re.fullmatch(r"How many times does the body execute in for\(int i=(\d+); i>=(\d+); i-=(\d+)\)\?",p):
+        start,lower,step=map(int,m.groups())
+        if not step or max(start,lower,step)>32767:return None
+        count=(start-lower)//step+1 if start>=lower else 0
+        if count>78:return None
+        steps=[("Check and execute body",[("i",start-i*step),("Completed bodies",i+1)],"timeline") for i in range(count)]
+        steps.append(("Condition becomes false",[("Next i",start-count*step),("Lower bound",lower),("Body count",count)],"relation"))
+        return result("c_descending_loop",[("Start",start),("Lower bound",lower),("Decrement",step)],steps,count)
+    if m:=re.fullmatch(r"Given int rem\(int a,int b\) \{return a%b;\} what is rem\((\d+),(\d+)\)\?",p):
+        a,b=map(int,m.groups())
+        if not b or max(a,b)>32767:return None
+        quotient,remainder=divmod(a,b)
+        return result("c_remainder",[("Argument a",a),("Argument b",b)],
+            [("Bind the call arguments",[("a",a),("b",b)],"relation"),
+             ("Integer quotient and remainder",[("Quotient",quotient),("a − quotient × b",remainder)],"relation"),
+             ("Return the remainder",[("Return value",remainder)],"flow")],remainder)
+    if m:=re.fullmatch(r"What is printed by `int a=(\d+), b=(\d+); std::cout << a / b;`\?",p):
+        a,b=map(int,m.groups())
+        if not b or max(a,b)>32767:return None
+        quotient,remainder=divmod(a,b)
+        return result("cpp_integer_division",[("int a",a),("int b",b)],
+            [("Both operands are integers",[("Quotient",quotient),("Remainder",remainder)],"relation"),
+             ("Integer division discards fractional part; stream prints the integer",[("Output",quotient)],"flow")],quotient)
+    if p=="What hexadecimal string results from packing this integer in big-endian byte order?" and q.get("code")=="import struct\nprint(struct.pack('>H', 258).hex())":
+        # Match actual source text, not a guessed integer or answer.
+        value=258;octets=value.to_bytes(2,"big")
+        return result("python_big_endian",[("Format",">H"),("Integer",value)],
+            [("Split the unsigned 16-bit value into bytes",[("High byte",f"{octets[0]:02x}"),("Low byte",f"{octets[1]:02x}")],"array"),
+             ("Big endian stores the high byte first",[(i+1,f"{b:02x}") for i,b in enumerate(octets)],"array"),
+             ("Hex encodes two digits per byte",[("Output",octets.hex())],"flow")],octets.hex())
+    return None
+
+def verbal_evidence(q):
+    """Extract the unique literal next-action option from the given final sentence."""
+    prompt=q["question"]
+    if not prompt.endswith("\nWhat action is planned next?"):return None
+    passage=prompt.removesuffix("\nWhat action is planned next?")
+    sentences=passage.split(". ")
+    if len(sentences)<2:return None
+    final=sentences[-1]
+    options=q.get("options")
+    if not isinstance(options,dict):return None
+    # Match word boundaries to avoid substring coincidences; fail closed on
+    # paraphrases, nonunique literal matches, or source disagreement.
+    matches=[(k,v) for k,v in options.items() if isinstance(k,str) and isinstance(v,str)
+             and re.search(r"(?<!\w)"+re.escape(v)+r"(?!\w)",final,re.I)]
+    if len(matches)!=1:return None
+    key,phrase=matches[0]
+    if q.get("answer")!=key or q.get("answer_text")!=phrase:raise ModelMismatch("literal evidence disagrees with source option")
+    return "literal_next_action_evidence",[scene("Read the passage and identify the planned action",[("Question","What action is planned next?")])],[
+        scene("Find the sentence about future action",[("Evidence",final)],"passage"),
+        scene("Compare the exact action with the options",[("Evidence phrase",phrase),("Matching option",key)],"relation")]
+
+
+def database_state(q):
+    """Small relational rules with explicit, independently computed examples."""
+    p=q["question"]
+    def result(kind,given,steps,answer):
+        check(q,answer)
+        return kind,[scene("Given database conditions",given)],[scene(c,v) for c,v in steps]
+    if p=="Two-pass Grace hash join R=100,S=200 pages; partitions fit memory, no recursive partitioning, ignore output. Calculate I/O.":
+        pages=100+200;total=3*pages
+        return result("grace_hash_join_io",[("R pages",100),("S pages",200),("Output writes","Excluded")],
+            [("Read both input relations",[("Read",pages),("Total",pages)]),("Write partitions",[("Write",pages),("Total",2*pages)]),("Read partitions to join",[("Read",pages),("Total I/Os",total)])],
+            f"3×(100+200)={total} I/Os: {pages} input reads, {pages} partition writes, {pages} partition reads.")
+    if p=="R(A,B,C), F={A→B,B→C,C→A}. Find every candidate key.":
+        deps=[("A","B"),("B","C"),("C","A")];steps=[];keys=[]
+        for start in "ABC":
+            closure={start}
+            while True:
+                next_set=closure|{b for a,b in deps if a in closure}
+                if next_set==closure:break
+                closure=next_set
+                steps.append((f"Expand {start} closure",[("Closure","".join(sorted(closure)))]))
+            if closure==set("ABC"):keys.append(start)
+        if keys!=list("ABC"):raise ModelMismatch("candidate key calculation")
+        return result("cyclic_fd_closure",[("Attributes","A, B, C"),("Dependencies","A → B, B → C, C → A")],
+            steps+[("Each singleton reaches every attribute",[("Minimal keys",", ".join(keys))])],
+            "A, B and C each have closure ABC, so the three singletons are the candidate keys.")
+    if p=="In {AB→C,C→D,AB→D}, identify a redundant FD.":
+        closure=set("AB")
+        for lhs,rhs in [(set("AB"),"C"),(set("C"),"D")]:
+            if lhs<=closure:closure.add(rhs)
+        if "D" not in closure:raise ModelMismatch("redundancy calculation")
+        return result("fd_redundancy",[("Dependencies","AB → C, C → D, AB → D")],
+            [("Test without the suspected redundant dependency",[("Start closure","AB")]),("Apply AB → C",[("Closure","ABC")]),("Apply C → D",[("Closure","".join(sorted(closure))),("Redundant","AB → D")])],
+            "AB→D is redundant because AB→C and C→D imply it.")
+    if p=="EMPLOYEE(EID,DepartmentID,DepartmentName) has EID → DepartmentID and DepartmentID → DepartmentName. Infer the transitive dependency.":
+        return result("fd_transitivity",[("First FD","EID → DepartmentID"),("Second FD","DepartmentID → DepartmentName")],
+            [("Follow employee identifier to department",[("Determines","DepartmentID")]),("Follow department identifier to name",[("Determines","DepartmentName")]),("Combine dependencies",[("Transitive FD","EID → DepartmentName")])],
+            "EID → DepartmentName follows by transitivity.")
+    if p=="Departments 10 and 20 exist. Classify employee references 10, 30 and NULL when department FK is nullable.":
+        refs=[10,30,None];valid=[v is None or v in {10,20} for v in refs]
+        if valid!=[True,False,True]:raise ModelMismatch("nullable foreign key calculation")
+        return result("nullable_fk_check",[("Department keys","10, 20"),("Employee refs","10, 30, NULL"),("Nullable","Yes")],
+            [("Match each non-null reference",[("10","Exists"),("30","Missing")]),("Nullable FK permits NULL",[("NULL","Valid; no referenced key required")]),("Reference check",[("10","Valid"),("30","Invalid"),("NULL","Valid")])],
+            "10 valid, 30 invalid, NULL valid under ordinary nullable single-column foreign key semantics.")
+    return None
+
+
+def relational_algebra(q,datasets):
+    """Evaluate only explicitly supported RA expressions on the source-owned table."""
+    variants={
+        "Using dataset RA, select CSE students and evaluate the expression.":"selection",
+        "Using RA, project Branch from STUDENT. Give the result under set semantics.":"projection",
+        "Using RA, return names of CSE students using relational algebra.":"selection_projection",
+    }
+    kind=variants.get(q["question"])
+    if not kind or q.get("dataset_ids")!=["RA"]:return None
+    table=datasets.get("RA",{}).get("tables",{}).get("STUDENT",{})
+    rows=table.get("rows")
+    if table.get("columns")!=["SID","Name","Branch"] or not isinstance(rows,list) or not 1<=len(rows)<=12:
+        return None
+    if any(not isinstance(r,list) or len(r)!=3 or type(r[0]) is not int or
+           any(not isinstance(v,str) or not re.fullmatch(r"[A-Za-z]{1,24}",v) for v in r[1:]) for r in rows):
+        return None
+    if len({r[0] for r in rows})!=len(rows):return None
+    def row_cells(values):return [(i+1,", ".join(map(str,r))) for i,r in enumerate(values)]
+    neutral=[scene("STUDENT relation from dataset RA",[("Columns","SID, Name, Branch")]+row_cells(rows),"array")]
+    steps=[]
+    filtered=[r for r in rows if r[2]=="CSE"]
+    if kind!="projection":
+        steps.append(scene("Evaluate Branch = CSE for each tuple",[(str(r[0]),"keep" if r[2]=="CSE" else "discard") for r in rows],"array"))
+        steps.append(scene("Retain selected tuples",row_cells(filtered) or [("Rows","None")],"array"))
+    if kind=="selection":
+        actual="σ[Branch='CSE'](STUDENT) returns "+", ".join("("+",".join(map(str,r))+")" for r in filtered)+"."
+    elif kind=="projection":
+        values=[r[2] for r in rows];distinct=list(dict.fromkeys(values))
+        steps.extend([array("Project the Branch column",values),array("Set semantics remove duplicate values",distinct)])
+        actual="π[Branch](STUDENT) = {"+",".join("("+v+")" for v in distinct)+"}."
+    else:
+        distinct=list(dict.fromkeys(r[1] for r in filtered))
+        steps.append(scene("Project Name; remove duplicates",[(i+1,v) for i,v in enumerate(distinct)] or [("Names","None")],"array"))
+        actual="π[Name](σ[Branch='CSE'](STUDENT)) = {"+", ".join(distinct)+"}."
+    check(q,actual)
+    return "relational_"+kind,neutral,steps
+
+
+def java_dispatch(q):
+    # Use only student-visible declarations; never consult hidden harness support.
+    if q["question"]!="Predict the exact output: inherited class method versus default (Java 21)." or q.get("code")!="System.out.print(new B().name());":return None
+    m=re.fullmatch(r'interface I \{ default String name\(\)\{return "([A-Za-z]+)";\} \} static class A \{public String name\(\)\{return "([A-Za-z]+)";\}\} static class B extends A implements I \{\}',q.get("question_declarations",""))
+    if not m:return None
+    interface,base=m.groups()
+    check(q,base)
+    return "java_class_method_precedence",[scene("Given method declarations",[
+        ("Interface I",f'name() returns "{interface}"'),("Class A",f'name() returns "{base}"'),("Class B","extends A, implements I")])],[
+        scene("Inspect B for its own name() declaration",[("B","No override")]),
+        scene("Resolve inherited concrete superclass method",[("A.name()",f'returns "{base}"'),("I.name()","Default fallback")]),
+        scene("Class method wins over interface default",[("Printed output",base)],"flow")]
+
+RECIPES=(positions,direction,ranking,letter,encoding,series,clock,calendar,percentage,numeric_templates,extended_numeric_templates,inferred_letter_step,networking_calculation,symbolic_complexity,language_expression,verbal_evidence,database_state,java_dispatch)
+
+def model(q,datasets=None):
     if not isinstance(q.get("question"),str) or len(q["question"])>4000:return None
+    if isinstance(datasets,dict):
+        result=relational_algebra(q,datasets)
+        if result:return result
     for recipe in RECIPES:
         result=recipe(q)
         if result:return result

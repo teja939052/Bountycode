@@ -50,8 +50,9 @@ def build(plan,root=ROOT):
             if name not in sources:
                 path=(root/name).resolve()
                 if not path.is_relative_to(root.resolve()/"app/data"):raise ValueError("source outside intake")
-                raw=path.read_bytes();sources[name]=(source_blob(raw),records(json.loads(raw.decode("utf-8-sig"))))
-            blob,rows=sources[name];q=rows[ref["source_index"]]
+                raw=path.read_bytes();document=json.loads(raw.decode("utf-8-sig"))
+                sources[name]=(source_blob(raw),records(document),document.get("datasets",{}) if isinstance(document,dict) else {})
+            blob,rows,datasets=sources[name];q=rows[ref["source_index"]]
             if blob!=ref["source_blob"] or digest(q)!=ref["source_sha256"] or q["id"]!=ref["id"]:
                 raise ValueError("stale source binding")
             authored=q.get("hints",[])
@@ -69,9 +70,11 @@ def build(plan,root=ROOT):
                 kind=old["solution_kind"]
                 issues=[]
                 try:
-                    calculated=model(q) if ref["domain"] in ("logical","quant") else None
+                    calculated=model(q,datasets) if ref["domain"] in ("logical","quant","networking","pseudocode","c","cpp","python","verbal","sql_dbms","java") else None
                     if calculated:
-                        kind,neutral,solution=calculated;counts["computed_reasoning"]+=1
+                        kind,computed_neutral,solution=calculated
+                        if kind!="literal_next_action_evidence":neutral=computed_neutral
+                        counts["computed_reasoning"]+=1
                     elif ref["domain"]=="pseudocode":
                         trace=explicit_model(q)
                         if trace is not None:
@@ -109,6 +112,8 @@ def build(plan,root=ROOT):
                 counts["hint_frames"]+=sum(len(h) for h in hints if h)
                 counts["solution_frames"]+=len(solution)
                 counts["single_frame_solution"]+=len(solution)==1
+                if len(solution)==1 and len(entry.get("proposed_practice_walkthrough",{}).get("frames",[]))>1:
+                    counts["single_frame_with_multiframe_walkthrough"]+=1
             if q["id"] in known:
                 file,trace=known[q["id"]]
                 # Pseudocode source binding has no source_index; verify blob

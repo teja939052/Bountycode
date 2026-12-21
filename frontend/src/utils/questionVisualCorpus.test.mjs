@@ -108,5 +108,5 @@ test("all five 2000-item review packets preserve v2 geometry and no publication 
   }
  }
  assert.equal(ids.size,10000);assert.equal(existing,4844);assert.equal(candidate,5156);
- assert.equal(hints,9529);assert.equal(solutionFrames,14039);
+ assert.equal(hints,9529);assert.equal(solutionFrames,14707);
 });
