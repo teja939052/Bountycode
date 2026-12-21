@@ -1,7 +1,7 @@
 from copy import deepcopy
 from types import SimpleNamespace
 import pytest
-from scripts.register_review_candidates import build_plan, classify_existing, apply_plan
+from scripts.register_review_candidates import build_plan, build_eligible_plan, classify_existing, apply_plan, read_bank
 from app.services.question_release import digest
 
 BANK = "app/data/releases/parametric_review_candidates.json"
@@ -54,3 +54,62 @@ async def test_changed_plan_rejected_before_database_import():
     stale["items"][0]["hash"] = "wrong"
     with pytest.raises(ValueError, match="exact candidate"):
         await apply_plan(BANK, records, stale, "review-operator", "fixture registration evidence only")
+
+def test_explicit_partial_plan_pins_excluded_sources_and_rejects_all_duplicate_aliases():
+    good=raw()
+    alias={**raw(),"id":"repeated"}
+    invalid={**raw(),"id":"invalid","options":["1","1"]}
+    records=[good,alias,{**alias,"question":"Different wording?"},invalid]
+    with pytest.raises(ValueError):build_plan(BANK,records)
+    plan=build_eligible_plan(BANK,records)
+    assert plan["source_count"]==4 and plan["source_sha256"]==digest(records)
+    assert [row["id"] for row in plan["items"]]==["fixture"]
+    assert [(row["id"],row["reason"]) for row in plan["excluded"]]==[
+        ("repeated","Duplicate candidate ID"),("repeated","Duplicate candidate ID"),("invalid","duplicate option text")]
+    assert plan["excluded"][2]["hash"]==digest(invalid)
+    assert plan["publication_authorized"] is False
+    assert plan!=build_eligible_plan(BANK,[*records[:-1],{**invalid,"question":"Changed malformed item"}])
+    with pytest.raises(ValueError,match="No structurally registrable"):
+        build_eligible_plan(BANK,[alias,alias,invalid])
+
+def test_real_assessment_bank_has_one_explicit_exclusion_without_publishing():
+    bank="app/data/releases/concept_interview_candidates.json"
+    records=read_bank(bank)
+    with pytest.raises(ValueError,match="duplicate option text"):build_plan(bank,records)
+    plan=build_eligible_plan(bank,records)
+    assert plan["source_count"]==856 and len(plan["items"])==855
+    assert [(r["id"],r["reason"]) for r in plan["excluded"]]==[
+        ("concept.interview.expand.sql.020.v1","duplicate option text")]
+    assert not plan["publication_authorized"]
+    assert len({r["id"] for r in plan["items"]})==855
+
+@pytest.mark.asyncio
+async def test_partial_plan_rejects_changed_excluded_row_before_database_access():
+    records=[raw(),{**raw(),"id":"bad","options":["a","a"]}]
+    plan=build_eligible_plan(BANK,records)
+    changed=[records[0],{**records[1],"question":"Changed"}]
+    with pytest.raises(ValueError,match="exact candidate"):
+        await apply_plan(BANK,changed,plan,"review-operator","fixture registration evidence only")
+
+@pytest.mark.asyncio
+async def test_partial_apply_writes_only_unverified_metadata_and_audit(monkeypatch):
+    from unittest.mock import AsyncMock,MagicMock
+    from app import database
+    from app.models.content import QuestionMetadata,TrustRecord
+    records=[raw(),{**raw(),"id":"bad","options":["a","a"]}]
+    plan=build_eligible_plan(BANK,records)
+    def result(rows):
+        return SimpleNamespace(scalars=lambda:SimpleNamespace(all=lambda:rows))
+    session=SimpleNamespace(execute=AsyncMock(side_effect=[result(["aptitude.quantitative"]),result([])]),
+                            add=MagicMock(),flush=AsyncMock(),commit=AsyncMock())
+    cm=AsyncMock()
+    cm.__aenter__.return_value=session
+    monkeypatch.setattr(database,"get_session_factory",lambda:lambda:cm)
+    outcome=await apply_plan(BANK,records,plan,"review-operator","fixture registration evidence only")
+    assert outcome["registered"]==1 and outcome["publication_authorized"] is False
+    metadata,audit=[call.args[0] for call in session.add.call_args_list]
+    assert isinstance(metadata,QuestionMetadata) and metadata.question_id=="fixture"
+    assert metadata.trust_status=="UNVERIFIED" and metadata.serving_status=="UNPUBLISHED"
+    assert isinstance(audit,TrustRecord) and audit.question_id=="fixture"
+    assert audit.from_status==audit.to_status=="UNVERIFIED"
+    session.commit.assert_awaited_once()

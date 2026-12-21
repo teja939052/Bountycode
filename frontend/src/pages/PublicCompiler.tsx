@@ -128,18 +128,20 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     setPhase("initializing");
     setPrepareMessage(`Preparing ${meta.name} locally while you edit…`);
     void prepareBrowserRuntime(language, controller.signal, ({loaded,total}) => {
-      if (runtimePrepareRef.current !== controller || controller.signal.aborted || !total) return;
+      if (runtimePrepareRef.current !== controller || controller.signal.aborted || abortRef.current || !total) return;
       setProgress({loaded,total});
     })
       .then(() => {
         if (runtimePrepareRef.current === controller && !controller.signal.aborted) {
           setRuntimeReadyLanguage(language);
-          setProgress(null);
-          setPrepareMessage(`${meta.name} runtime ready.`);
+          if (!abortRef.current) {
+            setProgress(null);
+            setPrepareMessage(`${meta.name} runtime ready.`);
+          }
         }
       })
       .catch(() => {
-        if (runtimePrepareRef.current === controller && !controller.signal.aborted) {
+        if (runtimePrepareRef.current === controller && !controller.signal.aborted && !abortRef.current) {
           setProgress(null);
           setPrepareMessage("Runtime preparation failed. Run code to retry.");
         }
@@ -160,7 +162,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     precompileRef.current = null;
-    if (preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || runtimeReadyLanguage !== language || !isStandaloneProgram(language, code)) return;
+    if (abortRef.current || preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || runtimeReadyLanguage !== language || !isStandaloneProgram(language, code)) return;
     const controller = new AbortController();
     precompileRef.current = controller;
     const executionId = executionRef.current;
@@ -208,16 +210,22 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     finally { if (javaPrepareRef.current === controller) javaPrepareRef.current = null; if (executionId === executionRef.current) { setPreparing(false); setProgress(null); } }
   };
   const run = async () => {
-    if (running) return;
-    clearTimeout(precompileTimerRef.current);
-    precompileTimerRef.current = undefined;
+    // React state is committed asynchronously; the controller is the
+    // synchronous single-flight guard for both clicks and keyboard shortcuts.
+    if (abortRef.current) return;
+    if (precompileTimerRef.current !== undefined) {
+      clearTimeout(precompileTimerRef.current);
+      precompileTimerRef.current = undefined;
+      precompileRef.current?.abort();
+      precompileRef.current = null;
+    }
     if (!runtimePrepareRef.current) setPrepareMessage("");
     const executionId = ++executionRef.current;
-    abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
-    setPreparing(false); setRunning(true); setOutput(""); setError(""); setProgress(null); setPhase("connecting");
+    const controller = new AbortController(); abortRef.current = controller;
+    setPreparing(false); setRunning(true); setOutput(""); setError(""); setProgress(null); setRuntimeMetrics(null); setRuntimeProfile(null); setPhase("connecting");
     try {
       const result = await runBrowserCode(language, code, stdin, controller.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); });
-      if (executionId !== executionRef.current) return;
+      if (controller.signal.aborted || executionId !== executionRef.current) return;
       setOutput(result.stdout || "(program completed with no output)");
       if (result.stderr || result.compile_error || result.exit_code !== 0) setError(result.compile_error || result.stderr || `Program exited with code ${result.exit_code}.`);
     } catch (err) { if (!controller.signal.aborted && executionId === executionRef.current) { setPhase("failed"); setError(err instanceof Error ? err.message : "The browser runtime could not execute this program."); } }
@@ -233,12 +241,13 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const stop = () => {
     executionRef.current += 1;
     clearTimeout(precompileTimerRef.current);
-    abortRef.current?.abort();
-    runtimePrepareRef.current?.abort();
-    javaPrepareRef.current?.abort();
-    precompileRef.current?.abort();
+    precompileTimerRef.current = undefined;
+    abortRef.current?.abort(); abortRef.current = null;
+    runtimePrepareRef.current?.abort(); runtimePrepareRef.current = null;
+    javaPrepareRef.current?.abort(); javaPrepareRef.current = null;
+    precompileRef.current?.abort(); precompileRef.current = null;
     setRuntimeReadyLanguage(null);
-    setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setPhase("cancelled");
+    setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setRuntimeMetrics(null); setRuntimeProfile(null); setPhase("cancelled");
   };
   const reset = () => { stop(); updateCode(meta.starter); setStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };
   const download = () => { const url = URL.createObjectURL(new Blob([code], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = meta.filename; a.click(); URL.revokeObjectURL(url); };

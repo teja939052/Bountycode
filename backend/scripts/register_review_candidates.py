@@ -2,15 +2,19 @@
 
 From backend, with the restricted operator credential:
   python -m scripts.register_review_candidates plan BANK --output /private/registration.json
+  python -m scripts.register_review_candidates plan BANK --eligible-only --output /private/registration.json
   python -m scripts.register_review_candidates apply BANK --plan /private/registration.json --actor NAME --reason 'Registration evidence reference'
 
 Plan generation is read-only. Apply creates only UNVERIFIED/UNPUBLISHED metadata
 and matching audit records. No review, trust or publish transition is available.
 Never replace a live binding; exact existing nonterminal bindings are skipped.
+Eligible-only is explicit, excludes invalid/duplicate IDs, and pins the entire
+source bank including exclusions. It is not a review or approval operation.
 Run on the exact checkout containing the reviewed immutable candidate bank.
 """
 import argparse
 import asyncio
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -51,7 +55,36 @@ def build_plan(bank, records):
     return {**body, "plan_sha256": digest(body)}
 
 
-def load_bank(bank):
+def build_eligible_plan(bank, records):
+    """Explicit partial registration; invalid records remain unregistered.
+
+    Pin the full ordered source, not merely the selected subset. All aliases
+    of repeated IDs are excluded even if one looks structurally valid.
+    """
+    if bank not in CANDIDATE_BANKS or not isinstance(records, list) or not 1 <= len(records) <= MAX_BATCH:
+        raise ValueError("Expected a nonempty explicit candidate bank within the batch limit")
+    ids = Counter(raw.get("id") for raw in records
+                  if isinstance(raw, dict) and isinstance(raw.get("id"), str))
+    rows, excluded = [], []
+    for index, raw in enumerate(records):
+        identity = raw.get("id") if isinstance(raw, dict) else None
+        try:
+            if isinstance(identity, str) and ids[identity] != 1:
+                raise ValueError("Duplicate candidate ID")
+            rows.extend(build_plan(bank, [raw])["items"])
+        except (ValueError, TypeError, KeyError) as error:
+            excluded.append({"source_index": index, "id": identity if isinstance(identity, str) else None,
+                             "hash": digest(raw), "reason": str(error)})
+    if not rows:
+        raise ValueError("No structurally registrable candidates")
+    body = {"schema_version": 2, "mode": "eligible_registration_only", "bank": bank,
+            "publication_authorized": False, "source_sha256": digest(records),
+            "source_count": len(records), "items": sorted(rows, key=lambda x: x["id"]),
+            "excluded": excluded}
+    return {**body, "plan_sha256": digest(body)}
+
+
+def read_bank(bank):
     if bank not in CANDIDATE_BANKS:
         raise ValueError("Not an explicit review candidate bank")
     from app.services.question_store import BACKEND_ROOT
@@ -60,8 +93,12 @@ def load_bank(bank):
         raise ValueError("Source escapes repository")
     payload = json.loads(path.read_text(encoding="utf-8-sig"))
     records = payload.get("questions") if isinstance(payload, dict) else payload
-    plan = build_plan(bank, records)
-    return records, plan
+    return records
+
+
+def load_bank(bank, *, eligible_only=False):
+    records = read_bank(bank)
+    return records, (build_eligible_plan if eligible_only else build_plan)(bank, records)
 
 
 def classify_existing(row, bank, item):
@@ -81,7 +118,10 @@ def classify_existing(row, bank, item):
 async def apply_plan(bank, records, expected, actor, reason):
     if not isinstance(actor, str) or not actor.strip() or len(actor) > 255 or not isinstance(reason, str) or len(reason.strip()) < 20:
         raise ValueError("Named operator and registration evidence required")
-    current = build_plan(bank, records)
+    if not isinstance(expected, dict):
+        raise ValueError("Registration plan does not match exact candidate sources")
+    builder = build_eligible_plan if expected.get("mode") == "eligible_registration_only" else build_plan
+    current = builder(bank, records)
     if expected != current:
         raise ValueError("Registration plan does not match exact candidate sources")
     # Import DB dependencies only for explicit apply. All checks precede writes.
@@ -90,8 +130,10 @@ async def apply_plan(bank, records, expected, actor, reason):
     from app.models.content import QuestionMetadata, TrustRecord
     from app.models.learning import Skill
 
-    by_id = {q["id"]: normalize_question(q) for q in records}
     items = current["items"]
+    selected = {item["id"] for item in items}
+    by_id = {q["id"]: normalize_question(q) for q in records
+             if isinstance(q, dict) and q.get("id") in selected}
     async with get_session_factory()() as session:
         ids = [x["id"] for x in items]
         skill_ids = sorted({x["skill_id"] for x in items})
@@ -138,20 +180,24 @@ def main():
     p.add_argument("--plan", type=Path)
     p.add_argument("--actor")
     p.add_argument("--reason")
+    p.add_argument("--eligible-only", action="store_true", help="Plan only structurally registrable items; include exact exclusions")
     args = p.parse_args()
-    records, current = load_bank(args.bank)
     if args.action == "plan":
+        records, current = load_bank(args.bank, eligible_only=args.eligible_only)
         if args.output is None:
             p.error("--output is required")
         with args.output.open("x", encoding="utf-8") as handle:
             json.dump(current, handle, indent=2)
             handle.write("\n")
-        result = {"planned": len(current["items"]), "plan_sha256": current["plan_sha256"],
+        result = {"planned": len(current["items"]), "excluded": len(current.get("excluded", [])), "plan_sha256": current["plan_sha256"],
                   "publication_authorized": False}
     else:
+        if args.eligible_only:
+            p.error("--eligible-only is a planning option; apply uses the exact saved plan")
         if args.plan is None:
             p.error("--plan is required")
         expected = json.loads(args.plan.read_text(encoding="utf-8"))
+        records = read_bank(args.bank)
         result = asyncio.run(apply_plan(args.bank, records, expected, args.actor, args.reason))
     print(json.dumps(result, sort_keys=True))
 
