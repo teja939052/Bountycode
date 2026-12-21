@@ -175,7 +175,10 @@ async def formative_check(req: FormativeCheck, user=Depends(get_current_user), s
         correct, feedback = _grade_step_answer(q, str(choice))
         if correct is None:
             raise HTTPException(422, "Question cannot be graded")
-        results.append({"index": i, "correct": correct, "explanation": feedback})
+        # This is a completed formative check, not a private independent item.
+        # Review the actual authored choice and reasoning even after a wrong answer.
+        results.append({"index": i, "correct": correct, "review_choice_index": key,
+                        "explanation": q.get("explanation") or feedback})
     score = 100 * sum(r["correct"] for r in results) / len(results)
     threshold = assessment.get("mastery_threshold", 0.7) if isinstance(assessment, dict) else 0.7
     if type(threshold) not in (int, float) or not 0 < threshold <= 100:

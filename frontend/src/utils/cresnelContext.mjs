@@ -6,7 +6,7 @@ export function contextFacts(step, feedback, revealedHints=[]){
  if(!step||typeof step!=="object")return [];
  const facts=[];
  const add=(id,label,value)=>{if(typeof value==="string"&&value.trim())facts.push({id,label,text:value.trim().slice(0,4000)})};
- add("concept","Current explanation",step.content);
+ add("concept",step.content?"Current explanation":"Current question",step.content || step.prompt);
  add("example","Current example",step.example);
  add("formula","Current rule",step.formula);
  add("tip","Teaching tip",step.tip);

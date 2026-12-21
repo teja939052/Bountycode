@@ -5,7 +5,7 @@ import {lessonsApi,type LessonLearningContext} from "../../services/api/lessons"
 import {requestWithRetry} from "../../services/api/request";
 import "./cresnelGuide.css";
 
-export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnly=false,scope="lesson",teachingStepId}:{lessonSlug:string;title:string;facts:GuideFact[];feedback?:boolean|null;reviewOnly?:boolean;scope?:"lesson"|"practice";teachingStepId?:string}){
+export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnly=false,scope="lesson",teachingStepId,hintProgress}:{lessonSlug:string;title:string;facts:GuideFact[];feedback?:boolean|null;reviewOnly?:boolean;scope?:"lesson"|"practice";teachingStepId?:string;hintProgress?:{revealed:number;total:number;onReveal:()=>void}}){
  const [open,setOpen]=useState(false),[question,setQuestion]=useState(""),[result,setResult]=useState<{scope:string;answer:ReturnType<typeof answerDoubt>}|null>(null);
  const [context,setContext]=useState<LessonLearningContext|null>(null),[status,setStatus]=useState("idle");
  const uid=useId();
@@ -49,6 +49,7 @@ export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnl
    {status==="unavailable"&&<small role="status">Recorded context is unavailable. Lesson references still work.</small>}
    {!reviewOnly&&context?.mastery&&status==="ready"&&<small>Recorded level: {context.mastery.level.replaceAll("_"," ")} · {context.mastery.recorded_attempts} attempts</small>}
    <div className="cresnel-doubt-actions">
+    {scope==="lesson"&&hintProgress&&hintProgress.revealed<hintProgress.total&&<button type="button" onClick={()=>{hintProgress.onReveal();setResult(null)}}>Reveal next hint ({hintProgress.revealed+1}/{hintProgress.total})</button>}
     {facts.some(f=>f.id==="concept")&&<button type="button" onClick={()=>ask("concept")}>{scope==="practice"?"Revisit question":"Revisit idea"}</button>}
     {facts.some(f=>f.id==="example"||f.id==="formula")&&<button type="button" onClick={()=>ask("example")}>Show example</button>}
     {facts.some(f=>f.id==="feedback"||f.id==="tip")&&<button type="button" onClick={()=>ask("feedback")}>Review feedback</button>}
@@ -58,6 +59,7 @@ export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnl
     <label htmlFor={uid+"-q"}>{scope==="practice"?"Find a term in this question":"Find a term in this step"}</label>
     <div className="cresnel-doubt-form"><input id={uid+"-q"} value={question} maxLength={500} onChange={e=>{setQuestion(e.target.value);setResult(null)}} placeholder="e.g. loop condition"/><button type="submit" disabled={!question.trim()}>Find explanation</button></div>
    </form>
+   {scope==="lesson"&&hintProgress&&facts.some(f=>f.id.startsWith("hint-"))&&<ol aria-label="Revealed lesson hints" className="list-decimal pl-5 text-sm space-y-1">{facts.filter(f=>f.id.startsWith("hint-")).map(f=><li key={f.id}>{f.text}</li>)}</ol>}
    {currentAnswer&&<div role="status" className="cresnel-doubt-answer">{currentAnswer.label&&<strong>{currentAnswer.label}</strong>}<p>{currentAnswer.message}</p></div>}
    <small>Reference lookup uses visible {scope==="practice"?"question":"lesson"} material. No mastery or assessment credit.</small>
    {canAskAI&&<form onSubmit={e=>{e.preventDefault();void askAI()}} className="cresnel-doubt-body">

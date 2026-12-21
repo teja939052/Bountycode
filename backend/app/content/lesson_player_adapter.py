@@ -41,7 +41,32 @@ def project_language_lenses(lenses: Any) -> dict[str, Any]:
                             "teaching_cases": [{k: case[k] for k in keys} for case in cases]}
     return result
 
-def _choice(item: dict, number: int, prefix: str) -> dict:
+def formative_hint_ladder(item: dict) -> list[str]:
+    """Deterministically omit literal answer/reveal duplicates from formative hints.
+
+    This is a narrow text guard, not semantic verification. Keep original
+    authored guidance in order. Independent assessment hints stay private.
+    """
+    def normalized(value):
+        return " ".join(str(value or "").casefold().split()).strip(" .!?")
+    options = item.get("options", [])
+    key = item.get("correct_index")
+    answer = normalized(options[key]) if type(key) is int and 0 <= key < len(options) else ""
+    explanation = normalized(item.get("explanation"))
+    seen = set()
+    result = []
+    for hint in item.get("hints", []):
+        if not isinstance(hint, str):
+            continue
+        text = normalized(hint)
+        if not text or text in seen or text == answer or text == explanation:
+            continue
+        seen.add(text)
+        result.append(hint)
+    return result
+
+
+def _choice(item: dict, number: int, prefix: str, *, guard_hints=False) -> dict:
     options = item.get("options")
     key = item.get("correct_index")
     if not isinstance(options, list) or len(options) < 2 or type(key) is not int or not 0 <= key < len(options):
@@ -54,7 +79,7 @@ def _choice(item: dict, number: int, prefix: str) -> dict:
         "step_number": number, "step_type": "practice", "title": prompt,
         "prompt": prompt, "options": ["None" if x is None else str(x) for x in options],
         "correct_index": key, "explanation": item.get("explanation") or "",
-        "hints": [x for x in item.get("hints", []) if isinstance(x, str)],
+        "hints": formative_hint_ladder(item) if guard_hints else [x for x in item.get("hints", []) if isinstance(x, str)],
     }
 
 def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
@@ -90,7 +115,7 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
             for index, item in enumerate(practices):
                 if prompt_key(item.get("question") or item.get("prompt")) == key:
                     prediction_indices.add(index)
-                    steps.append(_choice(item, len(steps)+1, "prediction"))
+                    steps.append(_choice(item, len(steps)+1, "prediction", guard_hints=True))
     if isinstance(example, dict):
         body = example.get("explanation")
         if not isinstance(body, str):
@@ -129,7 +154,7 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
         steps[-1]["language_lenses"] = lenses
     for index, item in enumerate(practices):
         if index not in prediction_indices:
-            steps.append(_choice(item, len(steps)+1, "practice"))
+            steps.append(_choice(item, len(steps)+1, "practice", guard_hints=bool(raw.get("planning_id"))))
     if raw.get("planning_id"):
         transfer = raw.get("transfer_task")
         if isinstance(transfer, dict) and isinstance(transfer.get("problem"), str):

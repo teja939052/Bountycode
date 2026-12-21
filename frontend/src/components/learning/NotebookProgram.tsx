@@ -6,7 +6,7 @@ import DiagnosticHints from "./DiagnosticHints";
 import "./cresnelReview.css";
 
 /** Unscored transfer only. Never submit this observation to the assessment API. */
-export default function NotebookProgram({source, language}:{source:string; language:string}) {
+export default function NotebookProgram({source, language, illustrativeOutput}:{source:string; language:string; illustrativeOutput?:string}) {
   const [code, setCode] = useState(source);
   const [stdin, setStdin] = useState("");
   const [result, setResult] = useState<PracticeResult | null>(null);
@@ -17,6 +17,8 @@ export default function NotebookProgram({source, language}:{source:string; langu
   useEffect(() => () => active.current?.abort(), []);
   const enabled = browserCompilerEnabled(language);
   const diagnostic = result && diagnoseObservation(result, language, code);
+  const compareBaseline = result?.success && !result.output_truncated && code === source && stdin === "" && typeof illustrativeOutput === "string";
+  const normalize = (value:string) => value.replace(/\r\n/g,"\n").replace(/\n$/,"");
 
   function invalidate() {
     active.current?.abort();
@@ -71,6 +73,7 @@ export default function NotebookProgram({source, language}:{source:string; langu
         <strong>{result.success ? "Browser output" : "Run failed"}</strong>
         <pre className="cr-code">{[result.compile_error,result.stderr,result.stdout].filter(Boolean).join("\n") || "No output"}</pre>
         {result.output_truncated && <p>Output was truncated.</p>}
+        {compareBaseline && <p>{normalize(result.stdout ?? "") === normalize(illustrativeOutput!) ? "Browser output matches the authored example." : "Browser output differs from the authored example; review the implementation and runtime."} This is formative feedback, not a trusted grade.</p>}
         {diagnostic && <><p>{diagnostic.line && "Line " + diagnostic.line + " · "}{diagnostic.hint}</p>
           <DiagnosticHints kind={diagnostic.kind}/></>}
       </>}

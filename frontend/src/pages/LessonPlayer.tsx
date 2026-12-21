@@ -12,6 +12,7 @@ import {experimentKind} from '../components/learning/conceptModels.mjs';
 import {transferAllowed} from '../components/learning/transferPracticeModel';
 import {transferBindingFor} from '../components/learning/transferBindings';
 import {matchesLearningBinding} from '../components/learning/learningBindingIdentity';
+import {rolloutDsaLabIdentity} from '../components/learning/foundation-labs/rolloutDsaLabIdentities';
 import {recoveredSimulationIdentity} from '../components/learning/foundation-labs/recoveredSimulationIdentities';
 import {contrastAllowed} from '../components/learning/contrastModel';
 import {contrastBindingFor} from '../components/learning/contrastBindings';
@@ -148,6 +149,7 @@ type LessonContent = {
 type AnswerResult = {
   correct: boolean;
   correctIndex: number | null;
+  review?: {choiceIndex:number; explanation:string};
   correctAnswer?: string;
   explanation: string;
   correctOrder?: number[];
@@ -305,6 +307,8 @@ export default function LessonPlayer() {
         setAnswerResult({
           correct: Boolean(result.correct),
           correctIndex: result.correct === true ? index : null,
+          review: Number.isInteger(result.review_choice_index) && typeof result.review_explanation==="string" && result.review_choice_index>=0 && result.review_choice_index<(step.options?.length??0)
+            ? {choiceIndex:result.review_choice_index,explanation:result.review_explanation}:undefined,
           explanation: [result.feedback, result.explanation].filter(Boolean).join("\n\n"),
         });
         setShowExplanation(true);
@@ -619,10 +623,10 @@ export default function LessonPlayer() {
           <Link to="/academy" className="inline-flex items-center gap-1 text-xs text-text-secondary hover:text-text-primary">
             <ArrowLeft size={12} /> Learn
           </Link>
-          <p className="mt-3 text-[10px] font-mono uppercase tracking-wider text-brand-sky">Knowledge check</p>
+          <p className="mt-3 text-[10px] font-mono uppercase tracking-wider text-brand-sky">Formative knowledge check</p>
           <h1 className="mt-1 text-2xl font-bold">{lesson.title}</h1>
           <p className="mt-1 text-sm text-text-secondary">
-            Answer all {questions.length} questions. Pass mark: {Math.round(lesson.assessment.mastery_threshold > 1 ? lesson.assessment.mastery_threshold : (lesson.assessment.mastery_threshold ?? 0.7) * 100)}%.
+            Answer all {questions.length} questions without hints. Review the reasoning after submitting. Formative pass mark: {Math.round(lesson.assessment.mastery_threshold > 1 ? lesson.assessment.mastery_threshold : (lesson.assessment.mastery_threshold ?? 0.7) * 100)}%.
           </p>
         </div>
 
@@ -642,7 +646,7 @@ export default function LessonPlayer() {
                 <h2 className="mb-4 text-base font-semibold text-text-primary">{question.prompt || question.question || question.title}</h2>
                 <div className="space-y-2">
                   {(question.options || []).map((option, optionIndex) => {
-                    const isCorrect = result?.correct === true && chosen === optionIndex;
+                    const isCorrect = result?.review_choice_index === optionIndex || (result?.correct === true && chosen === optionIndex);
                     const isChosen = chosen === optionIndex;
                     const style = result
                       ? isCorrect
@@ -670,7 +674,10 @@ export default function LessonPlayer() {
                   })}
                 </div>
                 {result?.explanation && (
-                  <p className="mt-3 rounded-lg bg-slate-100 p-3 text-xs leading-relaxed text-text-secondary">{result.explanation}</p>
+                  <div className="mt-3 rounded-lg bg-slate-100 p-3 text-sm leading-relaxed text-text-secondary" role="status">
+                    {Number.isInteger(result.review_choice_index) && question.options?.[result.review_choice_index] !== undefined && <p className="mb-1 font-semibold">Correct answer: {question.options[result.review_choice_index]}</p>}
+                    <p>{result.explanation}</p>
+                  </div>
                 )}
               </section>
             );
@@ -713,7 +720,7 @@ export default function LessonPlayer() {
             disabled={!allAnswered || saving || !!assessmentResult}
             className="rounded-xl bg-brand-sky px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {saving ? <Loader2 className="inline h-4 w-4 animate-spin" /> : "Submit assessment"}
+            {saving ? <Loader2 className="inline h-4 w-4 animate-spin" /> : "Check my understanding"}
           </button>
         </div>
       </div>
@@ -910,7 +917,7 @@ export default function LessonPlayer() {
             return binding&&transferAllowed(import.meta.env.VITE_ENABLE_TRANSFER_PRACTICE!=="false",phase,lesson,step,binding)
               ? <Suspense fallback={<p role="status">Opening transfer activity…</p>}><RecoveredTransferLab key={lessonSlug+":"+step.step_id+":"+lesson.version} mode={binding.mode}/></Suspense> : null;
           })()}
-          {phase==="learn"&&currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&(step.step_type==="explain"&&matchesLearningBinding(lesson,recoveredSimulationIdentity(lessonSlug))?<Suspense fallback={<p role="status">Opening subject simulation…</p>}><RecoveredSimulationSlot key={lessonSlug} lessonSlug={lessonSlug} lesson={lesson} preferredLanguage={preferredLanguage}/></Suspense>:experimentKind(lessonSlug,lesson.skill_id)?<Suspense fallback={<p role="status">Opening experiment…</p>}><RecoveredTopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/></Suspense>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
+          {phase==="learn"&&currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&(step.step_type==="explain"&&matchesLearningBinding(lesson,recoveredSimulationIdentity(lessonSlug))?<Suspense fallback={<p role="status">Opening subject simulation…</p>}><RecoveredSimulationSlot key={lessonSlug} lessonSlug={lessonSlug} lesson={lesson} preferredLanguage={preferredLanguage}/></Suspense>:matchesLearningBinding(lesson,rolloutDsaLabIdentity(lessonSlug))?<Suspense fallback={<p role="status">Opening algorithm experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>:experimentKind(lessonSlug,lesson.skill_id)?<Suspense fallback={<p role="status">Opening experiment…</p>}><RecoveredTopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/></Suspense>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
           {GoldenCTLab && !lesson.cresnel_theme && searchParams.get("golden")==="1" && currentStep===0 && lesson.skill_id && <Suspense fallback={<p>Loading formative developer preview…</p>}><GoldenCTLab key={lessonSlug} skill={lesson.skill_id} lesson={lesson.slug || lesson.id}/></Suspense>}
 
           {step.example && (
@@ -935,7 +942,7 @@ export default function LessonPlayer() {
 
           {currentStep===0 && searchParams.get("cresnel_review")==="1" && <Suspense fallback={<p role="status">Loading Cresnel review…</p>}><CresnelReview key={lessonSlug} lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           {step.cresnel_lab && <Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
-          <CresnelDoubts key={lessonSlug+":"+currentStep} lessonSlug={lessonSlug} title={step.title} facts={contextFacts(step,showExplanation?answerResult?.explanation:undefined,revealHints(step.hints,hintsRevealed))} feedback={answerResult?.correct} teachingStepId={phase==="learn"&&["explain","discover","intuition","teach","demonstrate"].includes(step.step_type)?step.step_id:undefined}/>
+          <CresnelDoubts key={lessonSlug+":"+currentStep} lessonSlug={lessonSlug} title={step.title} facts={contextFacts(step,showExplanation?answerResult?.explanation:undefined,revealHints(step.hints,hintsRevealed))} feedback={answerResult?.correct} hintProgress={step.hints?.length?{revealed:hintsRevealed,total:step.hints.length,onReveal:()=>setHintsRevealed(count=>Math.min(count+1,step.hints!.length))}:undefined} teachingStepId={phase==="learn"&&["explain","discover","intuition","teach","demonstrate"].includes(step.step_type)?step.step_id:undefined}/>
           {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases} language={phase==="learn"?step.language||lesson.language:undefined} contrast={!lesson.cresnel_theme&&contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS!=="false",phase,lesson,contrastBindingFor(lessonSlug))}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && !(step.cresnel_phase==="build"&&step.authored_trace) && (
@@ -1245,6 +1252,9 @@ export default function LessonPlayer() {
                 </p>
                 {!answerResult.correct && repairTeachingStep?.step_id && (
                   <LessonExplanation key={lessonSlug + ":repair:" + currentStep} lessonId={lessonSlug} stepId={repairTeachingStep.step_id} content={repairTeachingStep.content} example={repairTeachingStep.example} reason={answerResult.explanation} intervention />
+                )}
+                {!answerResult.correct && answerResult.review && answerResult.correctIndex===null && hintsRevealed >= (step.hints?.length??0) && (
+                  <button type="button" className="mt-3 mr-2 rounded-lg border border-emerald-700 px-3 py-2 text-xs font-semibold" onClick={()=>setAnswerResult(previous=>previous?.review?{...previous,correctIndex:previous.review.choiceIndex,explanation:previous.review.explanation}:previous)}>Show worked answer</button>
                 )}
                 {!answerResult.correct && step.step_type !== "code_lab" && (
                   <button

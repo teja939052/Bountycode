@@ -63,3 +63,9 @@ test("practice guide exposes only confirmed formative facts",()=>{
  assert.deepEqual(practiceContextFacts({...view,mode:"assessment"}),[]);
  assert.deepEqual(practiceContextFacts({prompt:"Public preview"}),[]);
 });
+
+test("formative practice prompt is available to deterministic reference lookup",()=>{
+ const facts=contextFacts({prompt:"Count the visited indices",correct_index:1,explanation:"PRIVATE",hints:["PRIVATE"]});
+ assert.equal(answerDoubt(facts,"","concept").message,"Count the visited indices");
+ assert.equal(JSON.stringify(facts).includes("PRIVATE"),false);
+});

@@ -225,6 +225,9 @@ async def test_all_rollout_lesson_http_preview_journeys_and_production_rejection
                     assert body["formative_progress_saved"] is False
                     assert body["verified_completion"] is False
                     assert body["mode"] == "formative"
+                    for index, result_item in enumerate(body["results"]):
+                        assert result_item["review_choice_index"] == qs[index]["correct_index"]
+                        assert result_item["explanation"] == qs[index]["explanation"]
                 context = await client.get(base+slug+"/learning-context?include_checkpoint=true")
                 assert context.status_code == 200,slug
                 info = context.json()

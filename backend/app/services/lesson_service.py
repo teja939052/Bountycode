@@ -170,7 +170,21 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
     if step is None:
         raise ValueError("Step not found")
     correct, explanation = _grade_step_answer(step, answer)
-    return {"user_id": str(user_id), "lesson_id": lesson_id, "step_id": step_id,
+    review = {}
+    # Authored formative practice only. Do not disclose a key on an empty or
+    # malformed submission, nor use this route for independent questions.
+    options, key = step.get("options"), step.get("correct_index")
+    if (lesson_id.startswith("kinetic.") and step.get("step_type") == "practice"
+            and correct is not None and isinstance(options, list)
+            and type(key) is int and 0 <= key < len(options)):
+        try:
+            selected = int(answer)
+        except (ValueError, TypeError):
+            selected = -1
+        if 0 <= selected < len(options):
+            review = {"review_choice_index": key,
+                      "review_explanation": step.get("explanation") or "Review the worked example."}
+    return {"user_id": str(user_id), "lesson_id": lesson_id, "step_id": step_id, **review,
             "correct": correct, "is_correct": correct, "graded": correct is not None,
             "explanation": explanation, "feedback": explanation, "verified": False,
             "completed": False, "step_completed": False, "lesson_complete": False,

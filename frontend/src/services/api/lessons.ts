@@ -112,7 +112,7 @@ export const lessonsApi = {
 
   formativeCheck: (body: { lesson_id: string; answers: Record<string, number> }) =>
     requestWithRetry<{ score: number; passed: boolean; mastery_threshold: number;
-      results: { index: number; correct: boolean; explanation: string }[];
+      results: { index: number; correct: boolean; review_choice_index?: number; explanation: string }[];
       formative_progress_saved?: boolean; verified_completion: false; mode: "formative" }>("/api/v1/lessons/formative-check", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
