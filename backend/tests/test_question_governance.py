@@ -1,566 +1,268 @@
-"""Regression tests for question governance, trust lifecycle, and serving decisions.
+"""Governance regressions for the canonical PostgreSQL release contract.
 
-Run with: python -m pytest backend/tests/test_question_governance.py -v
+The legacy in-memory lifecycle is intentionally disabled. Its prior tests
+asserted that detached "verified"/"reviewed" dictionaries could serve, and
+that a synchronous writer could promote or mutate them. These regressions
+retain the original concerns (lifecycle, quarantine, executability, audit,
+inventory, deduplication and DTO safety) at the actual release boundary.
+All questions here are test fixtures, not student content.
 """
-
 import json
-import os
-import sys
-import tempfile
-from pathlib import Path
+from copy import deepcopy
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
 
-# Add backend to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import pytest
 
-from app.services import question_store
-from app.services.question_store import (
-    load_all,
-    _is_servable,
-    _is_executable,
-    transition_trust,
-    get_trust_transition_log,
-    TRUST_DRAFT,
-    TRUST_NORMALIZED,
-    TRUST_AUTOMATED_CHECKED,
-    TRUST_HUMAN_REVIEWED,
-    TRUST_VERIFIED,
-    TRUST_QUARANTINED,
-    trust_rank,
-    TRUST_RANK,
-    fix_stale_mcq_stamps,
-    fix_sql_no_test_cases,
-    fix_verified_not_executable,
-    run_all_content_trust_fixes,
-)
+from app.models.content import QuestionMetadata, TrustRecord
+from app.services import question_store as store
+from app.services.question_release import digest, normalize_question, resolve_release
+from scripts import question_release as operator
+from scripts.register_review_candidates import build_plan
+
+BANK = "app/data/releases/parametric_review_candidates.json"
+SKILL = "aptitude.quantitative"
 
 
-class TestTrustLifecycle:
-    """Tests for the content trust state machine (DRAFT -> ... -> VERIFIED -> SERVABLE)."""
+def mcq(**fields):
+    return {"id": "fixture", "type": "aptitude", "topic": "quantitative",
+            "difficulty": "easy", "question": "One plus one?",
+            "options": ["1", "2"], "correct_index": 1,
+            "explanation": "Private explanation", "hints": ["Private hint"],
+            "candidate_binding": {"skill_id": SKILL, "version": "v1", "estimated_minutes": 3},
+            **fields}
 
-    def setup_method(self):
-        """Reset the trust transition log before each test."""
-        question_store._trust_transition_log = []
-        question_store._loaded = False
-        question_store._questions = []
 
-    def test_forward_transitions_allowed(self):
-        """All forward transitions in the lifecycle should succeed."""
-        load_all()
-        # Find an unverified question
-        for q in question_store._questions:
-            if q.get("trust_status") == TRUST_DRAFT:
-                qid = q["id"]
-                break
+def row(raw, **fields):
+    return SimpleNamespace(**{
+        "question_id": raw["id"], "content_bank": BANK, "content_hash": digest(raw),
+        "content_version": "v1", "canonical_skill_id": SKILL, "estimated_minutes": 3,
+        "trust_status": "TRUSTED", "serving_status": "PUBLISHED", "is_active": True,
+        "quality_score": 90, **fields})
+
+
+@pytest.mark.parametrize("function,args", [
+    (store.load_all, ()), (store.get_question_for_serving, ("fixture",)),
+    (store.transition_trust, ("fixture", "verified", "legacy promotion")),
+    (store.get_trust_transition_log, ()), (store.fix_stale_mcq_stamps, ()),
+    (store.fix_sql_no_test_cases, ()), (store.fix_verified_not_executable, ()),
+    (store.run_all_content_trust_fixes, ()),
+])
+def test_retired_synchronous_paths_fail_closed(function, args):
+    with pytest.raises(RuntimeError):
+        function(*args)
+
+
+def test_compatibility_rank_is_ordered_but_never_release_authority():
+    levels = [store.TRUST_QUARANTINED, store.TRUST_DRAFT, store.TRUST_NORMALIZED,
+              store.TRUST_AUTOMATED_CHECKED, store.TRUST_HUMAN_REVIEWED, store.TRUST_VERIFIED]
+    ranks = [store.trust_rank(level) for level in levels]
+    assert ranks == sorted(set(ranks))
+    for level in levels:
+        assert not store._is_servable(mcq(trust_status=level))
+    assert not store._is_servable(mcq(trust_status="TRUSTED", serving_status="PUBLISHED"))
+
+
+@pytest.mark.parametrize("kind,fields,executable", [
+    ("coding", {"hidden_test_cases": [{"input": "1", "expected": "1"}]}, True),
+    ("coding", {"testcases": [{"input": "1", "expected": "1"}]}, False),
+    ("coding", {}, False),
+    ("sql", {"sql_schema": {"schema_ddl": "CREATE TABLE t (id INT)"},
+             "hidden_test_cases": [{"expected": "1"}]}, True),
+    ("sql", {"hidden_test_cases": [{"expected": "1"}]}, False),
+    ("sql", {"sql_schema": {"schema_ddl": "CREATE TABLE t (id INT)"}}, False),
+    ("aptitude", {"options": ["1", "2"], "correct_index": 1}, True),
+    ("aptitude", {"options": ["1", "2"], "correct_index": 3}, False),
+    ("aptitude", {"options": {"A": "1", "B": "2"}, "correct_answer": "B"}, False),
+    ("interview", {"rubric": "Evaluate specificity"}, True),
+    ("interview", {}, False),
+])
+def test_structural_executability_is_not_servability(kind, fields, executable):
+    raw = {"id": "fixture", "type": kind, "topic": "test", "difficulty": "easy",
+           "question": "Fixture question", "trust_status": "verified", **fields}
+    assert store._is_executable(raw) is executable
+    assert not store._is_servable(raw)
+
+
+@pytest.mark.parametrize("label", ["quarantined", " REVOKED ", "DEPRECATED"])
+@pytest.mark.parametrize("field", ["trust_status", "serving_status"])
+def test_terminal_source_cannot_be_registered_or_resolved(label, field):
+    raw = mcq(**{field: label})
+    assert resolve_release(raw, vars(row(raw))) is None
+    with pytest.raises(ValueError, match="Only unreleased"):
+        build_plan(BANK, [raw])
+
+
+@pytest.mark.parametrize("patch", [
+    {"trust_status": "verified"}, {"trust_status": "reviewed"},
+    {"trust_status": "HUMAN_REVIEWED"}, {"trust_status": "AUTOMATED_CHECKED"},
+    {"trust_status": "UNVERIFIED"}, {"serving_status": "UNPUBLISHED"},
+    {"serving_status": "QUARANTINED"}, {"serving_status": "REVOKED"},
+    {"serving_status": "DEPRECATED"}, {"is_active": False},
+    {"content_hash": "different"}, {"content_version": "v2"},
+    {"canonical_skill_id": "not.a.real.skill"}, {"estimated_minutes": 60},
+])
+def test_release_fails_closed_on_nonfinal_or_changed_binding(monkeypatch, patch):
+    raw = mcq()
+    monkeypatch.setattr(store, "get_source_question", lambda *args: deepcopy(raw))
+    assert store._resolve(row(raw, **patch)) is None
+
+
+def test_source_inventory_excludes_all_duplicate_ids_and_detaches_payload(monkeypatch, tmp_path):
+    monkeypatch.setattr(store, "BACKEND_ROOT", tmp_path)
+    monkeypatch.setattr(store, "ALLOWED_BANKS", {BANK})
+    source = tmp_path / BANK
+    source.parent.mkdir(parents=True)
+    source.write_text(json.dumps([mcq(), mcq(id="duplicate"), mcq(id="duplicate", question="Different")]))
+    store._bank_index.cache_clear()
+    try:
+        assert store.get_source_question(BANK, "duplicate") is None
+        exposed = store.get_source_question(BANK, "fixture")
+        exposed["options"][0] = "mutated"
+        assert store.get_source_question(BANK, "fixture")["options"] == ["1", "2"]
+        assert store.get_source_question("../../etc/passwd", "fixture") is None
+    finally:
+        store._bank_index.cache_clear()
+
+
+@pytest.mark.asyncio
+async def test_async_catalog_filters_and_deduplicates_before_public_projection(monkeypatch):
+    original = mcq(companies=["tcs"])
+    alias = mcq(id="alias", companies=["tcs"], options=["2", "1"], correct_index=0)
+    raw = {q["id"]: q for q in [original, alias, mcq(id="reserved", assessment_only=True),
+           mcq(id="revoked"), mcq(id="unreviewed"), mcq(id="mutated")]}
+    rows = [row(original), row(alias), row(raw["reserved"]),
+            row(raw["revoked"], serving_status="REVOKED"),
+            row(raw["unreviewed"], trust_status="HUMAN_REVIEWED"),
+            row(raw["mutated"], content_hash="wrong")]
+    monkeypatch.setattr(store, "get_source_question", lambda bank, qid: deepcopy(raw.get(qid)))
+    response = SimpleNamespace(scalars=lambda: SimpleNamespace(all=lambda: rows))
+    db = SimpleNamespace(execute=AsyncMock(return_value=response))
+    context = AsyncMock()
+    context.__aenter__.return_value = db
+    monkeypatch.setattr(store, "get_session_factory", lambda: lambda: context)
+    items = await store.find({"company": "TCS"})
+    assert [item["id"] for item in items] == ["fixture"]
+    assert await store.count_questions() == 1
+    assert (await store.find_one_verified({"type": "aptitude"}))["id"] == "fixture"
+    assert await store.find_one_verified({"type": "coding"}) is None
+    assert all(key not in items[0] for key in ("correct_index", "explanation", "hints", "hidden_test_cases"))
+    with pytest.raises(ValueError, match="operator-only"):
+        await store.find_one({}, allow_unverified=True)
+
+
+@pytest.mark.asyncio
+async def test_coding_student_dto_hides_harness_and_rechecks_release(monkeypatch):
+    raw = {"id": "fixture", "type": "coding", "topic": "test", "difficulty": "easy",
+           "question": "Test prompt", "hidden_test_cases": [{"expected": "secret"}],
+           "solution": "private solution"}
+    release = row(raw)
+    monkeypatch.setattr(store, "get_source_question", lambda *_: deepcopy(raw))
+    db = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(scalar_one_or_none=lambda: release)))
+    private = await store.get_grading_question(raw["id"], session=db, version="v1")
+    assert private["hidden_test_cases"] == raw["hidden_test_cases"]
+    public = await store.get_student_question(raw["id"], session=db, version="v1")
+    assert "hidden_test_cases" not in public and "solution" not in public
+    assert await store.get_student_question(raw["id"], session=db, version="v2") is None
+    release.serving_status = "REVOKED"
+    assert await store.get_student_question(raw["id"], session=db) is None
+    assert db.execute.await_count == 4
+
+
+def arguments(raw, action, **fields):
+    return SimpleNamespace(**{
+        "action": action, "bank": BANK, "question_id": raw["id"], "hash": digest(raw),
+        "actor": "fixture operator", "reason": "Fixture evidence reference for unit tests",
+        "version": "v1", "skill": SKILL, "minutes": 3, **fields})
+
+
+@pytest.fixture
+def operator_session(monkeypatch):
+    """Exercise actual operator code with a deterministic session double."""
+    raw = mcq()
+    state = SimpleNamespace(row=None, audit=[])
+    async def execute(statement):
+        entity = statement.column_descriptions[0]["entity"]
+        obj = state.row if entity is QuestionMetadata else SimpleNamespace(name=SKILL)
+        return SimpleNamespace(scalar_one_or_none=lambda: obj)
+    def add(obj):
+        if isinstance(obj, QuestionMetadata):
+            state.row = obj
+        elif isinstance(obj, TrustRecord):
+            state.audit.append(obj)
         else:
-            # Create a test question if none found
-            qid = "test-q-001"
-            question_store._questions.append({
-                "id": qid,
-                "type": "coding",
-                "question": "Test question",
-                "trust_status": TRUST_DRAFT,
-            })
-
-        # Forward transitions
-        assert transition_trust(qid, TRUST_NORMALIZED, "step 1") is True
-        assert transition_trust(qid, TRUST_AUTOMATED_CHECKED, "step 2") is True
-        assert transition_trust(qid, TRUST_HUMAN_REVIEWED, "step 3") is True
-        assert transition_trust(qid, TRUST_VERIFIED, "step 4") is True
-
-    def test_backward_transitions_rejected(self):
-        """Backward transitions (e.g., VERIFIED -> DRAFT) should be rejected."""
-        load_all()
-        for q in question_store._questions:
-            if q.get("trust_status") == TRUST_VERIFIED:
-                qid = q["id"]
-                break
-        else:
-            qid = "test-q-002"
-            question_store._questions.append({
-                "id": qid,
-                "type": "coding",
-                "question": "Test question",
-                "trust_status": TRUST_VERIFIED,
-            })
-
-        # Backward transition should fail
-        assert transition_trust(qid, TRUST_DRAFT, "backward") is False
-        assert transition_trust(qid, TRUST_AUTOMATED_CHECKED, "backward") is False
-
-    def test_quarantined_is_terminal(self):
-        """QUARANTINED state cannot transition out without manual review."""
-        load_all()
-        qid = "test-q-quarantine"
-        question_store._questions.append({
-            "id": qid,
-            "type": "coding",
-            "question": "Test question",
-            "trust_status": TRUST_QUARANTINED,
-        })
-
-        # Cannot transition from quarantined to anything else
-        assert transition_trust(qid, TRUST_VERIFIED, "unquarantine") is False
-        assert transition_trust(qid, TRUST_DRAFT, "reset") is False
-
-        # Can stay quarantined
-        assert transition_trust(qid, TRUST_QUARANTINED, "stay") is True
-
-    def test_audit_log_records_transitions(self):
-        """Every state transition should be recorded in the audit log."""
-        question_store._trust_transition_log = []
-        load_all()
-
-        for q in question_store._questions:
-            if q.get("trust_status") == TRUST_DRAFT:
-                qid = q["id"]
-                break
-        else:
-            qid = "test-q-audit"
-            question_store._questions.append({
-                "id": qid,
-                "type": "coding",
-                "question": "Test question",
-                "trust_status": TRUST_DRAFT,
-            })
-
-        initial_log_len = len(get_trust_transition_log())
-        transition_trust(qid, TRUST_NORMALIZED, "test reason")
-        assert len(get_trust_transition_log()) == initial_log_len + 1
-
-        log_entry = get_trust_transition_log()[-1]
-        assert log_entry["question_id"] == qid
-        assert log_entry["from_status"] == TRUST_DRAFT
-        assert log_entry["to_status"] == TRUST_NORMALIZED
-        assert log_entry["reason"] == "test reason"
-        assert log_entry["allowed"] is True
-        assert "timestamp" in log_entry
-
-    def test_audit_log_records_rejected_transitions(self):
-        """Rejected transitions should also be recorded in the audit log."""
-        question_store._trust_transition_log = []
-        load_all()
-
-        for q in question_store._questions:
-            if q.get("trust_status") == TRUST_VERIFIED:
-                qid = q["id"]
-                break
-        else:
-            qid = "test-q-audit-reject"
-            question_store._questions.append({
-                "id": qid,
-                "type": "coding",
-                "question": "Test question",
-                "trust_status": TRUST_VERIFIED,
-            })
-
-        initial_log_len = len(get_trust_transition_log())
-        transition_trust(qid, TRUST_DRAFT, "should fail")
-        assert len(get_trust_transition_log()) == initial_log_len + 1
-
-        log_entry = get_trust_transition_log()[-1]
-        assert log_entry["allowed"] is False
-        assert "blocked" in log_entry["reason"]
-
-    def test_trust_rank_ordering(self):
-        """Trust ranks should reflect the lifecycle order."""
-        assert TRUST_RANK[TRUST_VERIFIED] == 3
-        assert TRUST_RANK[TRUST_HUMAN_REVIEWED] == 2
-        assert TRUST_RANK[TRUST_AUTOMATED_CHECKED] == 1
-        assert TRUST_RANK[TRUST_NORMALIZED] == 1
-        assert TRUST_RANK[TRUST_DRAFT] == 0
-        assert TRUST_RANK[TRUST_QUARANTINED] == -1
-
-
-class TestServingGate:
-    """Tests for the _is_servable and _is_executable serving gates."""
-
-    def test_verified_coding_with_test_cases_is_servable(self):
-        """A verified coding question with test cases should be servable."""
-        q = {
-            "id": "serv-001",
-            "type": "coding",
-            "trust_status": "verified",
-            "testcases": [{"input": [1, 2], "expected": 3}],
-        }
-        assert _is_executable(q) is True
-        assert _is_servable(q) is True
-
-    def test_verified_coding_without_test_cases_is_not_servable(self):
-        """A verified coding question without test cases should NOT be servable."""
-        q = {
-            "id": "serv-002",
-            "type": "coding",
-            "trust_status": "verified",
-        }
-        assert _is_executable(q) is False
-        assert _is_servable(q) is False
-
-    def test_automated_checked_is_not_servable(self):
-        """Automatically checked questions should NOT be servable (need human review)."""
-        q = {
-            "id": "serv-003",
-            "type": "coding",
-            "trust_status": "automated_checked",
-            "testcases": [{"input": [1], "expected": 1}],
-        }
-        assert _is_executable(q) is True
-        assert _is_servable(q) is False
-
-    def test_unverified_is_not_servable(self):
-        """Unverified questions should NOT be servable."""
-        q = {
-            "id": "serv-004",
-            "type": "coding",
-            "trust_status": "unverified",
-            "testcases": [{"input": [1], "expected": 1}],
-        }
-        assert _is_executable(q) is True
-        assert _is_servable(q) is False
-
-    def test_quarantined_is_not_servable(self):
-        """Quarantined questions should NOT be servable."""
-        q = {
-            "id": "serv-005",
-            "type": "coding",
-            "trust_status": "quarantined",
-            "testcases": [{"input": [1], "expected": 1}],
-        }
-        assert _is_executable(q) is True
-        assert _is_servable(q) is False
-
-    def test_reviewed_coding_with_test_cases_is_servable(self):
-        """A reviewed coding question with test cases should be servable."""
-        q = {
-            "id": "serv-006",
-            "type": "coding",
-            "trust_status": "reviewed",
-            "testcases": [{"input": [1], "expected": 1}],
-        }
-        assert _is_executable(q) is True
-        assert _is_servable(q) is True
-
-    def test_sql_without_schema_is_not_executable(self):
-        """SQL questions without sql_schema should not be executable."""
-        q = {
-            "id": "serv-007",
-            "type": "sql",
-            "trust_status": "verified",
-            "test_cases": [{"input": "t", "expected": "e"}],
-        }
-        assert _is_executable(q) is False
-        assert _is_servable(q) is False
-
-    def test_sql_with_schema_is_executable(self):
-        """SQL questions with sql_schema should be executable."""
-        q = {
-            "id": "serv-008",
-            "type": "sql",
-            "trust_status": "verified",
-            "test_cases": [{"input": "t", "expected": "e"}],
-            "sql_schema": {"schema_ddl": "CREATE TABLE t (id INT)", "seed_inserts": "", "expected_query": "SELECT 1", "enforce_order": False},
-        }
-        assert _is_executable(q) is True
-        assert _is_servable(q) is True
-
-    def test_mcq_with_valid_options_and_answer_is_executable(self):
-        """MCQs with 4 options and valid correct_answer should be executable."""
-        q = {
-            "id": "serv-009",
-            "type": "aptitude",
-            "trust_status": "verified",
-            "options": {"A": "1", "B": "2", "C": "3", "D": "4"},
-            "correct_answer": "A",
-        }
-        assert _is_executable(q) is True
-        assert _is_servable(q) is True
-
-    def test_mcq_with_invalid_answer_is_not_executable(self):
-        """MCQs with invalid correct_answer should not be executable."""
-        q = {
-            "id": "serv-010",
-            "type": "aptitude",
-            "trust_status": "verified",
-            "options": {"A": "1", "B": "2", "C": "3", "D": "4"},
-            "correct_answer": "E",
-        }
-        assert _is_executable(q) is False
-        assert _is_servable(q) is False
-
-    def test_interview_with_rubric_is_executable(self):
-        """Interview questions with rubric should be executable."""
-        q = {
-            "id": "serv-011",
-            "type": "interview",
-            "trust_status": "verified",
-            "rubric": "STAR method evaluation",
-        }
-        assert _is_executable(q) is True
-        assert _is_servable(q) is True
-
-    def test_interview_without_rubric_is_not_executable(self):
-        """Interview questions without rubric should not be executable."""
-        q = {
-            "id": "serv-012",
-            "type": "interview",
-            "trust_status": "verified",
-        }
-        assert _is_executable(q) is False
-        assert _is_servable(q) is False
-
-
-class TestContentTrustFixes:
-    """Tests for the content trust fix functions."""
-
-    def test_fix_stale_mcq_stamps(self):
-        """MCQs with invalid correct_answer should be set to needs_review."""
-        load_all()
-        # Create a test MCQ with stale stamp
-        question_store._questions.append({
-            "id": "fix-mcq-001",
-            "type": "aptitude",
-            "trust_status": "verified",
-            "correct_answer": "Z",  # Invalid
-        })
-        fixed = fix_stale_mcq_stamps()
-        assert fixed >= 1
-        # Verify the question was updated
-        for q in question_store._questions:
-            if q.get("id") == "fix-mcq-001":
-                assert q["trust_status"] == "needs_review"
-                break
-
-    def test_fix_sql_no_test_cases(self):
-        """SQL questions without test_cases should be quarantined."""
-        load_all()
-        question_store._questions.append({
-            "id": "fix-sql-001",
-            "type": "sql",
-            "trust_status": "verified",
-            "sql_schema": {"schema_ddl": "CREATE TABLE t (id INT)", "seed_inserts": "", "expected_query": "SELECT 1", "enforce_order": False},
-        })
-        fixed = fix_sql_no_test_cases()
-        assert fixed >= 1
-
-    def test_fix_verified_not_executable(self):
-        """Verified questions that are not executable should be quarantined."""
-        load_all()
-        question_store._questions.append({
-            "id": "fix-ne-001",
-            "type": "coding",
-            "trust_status": "verified",
-        })
-        fixed = fix_verified_not_executable()
-        assert fixed >= 1
-
-    def test_run_all_content_trust_fixes(self):
-        """run_all_content_trust_fixes should return a summary dict."""
-        load_all()
-        result = run_all_content_trust_fixes()
-        assert "stale_mcq_fixed" in result
-        assert "sql_quarantined" in result
-        assert "verified_not_exec_quarantined" in result
-        assert "total_servable" in result
-        assert "total_questions" in result
-
-
-class TestQuestionInventory:
-    """Tests for question inventory generation and deduplication."""
-
-    def test_load_all_populates_questions(self):
-        """load_all should populate the questions list."""
-        load_all()
-        assert len(question_store._questions) > 0
-
-    def test_dedupe_reduces_count(self):
-        """Deduplication should reduce or maintain question count."""
-        load_all()
-        before = len(question_store._questions)
-        result = question_store._dedupe_and_filter()
-        after = len(result)
-        assert after <= before
-
-    def test_servable_count_is_positive(self):
-        """There should be at least some servable questions."""
-        load_all()
-        servable_count = sum(1 for q in question_store._questions if _is_servable(q))
-        assert servable_count > 0
-
-    def test_sql_servable_after_schema_backfill(self):
-        """SQL questions added by batch scripts should be automated_checked,
-        not verified. Pre-existing SQL questions (e.g., sql-001) may be verified
-        if human-reviewed. Reviewed questions (from existing curated banks)
-        should be servable."""
-        load_all()
-        sql_questions = [
-            q for q in question_store._questions
-            if str(q.get("type", "")).lower() == "sql"
-        ]
-        # Batch-added SQL questions (sql-b2-*) should be automated_checked,
-        # not verified, since they lack human review
-        for q in sql_questions:
-            qid = str(q.get("id", ""))
-            if qid.startswith("sql-b2-"):
-                trust = str(q.get("trust_status", "")).lower()
-                assert trust != "verified", f"SQL question {qid} should not be verified without human review"
-                assert trust == "automated_checked", f"SQL question {qid} should be automated_checked, got {trust}"
-        # Reviewed questions should be servable
-        reviewed_servable = [
-            q for q in question_store._questions
-            if question_store._is_servable(q) and str(q.get("trust_status", "")).lower() == "reviewed"
-        ]
-        assert len(reviewed_servable) > 0, "No reviewed questions are servable"
-
-
-class TestQuestionAPI:
-    """Tests for question API contracts."""
-
-    def test_find_one_verified_returns_only_servable(self):
-        """find_one_verified should only return servable questions."""
-        load_all()
-        q = question_store.find_one_verified({"type": "coding"})
-        if q is not None:
-            assert _is_servable(q) is True
-
-    def test_get_question_for_serving_hides_hidden_cases(self):
-        """get_question_for_serving should not expose hidden test cases to free users."""
-        # This test checks the data structure; actual hiding is done in the route
-        load_all()
-        q = question_store.get_question_for_serving("verify-001")
-        if q is not None:
-            assert q.get("trust_status") in ("verified", "reviewed")
-            assert "hidden_test_cases" in q
-
-    def test_count_documents_applies_trust_gate(self):
-        """count_documents should only count servable questions."""
-        load_all()
-        all_count = question_store.count_documents()
-        servable_count = sum(1 for q in question_store._questions if _is_servable(q))
-        assert all_count == servable_count
-
-    def test_only_verified_cursor_filters_correctly(self):
-        """The only_verified cursor should filter out non-servable questions."""
-        load_all()
-        results = question_store.find().only_verified().to_list()
-        for q in results:
-            assert _is_servable(q) is True
-
-
-def test_trust_lifecycle_complete():
-    """Integration test: complete trust lifecycle from DRAFT to SERVABLE."""
-    load_all()
-
-    # Create a draft question
-    test_id = "integration-test-001"
-    question_store._questions.append({
-        "id": test_id,
-        "type": "coding",
-        "question": "Integration test question",
-        "trust_status": TRUST_DRAFT,
-        "testcases": [{"input": [1], "expected": 1}],
-    })
-
-    # DRAFT is not servable
-    q = question_store._questions[-1]
-    assert _is_servable(q) is False
-
-    # Normalize
-    transition_trust(test_id, TRUST_NORMALIZED, "normalized")
-    assert _is_servable(q) is False  # needs_review is not servable
-
-    # Automated check
-    transition_trust(test_id, TRUST_AUTOMATED_CHECKED, "automated check passed")
-    assert _is_servable(q) is False  # automated_checked is not servable
-
-    # Human review
-    transition_trust(test_id, TRUST_HUMAN_REVIEWED, "human reviewed")
-    assert _is_servable(q) is True  # reviewed is servable
-
-    # Verify
-    transition_trust(test_id, TRUST_VERIFIED, "independently verified")
-    assert _is_servable(q) is True  # verified is servable
-
-    # Verify audit log
-    log = get_trust_transition_log()
-    assert len(log) == 4  # 4 forward transitions
-    allowed_count = sum(1 for e in log if e["allowed"] is True)
-    assert allowed_count == 4
-
-
-class TestTrustIntegrityAudit:
-    """Tests for the trust integrity audit function."""
-
-    def test_audit_trust_integrity_flags_unverified_without_transition(self):
-        """_audit_trust_integrity() flags verified questions without
-        trust_transitioned_at/trust_transition_reason."""
-        load_all()
-
-        # Add a verified question without transition metadata (simulates
-        # a batch-imported question that bypassed the trust lifecycle)
-        question_store._questions.append({
-            "id": "audit-test-001",
-            "type": "coding",
-            "question": "Test question without transition metadata",
-            "trust_status": TRUST_VERIFIED,
-            "testcases": [{"input": [1], "expected": 1}],
-            # NOTE: No trust_transitioned_at or trust_transition_reason
-        })
-
-        flagged = question_store._audit_trust_integrity(question_store._questions)
-
-        # At least our test question should be flagged
-        assert flagged >= 1
-
-        # Verify the question is still servable (audit only logs, doesn't downgrade)
-        q = next(q for q in question_store._questions if q.get("id") == "audit-test-001")
-        assert q.get("trust_status") == TRUST_VERIFIED
-        assert _is_servable(q) is True
-
-    def test_audit_trust_integrity_does_not_flag_verified_with_transition(self):
-        """Questions with trust_status="verified" AND transition metadata
-        should NOT be flagged."""
-        load_all()
-
-        # Add a verified question WITH transition metadata
-        question_store._questions.append({
-            "id": "audit-test-002",
-            "type": "coding",
-            "question": "Test question with transition metadata",
-            "trust_status": TRUST_VERIFIED,
-            "testcases": [{"input": [1], "expected": 1}],
-            "trust_transitioned_at": "2026-01-01T00:00:00Z",
-            "trust_transition_reason": "Human reviewed",
-        })
-
-        flagged = question_store._audit_trust_integrity(question_store._questions)
-
-        # The audited question should NOT be flagged
-        audited_ids = {q.get("id") for q in question_store._questions
-                       if q.get("trust_status") == TRUST_VERIFIED
-                       and q.get("trust_transitioned_at")
-                       and q.get("trust_transition_reason")}
-        assert "audit-test-002" in audited_ids
-
-    def test_audit_trust_integrity_does_not_flag_non_verified(self):
-        """Questions with trust_status other than "verified" should not
-        be flagged by the trust integrity audit."""
-        load_all()
-
-        # Add an automated_checked question
-        question_store._questions.append({
-            "id": "audit-test-003",
-            "type": "coding",
-            "question": "Test question automated_checked",
-            "trust_status": TRUST_AUTOMATED_CHECKED,
-            "testcases": [{"input": [1], "expected": 1}],
-        })
-
-        flagged = question_store._audit_trust_integrity(question_store._questions)
-
-        # The automated_checked question should still have trust_status="automated_checked"
-        q = next(q for q in question_store._questions if q.get("id") == "audit-test-003")
-        assert q.get("trust_status") == TRUST_AUTOMATED_CHECKED
-
-
-if __name__ == "__main__":
-    import pytest
-    sys.exit(pytest.main([__file__, "-v"]))
+            raise AssertionError("Unexpected write")
+    db = SimpleNamespace(execute=AsyncMock(side_effect=execute), add=Mock(side_effect=add),
+                         flush=AsyncMock(), commit=AsyncMock())
+    context = AsyncMock()
+    context.__aenter__.return_value = db
+    monkeypatch.setattr(operator, "get_session_factory", lambda: lambda: context)
+    monkeypatch.setattr(operator, "get_source_question", lambda *_: deepcopy(raw))
+    return raw, state, db
+
+
+@pytest.mark.asyncio
+async def test_operator_full_ordered_lifecycle_and_persisted_audit(operator_session):
+    raw, state, db = operator_session
+    expected = [("register", "UNVERIFIED"), ("automated_checked", "AUTOMATED_CHECKED"),
+                ("human_reviewed", "HUMAN_REVIEWED"), ("trust", "TRUSTED"),
+                ("publish", "TRUSTED")]
+    for action, trust in expected:
+        await operator.run(arguments(raw, action))
+        assert state.row.trust_status == trust
+        assert state.row.serving_status == ("PUBLISHED" if action == "publish" else "UNPUBLISHED")
+        assert (resolve_release(raw, store._metadata(state.row)) is not None) == (action == "publish")
+    via = [(item.from_status, item.to_status) for item in state.audit]
+    assert via == [("UNVERIFIED", "UNVERIFIED"), ("UNVERIFIED", "AUTOMATED_CHECKED"),
+                   ("AUTOMATED_CHECKED", "HUMAN_REVIEWED"), ("HUMAN_REVIEWED", "TRUSTED"),
+                   ("TRUSTED", "TRUSTED")]
+    assert all(item.reviewed_by == "fixture operator" and digest(raw) in item.review_notes
+               for item in state.audit)
+    await operator.run(arguments(raw, "revoke"))
+    assert state.row.serving_status == "REVOKED" and state.row.is_active is False
+    assert resolve_release(raw, store._metadata(state.row)) is None
+    assert db.commit.await_count == len(state.audit) == 6
+    for action in ("register", "trust", "publish"):
+        with pytest.raises(ValueError, match="Terminal"):
+            await operator.run(arguments(raw, action))
+    assert db.commit.await_count == 6
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("action", ["human_reviewed", "trust", "publish"])
+async def test_operator_rejects_skipped_transitions_without_writes(operator_session, action):
+    raw, state, db = operator_session
+    await operator.run(arguments(raw, "register"))
+    with pytest.raises(ValueError):
+        await operator.run(arguments(raw, action))
+    assert state.row.trust_status == "UNVERIFIED" and state.row.serving_status == "UNPUBLISHED"
+    assert db.commit.await_count == len(state.audit) == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("patch,match", [
+    ({"hash": "wrong"}, "hash"), ({"actor": ""}, "Named operator"),
+    ({"reason": "short"}, "Named operator"), ({"actor": "x"*256}, "Named operator"),
+    ({"minutes": 4}, "candidate binding"),
+])
+async def test_operator_requires_exact_hash_named_evidence_and_binding(operator_session, patch, match):
+    raw, state, db = operator_session
+    with pytest.raises(ValueError, match=match):
+        await operator.run(arguments(raw, "register", **patch))
+    assert state.row is None and not state.audit and db.commit.await_count == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("patch", [
+    {"trust_status": "quarantined"}, {"trust_status": "DEPRECATED"},
+    {"serving_status": "REVOKED"}, {"is_active": False},
+])
+async def test_operator_cannot_reactivate_unbound_legacy_terminal_row(operator_session, patch):
+    raw, state, db = operator_session
+    state.row = row(raw, **{"content_hash": None, "serving_status": "UNPUBLISHED",
+                          "trust_status": "unverified", **patch})
+    original = vars(state.row).copy()
+    with pytest.raises(ValueError):
+        await operator.run(arguments(raw, "register"))
+    assert vars(state.row) == original and state.audit == []
+    db.commit.assert_not_awaited()

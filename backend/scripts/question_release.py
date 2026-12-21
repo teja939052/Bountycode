@@ -20,7 +20,7 @@ from app.database import get_session_factory
 from app.models.content import QuestionMetadata, TrustRecord
 from app.models.learning import Skill
 from app.services.question_store import get_source_question
-from app.services.question_release import digest, normalize_question, resolve_release
+from app.services.question_release import digest, normalize_question, resolve_release, terminal_source
 from app.services.skill_taxonomy import is_canonical
 
 STAGES = {
@@ -43,11 +43,17 @@ async def run(args):
             return
         if actual != args.hash:
             raise ValueError("Reviewed source hash does not match deployed content")
-    if not args.actor or not args.actor.strip() or not args.reason or len(args.reason.strip()) < 20:
+        if terminal_source(raw):
+            raise ValueError("Terminal source state")
+    if not args.actor or not args.actor.strip() or len(args.actor) > 255 or not args.reason or len(args.reason.strip()) < 20:
         raise ValueError("Named operator and evidence reference/reason required")
     async with get_session_factory()() as session:
         row = (await session.execute(select(QuestionMetadata).where(
             QuestionMetadata.question_id == args.question_id).with_for_update())).scalar_one_or_none()
+        if row is not None and terminal_source({"trust_status": row.trust_status, "serving_status": row.serving_status}):
+            raise ValueError("Terminal release state")
+        if row is not None and row.is_active is not True and args.action != "revoke":
+            raise ValueError("Inactive release binding")
         if args.action == "register":
             if row is not None and (row.content_hash or row.serving_status != "UNPUBLISHED"):
                 raise ValueError("Existing release binding; replacement requires version migration")

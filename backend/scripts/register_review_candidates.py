@@ -18,7 +18,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from app.services.question_release import digest, normalize_question
+from app.services.question_release import digest, normalize_question, terminal_source
 from app.services.question_governance import BANK_OWNERSHIP
 from app.services.skill_taxonomy import is_canonical
 
@@ -47,7 +47,8 @@ def build_plan(bank, records):
             raise ValueError("Explicit canonical candidate binding required")
         if raw.get("skill_id", binding["skill_id"]) != binding["skill_id"] or raw.get("estimated_minutes", binding["estimated_minutes"]) != binding["estimated_minutes"]:
             raise ValueError("Conflicting candidate binding")
-        if raw.get("trust_status") in {"TRUSTED", "HUMAN_REVIEWED"} or raw.get("serving_status") in {"PUBLISHED", "REVOKED", "QUARANTINED", "DEPRECATED"}:
+        if (terminal_source(raw) or str(raw.get("trust_status", "")).strip().upper() in {"TRUSTED", "HUMAN_REVIEWED", "VERIFIED", "REVIEWED"}
+                or str(raw.get("serving_status", "")).strip().upper() == "PUBLISHED"):
             raise ValueError("Only unreleased candidate sources may be registered")
         rows.append({"id": identity, "hash": digest(raw), **binding})
     body = {"schema_version": 1, "mode": "registration_only", "bank": bank,

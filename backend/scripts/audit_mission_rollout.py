@@ -57,35 +57,46 @@ def assessment_draft_inventory(ids, records, groups=None):
     doc = json.loads(CONCEPT_BANK.read_text(encoding="utf-8"))
     if doc.get("status") != "UNVERIFIED_UNPUBLISHED":
         raise ValueError("Unexpected draft-bank status")
-    id_counts = Counter(raw.get("id") for raw in doc["questions"] if isinstance(raw.get("id"), str))
+    id_counts = Counter(raw.get("id") for raw in doc["questions"]
+                        if isinstance(raw, dict) and isinstance(raw.get("id"), str))
     for raw in doc["questions"]:
-        slug = (raw.get("lesson_scope") or {}).get("slug")
-        if slug not in scopes:
+        if not isinstance(raw, dict) or not isinstance(raw.get("lesson_scope"), dict):
+            continue
+        slug = raw["lesson_scope"].get("slug")
+        if not isinstance(slug, str) or slug not in records:
             continue
         try:
+            # A single-batch audit still checks all source-bound scopes. A
+            # literal alias in a different batch cannot provide independent credit.
+            scope = scopes.get(slug) if slug in scopes else lesson_identity(
+                records[slug], slug, lesson_skill_id(records[slug]))
             normalized = normalize_question(raw)
-            if not scopes[slug] or not matches_scope(normalized, scopes[slug]):
+            if not scope or not matches_scope(normalized, scope):
                 raise ValueError("Scope mismatch")
             identity = choice_identity(normalized)
+            if identity is not None:
+                choices.setdefault(identity[0], []).append((slug, raw["id"], identity[1]))
+            if slug not in scopes:
+                continue
             source_sha256 = digest(raw)
             valid[slug] += 1
             candidate_ids.setdefault(slug, []).append(raw["id"])
-            if identity is not None:
-                choices.setdefault(identity[0], []).append((slug, raw["id"], identity[1]))
             evidence.setdefault(slug, []).append({
                 "id": raw["id"], "source_sha256": source_sha256,
                 "difficulty": normalized.get("difficulty"),
                 "choice_sha256": identity[0] if identity else None,
             })
         except (KeyError, ValueError, TypeError):
-            invalid.append({"id":raw.get("id"), "lesson_id":slug})
+            if slug in scopes:
+                invalid.append({"id":raw.get("id"), "lesson_id":slug})
     # Literal duplicates across module scopes require a reviewer to choose
     # independent exercise families. Do not count one exercise twice.
     blocked = {qid for rows in choices.values()
                if len({slug for slug, _, _ in rows}) > 1 or len({key for _, _, key in rows}) > 1
                for _, qid, _ in rows}
     duplicate_ids = {row["id"] for rows in evidence.values() for row in rows if id_counts[row["id"]] > 1}
-    literal_blocked = blocked.copy()
+    selected_ids = {row["id"] for rows in evidence.values() for row in rows}
+    literal_blocked = blocked & selected_ids
     blocked |= duplicate_ids
     reviewable = {}
     for slug in ids:
@@ -103,6 +114,12 @@ def assessment_draft_inventory(ids, records, groups=None):
                            "missing_module_ids": missing, "candidate_difficulty": dict(sorted(difficulty.items())),
                            "publication_authorized": False})
     group_counts = Counter(r["modules_with_distinct_draft_candidates"] for r in group_rows)
+    group_member_info = {slug: {"group_id": gid, "module_position": index + 1}
+                         for gid, members in (groups or {}).items()
+                         for index, slug in enumerate(members)}
+    missing_by_skill = Counter(scopes[slug]["skill_id"] if scopes[slug] else "unmapped"
+                               for slug in ids if not reviewable[slug])
+    missing_by_domain = Counter(records[slug]["domain"] for slug in ids if not reviewable[slug])
     return {"structurally_valid_draft_items":sum(valid.values()),
             "modules_with_draft_items":len(valid),
             "modules_without_valid_draft_items":[slug for slug in ids if not valid[slug]],
@@ -114,16 +131,23 @@ def assessment_draft_inventory(ids, records, groups=None):
                 "candidate_ids_blocked_by_literal_scope_or_key_conflict":sorted(literal_blocked),
                 "candidate_ids_blocked_by_repeated_id":sorted(duplicate_ids),
                 "modules_with_distinct_draft_candidates":sum(bool(rows) for rows in reviewable.values()),
+                "missing_modules_by_skill":dict(sorted(missing_by_skill.items())),
+                "missing_modules_by_domain":dict(sorted(missing_by_domain.items())),
+                "literal_conflicts_checked_across_source_bank":True,
                 "difficulty_is_source_label_not_calibrated":True,
                 "reviewed_family_separation_verified":False,
                 "live_supply_verified":False,
                 "details":group_rows},
 
             "review_queue":[{"lesson_scope":scopes[slug], "title":records[slug]["title"],
+                **group_member_info.get(slug, {}),
                 "lesson_source_sha256":lesson_digest(records[slug]),
                 "learning_objectives":records[slug].get("learning_objectives", []),
                 "candidate_ids":candidate_ids.get(slug, []),
                 "candidate_source_bindings":evidence.get(slug, []),
+                "distinct_reviewable_candidate_ids":[row["id"] for row in reviewable[slug]],
+                "blocked_candidate_ids":sorted({row["id"] for row in evidence.get(slug, [])
+                                               if row["id"] in blocked}),
                 "action":("review_candidate" if reviewable[slug] else "resolve_literal_candidate_conflict" if valid[slug]
                           else "author_fresh_independent_candidate"),
                 "needs_reviewed_family_separation":True} for slug in ids],

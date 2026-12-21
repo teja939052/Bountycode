@@ -15,18 +15,34 @@ def test_candidate_bank_exact_scope_and_no_draft_authority():
     assert data["status"] == "UNVERIFIED_UNPUBLISHED"
     intake = load_kinetic_intake()
     seen = set()
+    rejected = {}
     for raw in data["questions"]:
         assert raw["id"] not in seen
         seen.add(raw["id"])
-        q = normalize_question(raw)
         s = raw["lesson_scope"]
         assert policy.lesson_identity(intake[s["slug"]], s["slug"], s["skill_id"]) == s
-        assert policy.matches_scope(q, s)
-        assert not policy.matches_scope(q, None)
-        assert not policy.matches_scope(q, {**s, "version": "changed"})
         assert policy.released_scope(s["slug"], s["skill_id"]) is None
         assert resolve_release(raw, {"trust_status": "UNVERIFIED", "serving_status": "UNPUBLISHED"}) is None
         assert not raw.get("companies")
+        try:
+            q = normalize_question(raw)
+        except ValueError as error:
+            rejected[raw["id"]] = str(error)
+            # Even hypothetical matching trusted metadata cannot serve a malformed source.
+            from app.services.question_release import digest
+            binding = raw["candidate_binding"]
+            assert resolve_release(raw, {"question_id":raw["id"], "trust_status":"TRUSTED",
+                "serving_status":"PUBLISHED", "is_active":True, "content_hash":digest(raw),
+                "content_version":binding["version"], "canonical_skill_id":binding["skill_id"],
+                "estimated_minutes":binding["estimated_minutes"]}) is None
+            continue
+        assert policy.matches_scope(q, s)
+        assert not policy.matches_scope(q, None)
+        assert not policy.matches_scope(q, {**s, "version": "changed"})
+    # Keep the known malformed candidate visibly blocked, without permitting
+    # untracked new defects or modifying immutable authored source choices.
+    assert rejected == {"concept.interview.expand.sql.020.v1": "duplicate option text"}
+    assert len(seen) - len(rejected) == 855
     assert len(seen) == len(data["questions"])
     assert len(seen) >= 856
 

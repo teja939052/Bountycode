@@ -115,15 +115,19 @@ def public_question(q: dict) -> dict:
     return result
 
 
+def terminal_source(raw: dict) -> bool:
+    """Terminal labels stay sticky across both legacy trust and serving fields."""
+    return any(str(raw.get(field, "")).strip().upper() in {"QUARANTINED", "REVOKED", "DEPRECATED"}
+               for field in ("trust_status", "serving_status"))
+
+
 def resolve_release(raw: dict, metadata: dict) -> dict | None:
     """A release is authorized by current PostgreSQL metadata, not source labels."""
     if metadata.get("trust_status") != "TRUSTED" or metadata.get("serving_status") != "PUBLISHED" or metadata.get("is_active") is not True:
         return None
     if raw.get("id") != metadata.get("question_id"):
         return None
-    if str(raw.get("trust_status", "")).upper() in {"UNVERIFIED", "DRAFT", "QUARANTINED", "REVOKED"}:
-        return None
-    if str(raw.get("serving_status", "")).upper() in {"QUARANTINED", "REVOKED", "DEPRECATED"}:
+    if terminal_source(raw) or str(raw.get("trust_status", "")).strip().upper() in {"UNVERIFIED", "DRAFT"}:
         return None
     try:
         if digest(raw) != metadata.get("content_hash"):

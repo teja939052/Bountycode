@@ -366,6 +366,11 @@ def test_checkpoint_draft_supply_exact_coverage_and_review_bindings():
     assert supply["all_five_modules_have_distinct_draft_candidates"]==121
     assert not supply["live_supply_verified"] and not supply["reviewed_family_separation_verified"]
     assert len({s for g in supply["details"] for s in g["missing_module_ids"]})==1242
+    assert sum(supply["missing_modules_by_skill"].values())==1242
+    assert sum(supply["missing_modules_by_domain"].values())==1242
+    assert len(supply["missing_modules_by_skill"])==236
+    assert {(r["group_id"], r["module_position"]) for r in inv["review_queue"]} == {
+        (gid, i+1) for gid, ids in ALL_GROUPS.items() for i in range(len(ids))}
     questions={q["id"]:q for q in json.loads(CONCEPT_BANK.read_text())["questions"]}
     for row in inv["review_queue"]:
         for binding in row["candidate_source_bindings"]:
@@ -392,6 +397,15 @@ def test_checkpoint_supply_does_not_double_count_cross_scope_duplicate_or_confli
     assert supply["candidate_ids_blocked_by_literal_scope_or_key_conflict"]==["fixture-0","fixture-1"]
     assert supply["details"][0]["missing_module_ids"]==ids[:2]
     assert [row["action"] for row in inv["review_queue"][:2]]==["resolve_literal_candidate_conflict"]*2
+    # When one alias is outside the selected batch, the selected record
+    # must remain blocked even though the other scope is not in its report.
+    partial=audit.assessment_draft_inventory(ids[:1],records,{"fixture":ids[:1]})
+    assert partial["checkpoint_draft_supply"]["modules_with_distinct_draft_candidates"]==0
+    assert partial["checkpoint_draft_supply"]["candidate_ids_blocked_by_literal_scope_or_key_conflict"]==["fixture-0"]
+    assert partial["checkpoint_draft_supply"]["literal_conflicts_checked_across_source_bank"]
+    assert partial["review_queue"][0]["action"]=="resolve_literal_candidate_conflict"
+    assert partial["review_queue"][0]["blocked_candidate_ids"]==["fixture-0"]
+    assert partial["review_queue"][0]["distinct_reviewable_candidate_ids"]==[]
     qs[3]["id"]=qs[2]["id"]
     p.write_text(json.dumps({"status":"UNVERIFIED_UNPUBLISHED","questions":qs}))
     repeated=audit.assessment_draft_inventory(ids,records,{"fixture":ids})["checkpoint_draft_supply"]
