@@ -139,6 +139,7 @@ def test_actual_intake_review_packet_is_complete_without_promotion():
     assert report["quarantined"][0]["id"] == "bc-g20-param-java-builder-delete-insert-012"
     assert sum(r["visual_frames_valid"] for r in report["items"]) == 4969
     assert sum(r["walkthrough_valid"] for r in report["items"]) == 4969
-    assert sum(r["guided_lab_valid"] for r in report["items"]) == 3720
+    assert sum(r["guided_lab_valid"] for r in report["items"]) == 4849
+    assert sum(r["guided_lab_mode"] == "single_worked_case" for r in report["items"]) == 1129
     assert all(r["visual_decision"] == r["decision"] == r["walkthrough_decision"] == "PENDING" for r in report["items"])
     assert stage(sources,report)["questions"] == []

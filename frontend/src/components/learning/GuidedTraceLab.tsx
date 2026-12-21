@@ -19,8 +19,8 @@ function GuidedTraceContent({lab}:{lab:TraceLab}){
  function next(){if(last){reset(scenario);return}setIndex(i=>i+1);setChoice(null);setRevealed(false)}
  const cells=revealed?step.next_state:step.state;
  return <section className="bc-trace-lab" aria-label={lab.title}>
-  <header><p className="bc-trace-eyebrow">CRESNEL EXPERIMENT · GUIDED</p><h4>{lab.title}</h4><p>{lab.goal}</p></header>
-  <div className="bc-trace-scenarios" role="group" aria-label="Choose a scenario">{lab.scenarios.map((s,i)=><button type="button" key={s.label} aria-pressed={i===scenario} onClick={()=>reset(i)}>{s.label}</button>)}</div>
+  <header><p className="bc-trace-eyebrow">CRESNEL · {lab.scenarios.length===1?"WORKED CASE":"GUIDED EXPERIMENT"}</p><h4>{lab.title}</h4><p>{lab.goal}</p></header>
+  {lab.scenarios.length>1&&<div className="bc-trace-scenarios" role="group" aria-label="Choose a scenario">{lab.scenarios.map((s,i)=><button type="button" key={s.label} aria-pressed={i===scenario} onClick={()=>reset(i)}>{s.label}</button>)}</div>}
   <p className="bc-trace-setup">{active.setup}</p>
   <div className="bc-trace-meter"><span>Prediction {index+1} of {active.steps.length}</span><button type="button" onClick={()=>reset(scenario)}><RotateCcw size={14}/> Reset</button></div>
   <div className="bc-trace-progress" aria-hidden="true">{active.steps.map((_,i)=><span key={i} data-active={i<=index}/>)}</div>
@@ -29,7 +29,7 @@ function GuidedTraceContent({lab}:{lab:TraceLab}){
   {revealed&&<SnapshotChanges before={step.state} after={step.next_state}/>}
   {revealed?<div className="bc-trace-feedback" role="status"><strong>{choice===step.correct_index?'Prediction matched':'Compare your prediction with the actual state'}</strong><p>Correct: {step.options[step.correct_index]}</p><p>{step.explanation}</p></div>:null}
   <button className="bc-trace-action" type="button" disabled={choice===null&&!revealed} onClick={()=>revealed?next():setRevealed(true)}>{revealed?(last?'Replay experiment':'Next state'):'Reveal what happens'}<ArrowRight size={16}/></button>
-  {revealed&&last&&<p className="bc-trace-note">Try the other scenario or continue to the next activity.</p>}
+  {revealed&&last&&<p className="bc-trace-note">{lab.scenarios.length>1?"Try another scenario or continue to the next activity.":"Replay this worked case, then try a fresh question independently."}</p>}
   <p className="bc-trace-note">Exploration only. Your predictions here do not award XP, mastery or independent assessment credit.</p>
  </section>
 }

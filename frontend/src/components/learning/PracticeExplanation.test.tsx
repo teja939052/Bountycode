@@ -23,3 +23,18 @@ it("replays a returned reviewed solution and resets the timeline on approach cha
  expect(screen.getByText("Frame 1 of 2")).toBeTruthy();
  expect(screen.getByText(/not recorded compiler execution/)).toBeTruthy();
 });
+
+it("supports a one-case post-answer prediction without claiming transfer coverage",()=>{
+ const step={state:[{label:"x",value:"1"}],next_state:[{label:"x",value:"2"}],
+  prompt:"What follows?",options:["One","Two"],correct_index:1,explanation:"Add one."};
+ render(<PracticeExplanation lab={{version:"guided-trace-v1",title:"Increment",goal:"Inspect the result",
+  scenarios:[{label:"Original",setup:"Initial state",steps:[step]}]}}/>);
+ fireEvent.click(screen.getByRole("button",{name:"Predict and explore"}));
+ expect(screen.queryByRole("group",{name:"Choose a scenario"})).toBeNull();
+ expect(screen.getByText(/WORKED CASE/)).toBeTruthy();
+ fireEvent.click(screen.getByRole("radio",{name:"One"}));
+ fireEvent.click(screen.getByRole("button",{name:"Reveal what happens"}));
+ expect(screen.getByText("Correct: Two")).toBeTruthy();
+ expect(screen.getByText(/fresh question independently/)).toBeTruthy();
+ expect(screen.getByText(/do not award XP/)).toBeTruthy();
+});

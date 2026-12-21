@@ -5,7 +5,7 @@ The source hash covers the visual metadata. Authored prose still requires
 independent review; a structural validator does not prove absence of spoilers.
 """
 from copy import deepcopy
-from app.services.cognitive_lab import validate_lab, text
+from app.services.cognitive_lab import validate_question_lab, text
 
 VERSION = "practice-visual-v1"
 LAYOUTS = {"array", "flow", "relation", "timeline", "passage"}
@@ -43,7 +43,7 @@ def validate_visual_bundle(visual, authored, *, expected_status="HUMAN_REVIEWED"
         return None
     solution = None
     if visual["solution"] is not None:
-        solution = validate_lab(visual["solution"])
+        solution = validate_question_lab(visual["solution"])
         if solution is None:
             return None
     return {"neutral":neutral,"hints":deepcopy(hints),"solution":deepcopy(solution)}

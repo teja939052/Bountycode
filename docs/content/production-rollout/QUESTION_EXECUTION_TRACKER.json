@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "publication_authorized": false,
+  "target": 10000,
+  "batches": [
+    {
+      "batch": 1,
+      "status": "AUDITED_BLOCKED",
+      "slot_manifest_sha256": "be7cc4c4844433a6b6d216957ec69fe6fc406d27b5e568311ebce017457229d7",
+      "planned": 2000,
+      "source_bound": 2000,
+      "missing_source": 0,
+      "valid_visual_frames": 1690,
+      "valid_walkthroughs": 1690,
+      "valid_guided_labs": 1690,
+      "production_ready": 0
+    },
+    {
+      "batch": 2,
+      "status": "AUDITED_BLOCKED",
+      "slot_manifest_sha256": "29ae7735aaf762af4db740636bc63f7087bea49c95422cc40741349f151b79a4",
+      "planned": 2000,
+      "source_bound": 2000,
+      "missing_source": 0,
+      "valid_visual_frames": 949,
+      "valid_walkthroughs": 949,
+      "valid_guided_labs": 859,
+      "production_ready": 0
+    },
+    {
+      "batch": 3,
+      "status": "AUDITED_BLOCKED",
+      "slot_manifest_sha256": "98528b0b381ad4596bc0c52e6c80415ee1d40e30d974977f0462caaab257c20b",
+      "planned": 2000,
+      "source_bound": 2000,
+      "missing_source": 0,
+      "valid_visual_frames": 580,
+      "valid_walkthroughs": 580,
+      "valid_guided_labs": 580,
+      "production_ready": 0
+    },
+    {
+      "batch": 4,
+      "status": "AUDITED_BLOCKED",
+      "slot_manifest_sha256": "8c1019e4b616fa3016c70cba991b5e6a3c1dcbdaebf53f7bef71a7eef75f9f9e",
+      "planned": 2000,
+      "source_bound": 2000,
+      "missing_source": 0,
+      "valid_visual_frames": 965,
+      "valid_walkthroughs": 965,
+      "valid_guided_labs": 945,
+      "production_ready": 0
+    },
+    {
+      "batch": 5,
+      "status": "AUDITED_BLOCKED",
+      "slot_manifest_sha256": "03f393cbf6defa7f3396020b54c297841dd339929e7bb696c6801f3d461253af",
+      "planned": 2000,
+      "source_bound": 1745,
+      "missing_source": 255,
+      "valid_visual_frames": 660,
+      "valid_walkthroughs": 660,
+      "valid_guided_labs": 650,
+      "production_ready": 0
+    }
+  ],
+  "source_bound": 9745,
+  "overflow": 2570,
+  "selected_review_actions": {
+    "canonical_skill_review": 3456,
+    "company_provenance_review": 1847,
+    "difficulty_review": 995,
+    "format_and_independent_judge_review": 2038,
+    "independent_human_review": 9745,
+    "progressive_hint_review": 1093,
+    "question_visual_authoring": 4901,
+    "question_visual_review": 4844,
+    "solution_walkthrough_authoring": 4901,
+    "solution_walkthrough_review": 4844
+  },
+  "source_assets": {
+    "records": 518,
+    "neutral_input_frames": 500,
+    "authored_system_trace_frames": 140
+  },
+  "release_eligibility_verified": 0,
+  "next_action": "Independent author/reviewer resolves missing sources, visual and solution drafts, and release gates. Re-run all five batches on source changes."
+}

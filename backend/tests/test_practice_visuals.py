@@ -56,7 +56,7 @@ def test_reviewed_frame_only_visuals_keep_answer_material_private():
 
 def test_non_null_invalid_lab_still_fails_closed():
     q = item()
-    q["practice_visuals"]["solution"]["scenarios"].pop()
+    q["practice_visuals"]["solution"]["scenarios"].clear()
     assert practice_visuals(q, hints_used=0, answered=False) is None
     q["practice_visuals"]["solution"] = {}
     assert practice_visuals(q, hints_used=2, answered=True) is None
@@ -70,3 +70,17 @@ def test_duplicate_hint_frames_are_not_revealed_out_of_order():
     q["practice_visuals"]["hints"] = [frame, {**frame, "caption": "Repeated"}, None]
     assert practice_visuals(q, hints_used=2, answered=False,
         hint_indices=formative_hint_indices(q))["hints"] == [frame, None]
+
+
+def test_one_case_is_post_answer_practice_only_not_a_repair_lab():
+    from app.services.cognitive_lab import validate_lab, validate_question_lab
+    q = item()
+    lab = q["practice_visuals"]["solution"]
+    lab["scenarios"].pop()
+    assert validate_lab(lab) is None
+    assert validate_question_lab(lab) == lab
+    assert "solution" not in practice_visuals(q, hints_used=1, answered=False)
+    assert practice_visuals(q, hints_used=1, answered=True)["solution"] == lab
+    lab["scenarios"][0]["steps"][0]["options"] = ["same", "same"]
+    assert validate_question_lab(lab) is None
+    assert practice_visuals(q, hints_used=1, answered=True) is None

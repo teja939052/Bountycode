@@ -19,7 +19,7 @@ import tempfile
 from app.services.question_release import digest, normalize_question
 from app.services.skill_taxonomy import is_canonical
 from app.services.practice_visuals import frame
-from app.services.cognitive_lab import validate_lab
+from app.services.cognitive_lab import validate_question_lab
 
 ROOT = Path(__file__).resolve().parents[1]
 INTAKE = ROOT / "app/data/intake/cresnel_v1/parametric"
@@ -151,7 +151,7 @@ def build_bank(directory=INTAKE):
                 visual_review["valid_hint_frames"] += 1
             if "solution" in draft and draft["solution"] is None:
                 visual_review["frame_only_drafts"] += 1
-            elif validate_lab(draft.get("solution")) is not None:
+            elif validate_question_lab(draft.get("solution")) is not None:
                 visual_review["valid_guided_labs"] += 1
             else:
                 visual_review["guided_lab_needs_revision"] += 1

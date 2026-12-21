@@ -118,8 +118,11 @@ def visual_status(q, walk):
     frames = isinstance(raw, dict) and validate_visual_bundle(
         {**raw,"solution":None}, q.get("hints"), expected_status="UNVERIFIED") is not None
     full = frames and validate_visual_bundle(raw,q.get("hints"),expected_status="UNVERIFIED") is not None
+    lab_valid = bool(full and raw["solution"] is not None)
     return {"visual_frames_valid":bool(frames),
-            "guided_lab_valid":bool(full and raw["solution"] is not None),
+            "guided_lab_mode": ("single_worked_case" if len(raw["solution"]["scenarios"]) == 1
+                                else "multi_scenario") if lab_valid else None,
+            "guided_lab_valid":lab_valid,
             "guided_lab_present":bool(isinstance(raw,dict) and raw.get("solution") is not None),
             "walkthrough_valid":validate_walkthrough(walk,q.get("correct_answer"),expected_status="UNVERIFIED") is not None}
 
