@@ -4,6 +4,15 @@ const PREVIOUS_RUNTIME_VERSION = "801a6e0afa935e421680150ac9b8460d0d6e61c94b9f66
 const PREVIOUS_RUNTIME_PREFIX = `versions/${PREVIOUS_RUNTIME_VERSION}/`;
 const RUNTIME_VERSION = "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
 const RUNTIME_PREFIX = `versions/${RUNTIME_VERSION}/`;
+// Explicit preview only. Keep the unversioned runtime and all old pins intact.
+const EXECUTOR_PREVIEW = "9ccf7bf5a41eae5e9ccc068e33c8f51ba93cbc3a7ff34e25445e396a20a26982";
+const changed = new Set(["runtime-inventory.json", "bountyforge/frame.mjs", "bountyforge/worker.mjs",
+  "ristretto/assets/index-output-recovery.js", "ristretto/assets/runner.worker-obtgtqwn.js"]);
+const JVM_PREVIEW = "9c857cc1340e48b50ae2f751f7abdc853a2201b101fa92819df8d8360247a0fb";
+const jvmChanges = new Set(["runtime-inventory.json", "ristretto/BOUNTYFORGE-modified-runner.rs",
+  "ristretto/assets/runner.worker-obtgtqwn.js","ristretto/assets/runtime-DA37AFVc.js",
+  "ristretto/runtime/a58ab04bbbc7b0da-runner.core.wasm"]);
+const versions = [JVM_PREVIEW, EXECUTOR_PREVIEW, RUNTIME_VERSION, PREVIOUS_RUNTIME_VERSION, BASE_RUNTIME_VERSION];
 const PARENTS = [
   "https://bountycode.pages.dev",
   "https://release-bountyforge-integrat.bountycode.pages.dev",
@@ -34,7 +43,7 @@ function headersFor(request, path, object) {
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "no-referrer");
   headers.set("Cross-Origin-Resource-Policy", "cross-origin");
-  const versioned = [RUNTIME_VERSION, PREVIOUS_RUNTIME_VERSION, BASE_RUNTIME_VERSION]
+  const versioned = versions
     .some(version => request.url.includes(`/versions/${version}/`));
   const cacheable = versioned && !path.endsWith("index.html") && path !== "runtime-inventory.json";
   headers.set("Cache-Control", cacheable ? "public, max-age=31536000, immutable" : "no-store");
@@ -85,7 +94,7 @@ function resolveAsset(pathname) {
   let prefix = RUNTIME_PREFIX;
   if (path.startsWith("versions/")) {
     const parts = path.split("/");
-    if (parts.length < 3 || ![RUNTIME_VERSION, PREVIOUS_RUNTIME_VERSION, BASE_RUNTIME_VERSION].includes(parts[1])) return null;
+    if (parts.length < 3 || !versions.includes(parts[1])) return null;
     version = parts[1];
     prefix = version === RUNTIME_VERSION ? RUNTIME_PREFIX :
       version === PREVIOUS_RUNTIME_VERSION ? PREVIOUS_RUNTIME_PREFIX : BASE_RUNTIME_PREFIX;
@@ -96,6 +105,16 @@ function resolveAsset(pathname) {
   if (!(path === "_headers" || path === "serve-host.mjs" ||
       path === "runtime-inventory.json" || path === "host-policy.json" ||
       path.startsWith("bountyforge/") || path.startsWith("ristretto/"))) return null;
+  if (version === JVM_PREVIEW) {
+    if (jvmChanges.has(path)) return {path, key: `versions/${version}/${path}`, version};
+    if (path === "ristretto/runtime/5f65038c03163469-runner.core.wasm") return null;
+    version = EXECUTOR_PREVIEW;
+  }
+  if (version === EXECUTOR_PREVIEW) {
+    if (changed.has(path)) return {path, key: `versions/${version}/${path}`, version};
+    prefix = RUNTIME_PREFIX;
+    version = RUNTIME_VERSION;
+  }
   return {path, key: `${prefix}${path}`, version};
 }
 
@@ -141,7 +160,7 @@ export default {
     if (!object && asset.version === RUNTIME_VERSION) {
       object = await env.RUNTIME.get(`${PREVIOUS_RUNTIME_PREFIX}${asset.path}`);
     }
-    if (!object && asset.version !== BASE_RUNTIME_VERSION) {
+    if (!object && (asset.version === RUNTIME_VERSION || asset.version === PREVIOUS_RUNTIME_VERSION)) {
       object = await env.RUNTIME.get(`${BASE_RUNTIME_PREFIX}${asset.path}`);
     }
     if (!object) return jsonError(404, "Runtime asset not found");
@@ -156,4 +175,4 @@ export default {
   },
 };
 
-export {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PREVIOUS_RUNTIME_PREFIX, PREVIOUS_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset};
+export {EXECUTOR_PREVIEW, BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PREVIOUS_RUNTIME_PREFIX, PREVIOUS_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset};

@@ -81,15 +81,17 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [plainEditor, setPlainEditor] = useState(() => typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches);
   const executionRef = useRef(0);
   const [pythonRuns, setPythonRuns] = useState(0);
+  const pythonTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     if (examplesPage || language !== "python" || !browserCompilerEnabled(language) ||
         import.meta.env.VITE_BROWSER_PYTHON_PREWARM !== "true") return;
     const controller = new AbortController();
-    const timer = window.setTimeout(() => {
+    pythonTimer.current = window.setTimeout(() => {
+      pythonTimer.current = undefined;
       void prepareBrowserRuntime(language, controller.signal).catch(() => {});
-    }, 300);
-    return () => { clearTimeout(timer); controller.abort(); };
+    }, pythonRuns ? 0 : 300);
+    return () => { clearTimeout(pythonTimer.current); controller.abort(); };
   }, [examplesPage, language, pythonRuns]);
 
   const updateCode = (value: string) => {
@@ -160,6 +162,9 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   };
   const run = async () => {
     if (running) return;
+    // A pending prefetch must not queue behind Run just to be cancelled by
+    // its completion. An already started prefetch still hands Run its worker.
+    clearTimeout(pythonTimer.current);
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     if (!precompileRef.current) setPrepareMessage("");

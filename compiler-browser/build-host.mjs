@@ -1,5 +1,6 @@
 // Run on a networked Linux builder. No credentials or backend are required.
 import {execFileSync} from "node:child_process";
+import {prepareVm} from "./java/prepare-vm.mjs";
 import {cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, existsSync, readdirSync, statSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {join, resolve, dirname} from "node:path";
@@ -20,6 +21,8 @@ const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
 const persistentJavaAssets=process.env.BOUNTYFORGE_JAVA_PERSISTENT_ASSETS==="true";
 const prepareJavaExecutor=process.env.BOUNTYFORGE_JAVA_PREPARE_EXECUTOR==="true";
+const preparePristineVm=process.env.BOUNTYFORGE_JAVA_PREPARE_VM==="true";
+if(preparePristineVm && !prepareJavaExecutor) throw Error("Pristine JVM preparation requires single-use executors");
 const limitJava=process.env.BOUNTYFORGE_JAVA_RESOURCE_LIMITS==="true";
 if(limitJava && (!splitJava || skipJava)) throw Error("Java resource-limit experiment requires split workers");
 const shareJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
@@ -248,6 +251,7 @@ try {
       }
       if (prepareJavaExecutor) {
         cpSync(join(root,"java/single-use-worker.ts"),join(web,"shared/runner.worker.ts"));
+        replaceOnce(join(web,"shared/protocol.ts"),"action: 'compile' | 'check' | 'run' | 'jshell';","action: 'compile' | 'check' | 'run' | 'jshell' | 'prepare';");
       }
       // Compile-only workers never execute student bytecode. A disposable second
       // worker loads verified class bytes into a fresh VM and virtual filesystem.
@@ -321,6 +325,10 @@ try {
     replaceOnce(rust,
       "        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;",
       "        emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"execution-complete\"}))?;\n        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;");
+    if (preparePristineVm) {
+      prepareVm(rust);
+      replaceOnce(join(web,"shared/runner.worker.ts"),"const prepareJvm = false;","const prepareJvm = true;");
+    }
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
       writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_PERSISTENT_ASSETS__",JSON.stringify(persistentJavaAssets)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)));

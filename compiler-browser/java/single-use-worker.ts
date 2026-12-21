@@ -7,6 +7,25 @@ type Assets = Parameters<typeof createEngine>[0];
 type Message = { prepare: true; assets: Assets } | { request: Request; assets?: Assets };
 let engine: ReturnType<typeof createEngine> | undefined;
 let consumed = false;
+const prepareJvm = false;
+
+async function initialize(assets: Assets, preparing: boolean) {
+  let ready = false;
+  const instance = await createEngine(assets, event => {
+    // Zero belongs to the empty, internal preparation request only.
+    if (prepareJvm && preparing && event.id === 0) {
+      if (event.type === "done" && event.exitCode === 0) ready = true;
+      return;
+    }
+    scope.postMessage(event);
+  });
+  if (prepareJvm && preparing) {
+    const init: Request = {id:0, action:"prepare", language:"java", javaVersion:21,
+      className:"Main", source:"", stdin:""};
+    if (!await instance.execute(init) || !ready) throw Error("Pristine JVM preparation failed");
+  }
+  return instance;
+}
 
 // Only runtime bytes arrive during preparation. No student classes, input or
 // requests enter the engine until the frame exclusively claims this worker.
@@ -18,7 +37,7 @@ scope.onmessage = async ({ data }: MessageEvent<Message>) => {
     if (!preparing) consumed = true;
     if (!engine) {
       if (!data.assets) throw Error("Missing Java assets");
-      engine = createEngine(data.assets, event => scope.postMessage(event));
+      engine = initialize(data.assets, preparing);
     }
     const instance = await engine;
     if (preparing) {

@@ -3,6 +3,29 @@ import assert from "node:assert/strict";
 import worker, {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PREVIOUS_RUNTIME_PREFIX, PREVIOUS_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset} from "./index.mjs";
 
 const app = PARENTS[0];
+test("pristine VM preview cannot mix a new bridge with the old core", async () => {
+  const prefix = "/versions/9c857cc1340e48b50ae2f751f7abdc853a2201b101fa92819df8d8360247a0fb/";
+  const loader = "ristretto/assets/runtime-DA37AFVc.js";
+  assert.equal(resolveAsset(prefix+"ristretto/runtime/5f65038c03163469-runner.core.wasm"),null);
+  assert.equal(resolveAsset(prefix+loader).key,prefix.slice(1)+loader);
+  const env = envFor({[BASE_RUNTIME_PREFIX+loader]:"old loader"});
+  assert.equal((await worker.fetch(request(prefix+loader),env)).status,404);
+  const {EXECUTOR_PREVIEW} = await import("./index.mjs");
+  assert.equal(resolveAsset(prefix+"bountyforge/frame.mjs").version,EXECUTOR_PREVIEW);
+});
+test("executor preview inherits only unchanged assets and fails closed for missing overrides", async () => {
+  const {EXECUTOR_PREVIEW} = await import("./index.mjs");
+  const prefix = "versions/" + EXECUTOR_PREVIEW + "/";
+  const env = envFor({
+    [RUNTIME_PREFIX + "bountyforge/index.html"]: "base HTML",
+    [BASE_RUNTIME_PREFIX + "bountyforge/frame.mjs"]: "old frame",
+    [prefix + "runtime-inventory.json"]: "new inventory",
+  });
+  assert.equal((await worker.fetch(request("/" + prefix + "bountyforge/frame.mjs"),env)).status,404);
+  assert.equal(await (await worker.fetch(request("/" + prefix + "bountyforge/"),env)).text(),"base HTML");
+  assert.equal(await (await worker.fetch(request("/" + prefix + "runtime-inventory.json"),env)).text(),"new inventory");
+  assert.equal(resolveAsset("/runtime-inventory.json").version,RUNTIME_VERSION);
+});
 const html = "<!doctype html><title>runtime</title>";
 function envFor(objects = {}) {
   return {RUNTIME: {get: async key => {

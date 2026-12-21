@@ -1,11 +1,25 @@
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 
-const preview = "https://codex-runtime-worker-guest-r.bountycode.pages.dev";
-const runtime = "https://bountycode-compiler-runtime.sridevi72901.workers.dev";
-const version = "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
+const executor = process.env.BOUNTYFORGE_EXECUTOR_PREVIEW === "true";
+const preview = executor ? "https://codex-runtime-worker-product.bountycode.pages.dev" : "https://codex-runtime-worker-guest-r.bountycode.pages.dev";
+const runtime = executor ? "https://d97c2b1e-bountycode-compiler-runtime.sridevi72901.workers.dev" : "https://bountycode-compiler-runtime.sridevi72901.workers.dev";
+const version = executor ? "9c857cc1340e48b50ae2f751f7abdc853a2201b101fa92819df8d8360247a0fb" : "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
+const pause = Number(process.env.BOUNTYFORGE_EDIT_MS ?? 3800);
+assert(Number.isSafeInteger(pause) && pause>=0 && pause<=30000);
+console.log({preview,runtime,version,pause});
+const rawInput = process.env.BOUNTYFORGE_RAW_STDIN === "true";
+const isolation = process.env.BOUNTYFORGE_CHECK_FILES === "true";
+console.log({rawInput,isolation});
 const programs = {
-  java: `import java.util.Scanner;
+  java: rawInput ? `public class Main {
+  static int count;
+  public static void main(String[] args) throws Exception {
+    int n = 0;
+    for (int b; (b = System.in.read()) >= '0' && b <= '9'; ) n = n*10 + b - '0';
+    System.out.println((n + 1) + "/" + ++count);
+  }
+}` : `import java.util.Scanner;
 public class Main {
   static int count;
   public static void main(String[] args) {
@@ -16,6 +30,16 @@ public class Main {
 builtins.counter = getattr(builtins, "counter", 0) + 1
 print(str(int(input()) + 1) + "/" + str(builtins.counter))`
 };
+if (isolation) {
+  programs.java = programs.java.replace("public class Main", "import java.nio.file.*; public class Main")
+    .replace(/main\(String\[\] args\)(?: throws Exception)? \{/, `main(String[] args) throws Exception {
+      Path p = Path.of("/tmp/bountyforge-state");
+      if (Files.exists(p)) throw new AssertionError("stale file");
+      Files.writeString(p, "private");`);
+  programs.python = `with open("/tmp/bountyforge-state", "x") as f:
+    f.write("private")
+` + programs.python;
+}
 const browser = await chromium.launch();
 try {
   const requested = process.argv.slice(2);
@@ -23,6 +47,10 @@ try {
     assert.ok(Object.hasOwn(programs,language));
     const samples = [];
     const page = await browser.newPage();
+    const remoteRuns = [];
+    page.on("request", r => {
+      if (/\/api\/(v1\/)?compiler\/execute/.test(r.url())) remoteRuns.push(r.method());
+    });
     page.on("requestfailed", r => console.error(r.url().split("?")[0], r.failure()));
     page.on("pageerror", e => console.error(e.message));
     // Python's disposable iframe can already be gone when output renders.
@@ -49,7 +77,7 @@ try {
       }).observe(output,{childList:true,subtree:true,characterData:true});
     }, runtime);
     for (const input of [41,98,23,73]) {
-      if (samples.length) await page.waitForTimeout(3800);
+      if (samples.length) await page.waitForTimeout(pause);
       const expected = (input+1)+"/1";
       await page.locator("#compiler-stdin").fill(input+"\n");
       await page.getByRole("button",{name:"Run code",exact:true}).evaluate((button,expected)=>{
@@ -66,7 +94,12 @@ try {
         "Unexpected preview runtime version");
       assert.equal(measurement.output.trim(),expected);
       assert.equal(measurement.exit,0);
+      assert.deepEqual(remoteRuns,[]);
       assert.ok(measurement.ms>0);
+      if (executor && language === "java" && measurement.profile?.executorPrepared) {
+        assert.ok(Number.isFinite(measurement.profile["executionStage_pristine-vm-claimed"]),
+          "Executor prepared but no pristine JVM was claimed");
+      }
       samples.push(measurement.ms);
     }
     console.log(language, {firstMs:samples[0],warmMs:samples.slice(1)});
