@@ -33,14 +33,21 @@ const read = path => readFileSync(new URL(path,import.meta.url),"utf8").replaceA
 const bridge = compile(read("java/split-main.ts")
   .replace('import { loadRuntime } from "../shared/runtime";','import {t as loadRuntime,n as loadWorker} from "./runtime-DA37AFVc.js";')
   .replace('import { loadWorker } from "../shared/worker-client";',"")
-  .replace("const prepareSingleUse = false;", "const prepareSingleUse = true;"));
+  .replace("const prepareSingleUse = false;", "const prepareSingleUse = true;")
+  .replace("const cacheJdkImage = false;", "const cacheJdkImage = true;"));
 const handler = compile(read("java/single-use-worker.ts")
   .replace("const prepareJvm = false;", "const prepareJvm = "+Boolean(vmDir)+";")
   .replace('import { createEngine } from "./engine";','const createEngine = bf;'));
 const engine = original.toString().slice(0,start)
+  // Only the verified JDK can supply this entry. Keep archive path checks,
+  // WASI roots and language archives independent on every execution.
+  .replace("function lf(e,t)", "function lf(e,t,image)")
+  .replace("Object.entries(sf(t))", 'Object.entries(image ? {...sf(t,{filter:x=>x.name!=="lib/modules"}),"lib/modules":image} : sf(t))')
+  .replace("jdk:uf([h])", 'jdk:lf({dir:Object.create(null)},h,m.get("jdk.modules"))')
   .replace("function bf(e,t){","function bf(e,t,getModule){")
   .replace("return dr(e,t)","return getModule ? getModule(e,t) : dr(e,t)");
 assert(engine.includes("getModule(e,t)") && engine.includes("function bf(e,t,getModule)"));
+assert(engine.includes('m.get("jdk.modules")') && engine.includes('"lib/modules":image') && engine.includes("function lf(e,t,image)"));
 const updates = new Map([
   [main,bridge],
   [runner,engine+"\n"+handler+"\nexport{o as t};\n"],

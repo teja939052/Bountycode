@@ -6,6 +6,7 @@ const allowedParents: string[] = __BOUNTYFORGE_PARENTS__;
 const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
 const prepareSingleUse = false;
+const cacheJdkImage = false;
 const freshReactor: boolean = __BOUNTYFORGE_FRESH_REACTOR__;
 const shareModules: boolean = __BOUNTYFORGE_SHARE_MODULES__;
 const persistentAssetWorker: boolean = __BOUNTYFORGE_PERSISTENT_ASSETS__;
@@ -23,8 +24,36 @@ let busy = false;
 let compiler: Worker | undefined;
 let compilerRuns = 0;
 let executionWorker: Worker | undefined;
-let spare: {worker: Worker; ready: boolean} | undefined;
+let spare: {worker: Worker; ready: boolean; image: boolean} | undefined;
 let compilingModules: Promise<void> | undefined;
+// Bind the preview cache to this exact ZIP and its decoded module image.
+// Only the frame owns the clean bytes. postMessage copies them into each VM.
+let moduleImage: Uint8Array<ArrayBuffer> | undefined;
+let imageOwner: typeof retained;
+async function prepareImage(assets: Assets) {
+  if (!cacheJdkImage || !retained || imageOwner === retained ||
+      ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 0) < 4) return;
+  const archive = assets.find(([name])=>name==="jdk.zip")?.[1];
+  if (!archive || !globalThis.DecompressionStream) return;
+  const owner = imageOwner = retained;
+  const hash = async (bytes: Uint8Array<ArrayBuffer>) =>
+    Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)), b=>b.toString(16).padStart(2,"0")).join("");
+  if (await hash(archive) !== "24e4e88c40d8ed42c185e425fe6291d5b65b8b50bd7f145c696fccb05c5cc8af") return;
+  // Pinned lib/modules local header at 186, 30 fixed bytes + 11 name bytes.
+  const reader = new Blob([archive.subarray(227,227+14450948)]).stream()
+    .pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+  const image = new Uint8Array(48645257);
+  let offset = 0;
+  while (true) {
+    const {done,value} = await reader.read();
+    if (done) break;
+    if (owner !== retained || offset+value.length>image.length) return reader.cancel();
+    image.set(value,offset);
+    offset += value.length;
+  }
+  if (offset===image.length && await hash(image)==="12e1e8c5d06d580f96873fb73e04ff1caf320c73a21df87ff8ca92113d302ddd" &&
+      owner===retained) moduleImage=image;
+}
 // Capture only version-verified runtime bytes. Never accept executable modules
 // back from an execution worker or share an instance, memory, or a WASI root.
 function retainRuntimeModules(assets: Assets) {
@@ -88,7 +117,7 @@ function prepareExecutor(url: string, assets: Assets) {
       document.hidden || ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 4) < 4) return;
   try {
     const worker = startWorker(url);
-    spare = {worker, ready:false};
+    spare = {worker, ready:false, image:false};
     const reject = () => { if (spare?.worker === worker) discardExecutionWorker(); };
     worker.onerror = worker.onmessageerror = reject;
     worker.onmessage = ({data}) => {
@@ -96,7 +125,12 @@ function prepareExecutor(url: string, assets: Assets) {
       if (data?.type === "executor-ready") spare.ready = true;
       if (data?.type === "error") reject();
     };
-    try { worker.postMessage({prepare:true,assets,modules:[...immutableModules]}); }
+    try {
+      const image = imageOwner===retained ? moduleImage : undefined;
+      worker.postMessage({prepare:true,assets:image ? [...assets,["jdk.modules",image]] : assets,
+        modules:[...immutableModules]});
+      spare.image = Boolean(image);
+    }
     catch { worker.postMessage({prepare:true,assets}); }
   } catch { discardExecutionWorker(); }
 }
@@ -115,7 +149,7 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   }
   worker.postMessage({request, assets:copies}, transfers);
 }
-addEventListener("pagehide", () => { discardCompiler(); discardExecutionWorker(); retained=undefined; compilingModules=undefined; immutableModules.clear(); clearClassCache(); });
+addEventListener("pagehide", () => { discardCompiler(); discardExecutionWorker(); retained=undefined;moduleImage=undefined;imageOwner=undefined; compilingModules=undefined; immutableModules.clear(); clearClassCache(); });
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
@@ -163,7 +197,7 @@ addEventListener("message", async (event: MessageEvent) => {
     }
     phaseChange("finished");
     busy=false;
-    idle=setTimeout(()=>{discardCompiler();discardExecutionWorker();retained=undefined;compilingModules=undefined;immutableModules.clear();clearClassCache();},60000);
+    idle=setTimeout(()=>{discardCompiler();discardExecutionWorker();retained=undefined;moduleImage=undefined;imageOwner=undefined;compilingModules=undefined;immutableModules.clear();clearClassCache();},60000);
     if (type !== "result" || exit !== 0) discardExecutionWorker();
     if (prepareSingleUse && type === "result" && exit === 0 && retained && staticCompilerPath && !persistentAssetWorker) {
       scheduleExecutor(retained);
@@ -261,10 +295,14 @@ addEventListener("message", async (event: MessageEvent) => {
     if(freshReactor)discardCompiler();
     const reused=Boolean(compiler);
     if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
-    if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;throw e;});
+    if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;moduleImage=undefined;imageOwner=undefined;throw e;});
     const [url,assets]=await retained;
     if(finished)return;
-    if (prepareSingleUse && staticCompilerPath) retainRuntimeModules(assets);
+    if (prepareSingleUse && staticCompilerPath) {
+      retainRuntimeModules(assets);
+      void prepareImage(assets).catch(()=>{}); // Standard verified ZIP loader remains available.
+      if (cacheJdkImage) prepareExecutor(url,assets);
+    }
     profile.immutableModuleCount=immutableModules.size;
     if(freshReactor&&prefetch){finish("result",0);return;}
     profile.assetsMs=Math.round(performance.now()-started);
@@ -286,6 +324,7 @@ addEventListener("message", async (event: MessageEvent) => {
       const prepared = spare;
       spare = undefined;
       profile.executorPrepared = prepared?.ready ? 1 : 0;
+      profile.executionJdkImageHit = prepared?.image ? 1 : 0;
       const hadExecutionWorker = Boolean(executionWorker || prepared);
       execution = prepared?.worker ?? (persistentAssetWorker ? (executionWorker ??= startWorker(url)) : startWorker(url));
       const runId=++nextId;

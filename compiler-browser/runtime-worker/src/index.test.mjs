@@ -3,6 +3,15 @@ import assert from "node:assert/strict";
 import worker, {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PREVIOUS_RUNTIME_PREFIX, PREVIOUS_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset} from "./index.mjs";
 
 const app = PARENTS[0];
+test("image preview pins the two Java scripts and never falls back to stale ones", async () => {
+  const prefix = "/versions/ab02e46268aaee21de1bdbd160d5a156b5dbe077c860abccfd03d2ab7c3bfaa2/";
+  for (const path of ["runtime-inventory.json","ristretto/assets/index-output-recovery.js","ristretto/assets/runner.worker-obtgtqwn.js"]) {
+    assert.equal(resolveAsset(prefix + path).key, prefix.slice(1) + path);
+    assert.equal((await worker.fetch(request(prefix+path),envFor({[RUNTIME_PREFIX+path]:"stale"}))).status,404);
+  }
+  assert.equal(resolveAsset(prefix+"bountyforge/frame.mjs").version,
+    "adeadb16b9183f3d14ef034a903a865d2f63c6d2e80858340743211026ee874c");
+});
 test("isolated worker preview pins all changed scripts and inherits only the pristine JVM core", async () => {
   const prefix = "/versions/adeadb16b9183f3d14ef034a903a865d2f63c6d2e80858340743211026ee874c/";
   const core = "ristretto/runtime/a58ab04bbbc7b0da-runner.core.wasm";

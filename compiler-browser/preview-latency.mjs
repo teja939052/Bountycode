@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 
 const executor = process.env.BOUNTYFORGE_EXECUTOR_PREVIEW === "true";
 const preview = executor ? "https://codex-runtime-worker-product.bountycode.pages.dev" : "https://codex-runtime-worker-guest-r.bountycode.pages.dev";
-const runtime = executor ? "https://cb610679-bountycode-compiler-runtime.sridevi72901.workers.dev" : "https://bountycode-compiler-runtime.sridevi72901.workers.dev";
-const version = executor ? "adeadb16b9183f3d14ef034a903a865d2f63c6d2e80858340743211026ee874c" : "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
+const runtime = executor ? "https://3629b407-bountycode-compiler-runtime.sridevi72901.workers.dev" : "https://bountycode-compiler-runtime.sridevi72901.workers.dev";
+const version = executor ? "ab02e46268aaee21de1bdbd160d5a156b5dbe077c860abccfd03d2ab7c3bfaa2" : "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
 const pause = Number(process.env.BOUNTYFORGE_EDIT_MS ?? 3800);
 assert(Number.isSafeInteger(pause) && pause>=0 && pause<=30000);
 console.log({preview,runtime,version,pause});
