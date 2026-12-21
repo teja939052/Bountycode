@@ -55,6 +55,54 @@ def test_plan_has_400_five_module_checkpoints_without_promoting_records():
     assert report["quality_enriched_modules"] == 10 and report["quality_enriched_groups"] == 2
     assert report["approved_enriched_modules"] == 0
     assert sum(d["remaining_quality_target"] for d in report["domains"]) == 1990
+    assert report["resolved_enriched_modules"] == 10
+    assert report["issues"] == []
+
+
+def test_rollout_audit_counts_new_groups_by_explicit_allocation_domain(monkeypatch):
+    from scripts import audit_quality_mission_coverage as coverage
+
+    candidates = coverage.load_candidates()
+    original = candidates[QUALITY_IDS[0]]
+    ids = tuple(f"test.lesson.{i}" for i in range(5))
+    for slug in ids:
+        candidates[slug] = deepcopy(original)
+        candidates[slug]["id"] = slug
+    monkeypatch.setattr(coverage, "load_candidates", lambda: candidates)
+    monkeypatch.setattr(coverage, "QUALITY_GROUPS", {**QUALITY_GROUPS, "future-c-01": ("future.json", ids)})
+    monkeypatch.setattr(coverage, "QUALITY_GROUP_DOMAINS", {**coverage.QUALITY_GROUP_DOMAINS, "future-c-01": "C"})
+    report = coverage.audit()
+    domains = {row["domain"]: row for row in report["domains"]}
+    assert domains["C"]["quality_enriched_existing_modules"] == 5
+    assert domains["C"]["remaining_quality_target"] == 95
+    assert report["quality_enriched_modules"] == report["resolved_enriched_modules"] == 15
+
+
+def test_rollout_audit_reports_unresolved_candidate_without_counting_it(monkeypatch):
+    from scripts import audit_quality_mission_coverage as coverage
+
+    candidates = coverage.load_candidates()
+    missing = QUALITY_IDS[0]
+    candidates.pop(missing)
+    monkeypatch.setattr(coverage, "load_candidates", lambda: candidates)
+    report = coverage.audit()
+    java = next(row for row in report["domains"] if row["domain"] == "Java")
+    assert report["quality_enriched_modules"] == 10
+    assert report["resolved_enriched_modules"] == 9
+    assert java["quality_enriched_existing_modules"] == 4
+    assert {"group_id": "java-foundations-01", "lesson_id": missing, "issue": "candidate_unresolved"} in report["issues"]
+    assert report["approved_enriched_modules"] == 0
+
+
+def test_rollout_audit_reports_unmapped_group_instead_of_guessing(monkeypatch):
+    from scripts import audit_quality_mission_coverage as coverage
+
+    monkeypatch.setattr(coverage, "QUALITY_GROUP_DOMAINS", {"dsa-patterns-01": "DSA"})
+    report = coverage.audit()
+    assert {"group_id": "java-foundations-01", "issue": "missing_or_unknown_allocation_domain", "domain": None} in report["issues"]
+    java = next(row for row in report["domains"] if row["domain"] == "Java")
+    assert java["quality_enriched_existing_modules"] == 0
+    assert report["resolved_enriched_modules"] == 5
 
 
 @pytest.mark.asyncio

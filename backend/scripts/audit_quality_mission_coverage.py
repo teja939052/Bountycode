@@ -2,7 +2,7 @@
 from collections import Counter
 import json
 from app.content.cresnel_catalogue import INTAKE, ROOT, load_candidates
-from app.content.cresnel_quality import QUALITY_GROUPS
+from app.content.cresnel_quality import QUALITY_GROUPS, QUALITY_GROUP_DOMAINS
 from app.content.curriculum.kinetic_intake import load_kinetic_intake
 from app.content.lesson_release import approved_projection, load_approvals
 
@@ -27,12 +27,26 @@ def audit():
     approvals = load_approvals()
     groups = []
     assigned = set()
+    domain_counts = Counter()
+    issues = []
+    allocation_domains = {entry["domain"] for entry in allocation}
+    for orphan in sorted(set(QUALITY_GROUP_DOMAINS) - set(QUALITY_GROUPS)):
+        issues.append({"group_id": orphan, "issue": "domain_mapping_without_group"})
     for group_id, (_, ids) in QUALITY_GROUPS.items():
         assert len(ids) == 5 and not assigned.intersection(ids)
         assigned.update(ids)
-        group = {"group_id": group_id, "modules": []}
+        domain = QUALITY_GROUP_DOMAINS.get(group_id)
+        if domain not in allocation_domains:
+            issues.append({"group_id": group_id, "issue": "missing_or_unknown_allocation_domain", "domain": domain})
+        group = {"group_id": group_id, "domain": domain, "modules": []}
         for slug in ids:
-            row = candidates[slug]
+            row = candidates.get(slug)
+            if row is None:
+                issues.append({"group_id": group_id, "lesson_id": slug, "issue": "candidate_unresolved"})
+                group["modules"].append({"lesson_id": slug, "publication": "UNRESOLVED"})
+                continue
+            if domain in allocation_domains:
+                domain_counts[domain] += 1
             projection = approved_projection(row, slug, approvals.get(slug))
             group["modules"].append({
                 "lesson_id": slug, "skill_id": row["skill_id"],
@@ -44,8 +58,6 @@ def audit():
             })
         group["independent_checkpoint"] = "NOT_VERIFIED_LIVE"
         groups.append(group)
-    domain_counts = {"Java": len(QUALITY_GROUPS["java-foundations-01"][1]),
-                     "DSA": len(QUALITY_GROUPS["dsa-patterns-01"][1])}
     rows = []
     for entry in allocation:
         domain, target = entry["domain"], entry["lessons"]
@@ -61,10 +73,12 @@ def audit():
             "kinetic_draft_records": len(drafts), "cresnel_candidate_records": len(candidates),
             "unmapped_shared_programming_drafts": raw_counts["shared_programming"],
             "quality_enriched_modules": len(assigned),
+            "resolved_enriched_modules": sum(domain_counts.values()),
             "quality_enriched_groups": len(groups),
             "approved_enriched_modules": sum(m["publication"] == "PUBLISHED" for g in groups for m in g["modules"]),
-            "domains": rows, "groups": groups,
+            "domains": rows, "groups": groups, "issues": issues,
             "limitations": ["Draft records can overlap pedagogically across source formats; do not add them as unique completed lessons.",
+                            "quality_enriched_modules counts registered IDs; resolved_enriched_modules counts only resolved candidates with an explicit allocation domain.",
                             "Allocation is not a new curriculum registry. Existing canonical prerequisite and skill owners remain authoritative.",
                             "Independent items, human review, browser/runtime acceptance, and live database coverage require separate verification."]}
 

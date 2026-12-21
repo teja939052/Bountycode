@@ -20,6 +20,12 @@ QUALITY_GROUPS = {
     "java-foundations-01": ("java_foundations_quality_01.json", JAVA_QUALITY_IDS),
     "dsa-patterns-01": ("dsa_patterns_quality_01.json", DSA_QUALITY_IDS),
 }
+# Allocation domain is explicit: skill namespaces can cross subject boundaries,
+# so neither the lesson slug nor the skill ID is a reliable domain classifier.
+QUALITY_GROUP_DOMAINS = {
+    "java-foundations-01": "Java",
+    "dsa-patterns-01": "DSA",
+}
 LAYOUTS = {"array", "flow", "relation", "timeline", "passage"}
 
 
