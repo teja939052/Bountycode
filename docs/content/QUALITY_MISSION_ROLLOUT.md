@@ -255,3 +255,13 @@ remains; the isolated PostgreSQL journey was attempted and failed at
 connection setup (connection refused to local port 5432), before any
 database mutation. No full authenticated persistence, staging, review or
 deployment certification was reached. All 800 candidates remain unpublished.
+
+## Batches 003–005 continuation
+
+The source-bound checkpoint index now includes 400 foundation/pattern candidates,
+400 core systems candidates and an explicitly partial 255-candidate placement
+batch. Across five batches, 1,855 existing drafts and 371 checkpoints are
+registered; all 1,855 remain unpublished. See
+[continuation status](production-rollout/STATUS.md) and the
+[execution tracker](production-rollout/EXECUTION_TRACKER.json) for the exact
+identities, allocation gaps, verification and remaining release work.

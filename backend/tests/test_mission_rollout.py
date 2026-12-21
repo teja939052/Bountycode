@@ -139,14 +139,15 @@ async def test_checkpoint_keeps_accepted_outcomes_when_bank_is_exhausted(outcome
 
 def test_second_batch_is_disjoint_and_complete():
     from scripts.audit_mission_rollout import audit
-    assert len(ALL_GROUPS) == 160 and len(ALL_IDS) == len(set(ALL_IDS)) == 800
+    assert len(checkpoint_groups(1)) + len(checkpoint_groups(2)) == 160
+    assert len(ALL_GROUPS) == 371 and len(ALL_IDS) == len(set(ALL_IDS)) == 1855
     assert set(IDS).isdisjoint({slug for ids in checkpoint_groups(2).values() for slug in ids})
     report = audit(2)
     assert report["domains"] == {"java":50,"dsa":350}
     assert report["registered"] == report["skills_in_canonical_prerequisite_graph"] == 400
     assert report["release_eligible"] == 0
     assert len(report["assessment_draft_inventory"]["review_queue"]) == 400
-    assert len(audit(None)["assessment_draft_inventory"]["review_queue"]) == 800
+    assert len(audit(None)["assessment_draft_inventory"]["review_queue"]) == 1855
 
 
 def test_cross_batch_duplicate_is_not_accepted():
@@ -187,7 +188,7 @@ def test_live_inventory_counts_only_exact_released_and_installed(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_all_800_lesson_http_preview_journeys_and_production_rejection():
+async def test_all_rollout_lesson_http_preview_journeys_and_production_rejection():
     """Real ASGI routes and authored grader, isolated auth + no DB access."""
     from fastapi import FastAPI
     from httpx import ASGITransport, AsyncClient
@@ -264,3 +265,23 @@ async def test_per_lesson_handoff_keeps_independent_history_and_cognitive_kind(o
     assert result["concept_check_status"] == expected
     assert result["next_check_kind"] == "retention"
     assert result["mastery"] is None
+
+
+
+def test_remaining_batches_preserve_allocation_and_explicit_partial_status():
+    from scripts.audit_mission_rollout import audit
+    from app.content.curriculum.mission_rollout import EXPECTED_COUNTS
+    report = audit(None)
+    assert [len(checkpoint_groups(n)) for n in (3, 4, 5)] == [80, 80, 51]
+    assert report["registered"] == report["skills_in_canonical_prerequisite_graph"] == 1855
+    assert report["production_gate_open"] == report["release_eligible"] == 0
+    assert report["prerequisite_graph_errors"] == []
+    allocation = report["allocation_inventory"]
+    assert allocation["target"] == 2000
+    assert allocation["remaining_target"] == 145
+    assert all(r["checkpoint_candidates"] <= r["target"] for r in allocation["domains"])
+    assert {r["domain"]: r["remaining_target"] for r in allocation["domains"] if r["remaining_target"]} == {
+        "Java": 10, "Computational thinking": 60, "Pseudocode": 30,
+        "Quantitative aptitude": 5, "Logical reasoning": 25, "Interview and OA preparation": 15,
+    }
+    assert sum(EXPECTED_COUNTS[5].values()) == 255

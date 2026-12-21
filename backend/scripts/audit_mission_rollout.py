@@ -1,4 +1,4 @@
-"""Audit the actual source-bound 400-record checkpoint batch, no writes."""
+"""Audit the actual source-bound checkpoint batches, no writes."""
 from collections import Counter
 import json
 
@@ -14,6 +14,37 @@ from app.services.question_release import normalize_question
 from pathlib import Path
 
 CONCEPT_BANK = Path(__file__).resolve().parents[1] / "app/data/releases/concept_interview_candidates.json"
+ALLOCATION = CONCEPT_BANK.parents[1] / "intake/cresnel_v1/placement_mastery_plan.json"
+ALLOCATION_DOMAINS = {
+    "C": ("c",), "C++": ("cpp",), "Python": ("python",), "Java": ("java",),
+    "DSA": ("dsa",), "Computational thinking": ("ct",),
+    "Quantitative aptitude": ("quant",), "Logical reasoning": ("reasoning",),
+    "Verbal": ("verbal",), "Pseudocode": ("pseudocode",),
+    "SQL and DBMS": ("sql", "dbms"), "Operating systems": ("os",),
+    "Networks": ("cn",), "OOP, SE, Git, architecture, system design": ("oop", "git_se"),
+    "Interview and OA preparation": ("interview",),
+}
+
+
+def allocation_inventory(records, ids):
+    """Compare candidate identities to the approved allocation, not release counts."""
+    selected = Counter(records[slug]["domain"] for slug in ids)
+    supply = Counter(row["domain"] for row in records.values())
+    plan = json.loads(ALLOCATION.read_text(encoding="utf-8"))["allocation"]
+    rows = []
+    for item in plan:
+        domains = ALLOCATION_DOMAINS[item["domain"]]
+        count = sum(selected[d] for d in domains)
+        available = sum(supply[d] for d in domains)
+        rows.append({"domain": item["domain"], "target": item["lessons"],
+                     "checkpoint_candidates": count, "registered_drafts": available,
+                     "remaining_target": max(0, item["lessons"] - count),
+                     "source_record_shortfall": max(0, item["lessons"] - available)})
+    return {"target": sum(r["target"] for r in rows),
+            "remaining_target": sum(r["remaining_target"] for r in rows),
+            "unassigned_shared_programming_drafts": supply["shared_programming"],
+            "domains": rows}
+
 
 def assessment_draft_inventory(ids, records):
     """Inventory only; a structurally valid draft is never assessment supply."""
@@ -72,6 +103,7 @@ def audit(batch=1):
         "skills_with_graph_prerequisites": sum(bool(SKILL_PREREQUISITES.get(lesson_skill_id(records[s]), {}).get("prerequisites")) for s in ids),
         "prerequisite_graph_errors": validate_prerequisite_graph(),
         "assessment_draft_inventory": assessment_draft_inventory(ids, records),
+        "allocation_inventory": allocation_inventory(records, ids) if batch is None else None,
         "blockers": dict(gaps), "findings": dict(findings),
         "modules_by_checkpoint": groups,
         "entries": rows,
@@ -137,7 +169,7 @@ if __name__ == "__main__":
     import argparse
     import asyncio
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--batch", choices=["1","2","all"], default="1")
+    parser.add_argument("--batch", choices=[*(str(n) for n in MANIFESTS), "all"], default="1")
     parser.add_argument("--live", action="store_true", help="Read actual resolved releases using the configured DB; no writes")
     args = parser.parse_args()
     result = audit(None if args.batch=="all" else int(args.batch))

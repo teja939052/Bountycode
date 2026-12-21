@@ -1,4 +1,4 @@
-"""Source-bound checkpoint index for the existing language curriculum.
+"""Source-bound checkpoint index for the existing placement curriculum.
 
 A checkpoint is a read-only route to eligible independent questions. It does
 not certify a lesson, create an attempt, or assign learner evidence.
@@ -11,9 +11,19 @@ from app.content.curriculum.kinetic_intake import load_kinetic_intake
 from app.content.lesson_release import lesson_digest
 
 MANIFEST = Path(__file__).resolve().parents[2] / "data/intake/cresnel_v1/rollout_400_language_checkpoint_01.json"
-MANIFESTS = {1: MANIFEST, 2: MANIFEST.with_name("rollout_400_java_dsa_checkpoint_02.json")}
+MANIFESTS = {
+    1: MANIFEST,
+    2: MANIFEST.with_name("rollout_400_java_dsa_checkpoint_02.json"),
+    3: MANIFEST.with_name("rollout_400_foundations_checkpoint_03.json"),
+    4: MANIFEST.with_name("rollout_400_systems_checkpoint_04.json"),
+    5: MANIFEST.with_name("rollout_partial_placement_checkpoint_05.json"),
+}
 EXPECTED_COUNTS = {1: {"c": 100, "cpp": 120, "python": 110, "java": 70},
-                   2: {"java": 50, "dsa": 350}}
+                   2: {"java": 50, "dsa": 350},
+                   3: {"ct": 90, "pseudocode": 90, "dsa": 50, "quant": 80, "verbal": 90},
+                   4: {"sql": 75, "dbms": 55, "os": 60, "cn": 60, "oop": 60, "git_se": 60, "quant": 30},
+                   # Explicit partial intake, not a completed 400-module batch.
+                   5: {"quant": 65, "reasoning": 115, "interview": 75}}
 
 
 def validate_checkpoint_batch(document, records, *, batch=1):
@@ -49,8 +59,9 @@ def validate_checkpoint_batch(document, records, *, batch=1):
             ids.append(slug)
         counts[domain] = counts.get(domain, 0) + len(ids)
         result[gid] = tuple(ids)
-    if counts != expected or len(result) != 80 or len(seen) != 400:
-        raise ValueError("Incomplete 400-module checkpoint batch")
+    expected_total = sum(expected.values())
+    if counts != expected or len(result) != expected_total // 5 or len(seen) != expected_total:
+        raise ValueError("Incomplete checkpoint batch")
     return result
 
 
