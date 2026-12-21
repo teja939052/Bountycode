@@ -67,7 +67,7 @@ async def test_checkpoint_reuses_eligible_question_resolver():
     async def eligible(session, uid, *, skill_id, lesson_id):
         assert lesson_id in rows and rows[lesson_id]["skill_id"] == skill_id
         return [{"skill_id": skill_id, "available": 1}]
-    with patch("app.content.curriculum.registry.get_lesson_dict", side_effect=rows.get), patch("app.services.released_assessment.completed_concept_checks", new_callable=AsyncMock, return_value={}), patch("app.services.released_assessment.catalog", side_effect=eligible) as catalog:
+    with patch("app.content.curriculum.registry.get_lesson_dict", side_effect=rows.get), patch("app.services.released_assessment.completed_concept_checks", new_callable=AsyncMock, return_value={}), patch("app.services.lesson_learning_context.passed_scopes", new_callable=AsyncMock, return_value=set(ids)), patch("app.services.released_assessment.catalog", side_effect=eligible) as catalog:
         result = await read_five_module_checkpoint(AsyncMock(), uuid4(), ids[-1])
         assert result["status"] == "available"
         assert catalog.await_count == 5
@@ -127,6 +127,7 @@ async def test_checkpoint_keeps_accepted_outcomes_when_bank_is_exhausted(outcome
         return [{"skill_id": skill_id, "available": availability}]
     with patch("app.content.curriculum.registry.get_lesson_dict", side_effect=rows.get), \
          patch("app.services.released_assessment.completed_concept_checks", new_callable=AsyncMock, return_value={s:outcome for s in ids}), \
+         patch("app.services.lesson_learning_context.passed_scopes", new_callable=AsyncMock, return_value=set(ids)), \
          patch("app.services.released_assessment.catalog", side_effect=catalog) as check:
         result = await read_five_module_checkpoint(AsyncMock(), uuid4(), ids[-1])
     assert result["status"] == expected and result["passed_modules"] == passed
@@ -249,8 +250,8 @@ async def test_all_rollout_lesson_http_preview_journeys_and_production_rejection
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("outcome,expected", [("passed","passed"),("attempted","fresh_check_needed"),(None,"no_eligible_check")])
-async def test_per_lesson_handoff_keeps_independent_history_and_cognitive_kind(outcome, expected):
+@pytest.mark.parametrize("outcome,formative_ready,expected", [("passed",False,"passed"),("attempted",True,"fresh_check_needed"),(None,True,"no_eligible_check"),(None,False,"formative_required")])
+async def test_per_lesson_handoff_keeps_independent_history_and_cognitive_kind(outcome, formative_ready, expected):
     from types import SimpleNamespace
     from app.services.lesson_learning_context import read_context
     slug = IDS[0]
@@ -263,6 +264,7 @@ async def test_per_lesson_handoff_keeps_independent_history_and_cognitive_kind(o
         return [] if lesson_id else [{"skill_id":skill_id,"available":1,"next_kind":"retention"}]
     with patch("app.content.curriculum.registry.get_lesson_dict",return_value=raw), \
          patch("app.services.released_assessment.catalog",side_effect=catalog), \
+         patch("app.services.lesson_learning_context.passed_scopes",new_callable=AsyncMock,return_value={slug} if formative_ready else set()), \
          patch("app.services.released_assessment.completed_concept_checks",new_callable=AsyncMock,return_value={slug:outcome}):
         result = await read_context(db,uuid4(),skill,released=True,lesson_id=slug)
     assert result["concept_check_status"] == expected
@@ -329,3 +331,69 @@ def test_closure_drafts_are_distinct_formative_records():
         assert raw["worked_example"]["problem"] not in {raw["interactive_practice"][0]["question"],
                                                         raw["assessment"][0]["question"]}
         assert raw["lesson_id"] in ALL_IDS
+
+@pytest.mark.asyncio
+async def test_checkpoint_distinguishes_formative_gate_from_question_supply():
+    gid, ids = next(iter(GROUPS.items()))
+    rows = {s: {**get_lesson_dict(s), "trust_status": "TRUSTED", "publication_status": "PUBLISHED"} for s in ids}
+    rows[ids[4]]["publication_status"] = "UNPUBLISHED"
+    # 0 is previously verified; 1 needs formative work; 2 passed formative
+    # but has no fresh items; 3 has eligible items; 4 is not yet released.
+    async def catalog(session, uid, *, skill_id, lesson_id):
+        assert lesson_id in ids[2:4]
+        return [{"skill_id":skill_id,"available":1 if lesson_id==ids[3] else 0}]
+    with patch("app.content.curriculum.registry.get_lesson_dict", side_effect=rows.get), \
+         patch("app.services.released_assessment.completed_concept_checks", new_callable=AsyncMock, return_value={ids[0]:"passed"}), \
+         patch("app.services.lesson_learning_context.passed_scopes", new_callable=AsyncMock, return_value=set(ids[2:4])) as passes, \
+         patch("app.services.released_assessment.catalog", side_effect=catalog) as check:
+        result=await read_five_module_checkpoint(AsyncMock(),uuid4(),ids[-1])
+    assert result["status"]=="coverage_gap" and result["passed_modules"]==1
+    assert [m["status"] for m in result["modules"]]==["passed","formative_required","no_eligible_check","available","unreleased"]
+    assert check.await_count==2
+    passes.assert_awaited_once()
+    assert set(passes.await_args.args[2])==set(ids[1:4])
+
+def test_checkpoint_draft_supply_exact_coverage_and_review_bindings():
+    from scripts.audit_mission_rollout import assessment_draft_inventory
+    from app.services.question_release import digest
+    from scripts.audit_mission_rollout import CONCEPT_BANK
+    records=load_kinetic_intake()
+    inv=assessment_draft_inventory(ALL_IDS,records,ALL_GROUPS)
+    supply=inv["checkpoint_draft_supply"]
+    assert supply["groups"]==400
+    assert supply["groups_by_covered_module_count"]=={"0":227,"1":8,"2":9,"3":13,"4":22,"5":121}
+    assert supply["modules_with_distinct_draft_candidates"]==758
+    assert supply["all_five_modules_have_distinct_draft_candidates"]==121
+    assert not supply["live_supply_verified"] and not supply["reviewed_family_separation_verified"]
+    assert len({s for g in supply["details"] for s in g["missing_module_ids"]})==1242
+    questions={q["id"]:q for q in json.loads(CONCEPT_BANK.read_text())["questions"]}
+    for row in inv["review_queue"]:
+        for binding in row["candidate_source_bindings"]:
+            assert binding["source_sha256"]==digest(questions[binding["id"]])
+            assert len(binding["choice_sha256"])==64
+
+def test_checkpoint_supply_does_not_double_count_cross_scope_duplicate_or_conflicting_key(tmp_path,monkeypatch):
+    from scripts import audit_mission_rollout as audit
+    ids=list(next(iter(ALL_GROUPS.values())))
+    records=load_kinetic_intake()
+    from app.services.concept_assessment_scope import lesson_identity
+    qs=[]
+    for i,slug in enumerate(ids):
+        raw=records[slug]
+        qs.append({"id":f"fixture-{i}","question":"same question?" if i<2 else f"unique question {i}?",
+            "type":"mcq","topic":"fixture","difficulty":"easy","options":["a","b"],"correct_index":i%2,
+            "assessment_only":True,"skill_id":raw["skill_id"],"lesson_scope":lesson_identity(raw,slug,raw["skill_id"])})
+    p=tmp_path/"bank.json"
+    p.write_text(json.dumps({"status":"UNVERIFIED_UNPUBLISHED","questions":qs}))
+    monkeypatch.setattr(audit,"CONCEPT_BANK",p)
+    inv=audit.assessment_draft_inventory(ids,records,{"fixture":ids})
+    supply=inv["checkpoint_draft_supply"]
+    assert supply["modules_with_distinct_draft_candidates"]==3
+    assert supply["candidate_ids_blocked_by_literal_scope_or_key_conflict"]==["fixture-0","fixture-1"]
+    assert supply["details"][0]["missing_module_ids"]==ids[:2]
+    assert [row["action"] for row in inv["review_queue"][:2]]==["resolve_literal_candidate_conflict"]*2
+    qs[3]["id"]=qs[2]["id"]
+    p.write_text(json.dumps({"status":"UNVERIFIED_UNPUBLISHED","questions":qs}))
+    repeated=audit.assessment_draft_inventory(ids,records,{"fixture":ids})["checkpoint_draft_supply"]
+    assert repeated["candidate_ids_blocked_by_repeated_id"]==["fixture-2"]
+    assert repeated["modules_with_distinct_draft_candidates"]==1

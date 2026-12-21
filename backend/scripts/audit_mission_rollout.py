@@ -11,7 +11,8 @@ from app.content.lesson_player_adapter import formative_hint_ladder
 from app.scripts.audit_learning_release import inspect_lesson
 from app.services.prerequisite_graph import SKILL_PREREQUISITES, validate_prerequisite_graph
 from app.services.concept_assessment_scope import lesson_identity, matches_scope
-from app.services.question_release import normalize_question
+from app.services.question_release import digest, normalize_question
+from app.services.question_identity import choice_identity
 from app.services.content_duplicate_audit import audit_duplicates
 from pathlib import Path
 
@@ -48,33 +49,83 @@ def allocation_inventory(records, ids):
             "domains": rows}
 
 
-def assessment_draft_inventory(ids, records):
+def assessment_draft_inventory(ids, records, groups=None):
     """Inventory only; a structurally valid draft is never assessment supply."""
     scopes = {slug:lesson_identity(records[slug], slug, lesson_skill_id(records[slug])) for slug in ids}
-    valid, invalid, candidate_ids = Counter(), [], {}
+    valid, invalid, candidate_ids, evidence = Counter(), [], {}, {}
+    choices = {}
     doc = json.loads(CONCEPT_BANK.read_text(encoding="utf-8"))
     if doc.get("status") != "UNVERIFIED_UNPUBLISHED":
         raise ValueError("Unexpected draft-bank status")
+    id_counts = Counter(raw.get("id") for raw in doc["questions"] if isinstance(raw.get("id"), str))
     for raw in doc["questions"]:
         slug = (raw.get("lesson_scope") or {}).get("slug")
         if slug not in scopes:
             continue
         try:
-            if not scopes[slug] or not matches_scope(normalize_question(raw), scopes[slug]):
+            normalized = normalize_question(raw)
+            if not scopes[slug] or not matches_scope(normalized, scopes[slug]):
                 raise ValueError("Scope mismatch")
+            identity = choice_identity(normalized)
+            source_sha256 = digest(raw)
             valid[slug] += 1
             candidate_ids.setdefault(slug, []).append(raw["id"])
+            if identity is not None:
+                choices.setdefault(identity[0], []).append((slug, raw["id"], identity[1]))
+            evidence.setdefault(slug, []).append({
+                "id": raw["id"], "source_sha256": source_sha256,
+                "difficulty": normalized.get("difficulty"),
+                "choice_sha256": identity[0] if identity else None,
+            })
         except (KeyError, ValueError, TypeError):
             invalid.append({"id":raw.get("id"), "lesson_id":slug})
+    # Literal duplicates across module scopes require a reviewer to choose
+    # independent exercise families. Do not count one exercise twice.
+    blocked = {qid for rows in choices.values()
+               if len({slug for slug, _, _ in rows}) > 1 or len({key for _, _, key in rows}) > 1
+               for _, qid, _ in rows}
+    duplicate_ids = {row["id"] for rows in evidence.values() for row in rows if id_counts[row["id"]] > 1}
+    literal_blocked = blocked.copy()
+    blocked |= duplicate_ids
+    reviewable = {}
+    for slug in ids:
+        distinct = {}
+        for row in evidence.get(slug, []):
+            if row["choice_sha256"] and row["id"] not in blocked:
+                distinct.setdefault(row["choice_sha256"], row)
+        reviewable[slug] = list(distinct.values())
+    group_rows = []
+    for gid, members in (groups or {}).items():
+        missing = [slug for slug in members if not reviewable[slug]]
+        difficulty = Counter(r["difficulty"] or "unknown" for slug in members for r in reviewable[slug])
+        group_rows.append({"group_id": gid, "required_modules": len(members),
+                           "modules_with_distinct_draft_candidates": len(members)-len(missing),
+                           "missing_module_ids": missing, "candidate_difficulty": dict(sorted(difficulty.items())),
+                           "publication_authorized": False})
+    group_counts = Counter(r["modules_with_distinct_draft_candidates"] for r in group_rows)
     return {"structurally_valid_draft_items":sum(valid.values()),
             "modules_with_draft_items":len(valid),
             "modules_without_valid_draft_items":[slug for slug in ids if not valid[slug]],
             "invalid_draft_items":invalid,
+            "checkpoint_draft_supply": {
+                "groups":len(group_rows),
+                "groups_by_covered_module_count": {str(k):v for k,v in sorted(group_counts.items())},
+                "all_five_modules_have_distinct_draft_candidates":sum(r["modules_with_distinct_draft_candidates"]==r["required_modules"] for r in group_rows),
+                "candidate_ids_blocked_by_literal_scope_or_key_conflict":sorted(literal_blocked),
+                "candidate_ids_blocked_by_repeated_id":sorted(duplicate_ids),
+                "modules_with_distinct_draft_candidates":sum(bool(rows) for rows in reviewable.values()),
+                "difficulty_is_source_label_not_calibrated":True,
+                "reviewed_family_separation_verified":False,
+                "live_supply_verified":False,
+                "details":group_rows},
+
             "review_queue":[{"lesson_scope":scopes[slug], "title":records[slug]["title"],
                 "lesson_source_sha256":lesson_digest(records[slug]),
                 "learning_objectives":records[slug].get("learning_objectives", []),
                 "candidate_ids":candidate_ids.get(slug, []),
-                "action":"review_candidate" if valid[slug] else "author_fresh_independent_candidate",
+                "candidate_source_bindings":evidence.get(slug, []),
+                "action":("review_candidate" if reviewable[slug] else "resolve_literal_candidate_conflict" if valid[slug]
+                          else "author_fresh_independent_candidate"),
                 "needs_reviewed_family_separation":True} for slug in ids],
             "live_eligible_question_supply":"not_verified"}
 
@@ -163,7 +214,7 @@ def audit(batch=1):
         "skills_in_canonical_prerequisite_graph": sum(lesson_skill_id(records[s]) in SKILL_PREREQUISITES for s in ids),
         "skills_with_graph_prerequisites": sum(bool(SKILL_PREREQUISITES.get(lesson_skill_id(records[s]), {}).get("prerequisites")) for s in ids),
         "prerequisite_graph_errors": validate_prerequisite_graph(),
-        "assessment_draft_inventory": assessment_draft_inventory(ids, records),
+        "assessment_draft_inventory": assessment_draft_inventory(ids, records, groups),
         "formative_placement_inventory": formative_placement_inventory(ids, records, groups),
         "allocation_inventory": allocation_inventory(records, ids) if batch is None else None,
         "duplicate_inventory": audit_duplicates(records, ids, CONCEPT_BANK.parents[3]) if batch is None else None,

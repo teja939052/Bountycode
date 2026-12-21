@@ -3528,5 +3528,42 @@
     "known_candidate_bank_failure": "concept.interview.expand.sql.020.v1 duplicate case-insensitive option text",
     "production_approved_modules": 0,
     "production_approval": "not granted"
+  },
+  "assessment_handoff_continuation": {
+    "parent_remote_checkpoint": "c9e27a59ca16261aaca283c36e4dcddaeed7c1dc",
+    "checkpoint_groups": 400,
+    "groups_by_distinct_draft_module_count": {
+      "0": 227,
+      "1": 8,
+      "2": 9,
+      "3": 13,
+      "4": 22,
+      "5": 121
+    },
+    "modules_with_distinct_draft_candidates": 758,
+    "modules_without_distinct_draft_candidates": 1242,
+    "source_difficulty_labels": {
+      "easy": 48,
+      "medium": 710,
+      "hard": 0
+    },
+    "candidate_source_hashes_and_missing_module_ids": "python -m scripts.audit_mission_rollout --batch all (from backend)",
+    "current_version_formative_gate_status": "implemented",
+    "bulk_owned_formative_pass_read": "implemented",
+    "reviewed_family_separation_verified": false,
+    "live_supply_verified": false,
+    "production_approved_modules": 0,
+    "known_invalid_candidate": "concept.interview.expand.sql.020.v1: duplicate option text",
+    "source_bank_mutations": 0,
+    "progressive_overload": "candidate difficulty labels are not calibrated; no hard independent draft candidates in selected module scopes",
+    "tests": {
+      "backend_focused_passed": 4053,
+      "known_candidate_bank_failure_reproduced": 1,
+      "final_repeated_id_audit_regression_passed": 2,
+      "vitest_passed": 808,
+      "node_passed": 299,
+      "typescript": "passed",
+      "production_build": "passed"
+    }
   }
 }

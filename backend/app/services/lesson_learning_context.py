@@ -8,6 +8,7 @@ from sqlalchemy import select
 from app.models.learning import Skill, LearnerSkillState, RepairMission
 from app.services.skill_taxonomy import is_canonical
 from app.services import released_assessment
+from app.services.concept_assessment_scope import passed_scopes
 
 
 async def read_context(session, uid: UUID, skill_id: str | None, *, released: bool, lesson_id: str | None = None):
@@ -42,9 +43,11 @@ async def read_context(session, uid: UUID, skill_id: str | None, *, released: bo
         if scope is not None:
             outcomes = await released_assessment.completed_concept_checks(session, uid, {lesson_id: scope})
             outcome = outcomes.get(lesson_id)
+            formative_ready = (outcome in {"passed", "attempted"} or concept_count > 0
+                               or lesson_id in await passed_scopes(session, uid, {lesson_id: scope}))
             context["concept_check_status"] = ("passed" if outcome == "passed" else
                 "available" if concept_count else "fresh_check_needed" if outcome == "attempted"
-                else "no_eligible_check")
+                else "no_eligible_check" if formative_ready else "formative_required")
     context.update(status="available" if count or concept_count else "no_released_check",
                    assessment_available=count, open_repair_count=len(repairs))
     if state is not None:
@@ -81,6 +84,10 @@ async def read_five_module_checkpoint(session, uid: UUID, lesson_id: str):
             if scope is not None:
                 scopes[slug] = scope
     completed = await released_assessment.completed_concept_checks(session, uid, scopes)
+    # Skip catalogue resolution for unfinished modules; distinguish the
+    # formative prerequisite from absence of fresh independent questions.
+    pending = {slug: scope for slug, scope in scopes.items() if completed.get(slug) != "passed"}
+    formative_passes = await passed_scopes(session, uid, pending)
     items = []
     for slug in ids:
         raw = records[slug]
@@ -89,11 +96,12 @@ async def read_five_module_checkpoint(session, uid: UUID, lesson_id: str):
         count = 0
         eligible = lesson_available(raw, slug, preview=False)
         outcome = completed.get(slug)
-        if eligible and skill and outcome != "passed":
+        if eligible and skill and outcome != "passed" and slug in formative_passes:
             rows = await released_assessment.catalog(session, uid, skill_id=skill, lesson_id=slug)
             count = next((row["available"] for row in rows if row["skill_id"] == skill), 0)
         status = ("unreleased" if not eligible else "passed" if outcome == "passed"
                   else "available" if count else "fresh_check_needed" if outcome == "attempted"
+                  else "formative_required" if slug in scopes and slug not in formative_passes
                   else "no_eligible_check")
         items.append({"lesson_id": slug, "skill_id": skill, "title": title, "available": count,
                       "status": status})

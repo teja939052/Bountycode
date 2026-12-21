@@ -31,6 +31,13 @@ describe("checkpoint evidence handoff",()=>{
   expect(await screen.findByText(/Independent concept check passed. Continue/)).toBeTruthy();
   expect(screen.getByRole("link",{name:/Start or resume delayed retrieval/})).toBeTruthy();
  });
+ it("routes unfinished formative work back to the correct lesson, not an assessment",async()=>{
+  vi.mocked(lessonsApi.learningContext).mockResolvedValue({...context,concept_check_status:"formative_required",checkpoint:{...context.checkpoint!,modules:context.checkpoint!.modules.map(m=>m.lesson_id==="five"?{...m,status:"formative_required",available:0}:m)}});
+  render(<MemoryRouter><LessonLearningHandoff lessonSlug="five" saved={false}/></MemoryRouter>);
+  expect(await screen.findByText(/Complete and save the lesson knowledge check/)).toBeTruthy();
+  expect(screen.getByRole("link",{name:"Fifth · Complete lesson check"}).getAttribute("href")).toBe("/lessons/five");
+  expect(screen.queryByRole("link",{name:/Independent concept challenge/})).toBeNull();
+ });
  it("does not equate five passed checks with mastery",async()=>{
   vi.mocked(lessonsApi.learningContext).mockResolvedValue({...context,checkpoint:{...context.checkpoint!,status:"completed",passed_modules:5,modules:context.checkpoint!.modules.map(m=>({...m,status:"passed",available:0}))}});
   render(<MemoryRouter><LessonLearningHandoff lessonSlug="five" saved/></MemoryRouter>);

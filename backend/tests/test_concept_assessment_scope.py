@@ -50,3 +50,24 @@ def test_cross_concept_session_cannot_be_rebound(monkeypatch):
     assert not policy.matches_scope(q, {"slug":"lesson"})
     monkeypatch.setattr(policy, "released_scope", lambda *args: None)
     assert not policy.session_scope_valid(row,q)
+
+@pytest.mark.asyncio
+async def test_bulk_passes_only_current_exact_lesson_scope_in_one_owned_query():
+    scopes={slug:{"slug":slug,"version":"2","planning_id":"plan","skill_id":"dsa.binary_search"}
+            for slug in ("current","stale","wrong-skill","unpassed","malformed")}
+    def row(slug,version="2",skill="dsa.binary_search",passed=True):
+        return SimpleNamespace(lesson_id=policy.PREFIX+slug,content_version=version,
+            step_results={"formative_pass":passed},simulation_states={"skill_id":skill})
+    bad=row("malformed");bad.step_results=["formative_pass"]
+    rows=[row("current"),row("stale",version="1"),row("wrong-skill",skill="other"),
+          row("unpassed",passed=1),bad,row("unrequested")]
+    db=SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(scalars=lambda:SimpleNamespace(all=lambda:rows))))
+    uid=uuid4()
+    assert await policy.passed_scopes(db,uid,scopes)=={"current"}
+    db.execute.assert_awaited_once()
+    stmt=db.execute.await_args.args[0]
+    params=stmt.compile().params
+    assert uid in params.values()
+    assert set(policy.PREFIX+s for s in scopes) in [set(v) for v in params.values() if isinstance(v,list)]
+    assert await policy.passed_scopes(db,uid,{})==set()
+    assert db.execute.await_count==1

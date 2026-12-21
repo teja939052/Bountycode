@@ -40,6 +40,38 @@ def matches_scope(q, scope):
         and "cognitive_check" not in q and "diagnostic_purpose" not in q)
 
 
+def _is_formative_pass(row, skill):
+    return (row is not None and isinstance(row.step_results, dict)
+            and row.step_results.get("formative_pass") is True
+            and isinstance(row.simulation_states, dict)
+            and row.simulation_states.get("skill_id") == skill)
+
+
+async def passed_scopes(session, uid, scopes):
+    """Read owned current-version formative passes in one query.
+
+    Callers supply scopes derived from released lessons, never client fields.
+    The assessment start path still independently enforces passed_scope.
+    """
+    scopes = {slug: scope for slug, scope in scopes.items()
+              if valid_scope(scope) and scope["slug"] == slug}
+    if not scopes:
+        return set()
+    rows = (await session.execute(select(LearningSession).where(
+        LearningSession.user_id == uid,
+        LearningSession.lesson_id.in_([PREFIX + slug for slug in scopes]),
+        LearningSession.state == STATE, LearningSession.completed.is_(True)
+    ))).scalars().all()
+    passed = set()
+    for row in rows:
+        slug = row.lesson_id.removeprefix(PREFIX)
+        scope = scopes.get(slug)
+        if (scope is not None and row.content_version == scope["version"]
+                and _is_formative_pass(row, scope["skill_id"])):
+            passed.add(slug)
+    return passed
+
+
 async def passed_scope(session, uid, slug, skill):
     scope = released_scope(slug, skill)
     if scope is None:
@@ -49,8 +81,7 @@ async def passed_scope(session, uid, slug, skill):
         LearningSession.state == STATE, LearningSession.content_version == scope["version"],
         LearningSession.completed.is_(True)
     ))).scalar_one_or_none()
-    if (row is None or (row.step_results or {}).get("formative_pass") is not True
-            or (row.simulation_states or {}).get("skill_id") != skill):
+    if not _is_formative_pass(row, skill):
         return None
     return scope
 

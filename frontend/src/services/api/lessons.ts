@@ -54,11 +54,11 @@ export type LessonLearningContext = {
   status: "preview_only" | "unmapped" | "skill_not_installed" | "available" | "no_released_check";
   assessment_available: number;
   concept_assessment_available?: number;
-  concept_check_status?: "passed" | "available" | "fresh_check_needed" | "no_eligible_check";
+  concept_check_status?: "passed" | "available" | "fresh_check_needed" | "no_eligible_check" | "formative_required";
   next_check_kind?: "acquisition" | "transfer" | "retention" | "ordinary";
   mastery: {level:string; recorded_attempts:number} | null;
   open_repair_count: number;
-  checkpoint?:{group_id:string;status:"available"|"coverage_gap"|"completed";passed_modules?:number;modules:{lesson_id:string;skill_id:string|null;title:string;available:number;status:"available"|"no_eligible_check"|"unreleased"|"passed"|"fresh_check_needed"}[]}|null;
+  checkpoint?:{group_id:string;status:"available"|"coverage_gap"|"completed";passed_modules?:number;modules:{lesson_id:string;skill_id:string|null;title:string;available:number;status:"available"|"no_eligible_check"|"unreleased"|"passed"|"fresh_check_needed"|"formative_required"}[]}|null;
 };
 
 export const lessonsApi = {
