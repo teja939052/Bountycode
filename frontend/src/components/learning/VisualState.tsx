@@ -23,6 +23,14 @@ function LabGraphic({visual}:{visual:LabVisual}){
   const max=Math.max(1,...visual.bars.map(item=>Math.abs(item.value)));
   return <div className="fv-graphic" aria-label="Proportional value bars">{visual.bars.map(item=><div key={item.label} className="fv-bar-row"><span>{item.label}: {Number(item.value.toFixed(4))}</span><div className="fv-bar-track"><div className="fv-bar-fill" style={{width:Math.abs(item.value)/max*100+"%"}}/></div></div>)}</div>;
  }
+ if(visual.kind==="clock"){
+  return <div className="fv-graphic"><div className="fv-clock" role="img" aria-label={`Clock face; hour hand ${visual.hour} degrees and minute hand ${visual.minute} degrees clockwise from 12`}>
+   {Array.from({length:12},(_,i)=><span aria-hidden="true" className="fv-clock-number" key={i} style={{left:50+41*Math.sin(i*Math.PI/6)+"%",top:50-41*Math.cos(i*Math.PI/6)+"%"}}>{i||12}</span>)}
+   <span aria-hidden="true" className="fv-clock-hand fv-clock-hour" style={{transform:`translateX(-50%) rotate(${visual.hour}deg)`}}/>
+   <span aria-hidden="true" className="fv-clock-hand fv-clock-minute" style={{transform:`translateX(-50%) rotate(${visual.minute}deg)`}}/>
+   <span aria-hidden="true" className="fv-clock-center"/>
+  </div></div>;
+ }
  if(visual.kind==="coordinates"){
   const {x,y,extent}=visual,e=Math.max(1,extent);
   return <div className="fv-graphic"><div className="fv-plane" role="img" aria-label={`Coordinates (${x}, ${y}); center is origin; right is east and up is north`}><span className="fv-axis-x"/><span className="fv-axis-y"/><span className="fv-origin"/><span className="fv-marker" style={{left:50+x/e*44+"%",top:50-y/e*44+"%"}}/></div><p className="text-center text-xs">Position ({x}, {y}) · east / north</p></div>;

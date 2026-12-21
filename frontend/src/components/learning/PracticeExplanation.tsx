@@ -3,16 +3,16 @@ const CodeTracer=lazy(()=>import("./CodeTracer"));
 import type {PracticeReview} from "../../services/api/releasedPractice";
 import GuidedTraceLab,{type TraceLab} from "./GuidedTraceLab";
 import DryRunReplay from "./DryRunReplay";
-import {labRuns,reviewedRun} from "../../utils/dryRunModel.mjs";
+import {labRuns,reviewedRun,reviewedVisualRun} from "../../utils/dryRunModel.mjs";
 
-export default function PracticeExplanation({review,lab}:{review?:PracticeReview;lab?:TraceLab}){
+export default function PracticeExplanation({review,lab,solutionSequence}:{review?:PracticeReview;lab?:TraceLab;solutionSequence?:unknown}){
  const baseline=reviewedRun(review?.walkthrough);
  const optimized=baseline && reviewedRun(review?.optimized_walkthrough);
  const [strategy,setStrategy]=useState<"baseline"|"optimized">("baseline");
- const run=(strategy==="optimized" && optimized ? optimized : baseline)??labRuns(lab);
+ const run=(strategy==="optimized" && optimized ? optimized : baseline)??labRuns(lab)??reviewedVisualRun(solutionSequence);
  const [mode,setMode]=useState<"dry_run"|"predict">("dry_run");
  const [inspect,setInspect]=useState(false);
- if(!review&&!lab)return null;
+ if(!review&&!lab&&!run)return null;
  return <section className="space-y-4" aria-label="Understand your answer">
   {review&&<div className="rounded-xl border p-4 space-y-2"><h3 className="font-semibold">Compare answers</h3><dl className="grid gap-2 sm:grid-cols-2"><div className="rounded-lg border p-3"><dt className="text-xs text-slate-600">Your choice</dt><dd className="whitespace-pre-wrap break-words">{review.selected.text}</dd></div><div className="rounded-lg border border-emerald-600 bg-emerald-50 p-3"><dt className="text-xs text-emerald-800">Correct choice</dt><dd className="whitespace-pre-wrap break-words">{review.correct.text}</dd></div></dl>{review.option_feedback&&<div className="text-sm"><strong>About your choice</strong><p className="whitespace-pre-wrap break-words">{review.option_feedback}</p></div>}</div>}
   {baseline&&optimized&&mode==="dry_run"&&<section aria-label="Compare approaches" className="grid gap-3 sm:grid-cols-2">

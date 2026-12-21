@@ -111,3 +111,21 @@ def test_public_visual_is_neutral_only_and_sink_rejects_private_fields():
         validate_projection(projected)
     resolved["practice_visuals"]["review_status"]="UNVERIFIED"
     assert "neutral" not in project_question(raw,resolved,{})
+
+
+def test_v2_offline_projection_stays_v1_compatible_and_excludes_all_later_pages():
+    from scripts.export_public_content import validate_projection
+    f={"layout":"relation","caption":"Given","cells":[{"label":"x","value":"1"}],
+       "visual":{"kind":"coordinates","x":0,"y":0,"extent":2}}
+    hidden={**f,"caption":"Private page"}
+    resolved={"id":"fixture","version":"1","format":"single","question":"Prompt",
+        "skill_id":"coding.variables","options":["1","2"],"difficulty":"easy","assessment_only":False,
+        "trust_status":"TRUSTED","serving_status":"PUBLISHED","hints":["Inspect x"],
+        "practice_visuals":{"version":"practice-visual-v2","review_status":"HUMAN_REVIEWED",
+            "neutral":[f,hidden],"hints":[[hidden]],"solution":None,"solution_sequence":[hidden]}}
+    item=project_question({"assessment_only":False},resolved,{})
+    assert set(item["neutral"])=={"layout","cells","caption"}
+    assert "Private page" not in str(item) and "hint_sequences" not in item and "solution_sequence" not in item
+    validate_projection(item)
+    item["neutral"]=f
+    with pytest.raises(ValueError):validate_projection(item)

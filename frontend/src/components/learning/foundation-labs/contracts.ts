@@ -3,7 +3,7 @@ export type Language = typeof LANGUAGES[number];
 export const LANGUAGE_LABELS: Record<Language,string>={c:"C",cpp:"C++",python:"Python",java:"Java"};
 export function selectLanguage(value:string):Language {return LANGUAGES.includes(value as Language)?value as Language:"python";}
 export type Control = {key:string;label:string;min:number;max:number;step?:number;initial:number};
-export type LabVisual = {kind:"bars";bars:{label:string;value:number}[]} | {kind:"coordinates";x:number;y:number;extent:number} | {kind:"shape";shape:"rectangle"|"triangle"|"cube";width:number;height:number};
+export type LabVisual = {kind:"bars";bars:{label:string;value:number}[]} | {kind:"coordinates";x:number;y:number;extent:number} | {kind:"clock";hour:number;minute:number} | {kind:"shape";shape:"rectangle"|"triangle"|"cube";width:number;height:number};
 export type Frame = {layout?:"flow"|"array"|"relation"|"timeline"|"passage";title:string; narration:string; cells:{label:string;value:string;active?:boolean;status?:"idle"|"active"|"checked"|"match"}[]; output?:string;visual?:LabVisual};
 export type Comparison = {unit:string;assumption:string;methods:{name:string;cost:string;frames:Frame[]}[]};
 export type Demo = {compare?:(values:Record<string,number>)=>Comparison;id:string;title:string;purpose:string;controls:Control[];trace:(values:Record<string,number>)=>Frame[];code?:(values:Record<string,number>,language:Language)=>string;shortcut:string;trap:string};

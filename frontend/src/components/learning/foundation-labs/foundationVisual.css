@@ -27,3 +27,6 @@
 .fv-shape{height:auto;max-height:100%;max-width:100%;background:var(--fv-accent);border:2px solid var(--fv-ink);transition:width .3s ease,aspect-ratio .3s ease}
 .fv-shape.triangle{clip-path:polygon(0 100%,100% 100%,50% 0);border:0}.fv-shape.cube{box-shadow:10px -10px 0 var(--fv-line)}
 @media(prefers-reduced-motion:reduce){.fv-bar-fill,.fv-marker,.fv-shape{transition:none}}
+
+.fv-clock{position:relative;max-width:210px;aspect-ratio:1;margin:auto;border:2px solid var(--fv-line);border-radius:50%;background:var(--fv-paper)}
+.fv-clock-number{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600}.fv-clock-hand{position:absolute;bottom:50%;left:50%;transform-origin:50% 100%;width:4px;border-radius:4px;background:var(--fv-ink)}.fv-clock-hour{height:26%;width:6px}.fv-clock-minute{height:36%;background:var(--fv-accent)}.fv-clock-center{position:absolute;top:50%;left:50%;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:50%;background:var(--fv-ink)}

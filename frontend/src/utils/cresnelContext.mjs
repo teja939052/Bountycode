@@ -61,13 +61,28 @@ export function practiceContextFacts(view){
  const facts=contextFacts({},accepted?view.result.feedback:undefined,view.hints);
  const add=(id,label,value)=>{if(typeof value==="string"&&value.trim())facts.push({id,label,text:value.trim().slice(0,4000)})};
  add("concept","Current question",view.question.prompt);
+ const visibleFrames=(id,label,frames)=>{
+  if(!Array.isArray(frames))return;
+  for(const [index,frame] of frames.slice(0,4).entries()){
+   if(!frame||typeof frame.caption!=="string"||!Array.isArray(frame.cells))continue;
+   const cells=frame.cells.slice(0,12).filter(c=>c&&typeof c.label==="string"&&typeof c.value==="string");
+   add(id,`${label} ${index+1}`,[frame.caption,...cells.map(c=>`${c.label}: ${c.value}`)].join("\n"));
+  }
+ };
+
  if(!view.result){
   add("example","Visible problem context",view.question.context);
   add("tip","Visible problem illustration",view.visuals?.neutral?.caption);
+  visibleFrames("tip","Given visual",view.visuals?.neutral_sequence);
+  const unlocked=Array.isArray(view.hints)?view.hints.length:0;
+  if(Array.isArray(view.visuals?.hint_sequences))for(const [i,sequence] of view.visuals.hint_sequences.slice(0,Math.min(unlocked,6)).entries()){
+   visibleFrames("tip",`Revealed hint ${i+1} visual`,sequence);
+  }
  }
  if(accepted){
   add("tip","Displayed choice feedback",view.review?.option_feedback);
   add("example","Displayed correct choice",view.review?.correct?.text);
+  visibleFrames("tip","Authorized worked explanation",view.visuals?.solution_sequence);
  }
  return facts;
 }

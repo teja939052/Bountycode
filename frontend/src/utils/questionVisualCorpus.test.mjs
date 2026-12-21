@@ -85,3 +85,28 @@ test("all 493 DSA workbook drafts replay source-synchronized state without grant
  }
  assert.equal(count,25586);
 });
+
+test("all five 2000-item review packets preserve v2 geometry and no publication authority",async()=>{
+ const {gunzipSync}=await import("node:zlib");
+ const {reviewedVisualRun}=await import("./dryRunModel.mjs");
+ const ids=new Set();let candidate=0,existing=0,hints=0,solutionFrames=0;
+ for(let i=1;i<=5;i++){
+  const b=JSON.parse(gunzipSync(readFileSync(new URL("question_visual_drafts/v2/batch_0"+i+".json.gz",root))));
+  assert.equal(b.items.length,2000);
+  assert.equal(b.publication_authorized,false);
+  for(const row of b.items){
+   assert.equal(row.publication_authorized,false);
+   assert.equal(row.execution_verified,false);
+   assert.ok(!ids.has(row.id));ids.add(row.id);
+   if(row.visual_binding==="existing_v1"){existing++;continue}
+   const v=row.proposed_practice_visuals;
+   assert.equal(v.review_status,"UNVERIFIED");
+   assert.ok(reviewedVisualRun(v.neutral),row.id);
+   for(const h of v.hints){if(h){assert.ok(reviewedVisualRun(h),row.id);hints+=h.length}}
+   assert.ok(reviewedVisualRun(v.solution_sequence),row.id);solutionFrames+=v.solution_sequence.length;
+   candidate++;
+  }
+ }
+ assert.equal(ids.size,10000);assert.equal(existing,4844);assert.equal(candidate,5156);
+ assert.equal(hints,9529);assert.equal(solutionFrames,14039);
+});

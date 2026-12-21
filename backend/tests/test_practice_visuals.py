@@ -84,3 +84,27 @@ def test_one_case_is_post_answer_practice_only_not_a_repair_lab():
     lab["scenarios"][0]["steps"][0]["options"] = ["same", "same"]
     assert validate_question_lab(lab) is None
     assert practice_visuals(q, hints_used=1, answered=True) is None
+
+
+def test_v2_sequences_survive_review_and_are_unlocked_by_original_hint_index():
+    q=item()
+    f=q["practice_visuals"]["neutral"]
+    a={**f,"caption":"Second given view"}
+    h={**f,"caption":"Second hint page"}
+    secret={**f,"caption":"Post-answer reasoning"}
+    q["hints"]=["Notice x","notice x","Compare"]
+    q["practice_visuals"]={"version":"practice-visual-v2","review_status":"HUMAN_REVIEWED",
+       "neutral":[f,a],"hints":[[f,h],[secret],None],"solution":None,"solution_sequence":[secret]}
+    from app.services.formative_hints import formative_hint_indices
+    indices=formative_hint_indices(q)
+    before=practice_visuals(q,hints_used=0,answered=False,hint_indices=indices)
+    assert before["neutral_sequence"]==[f,a] and before["hint_sequences"]==[]
+    assert "solution_sequence" not in before and "Post-answer reasoning" not in str(before)
+    after_hint=practice_visuals(q,hints_used=2,answered=False,hint_indices=indices)
+    assert after_hint["hint_sequences"]==[[f,h],None]
+    assert "Post-answer reasoning" not in str(after_hint)
+    after=practice_visuals(q,hints_used=2,answered=True,hint_indices=indices)
+    assert after["solution_sequence"]==[secret]
+    assert "practice_visuals" not in public_question(q)
+    q["practice_visuals"]["solution_sequence"][0]["hidden_keys"]=["secret"]
+    assert practice_visuals(q,hints_used=0,answered=False) is None

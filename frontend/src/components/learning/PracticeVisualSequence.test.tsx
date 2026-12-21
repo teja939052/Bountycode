@@ -25,3 +25,15 @@ describe("shared question illustration",()=>{
   expect(screen.getByRole("button",{name:"Hint 2"})).toBeTruthy();
  });
 });
+
+it("navigates multiple problem and unlocked hint frames without revealing locked hint pages",()=>{
+ const page=frame("Second given view","x"),locked=frame("Hidden hint page","secret");
+ const {rerender}=render(<PracticeVisualSequence neutral={neutral} neutralSequence={[neutral,page]} hints={[first]} hintSequences={[[first,locked]]} revealedCount={0}/>);
+ fireEvent.click(screen.getByRole("button",{name:"Next view"}));
+ expect(screen.getByText("Second given view")).toBeTruthy();
+ expect(screen.queryByText("Hidden hint page")).toBeNull();
+ rerender(<PracticeVisualSequence neutral={neutral} neutralSequence={[neutral,page]} hints={[first]} hintSequences={[[first,locked]]} revealedCount={1}/>);
+ expect(screen.getByText("Compare adjacent values")).toBeTruthy();
+ fireEvent.click(screen.getByRole("button",{name:"Next view"}));
+ expect(screen.getByText("Hidden hint page")).toBeTruthy();
+});

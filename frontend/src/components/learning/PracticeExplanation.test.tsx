@@ -56,3 +56,11 @@ it("synchronizes a post-answer source model with its replay frames",()=>{
  expect(source.scrollTop).toBe(200);
  expect(screen.getByRole("button",{name:"Inspect solution source"})).toBeTruthy();
 });
+
+it("renders a reviewed post-answer single graphic without inventing a second step",()=>{
+ const solutionSequence=[{caption:"Clock angles",layout:"relation",cells:[{label:"Angle",value:"36.5°"}],visual:{kind:"clock",hour:101.5,minute:138}}];
+ render(<PracticeExplanation solutionSequence={solutionSequence}/>);
+ expect(screen.getByRole("img",{name:/Clock face; hour hand 101.5 degrees/})).toBeTruthy();
+ expect(screen.getByText("Frame 1 of 1")).toBeTruthy();
+ expect((screen.getByRole("button",{name:"Next"}) as HTMLButtonElement).disabled).toBe(true);
+});

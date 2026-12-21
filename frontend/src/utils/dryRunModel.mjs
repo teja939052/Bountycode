@@ -38,3 +38,14 @@ export function dryRunTable(frames){
  const columns=[...new Set(frames.flatMap(f=>f.cells.map(c=>c.label)))];
  return {columns,rows:frames.map((f,i)=>{const values=new Map(f.cells.map(c=>[c.label,c.value]));return {index:i,caption:f.caption,values:columns.map(c=>values.get(c)??null)};})};
 }
+
+function validGraphic(v){
+ if(!plain(v))return false;
+ const num=(x,lo,hi)=>typeof x==="number"&&Number.isFinite(x)&&x>=lo&&x<=hi;
+ if(v.kind==="coordinates"&&Object.keys(v).length===4&&num(v.extent,1,1e9))return num(v.x,-v.extent,v.extent)&&num(v.y,-v.extent,v.extent);
+ return v.kind==="clock"&&Object.keys(v).length===3&&num(v.hour,0,359.999999)&&num(v.minute,0,359.999999);
+}
+export function reviewedVisualRun(frames){
+ if(!Array.isArray(frames)||frames.length<1||frames.length>80||frames.some(f=>!plain(f)||(Object.keys(f).length!==3+(f.visual!==undefined?1:0))||(f.visual!==undefined&&!validGraphic(f.visual))||!layouts.has(f.layout)||!nonblank(f.caption,500)||!cellsOk(f.cells)))return null;
+ return {title:"Worked explanation",scenarios:[{label:"Explanation",frames:frames.map(f=>({caption:f.caption,layout:f.layout,cells:clone(f.cells),...(f.visual?{visual:{...f.visual}}:{})}))}],complexity:null};
+}

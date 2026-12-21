@@ -97,7 +97,9 @@ def project_question(raw, resolved, row):
     from app.services.practice_visuals import practice_visuals
     visuals = practice_visuals(resolved, hints_used=0, answered=False)
     if visuals is not None:
-        item["neutral"] = visuals["neutral"]
+        # Keep offline v1 projection strictly compatible. Extra geometry and
+        # sequence pages are fetched only from the authorized practice view.
+        item["neutral"] = {k:v for k,v in visuals["neutral"].items() if k!="visual"}
     return item
 
 def validate_binding(row, version, digest):
@@ -127,7 +129,7 @@ def validate_projection(item):
             raise ValueError("Invalid public difficulty")
         if "neutral" in item:
             from app.services.practice_visuals import frame
-            if frame(item["neutral"]) is None:
+            if frame(item["neutral"]) is None or set(item["neutral"])!={"layout","cells","caption"}:
                 raise ValueError("Invalid public neutral visual")
     elif kind == "lesson":
         if set(item) != common | {"objective", "theme", "scenes"}:

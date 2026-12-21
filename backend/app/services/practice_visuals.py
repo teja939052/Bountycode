@@ -5,13 +5,31 @@ The source hash covers the visual metadata. Authored prose still requires
 independent review; a structural validator does not prove absence of spoilers.
 """
 from copy import deepcopy
+import math
 from app.services.cognitive_lab import validate_question_lab, text
 
 VERSION = "practice-visual-v1"
+SEQUENCE_VERSION = "practice-visual-v2"
 LAYOUTS = {"array", "flow", "relation", "timeline", "passage"}
 
+def graphic(raw):
+    """Only bounded, declarative geometry supported by the shared renderer."""
+    if not isinstance(raw,dict):return None
+    def number(x,low,high):
+        return type(x) in (int,float) and low<=x<=high and math.isfinite(x)
+    kind=raw.get("kind")
+    if kind=="coordinates" and set(raw)=={"kind","x","y","extent"} and number(raw["extent"],1,10**9):
+        e=raw["extent"]
+        if number(raw["x"],-e,e) and number(raw["y"],-e,e):return deepcopy(raw)
+    if kind=="clock" and set(raw)=={"kind","hour","minute"}:
+        if number(raw["hour"],0,359.999999) and number(raw["minute"],0,359.999999):return deepcopy(raw)
+    return None
+
 def frame(raw):
-    if not isinstance(raw, dict) or set(raw) != {"layout", "cells", "caption"}:
+    keys={"layout","cells","caption"}
+    if not isinstance(raw, dict) or set(raw) not in (keys,keys|{"visual"}):
+        return None
+    if "visual" in raw and graphic(raw["visual"]) is None:
         return None
     if not isinstance(raw["layout"], str) or raw["layout"] not in LAYOUTS or not text(raw["caption"], 500):
         return None
@@ -25,28 +43,51 @@ def frame(raw):
         return None
     return deepcopy(raw)
 
-def validate_visual_bundle(visual, authored, *, expected_status="HUMAN_REVIEWED"):
-    """Validate draft or reviewed geometry without granting release authority.
+def sequence(raw, *, limit=80):
+    """Bound a display sequence; reject unknown fields in every frame."""
+    if not isinstance(raw,list) or not 1<=len(raw)<=limit:
+        return None
+    frames=[frame(value) for value in raw]
+    return frames if all(value is not None for value in frames) else None
 
-    Runtime always uses the default reviewed status. Operator tooling may
-    inspect UNVERIFIED structures; this does not certify their pedagogy.
+
+def validate_visual_bundle(visual, authored, *, expected_status="HUMAN_REVIEWED"):
+    """Validate geometry without granting review or release authority.
+
+    V2 preserves all source frames and nullable hint positions. The existing
+    V1 projection remains compatible. Solution material never enters the
+    public or pre-answer projection, including the new narrative sequence.
     """
-    if (not isinstance(visual,dict) or set(visual)!={"version","review_status","neutral","hints","solution"}
-            or visual["version"]!=VERSION or visual["review_status"]!=expected_status):
+    common={"version","review_status","neutral","hints","solution"}
+    if not isinstance(visual,dict) or visual.get("review_status")!=expected_status:
         return None
-    neutral = frame(visual["neutral"])
-    hints = visual["hints"]
-    if (not neutral or not isinstance(hints,list) or not isinstance(authored,list)
-            or len(hints)!=len(authored) or len(hints)>6
-            or any(not isinstance(h,str) or not h.strip() for h in authored)
-            or any(h is not None and frame(h) is None for h in hints)):
+    version=visual.get("version")
+    if version==VERSION:
+        if set(visual)!=common:return None
+    elif version==SEQUENCE_VERSION:
+        if set(visual)!=common|{"solution_sequence"}:return None
+    else:return None
+    raw_hints=visual["hints"]
+    if (not isinstance(raw_hints,list) or not isinstance(authored,list)
+        or len(raw_hints)!=len(authored) or len(raw_hints)>6
+        or any(not isinstance(h,str) or not h.strip() for h in authored)):
         return None
-    solution = None
+    validator=frame if version==VERSION else lambda value:sequence(value,limit=16)
+    neutral=validator(visual["neutral"])
+    hints=[validator(h) if h is not None else None for h in raw_hints]
+    if not neutral or any(raw is not None and parsed is None for raw,parsed in zip(raw_hints,hints)):
+        return None
+    solution=None
     if visual["solution"] is not None:
-        solution = validate_question_lab(visual["solution"])
-        if solution is None:
-            return None
-    return {"neutral":neutral,"hints":deepcopy(hints),"solution":deepcopy(solution)}
+        solution=validate_question_lab(visual["solution"])
+        if solution is None:return None
+    if version==VERSION:
+        return {"neutral":neutral,"hints":hints,"solution":deepcopy(solution)}
+    narrative=sequence(visual["solution_sequence"]) if visual["solution_sequence"] is not None else None
+    if visual["solution_sequence"] is not None and narrative is None:return None
+    return {"neutral":neutral[0],"hints":[h[0] if h else None for h in hints],
+            "solution":deepcopy(solution),"neutral_sequence":neutral,
+            "hint_sequences":hints,"solution_sequence":narrative}
 
 
 def practice_visuals(q, *, hints_used, answered, hint_indices=None):
@@ -65,6 +106,11 @@ def practice_visuals(q, *, hints_used, answered, hint_indices=None):
     if not isinstance(indices, list) or any(type(i) is not int or not 0 <= i < len(hints) for i in indices):
         return None
     result={"neutral":neutral,"hints":[frame(hints[i]) if hints[i] is not None else None for i in indices[:hints_used]]}
+    if "neutral_sequence" in bundle:
+        result["neutral_sequence"]=bundle["neutral_sequence"]
+        result["hint_sequences"]=[bundle["hint_sequences"][i] for i in indices[:hints_used]]
+        if answered is True and bundle["solution_sequence"] is not None:
+            result["solution_sequence"]=bundle["solution_sequence"]
     if answered is True and solution is not None:
         result["solution"]=deepcopy(solution)
     return result

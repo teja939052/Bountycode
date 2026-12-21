@@ -36,7 +36,7 @@ function Replay({run,source}:{run:DryRun;source?:string}){
   <p aria-live={playing?"off":"polite"} className="whitespace-pre-wrap break-words text-sm">{current.caption}</p>
   <div className={source?"grid min-w-0 gap-3 lg:grid-cols-2":"min-w-0"}>
   {source&&<div className="min-w-0" data-comparator-slot="reserved"><h4 className="mb-2 text-sm font-semibold">Code · active line</h4><pre ref={sourcePane} tabIndex={0} aria-label="Synchronized authored code" className="max-h-80 overflow-auto rounded-lg border bg-[#f8f4e9] p-2 text-xs leading-6 text-[#273d35]"><code>{source.split("\n").map((line,i)=><span key={i} aria-current={current.sourceLine===i+1?"step":undefined} className={"block whitespace-pre "+(current.sourceLine===i+1?"border-l-4 border-amber-600 bg-[#f5e6b4]":"border-l-4 border-transparent")}><span aria-hidden="true" className="mr-3 inline-block w-6 text-right text-slate-500">{i+1}</span>{line||" "}</span>)}</code></pre></div>}
-  <VisualState layout={current.layout} cells={prior?changedCells(prior.cells,current.cells):current.cells} label="Illustrative dry-run state"/></div>
+  <VisualState layout={current.layout} visual={current.visual} cells={prior?changedCells(prior.cells,current.cells):current.cells} label="Illustrative dry-run state"/></div>
   {prior&&<SnapshotChanges before={prior.cells} after={current.cells} recorded/>}
   <TraceControls index={index} length={frames.length} playing={playing} speed={speed} onMove={move} onReset={()=>move(0)} onSpeed={setSpeed} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setCursor(0);setPlaying(true)}}}/>
   <DryRunStateTable frames={frames} index={index} onMove={move}/>

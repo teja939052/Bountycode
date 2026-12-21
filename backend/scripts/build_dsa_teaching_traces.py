@@ -166,9 +166,9 @@ class WorkbookModel:
         if len(node.generators)!=1 or node.generators[0].is_async:
             raise Unsupported("comprehension shape")
         g=node.generators[0]
-        # This subset allows only pure abs/bool inside the predicate or value; materialized
+        # This subset allows only pure abs/bool/range inside the predicate or value; materialized
         # aggregates cannot introduce side effects or reorder modeled calls.
-        if any(isinstance(n,ast.Call) and (not isinstance(n.func,ast.Name) or n.func.id not in ("abs","bool") or n.func.id in self.functions) for x in [node.elt,*g.ifs] for n in ast.walk(x)):
+        if any(isinstance(n,ast.Call) and (not isinstance(n.func,ast.Name) or n.func.id not in ("abs","bool","range") or n.func.id in self.functions) for x in [node.elt,*g.ifs] for n in ast.walk(x)):
             raise Unsupported("comprehension call")
         values=self.expr(g.iter)
         if type(values) not in (list,tuple,str):raise Unsupported("comprehension input")

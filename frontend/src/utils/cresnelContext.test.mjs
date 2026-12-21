@@ -69,3 +69,15 @@ test("formative practice prompt is available to deterministic reference lookup",
  assert.equal(answerDoubt(facts,"","concept").message,"Count the visited indices");
  assert.equal(JSON.stringify(facts).includes("PRIVATE"),false);
 });
+
+test("Cresnel sees only unlocked visual context, never later hints or premature solution pages",()=>{
+ const frame=(caption,value)=>({caption,cells:[{label:"State",value}]});
+ const q={mode:"formative",question:{prompt:"Reason about the sequence"},hints:["First hint"],result:null,
+  visuals:{neutral_sequence:[frame("Given","1")],hint_sequences:[[frame("Revealed","2")],[frame("LOCKED","SECRET")]],solution_sequence:[frame("AFTER ANSWER","RESULT")]}};
+ const before=JSON.stringify(practiceContextFacts(q));
+ assert.ok(before.includes("Given")&&before.includes("Revealed"));
+ assert.ok(!before.includes("SECRET")&&!before.includes("RESULT"));
+ const after=JSON.stringify(practiceContextFacts({...q,result:{status:"accepted"}}));
+ assert.ok(after.includes("RESULT")&&!after.includes("SECRET"));
+ assert.ok(!JSON.stringify(practiceContextFacts({...q,result:{status:"rejected"}})).includes("RESULT"));
+});
