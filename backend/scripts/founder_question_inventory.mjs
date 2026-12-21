@@ -66,14 +66,14 @@ export function choiceStatus(q){
 }
 const empty=()=>({raw:0,missing_id:0,missing_prompt:0,missing_explanation:0,missing_hints:0,missing_difficulty:0,missing_skill_label:0,choice_consistent:0,choice_blocked:0,non_choice:0,visual_draft_present:0,four_language_reference_present:0,contract_and_tests_present:0,declared_company_tags:0,exact_prompt_repeat_records:0,duplicate_id_records:0,unique_structural_candidates:0});
 const inc=(m,k,v)=>{m[k]=(m[k]??0)+v;};
-export function audit(inputs){
+export function audit(inputs,{includeReviewQueue=false}={}){
  const domains=Object.fromEntries([...Object.keys(TARGETS),"unallocated"].map(x=>[x,empty()])),banks=[],rows=[],ids=new Map(),prompts=new Map();
  for(const input of inputs){
   const summary=empty(),bank={path:input.path,domain:input.domain,source_blob:input.sha??null,summary};
   banks.push(bank);
   if(input.error){bank.error=String(input.error);continue;}
   let list;try{list=records(input.payload);}catch(e){bank.error=String(e);continue;}
-  for(const q of list){
+  for(const [sourceIndex,q] of list.entries()){
    const valid=obj(q),domain=valid?domainFor(q,input.domain):"unallocated",stats=domains[domain]??domains.unallocated;
    const add=k=>{inc(summary,k,1);inc(stats,k,1);};add("raw");
    if(!valid){add("missing_id");add("missing_prompt");continue;}
@@ -89,7 +89,22 @@ export function audit(inputs){
    if(["c","cpp","python","java"].every(l=>nonblank(q.reference_implementations?.[l])||nonblank(q.reference_implementations?.[l]?.code)||nonblank(q.reference_implementations?.[l]?.source)))add("four_language_reference_present");
    if(nonblank(q.workbook_function_contract)&&Array.isArray(q.workbook_function_tests)&&q.workbook_function_tests.length>0)add("contract_and_tests_present");
    if([q.companies,q.company,q.company_associations,q.company_tags].some(x=>nonblank(x)||Array.isArray(x)&&x.length))add("declared_company_tags");
-   const row={id,prompt,domain,summary,stats,structural:!!(id&&prompt&&explanation&&choice==="consistent_key")};rows.push(row);
+   const actions=[];
+   if(!id||!prompt)actions.push("identity_or_prompt_review");
+   if(!explanation)actions.push("explanation_review");
+   if(choice==="not_choice")actions.push("format_and_independent_judge_review");
+   else if(choice!=="consistent_key")actions.push("grading_key_review");
+   if(!Array.isArray(q.hints)||!q.hints.some(nonblank))actions.push("progressive_hint_review");
+   if(!nonblank(q.difficulty))actions.push("difficulty_review");
+   if(![q.skill_id,q.canonical_skill_id,q.canonical_skill].some(nonblank))actions.push("canonical_skill_review");
+   if(!obj(q.proposed_practice_visuals)&&!obj(q.practice_visuals))actions.push("question_visual_authoring");
+   else actions.push("question_visual_review");
+   if(input.domain==="parametric"||obj(q.practice_walkthrough)||obj(q.proposed_practice_walkthrough))actions.push("solution_walkthrough_review");
+   else actions.push("solution_walkthrough_authoring");
+   if([q.companies,q.company,q.company_associations,q.company_tags].some(x=>nonblank(x)||Array.isArray(x)&&x.length))actions.push("company_provenance_review");
+   actions.push("independent_human_review");
+   const row={id,prompt,domain,summary,stats,structural:!!(id&&prompt&&explanation&&choice==="consistent_key"),
+    ...(includeReviewQueue?{reference:{source:input.path,source_blob:input.sha??null,source_index:sourceIndex,id,domain,actions}}:{})};rows.push(row);
    if(id){if(!ids.has(id))ids.set(id,[]);ids.get(id).push(row);}
    // Case and internal whitespace are preserved: this is only an exact-stem screen, not semantic deduplication.
    if(prompt){if(!prompts.has(prompt))prompts.set(prompt,[]);prompts.get(prompt).push(row);}
@@ -98,12 +113,14 @@ export function audit(inputs){
  for(const r of rows){
   const duplicateId=r.id&&ids.get(r.id).length>1,duplicatePrompt=r.prompt&&prompts.get(r.prompt).length>1;
   const add=k=>{inc(r.summary,k,1);inc(r.stats,k,1);};
-  if(duplicateId)add("duplicate_id_records");if(duplicatePrompt)add("exact_prompt_repeat_records");
+  if(duplicateId){add("duplicate_id_records");r.reference?.actions.push("duplicate_id_review");}
+  if(duplicatePrompt){add("exact_prompt_repeat_records");r.reference?.actions.push("duplicate_prompt_review");}
   if(r.structural&&!duplicateId&&!duplicatePrompt)add("unique_structural_candidates");
  }
  return {schema:1,scope:"explicit offline intake; no approval, runtime or semantic correctness claims",targets:TARGETS,banks,domains,
    totals:Object.keys(empty()).reduce((o,k)=>(o[k]=Object.values(domains).reduce((n,d)=>n+d[k],0),o),{}),
    distinct_ids:ids.size,exact_prompt_groups:prompts.size,failed_sources:banks.filter(b=>b.error).length,
    release_count:null,release_gap:null,
+   ...(includeReviewQueue?{review_queue:rows.map(r=>r.reference)}:{}),
    limitations:["Duplicate records are all flagged, not silently merged.","Skill labels and company tags are not verified mappings or employer evidence.","Structural candidates are MCQs with consistent explicit keys and explanations, not verified answers.","Non-choice and coding formats require independent format/runtime review.","A live canonical release audit is required to measure the 10,000 target."]};
 }

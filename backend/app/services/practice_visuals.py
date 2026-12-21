@@ -25,6 +25,30 @@ def frame(raw):
         return None
     return deepcopy(raw)
 
+def validate_visual_bundle(visual, authored, *, expected_status="HUMAN_REVIEWED"):
+    """Validate draft or reviewed geometry without granting release authority.
+
+    Runtime always uses the default reviewed status. Operator tooling may
+    inspect UNVERIFIED structures; this does not certify their pedagogy.
+    """
+    if (not isinstance(visual,dict) or set(visual)!={"version","review_status","neutral","hints","solution"}
+            or visual["version"]!=VERSION or visual["review_status"]!=expected_status):
+        return None
+    neutral = frame(visual["neutral"])
+    hints = visual["hints"]
+    if (not neutral or not isinstance(hints,list) or not isinstance(authored,list)
+            or len(hints)!=len(authored) or len(hints)>6
+            or any(not isinstance(h,str) or not h.strip() for h in authored)
+            or any(h is not None and frame(h) is None for h in hints)):
+        return None
+    solution = None
+    if visual["solution"] is not None:
+        solution = validate_lab(visual["solution"])
+        if solution is None:
+            return None
+    return {"neutral":neutral,"hints":deepcopy(hints),"solution":deepcopy(solution)}
+
+
 def practice_visuals(q, *, hints_used, answered, hint_indices=None):
     if not isinstance(q,dict) or type(hints_used) is not int or hints_used < 0:
         return None
@@ -32,26 +56,10 @@ def practice_visuals(q, *, hints_used, answered, hint_indices=None):
             or q.get("trust_status") != "TRUSTED" or q.get("serving_status") != "PUBLISHED"
             or "cognitive_protocol" in q or "cognitive_check" in q):
         return None
-    visual = q.get("practice_visuals")
-    if (not isinstance(visual,dict) or set(visual)!={"version","review_status","neutral","hints","solution"}
-            or visual["version"]!=VERSION or visual["review_status"]!="HUMAN_REVIEWED"):
+    bundle = validate_visual_bundle(q.get("practice_visuals"), q.get("hints"))
+    if bundle is None:
         return None
-    neutral = frame(visual["neutral"])
-    hints = visual["hints"]
-    authored = q.get("hints")
-    if (not neutral or not isinstance(hints,list) or not isinstance(authored,list)
-            or len(hints)!=len(authored) or len(hints)>6
-            or any(not isinstance(h,str) or not h.strip() for h in authored)
-            or any(h is not None and frame(h) is None for h in hints)):
-        return None
-    # A reviewed frame-only question may use the separate post-answer
-    # walkthrough contract. Do not invent a second interactive scenario.
-    # Malformed non-null labs still invalidate the visual bundle.
-    solution = None
-    if visual["solution"] is not None:
-        solution = validate_lab(visual["solution"])
-        if solution is None:
-            return None
+    neutral, hints, solution = bundle["neutral"], bundle["hints"], bundle["solution"]
     # No answer-bearing lab before a persisted accepted formative attempt.
     indices = list(range(len(hints))) if hint_indices is None else hint_indices
     if not isinstance(indices, list) or any(type(i) is not int or not 0 <= i < len(hints) for i in indices):

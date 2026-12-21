@@ -51,3 +51,15 @@ test("proposals are pinned and unresolved topics or keys are not guessed",()=>{
  assert.throws(()=>propose([{...inputs[0],sha:"stale"}],()=>true,choiceStatus));
  assert.equal(proposedSkill({topic:"Interest",section:"quant"},null),null);
 });
+
+test("operator queue binds source position, flags duplicate and visual gaps without answer material",()=>{
+ const a=audit([{path:"fixture.json",sha:"fixture-blob",domain:"c",payload:[row("a","same"),row("b","same",{proposed_practice_visuals:{}})]}],{includeReviewQueue:true});
+ assert.equal(a.review_queue.length,2);
+ assert.deepEqual(a.review_queue[0].source_blob,"fixture-blob");
+ assert.equal(a.review_queue[1].source_index,1);
+ assert.ok(a.review_queue[0].actions.includes("question_visual_authoring"));
+ assert.ok(a.review_queue[1].actions.includes("question_visual_review"));
+ assert.ok(a.review_queue.every(x=>x.actions.includes("duplicate_prompt_review")));
+ assert.ok(!JSON.stringify(a.review_queue).includes("correct_index"));
+ assert.equal(a.release_count,null);
+});

@@ -22,6 +22,9 @@ import unicodedata
 
 from app.services.question_release import digest, normalize_question
 from app.services.skill_taxonomy import is_canonical
+from app.services.practice_visuals import validate_visual_bundle
+from app.services.practice_walkthrough import validate_walkthrough
+from scripts.stage_parametric_review import stage_item
 
 ROOT = Path(__file__).resolve().parents[1] / "app/data/intake/cresnel_v1"
 RELEASE_BANK = "app/data/releases/parametric_review_candidates.json"
@@ -35,9 +38,10 @@ def source_blob(raw):
     return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
 
 
-def read_sources(root=ROOT):
+def read_sources(root=ROOT, *, rejected=None):
     sources = {}
     prompts = set()
+    all_ids = set()
     for path in sorted((root / "parametric").glob("batch_*.json")):
         if not re.fullmatch(r"batch_\d+\.json", path.name):
             raise ValueError("Unexpected intake filename")
@@ -47,7 +51,7 @@ def read_sources(root=ROOT):
                 or type(pack.get("batch")) is not int
                 or path.name != f"batch_{pack['batch']:02d}.json"
                 or not isinstance(pack.get("questions"), list)
-                or len(pack["questions"]) != 20):
+                or not 1 <= len(pack["questions"]) <= 100):
             raise ValueError("Invalid intake batch")
         teaching = {}
         wpath = root / "walkthroughs" / path.name
@@ -60,14 +64,24 @@ def read_sources(root=ROOT):
                 raise ValueError("Walkthrough source binding mismatch")
             items = wpack["items"]
             teaching = {i["id"]: i["proposed_practice_walkthrough"] for i in items}
-            if len(items) != 20 or len(teaching) != 20 or set(teaching) != {q["id"] for q in pack["questions"]}:
+            if len(items) != len(pack["questions"]) or len(teaching) != len(items) or set(teaching) != {q["id"] for q in pack["questions"]}:
                 raise ValueError("Walkthrough identity mismatch")
         for q in pack["questions"]:
-            normalized = normalize_question(q)
             identity = q["id"]
+            if identity in all_ids:
+                raise ValueError("Duplicate question identity")
+            all_ids.add(identity)
+            try:
+                normalized = normalize_question(q)
+                stage_item(q, pack.get("family"), path.name)
+            except (ValueError, TypeError, KeyError) as exc:
+                if rejected is None:
+                    raise
+                rejected.append({"id":identity,"batch":path.name,"source_sha256":digest(q),"reason":str(exc)})
+                continue
             key = prompt_key(normalized["question"])
             binding = q.get("candidate_binding")
-            if identity in sources or key in prompts:
+            if key in prompts:
                 raise ValueError("Duplicate question identity or normalized prompt")
             if (q.get("family") != pack.get("family")
                     or q.get("trust_status") != "UNVERIFIED"
@@ -76,7 +90,8 @@ def read_sources(root=ROOT):
                     or q.get("companies") != []
                     or normalized["format"] != "single"
                     or "cognitive_check" in q or "cognitive_protocol" in q
-                    or "practice_visuals" in q or "practice_walkthrough" in q
+                    or any(k in q for k in ("practice_visuals", "practice_walkthrough",
+                                           "practice_optimized_walkthrough", "practice_option_feedback"))
                     or not isinstance(binding, dict)
                     or set(binding) != {"skill_id", "version", "estimated_minutes"}
                     or not is_canonical(binding["skill_id"])
@@ -98,17 +113,32 @@ def read_sources(root=ROOT):
     return sources
 
 
-def packet(sources):
+def visual_status(q, walk):
+    raw = q.get("proposed_practice_visuals")
+    frames = isinstance(raw, dict) and validate_visual_bundle(
+        {**raw,"solution":None}, q.get("hints"), expected_status="UNVERIFIED") is not None
+    full = frames and validate_visual_bundle(raw,q.get("hints"),expected_status="UNVERIFIED") is not None
+    return {"visual_frames_valid":bool(frames),
+            "guided_lab_valid":bool(full and raw["solution"] is not None),
+            "guided_lab_present":bool(isinstance(raw,dict) and raw.get("solution") is not None),
+            "walkthrough_valid":validate_walkthrough(walk,q.get("correct_answer"),expected_status="UNVERIFIED") is not None}
+
+
+def packet(sources, rejected=()):
     rows = []
     for identity, (q, walk, name) in sorted(sources.items()):
+        visual = q.get("proposed_practice_visuals")
         rows.append({"id": identity, "batch": name, "source_sha256": digest(q),
                      "walkthrough_sha256": digest(walk) if walk is not None else None,
+                     "visual_sha256": digest(visual) if visual is not None else None,
+                     **visual_status(q, walk),
                      "skill_id": q["skill_id"], "family": q["family"],
                      "decision": "PENDING", "walkthrough_decision": "PENDING",
+                     "visual_decision": "PENDING", "visual_evidence": None,
                      "reviewer": None, "reviewed_at": None, "review_evidence": None,
                      "walkthrough_evidence": None})
     return {"schema_version": 1, "mode": "review_only",
-            "publication_authorized": False, "items": rows}
+            "publication_authorized": False, "items": rows, "quarantined":list(rejected)}
 
 
 def _evidence(row, key):
@@ -129,14 +159,17 @@ def stage(sources, decisions):
             raise ValueError("Duplicate or unknown review identity")
         seen.add(identity)
         binding = expected[identity]
-        for key in ("batch", "source_sha256", "walkthrough_sha256", "skill_id", "family"):
+        for key in ("batch", "source_sha256", "walkthrough_sha256", "visual_sha256", "skill_id", "family"):
             if row.get(key) != binding[key]:
                 raise ValueError("Stale review binding: " + identity)
         decision, wd = row.get("decision"), row.get("walkthrough_decision")
+        vd = row.get("visual_decision", "PENDING")
+        if vd not in {"PENDING","REJECTED","APPROVED_FRAMES","APPROVED_FULL"}:
+            raise ValueError("Invalid visual decision")
         if decision not in {"PENDING", "REJECTED", "APPROVED"} or wd not in {"PENDING", "REJECTED", "APPROVED"}:
             raise ValueError("Invalid review decision")
         if decision != "APPROVED":
-            if wd == "APPROVED":
+            if wd == "APPROVED" or vd.startswith("APPROVED"):
                 raise ValueError("Walkthrough approval requires approved question")
             continue
         if not all(_evidence(row, k) for k in ("reviewer", "reviewed_at", "review_evidence")):
@@ -157,10 +190,22 @@ def stage(sources, decisions):
                           "reviewer": row["reviewer"],
                           "reviewed_at": row["reviewed_at"],
                           "review_evidence": row["review_evidence"]}
+        if vd.startswith("APPROVED"):
+            visual = q.get("proposed_practice_visuals")
+            if not isinstance(visual,dict) or not _evidence(row,"visual_evidence") or visual.get("review_status") != "UNVERIFIED":
+                raise ValueError("Exact visual and separate evidence required")
+            reviewed = {**deepcopy(visual), "review_status":"HUMAN_REVIEWED"}
+            if vd == "APPROVED_FRAMES":
+                reviewed["solution"] = None
+            if (vd == "APPROVED_FULL" and reviewed.get("solution") is None
+                or validate_visual_bundle(reviewed,q.get("hints")) is None):
+                raise ValueError("Reviewed visual contract is invalid")
+            item["practice_visuals"] = reviewed
+            item["origin"].update(visual_sha256=binding["visual_sha256"],
+                visual_evidence=row["visual_evidence"],visual_decision=vd)
         if wd == "APPROVED":
             if walk is None or not _evidence(row, "walkthrough_evidence"):
                 raise ValueError("Exact walkthrough and separate evidence required")
-            from app.services.practice_walkthrough import validate_walkthrough
             reviewed = {**deepcopy(walk), "review_status": "HUMAN_REVIEWED"}
             if validate_walkthrough(reviewed, q["correct_answer"]) is None:
                 raise ValueError("Reviewed walkthrough contract is invalid")
@@ -179,9 +224,10 @@ def main():
     parser.add_argument("--decisions", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    sources = read_sources()
+    rejected = []
+    sources = read_sources(rejected=rejected)
     if args.action == "packet":
-        result = packet(sources)
+        result = packet(sources,rejected)
     else:
         if args.decisions is None:
             parser.error("--decisions required for stage")
@@ -193,6 +239,7 @@ def main():
         handle.write("\n")
     print(json.dumps({"mode": args.action, "source_count": len(sources),
                       "records": len(result.get("questions", result.get("items", []))),
+                      "quarantined":len(rejected),
                       "publication_authorized": False}))
 
 

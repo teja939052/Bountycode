@@ -7,12 +7,12 @@ VERSION = "practice-walkthrough-v1"
 MAX_FRAMES = 80
 
 
-def validate_walkthrough(raw, answer):
+def validate_walkthrough(raw, answer, *, expected_status="HUMAN_REVIEWED"):
     if not isinstance(raw, dict) or set(raw) != {
         "version", "review_status", "title", "answer", "frames", "complexity"
     }:
         return None
-    if (raw["version"] != VERSION or raw["review_status"] != "HUMAN_REVIEWED"
+    if (raw["version"] != VERSION or raw["review_status"] != expected_status
             or not text(raw["title"], 120) or not text(raw["answer"], 500)
             or raw["answer"] != answer):
         return None
