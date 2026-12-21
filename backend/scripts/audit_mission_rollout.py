@@ -3,9 +3,10 @@ from collections import Counter
 import json
 
 from app.content.curriculum.kinetic_intake import load_kinetic_intake
-from app.content.curriculum.mission_rollout import MANIFEST, validate_checkpoint_batch
+from app.content.curriculum.mission_rollout import MANIFESTS, validate_rollout
 from app.content.curriculum.registry import LESSON_SLUGS, get_lesson_dict
 from app.content.lesson_access import lesson_skill_id
+from app.content.lesson_release import lesson_digest
 from app.scripts.audit_learning_release import inspect_lesson
 from app.services.prerequisite_graph import SKILL_PREREQUISITES, validate_prerequisite_graph
 from app.services.concept_assessment_scope import lesson_identity, matches_scope
@@ -17,7 +18,7 @@ CONCEPT_BANK = Path(__file__).resolve().parents[1] / "app/data/releases/concept_
 def assessment_draft_inventory(ids, records):
     """Inventory only; a structurally valid draft is never assessment supply."""
     scopes = {slug:lesson_identity(records[slug], slug, lesson_skill_id(records[slug])) for slug in ids}
-    valid, invalid = Counter(), []
+    valid, invalid, candidate_ids = Counter(), [], {}
     doc = json.loads(CONCEPT_BANK.read_text(encoding="utf-8"))
     if doc.get("status") != "UNVERIFIED_UNPUBLISHED":
         raise ValueError("Unexpected draft-bank status")
@@ -29,26 +30,38 @@ def assessment_draft_inventory(ids, records):
             if not scopes[slug] or not matches_scope(normalize_question(raw), scopes[slug]):
                 raise ValueError("Scope mismatch")
             valid[slug] += 1
+            candidate_ids.setdefault(slug, []).append(raw["id"])
         except (KeyError, ValueError, TypeError):
             invalid.append({"id":raw.get("id"), "lesson_id":slug})
     return {"structurally_valid_draft_items":sum(valid.values()),
             "modules_with_draft_items":len(valid),
             "modules_without_valid_draft_items":[slug for slug in ids if not valid[slug]],
             "invalid_draft_items":invalid,
+            "review_queue":[{"lesson_scope":scopes[slug], "title":records[slug]["title"],
+                "lesson_source_sha256":lesson_digest(records[slug]),
+                "learning_objectives":records[slug].get("learning_objectives", []),
+                "candidate_ids":candidate_ids.get(slug, []),
+                "action":"review_candidate" if valid[slug] else "author_fresh_independent_candidate",
+                "needs_reviewed_family_separation":True} for slug in ids],
             "live_eligible_question_supply":"not_verified"}
 
 
-def audit():
+def audit(batch=1):
     records = load_kinetic_intake()
-    groups = validate_checkpoint_batch(json.loads(MANIFEST.read_text(encoding="utf-8")), records)
+    groups = validate_rollout(records, {n:json.loads(p.read_text(encoding="utf-8")) for n,p in MANIFESTS.items()})
+    if batch is not None:
+        if batch not in MANIFESTS:
+            raise ValueError("Unknown batch")
+        groups = {gid: ids for gid, ids in groups.items() if gid.startswith(f"rollout-{batch:02d}-")}
     ids = [slug for members in groups.values() for slug in members]
+    sources = {slug:MANIFESTS[int(gid.split("-")[1])].name for gid, members in groups.items() for slug in members}
     registered = set(LESSON_SLUGS)
-    rows = [inspect_lesson(slug, get_lesson_dict(slug), registered=slug in registered, source=MANIFEST.name)
+    rows = [inspect_lesson(slug, get_lesson_dict(slug), registered=slug in registered, source=sources[slug])
             for slug in ids]
     gaps = Counter(gap for row in rows for gap in row["blockers"])
     findings = Counter(gap for row in rows for gap in row["findings"])
     return {
-        "status": "DRAFT_REVIEW_ONLY",
+        "status": "DRAFT_REVIEW_ONLY", "batch": batch,
         "modules": len(ids), "checkpoint_groups": len(groups),
         "domains": dict(Counter(records[s]["domain"] for s in ids)),
         "registered": sum(row["registered"] for row in rows),
@@ -65,5 +78,73 @@ def audit():
     }
 
 
+def intelligence_inventory(snapshot, resolved_questions, installed):
+    """Read-only release coverage, not learner-specific availability or mastery.
+
+    Inputs must be obtained from the canonical release resolver and actual
+    active skill rows. No prompts, grading keys, or learner identifiers leave
+    this operator report.
+    """
+    from app.services.cognitive_inventory import audit as cognitive_audit
+    from app.services.cognitive_evidence import mapping_snapshot
+    from app.content.lesson_access import lesson_available
+    from collections import defaultdict
+
+    released = [q for q in resolved_questions if q.get("trust_status") == "TRUSTED"
+                and q.get("serving_status") == "PUBLISHED"]
+    by_slug = defaultdict(list)
+    for q in released:
+        scope = q.get("lesson_scope")
+        if isinstance(scope, dict) and isinstance(scope.get("slug"), str):
+            by_slug[scope["slug"]].append(q)
+    skill_inventory = {row["skill_id"]:row for row in cognitive_audit(released)["skills"]}
+    results = []
+    for entry in snapshot["assessment_draft_inventory"]["review_queue"]:
+        scope = entry["lesson_scope"]
+        slug, skill = scope["slug"], scope["skill_id"]
+        raw = get_lesson_dict(slug)
+        candidates = {q["id"]:q for q in by_slug[slug] if matches_scope(q,scope)}
+        released_lesson = lesson_available(raw,slug,preview=False)
+        usable = list(candidates.values()) if released_lesson and skill in installed else []
+        families = {m["family"] for q in usable if (m:=mapping_snapshot(q)) is not None}
+        inv = skill_inventory.get(skill,{})
+        results.append({"lesson_id":slug,"skill_id":skill,
+            "released_lesson":released_lesson,"skill_installed":skill in installed,
+            "exact_released_questions":len(usable),"reviewed_distinct_families":len(families),
+            "unmapped_exact_items":sum(mapping_snapshot(q) is None for q in usable),
+            "skill_repair_inventory_present":bool(inv.get("minimum_repair_inventory_present")),
+            "skill_context_inventory_present":bool(inv.get("minimum_context_inventory_present"))})
+    return {"status":"live_structural_inventory_only",
+            "modules":len(results),
+            "modules_with_exact_released_questions":sum(bool(r["exact_released_questions"]) for r in results),
+            "modules_with_two_reviewed_families":sum(r["reviewed_distinct_families"]>=2 for r in results),
+            "modules_with_skill_repair_inventory":sum(r["skill_repair_inventory_present"] for r in results),
+            "modules_with_skill_context_inventory":sum(r["skill_context_inventory_present"] for r in results),
+            "entries":results}
+
+
+async def live_inventory(snapshot, session):
+    from sqlalchemy import select
+    from app.models.learning import Skill
+    from app.services.question_store import _release_query, _resolve
+    rows = (await session.execute(_release_query())).scalars().all()
+    questions = [q for row in rows if (q:=_resolve(row)) is not None]
+    installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
+    return intelligence_inventory(snapshot,questions,installed)
+
+
 if __name__ == "__main__":
-    print(json.dumps(audit(), indent=2))
+    import argparse
+    import asyncio
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--batch", choices=["1","2","all"], default="1")
+    parser.add_argument("--live", action="store_true", help="Read actual resolved releases using the configured DB; no writes")
+    args = parser.parse_args()
+    result = audit(None if args.batch=="all" else int(args.batch))
+    if args.live:
+        from app.database import get_session_factory
+        async def inspect():
+            async with get_session_factory()() as session:
+                return await live_inventory(result,session)
+        result["live_intelligence_inventory"] = asyncio.run(inspect())
+    print(json.dumps(result, indent=2))

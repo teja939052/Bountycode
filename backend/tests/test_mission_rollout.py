@@ -16,7 +16,9 @@ from app.scripts.audit_learning_release import private_paths
 from app.services.lesson_learning_context import read_five_module_checkpoint
 from app.services.lesson_service import get_public_lesson
 
-GROUPS = checkpoint_groups()
+GROUPS = checkpoint_groups(1)
+ALL_GROUPS = checkpoint_groups()
+ALL_IDS = [slug for ids in ALL_GROUPS.values() for slug in ids]
 IDS = [slug for ids in GROUPS.values() for slug in ids]
 
 def test_400_exact_existing_candidates():
@@ -26,7 +28,7 @@ def test_400_exact_existing_candidates():
     assert all(checkpoint_for(slug) is None for ids in GROUPS.values() for slug in ids[:-1])
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("slug", IDS)
+@pytest.mark.parametrize("slug", ALL_IDS)
 async def test_module_resolves_and_preserves_formative_boundary(slug):
     raw = get_lesson_dict(slug)
     assert raw["slug"] == slug
@@ -51,7 +53,7 @@ async def test_module_resolves_and_preserves_formative_boundary(slug):
 async def test_every_checkpoint_uses_canonical_release_boundary():
     session = AsyncMock()
     with patch("app.services.released_assessment.catalog", new_callable=AsyncMock) as catalog:
-        for gid, ids in GROUPS.items():
+        for gid, ids in ALL_GROUPS.items():
             result = await read_five_module_checkpoint(session, uuid4(), ids[-1])
             assert result["group_id"] == gid and result["status"] == "coverage_gap"
             assert [m["lesson_id"] for m in result["modules"]] == list(ids)
@@ -100,7 +102,7 @@ def test_rollout_audit_distinguishes_registered_content_from_release():
     assert report["release_eligible"] == report["production_gate_open"] == 0
     assert report["blockers"]["independent_review_not_recorded"] == 400
 
-@pytest.mark.parametrize("slug", IDS)
+@pytest.mark.parametrize("slug", ALL_IDS)
 def test_each_module_has_canonical_prerequisite_plan(slug):
     from app.content.lesson_access import lesson_skill_id
     from app.services.prerequisite_graph import SKILL_PREREQUISITES, build_prerequisite_plan
@@ -133,3 +135,132 @@ async def test_checkpoint_keeps_accepted_outcomes_when_bank_is_exhausted(outcome
         check.assert_not_awaited()
     elif not availability:
         assert all(m["status"] == "fresh_check_needed" for m in result["modules"])
+
+
+def test_second_batch_is_disjoint_and_complete():
+    from scripts.audit_mission_rollout import audit
+    assert len(ALL_GROUPS) == 160 and len(ALL_IDS) == len(set(ALL_IDS)) == 800
+    assert set(IDS).isdisjoint({slug for ids in checkpoint_groups(2).values() for slug in ids})
+    report = audit(2)
+    assert report["domains"] == {"java":50,"dsa":350}
+    assert report["registered"] == report["skills_in_canonical_prerequisite_graph"] == 400
+    assert report["release_eligible"] == 0
+    assert len(report["assessment_draft_inventory"]["review_queue"]) == 400
+    assert len(audit(None)["assessment_draft_inventory"]["review_queue"]) == 800
+
+
+def test_cross_batch_duplicate_is_not_accepted():
+    from app.content.curriculum.mission_rollout import MANIFESTS, validate_rollout
+    from app.content.lesson_release import lesson_digest
+    records = load_kinetic_intake()
+    docs = {n:json.loads(p.read_text()) for n,p in MANIFESTS.items()}
+    java = next(s for s in IDS if records[s]["domain"] == "java")
+    docs[2]["groups"][0]["modules"][0] = {"lesson_id":java,"source_sha256":lesson_digest(records[java])}
+    with pytest.raises(ValueError,match="across batches"):
+        validate_rollout(records, docs)
+
+
+def test_live_inventory_counts_only_exact_released_and_installed(monkeypatch):
+    from scripts import audit_mission_rollout as audit
+    from app.content.lesson_access import lesson_skill_id
+    from app.services.concept_assessment_scope import lesson_identity
+    slug = IDS[0]
+    raw = {**get_lesson_dict(slug),"trust_status":"TRUSTED","publication_status":"PUBLISHED"}
+    skill = lesson_skill_id(raw)
+    scope = lesson_identity(raw,slug,skill)
+    snapshot = {"assessment_draft_inventory":{"review_queue":[{"lesson_scope":scope}]}}
+    q = {"id":"fixture-exact","assessment_only":True,"format":"single","skill_id":skill,
+         "lesson_scope":scope,"trust_status":"TRUSTED","serving_status":"PUBLISHED",
+         "cognitive_mapping":{"review_status":"HUMAN_REVIEWED","family":"fixture-family",
+                              "version":"1","components":[skill+".component"]}}
+    monkeypatch.setattr(audit,"get_lesson_dict",lambda _:raw)
+    assert audit.intelligence_inventory(snapshot,[q],set())["modules_with_exact_released_questions"]==0
+    stale = {**q,"id":"stale","lesson_scope":{**scope,"version":"stale"}}
+    duplicate = {**q,"id":"duplicate"}
+    draft = {**q,"id":"draft","trust_status":"UNVERIFIED"}
+    report = audit.intelligence_inventory(snapshot,[q,stale,duplicate,draft],{skill})
+    assert report["entries"][0]["exact_released_questions"] == 2
+    assert report["entries"][0]["reviewed_distinct_families"] == 1
+    assert report["modules_with_two_reviewed_families"] == 0
+    assert report["modules_with_skill_context_inventory"] == 0
+    assert "correct_index" not in str(report)
+
+
+@pytest.mark.asyncio
+async def test_all_800_lesson_http_preview_journeys_and_production_rejection():
+    """Real ASGI routes and authored grader, isolated auth + no DB access."""
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+    from app.routes import lessons
+    from app.database import get_session
+    from app.middleware.auth import get_current_user
+    app = FastAPI()
+    app.include_router(lessons.router)
+    uid = uuid4()
+    session = AsyncMock()
+    async def owned_user():
+        return {"id": str(uid)}
+    async def forbidden_database():
+        yield session
+    app.dependency_overrides[get_current_user] = owned_user
+    app.dependency_overrides[get_session] = forbidden_database
+    last = {ids[-1] for ids in ALL_GROUPS.values()}
+    async with AsyncClient(transport=ASGITransport(app=app),base_url="http://test") as client:
+        with patch("app.services.lesson_service.preview_enabled",return_value=True):
+            for slug in ALL_IDS:
+                base = "/api/v1/lessons/"
+                lesson = await client.get(base+slug)
+                assert lesson.status_code == 200,slug
+                assert not list(private_paths(lesson.json())),slug
+                authored = adapt_for_lesson_player(get_lesson_dict(slug),slug)
+                qs = authored["assessment"]["questions"]
+                correct = {str(i):q["correct_index"] for i,q in enumerate(qs)}
+                wrong = {str(i):(q["correct_index"]+1)%len(q["options"]) for i,q in enumerate(qs)}
+                for answers, expected in [(wrong,False),(correct,True)]:
+                    result = await client.post(base+"formative-check",json={"lesson_id":slug,"answers":answers})
+                    assert result.status_code == 200,(slug,result.text)
+                    body = result.json()
+                    assert body["passed"] is expected and body["score"] == (100 if expected else 0),slug
+                    assert body["formative_progress_saved"] is False
+                    assert body["verified_completion"] is False
+                    assert body["mode"] == "formative"
+                context = await client.get(base+slug+"/learning-context?include_checkpoint=true")
+                assert context.status_code == 200,slug
+                info = context.json()
+                assert info["status"] == "preview_only" and info["mastery"] is None
+                assert info["assessment_available"] == info["concept_assessment_available"] == 0
+                if slug in last:
+                    assert info["checkpoint"]["status"] == "coverage_gap"
+                    assert info["checkpoint"]["passed_modules"] == 0
+                else:
+                    assert info["checkpoint"] is None
+        with patch("app.services.lesson_service.preview_enabled",return_value=False):
+            for slug in ALL_IDS:
+                base = "/api/v1/lessons/"
+                assert (await client.get(base+slug)).status_code == 404,slug
+                assert (await client.get(base+slug+"/learning-context?include_checkpoint=true")).status_code == 404,slug
+                assert (await client.post(base+"formative-check",json={"lesson_id":slug,"answers":{}})).status_code == 404,slug
+    session.execute.assert_not_awaited()
+    session.commit.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("outcome,expected", [("passed","passed"),("attempted","fresh_check_needed"),(None,"no_eligible_check")])
+async def test_per_lesson_handoff_keeps_independent_history_and_cognitive_kind(outcome, expected):
+    from types import SimpleNamespace
+    from app.services.lesson_learning_context import read_context
+    slug = IDS[0]
+    raw = {**get_lesson_dict(slug),"trust_status":"TRUSTED","publication_status":"PUBLISHED"}
+    skill = raw["skill_id"]
+    db = AsyncMock()
+    db.execute.side_effect = [SimpleNamespace(scalar_one_or_none=lambda:SimpleNamespace(id=uuid4())),
+        SimpleNamespace(scalar_one_or_none=lambda:None), SimpleNamespace(scalars=lambda:SimpleNamespace(all=lambda:[]))]
+    async def catalog(db,uid,*,skill_id,lesson_id=None):
+        return [] if lesson_id else [{"skill_id":skill_id,"available":1,"next_kind":"retention"}]
+    with patch("app.content.curriculum.registry.get_lesson_dict",return_value=raw), \
+         patch("app.services.released_assessment.catalog",side_effect=catalog), \
+         patch("app.services.released_assessment.completed_concept_checks",new_callable=AsyncMock,return_value={slug:outcome}):
+        result = await read_context(db,uuid4(),skill,released=True,lesson_id=slug)
+    assert result["concept_check_status"] == expected
+    assert result["next_check_kind"] == "retention"
+    assert result["mastery"] is None

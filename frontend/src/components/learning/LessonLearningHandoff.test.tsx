@@ -24,6 +24,13 @@ describe("checkpoint evidence handoff",()=>{
   expect(screen.getAllByRole("link")).toHaveLength(1);
   expect(screen.getByRole("link",{name:"Third · 1 available"}).getAttribute("href")).toContain("lesson=three");
  });
+ it("shows accepted concept history and the canonical next check kind",async()=>{
+  vi.mocked(lessonsApi.learningContext).mockResolvedValue({...context,status:"available",checkpoint:null,
+    concept_check_status:"passed",next_check_kind:"retention",assessment_available:1});
+  render(<MemoryRouter><LessonLearningHandoff lessonSlug="five" saved/></MemoryRouter>);
+  expect(await screen.findByText(/Independent concept check passed. Continue/)).toBeTruthy();
+  expect(screen.getByRole("link",{name:/Start or resume delayed retrieval/})).toBeTruthy();
+ });
  it("does not equate five passed checks with mastery",async()=>{
   vi.mocked(lessonsApi.learningContext).mockResolvedValue({...context,checkpoint:{...context.checkpoint!,status:"completed",passed_modules:5,modules:context.checkpoint!.modules.map(m=>({...m,status:"passed",available:0}))}});
   render(<MemoryRouter><LessonLearningHandoff lessonSlug="five" saved/></MemoryRouter>);

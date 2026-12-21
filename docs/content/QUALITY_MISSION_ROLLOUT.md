@@ -200,3 +200,58 @@ checkpoint history, cross-user isolation and stale versions was added to the
 existing independent-assessment journey, but not executed because an
 isolated PostgreSQL instance is unavailable in this environment. No live
 question inventory, release review, or deployment was certified.
+
+## Intelligence and assessment inventory — batch 002
+
+The next 400 existing source-bound candidates are now registered in the
+checkpoint index: 50 remaining Java intake lessons and 350 DSA lessons,
+selected in intake order. Across both batches, 800 distinct Kinetic lesson
+identities and 160 five-module checkpoints are validated together; duplicate
+or changed-source manifests fail closed. No new release approvals were made.
+Twelve additional canonical prerequisite nodes cover 81 previously unmapped
+batch-002 modules; all 800 now have graph coverage, 789 have dependencies,
+and the graph has no unknown references or cycles. These conservative
+dependencies still require curriculum review.
+
+The per-lesson handoff now retains accepted independent concept outcomes
+even outside the final module of a checkpoint. It displays acquisition,
+transfer or delayed retrieval only when that category is returned by the
+existing released assessment catalogue. This does not select missions or
+confirm mastery, and the canonical planner and evidence writers are intact.
+
+The maintained operator audit now provides a source-hash-bound review
+queue with objectives and exact-scope candidate identities. It can also read
+actual released inventory using the same canonical hash-bound resolver,
+active installed skills, family mapping, and existing cognitive inventory
+audit. It reports exact lesson coverage and separate skill-level repair
+and context coverage; it never assumes drafts are usable questions.
+Run these commands from backend:
+
+- `python -m scripts.audit_mission_rollout --batch 1`
+- `python -m scripts.audit_mission_rollout --batch 2`
+- `python -m scripts.audit_mission_rollout --batch all`
+- `python -m scripts.audit_mission_rollout --batch all --live` (only with an
+  authorized configured database; read-only operator inventory).
+
+Batch 001 retains 242 structurally valid exact-scope drafts, 158 modules
+without one. Batch 002 has 99 such drafts, 301 modules without one. Across
+both, 341 modules have one draft each and 459 have none. All 800 need
+separate review and independent family assurance. The repository prohibits
+LLM changes to canonical question authoring, tagging, grading keys and
+promotion; no such changes were made. The review queue is a work packet,
+not a question bank. Live question supply was not measured.
+
+Verification: 1,728 backend tests passed plus 125 subtests, including the
+real ASGI preview/production-boundary test covering all 800 candidates
+(5,600 HTTP requests: correct and incorrect formative checks, sanitized
+lesson and context responses, and production rejection), with isolated auth
+and a DB dependency that must not be accessed. 22 frontend interaction tests
+and TypeScript checking passed. Batch 002 has 692 native Python stdout cases
+and 100 Java 21 source launcher stdout cases passing, without claiming
+Java 17 or browser/compiler parity. Four conceptual DSA lessons lack the
+required language instruction; nine labs across the 800 still require
+browser verification. The pre-existing SQL draft option validation failure
+remains; the isolated PostgreSQL journey was attempted and failed at
+connection setup (connection refused to local port 5432), before any
+database mutation. No full authenticated persistence, staging, review or
+deployment certification was reached. All 800 candidates remain unpublished.

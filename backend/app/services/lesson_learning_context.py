@@ -29,10 +29,22 @@ async def read_context(session, uid: UUID, skill_id: str | None, *, released: bo
         RepairMission.status.in_(["open", "in_progress"])
     ))).scalars().all()
     available = await released_assessment.catalog(session, uid, skill_id=skill_id)
-    count = next((entry["available"] for entry in available if entry["skill_id"] == skill_id), 0)
+    general = next((entry for entry in available if entry["skill_id"] == skill_id), {})
+    count = general.get("available", 0)
+    if count and general.get("next_kind") in {"acquisition", "transfer", "retention"}:
+        context["next_check_kind"] = general["next_kind"]
     exact = await released_assessment.catalog(session, uid, skill_id=skill_id, lesson_id=lesson_id) if lesson_id is not None else []
     concept_count = next((entry["available"] for entry in exact if entry["skill_id"] == skill_id), 0)
     context["concept_assessment_available"] = concept_count
+    if lesson_id is not None:
+        from app.services.concept_assessment_scope import released_scope
+        scope = released_scope(lesson_id, skill_id)
+        if scope is not None:
+            outcomes = await released_assessment.completed_concept_checks(session, uid, {lesson_id: scope})
+            outcome = outcomes.get(lesson_id)
+            context["concept_check_status"] = ("passed" if outcome == "passed" else
+                "available" if concept_count else "fresh_check_needed" if outcome == "attempted"
+                else "no_eligible_check")
     context.update(status="available" if count or concept_count else "no_released_check",
                    assessment_available=count, open_repair_count=len(repairs))
     if state is not None:

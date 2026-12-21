@@ -1611,6 +1611,18 @@ SKILL_PREREQUISITES.update({
     "coding.json": {"title": "JSON parsing", "prerequisites": ["coding.strings", "coding.dicts"]},
     "dsa.sorting": {"title": "Sorting and ordering", "prerequisites": ["dsa.arrays", "coding.comparisons"]},
     "cs_fundamentals.concurrency": {"title": "Concurrent execution", "prerequisites": ["coding.functions", "coding.error_handling"]},
+    "dsa.boundary_search": {"title": "Boundary search", "prerequisites": ["dsa.binary_search"]},
+    "dsa.heap_selection": {"title": "Heap-based selection", "prerequisites": ["dsa.binary_heap"]},
+    "dsa.frequency_counting": {"title": "Frequency counting", "prerequisites": ["coding.dicts", "dsa.arrays"]},
+    "dsa.difference_array": {"title": "Difference arrays", "prerequisites": ["dsa.prefix_sum"]},
+    "dsa.fixed_sliding_window": {"title": "Fixed sliding windows", "prerequisites": ["dsa.sliding_window"]},
+    "dsa.searching": {"title": "Searching", "prerequisites": ["dsa.arrays", "dsa.linear_search"]},
+    "dsa.hashing": {"title": "Hashing", "prerequisites": ["coding.dicts", "dsa.arrays"]},
+    "dsa.linked_list": {"title": "Linked lists", "prerequisites": ["coding.memory_model", "coding.variables"]},
+    "dsa.heap": {"title": "Heaps", "prerequisites": ["dsa.binary_tree", "dsa.complexity"]},
+    "computational_thinking.debugging_approach": {"title": "Systematic debugging", "prerequisites": ["coding.debugging", "coding.testing"]},
+    "dsa.math_geometry": {"title": "Mathematical reasoning", "prerequisites": ["coding.expressions"]},
+    "dsa.string_hashing": {"title": "String hashing", "prerequisites": ["dsa.hashing", "dsa.strings"]},
 })
 
 
