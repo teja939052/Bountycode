@@ -105,6 +105,33 @@ class SandboxResult:
     stderr: bytes = b""
     returncode: int | None = None
     source_sha256: str = ""
+    failure_stage: str = ""
+    failure_code: str = ""
+
+
+def _safe_failure(stage, code, digest="", stderr=b""):
+    # Diagnostics are intentionally categorical: never serialize exception text,
+    # paths beyond the fixed runtime contract, environment values, or candidate output.
+    return SandboxResult("UNAVAILABLE", stderr=stderr[:4096], source_sha256=digest,
+                         failure_stage=stage, failure_code=code)
+
+
+def isolation_diagnostics():
+    """Return deterministic, non-secret host capability diagnostics."""
+    checks = {
+        "platform": "PASS" if _supported() and platform.machine() == "x86_64" else "FAIL",
+        "bubblewrap": "PASS" if Path(BWRAP).is_file() else "MISSING",
+        "python": "PASS" if Path(PYTHON).exists() else "MISSING",
+        "runtime_libs": "PASS" if Path(LIBS).is_dir() and Path(LOADER).exists() else "MISSING",
+        "libseccomp": "UNKNOWN",
+    }
+    try:
+        ctypes.CDLL("libseccomp.so.2")
+    except OSError:
+        checks["libseccomp"] = "MISSING"
+    else:
+        checks["libseccomp"] = "PASS"
+    return checks
 
 
 def _runtime():
@@ -182,30 +209,45 @@ class CandidateSandbox:
         digest = hashlib.sha256(source.encode()).hexdigest()
         try:
             runtime = _runtime()
+        except (OSError, RuntimeError, ValueError):
+            checks = isolation_diagnostics()
+            if checks["platform"] != "PASS": code = "UNSUPPORTED_PLATFORM"
+            elif checks["bubblewrap"] != "PASS": code = "BWRAP_MISSING"
+            elif checks["python"] != "PASS": code = "PYTHON_RUNTIME_MISSING"
+            elif checks["runtime_libs"] != "PASS": code = "RUNTIME_LIBS_MISSING"
+            else: code = "RUNTIME_LAYOUT_INVALID"
+            return _safe_failure("runtime", code, digest)
+        try:
             with tempfile.TemporaryFile() as rules:
-                _filter(rules.fileno())
+                try:
+                    _filter(rules.fileno())
+                except (OSError, RuntimeError, ValueError):
+                    code = "LIBSECCOMP_MISSING" if isolation_diagnostics()["libseccomp"] != "PASS" else "SECCOMP_POLICY_ERROR"
+                    return _safe_failure("seccomp", code, digest)
                 deadline = time.monotonic() + limits.wall_seconds
-                proc = subprocess.Popen(
-                    _argv(runtime, rules.fileno(), source, limits),
-                    env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"},
-                    cwd="/", stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE, close_fds=True, pass_fds=(rules.fileno(),),
-                    start_new_session=True, shell=False,
-                )
+                try:
+                    proc = subprocess.Popen(
+                        _argv(runtime, rules.fileno(), source, limits),
+                        env={"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C"},
+                        cwd="/", stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE, close_fds=True, pass_fds=(rules.fileno(),),
+                        start_new_session=True, shell=False,
+                    )
+                except (OSError, subprocess.SubprocessError):
+                    return _safe_failure("spawn", "BWRAP_SPAWN_FAILED", digest)
                 try:
                     status, out, err = _capture(proc, limits, deadline)
                 finally:
                     try:
                         _kill_group(proc)
                     finally:
-                        proc.stdout.close()
-                        proc.stderr.close()
-                        proc.wait(timeout=2)
-                return SandboxResult(
-                    status or ("EXECUTED" if proc.returncode == 0 else "FAILED"),
-                    out, err, proc.returncode, digest)
+                        proc.stdout.close(); proc.stderr.close(); proc.wait(timeout=2)
+                if proc.returncode != 0 and not status:
+                    return SandboxResult("FAILED", out, err, proc.returncode, digest,
+                                         "namespace", "BWRAP_OR_PROBE_REJECTED")
+                return SandboxResult(status or "EXECUTED", out, err, proc.returncode, digest)
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
-            return SandboxResult("UNAVAILABLE", source_sha256=digest)
+            return _safe_failure("execution", "EXECUTION_ERROR", digest)
 
     def probe(self):
         if not self._enabled:
@@ -216,7 +258,10 @@ class CandidateSandbox:
                 and result.stdout == b"BOUNTYOPS_ISOLATION_PROBE_OK\n"
                 and not result.stderr):
             return SandboxResult("ISOLATION_PROBE_PASSED")
-        return SandboxResult("UNAVAILABLE", stderr=result.stderr)
+        if result.status == "UNAVAILABLE":
+            return result
+        return _safe_failure("probe", result.failure_code or "PROBE_ASSERTION_FAILED",
+                             result.source_sha256, result.stderr)
 
     def run(self, source):
         if (not self._enabled or type(source) is not str or not source
