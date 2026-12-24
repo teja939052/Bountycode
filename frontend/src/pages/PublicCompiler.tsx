@@ -25,6 +25,21 @@ const LANGUAGE_META: Record<LanguageId, { name: string; accent: string; filename
 const languageIds = Object.keys(LANGUAGE_META) as LanguageId[];
 const isLanguage = (value: string | undefined): value is LanguageId => Boolean(value && languageIds.includes(value as LanguageId));
 
+// Skip the Quick handshake for clearly unsupported syntax. This also lets
+// the existing device-aware warmup start while the student is still editing.
+// Only the isolated compiler decides whether other programs are supported.
+function needsFullCompiler(language: LanguageId, source: string) {
+  if (source.length > 8192 || /[^\t\n\r -~]/.test(source)) return true;
+  if (language === "python") {
+    return /^[ \t]*(?:import|from|for|def|class|while|if|try|with|async)\b/m.test(source)
+      || /^[ \t]*print\s*\(\s*(?:sum|range|len|list|min|max)\s*\(/m.test(source);
+  }
+  if (language !== "java" && /^[ \t]*#[ \t]*(?:define|pragma|include[ \t]*["<](?!(?:stdio\.h|iostream|vector|algorithm)>))/m.test(source)) return true;
+  const tokens = source.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, "");
+  return /\b(?:if|while|switch)\s*\(/.test(tokens) ||
+    (language === "cpp" ? /\bfor\s*\([^);]*;/.test(tokens) : /\bfor\s*\(/.test(tokens));
+}
+
 function setMeta(name: string, content: string) {
   let node = document.head.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
   if (!node) { node = document.createElement("meta"); node.name = name; document.head.appendChild(node); }
@@ -60,7 +75,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
   const quickAvailable = import.meta.env.VITE_BOUNTYFORGE_QUICK === "true" && browserCompilerEnabled(language);
   const [fullOnly,setFullOnly] = useState(false);
-  const quick = quickAvailable && !fullOnly;
+  const quick = quickAvailable && !fullOnly && !needsFullCompiler(language, code);
   const [lastEngine,setLastEngine] = useState("");
   useEffect(()=>{ if (quick && !examplesPage) return warmQuickPractice(); },[quick,examplesPage]);
   usePythonWarmup(examplesPage || quick ? "" : language, code);

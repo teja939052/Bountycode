@@ -33,7 +33,25 @@ function workspace() {
 
 describe("public compiler execution lifecycle", () => {
   beforeEach(() => runMock.mockReset());
-  afterEach(()=>{cleanup(); vi.unstubAllEnvs();});
+  afterEach(()=>{cleanup(); localStorage.clear(); vi.clearAllMocks(); vi.unstubAllEnvs();});
+
+  it.each([
+    ["python", "def f(x):\n    return x*x\nprint(f(3))"],
+    ["c", "#include <stdio.h>\nint main(){for(int i=0;i<3;i++)printf(\"%d\",i);}"],
+    ["cpp", "#include <bits/stdc++.h>\nint main(){std::cout<<9;}"],
+    ["java", "public class Main{public static void main(String[] args){if(args.length==0)System.out.println(9);}}"],
+  ])("prepares the full runtime for a saved %s draft without executing it", async (lang, source) => {
+    vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+    vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS","true");
+    vi.stubEnv("VITE_BROWSER_JAVA_PREWARM","true");
+    localStorage.setItem("bountycode:public-compiler:"+lang,source);
+    vi.mocked(canBackgroundCompile).mockReturnValueOnce(true);
+    vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);
+    await act(async()=>{render(<MemoryRouter initialEntries={["/compiler/"+lang+"/"]}><PublicCompiler /></MemoryRouter>);});
+    const calls=vi.mocked(prepareBrowserRuntime).mock.calls;
+    expect(calls.map(([language])=>language)).toEqual([lang]);
+    expect(runMock).not.toHaveBeenCalled();
+  });
 
   it("runs quick mode by default when available and respects an explicit full run",async()=>{
     vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");

@@ -59,7 +59,8 @@ try {
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({lang,constrained,navMs,firstMs,editedMs,expected,assets:[...assets]}));
     if (constrained && lang==="python" && process.argv.includes("--fallback")) {
-      await page.getByLabel("Source code",{exact:true}).fill("print(sum(range(6)))");
+      // Deliberately exercise sandbox rejection, not the editor's early hints.
+      await page.getByLabel("Source code",{exact:true}).fill("print((sum(range(6))))");
       const startFull=performance.now();
       await button.click();
       await page.getByText("Last run · Full compiler",{exact:true}).waitFor({timeout:120000});
