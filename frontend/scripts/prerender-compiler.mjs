@@ -14,8 +14,36 @@ const languages = {
 };
 
 const base = await readFile(new URL("index.html", dist), "utf8");
-const scriptTags = base.match(/<script[^>]+src="[^"]+"[^>]*><\/script>/g)?.join("\n") || "";
-const stylesheetTags = base.match(/<link[^>]+rel="stylesheet"[^>]*>/g)?.join("\n") || "";
+let scriptTags = base.match(/<script[^>]+src="[^"]+"[^>]*><\/script>/g)?.join("\n") || "";
+let stylesheetTags = base.match(/<link[^>]+rel="stylesheet"[^>]*>/g)?.join("\n") || "";
+if (runtime) {
+  // Direct compiler visits should not fetch the student dashboard, auth,
+  // analytics, third-party fonts or the rest of the app's CSS.
+  const {build} = await import("vite");
+  const react = (await import("@vitejs/plugin-react")).default;
+  const root = fileURLToPath(new URL("../",import.meta.url));
+  const result = await build({
+    root,configFile:false,publicDir:false,plugins:[react()],logLevel:"warn",
+    resolve:{dedupe:["react","react-dom","react-router-dom"]},
+    define:Object.fromEntries(Object.entries({
+      VITE_BROWSER_COMPILER_ORIGIN:runtime,VITE_BROWSER_COMPILER_ENABLED:"true",
+      VITE_BOUNTYFORGE_QUICK:"true",VITE_BROWSER_JAVA_SPLIT_WORKERS:"true",
+      VITE_BROWSER_JAVA_PREWARM:"true",
+    }).map(([key,value])=>["import.meta.env."+key,JSON.stringify(value)])),
+    build:{target:"es2020",outDir:fileURLToPath(dist),emptyOutDir:false,copyPublicDir:false,
+      rollupOptions:{input:fileURLToPath(new URL("../src/compiler-entry.tsx",import.meta.url))}},
+  });
+  const entry = result.output.find(item=>item.type==="chunk" && item.isEntry);
+  if (!entry) throw Error("Public compiler entry missing");
+  scriptTags = `<script type="module" crossorigin src="/${entry.fileName}"></script>`;
+  const postcss = (await import("postcss")).default;
+  const tailwind = (await import("tailwindcss")).default;
+  const config = (await import("../tailwind.config.js")).default;
+  const source = await readFile(new URL("../src/pages/PublicCompiler.tsx",import.meta.url),"utf8");
+  const {css} = await postcss([tailwind({...config,content:[{raw:source,extension:"tsx"}]})])
+    .process("@tailwind base;@tailwind components;@tailwind utilities;",{from:undefined});
+  stylesheetTags = `<link rel="preconnect" href="${runtime}"><link rel="modulepreload" href="/${entry.fileName}"><style>${css}</style>`;
+}
 
 function staticBody(language, examples = false) {
   const name = language ? languages[language].name : "C, C++, Python and Java";
@@ -38,7 +66,7 @@ function page(route, language, examples = false) {
   const bridge = !examples && runtime
     ? `<iframe hidden data-bf-quick title="Isolated quick practice" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="${runtime}/bountyforge/quick/"></iframe>`
     : "";
-  return `<!doctype html><html lang="en"><head>${head}</head><body>${bridge}${staticBody(language, examples)}${scriptTags}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head><body>${bridge}${staticBody(language, examples)}${scriptTags}</body></html>`;
 }
 
 const routes = [

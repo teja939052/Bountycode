@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, lazy, Suspense, Component, type ReactNode, type ChangeEvent } from "react";
-import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useMatch } from "react-router-dom";
 const Editor = lazy(() => import("@monaco-editor/react"));
 class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode}, {failed: boolean}> {
   state = {failed: false};
@@ -45,7 +45,7 @@ function writeDraft(key: string, value: string) { try { localStorage.setItem(key
 function removeDraft(key: string) { try { localStorage.removeItem(key); } catch { /* best effort */ } }
 
 export default function PublicCompiler() {
-  const { language: rawLanguage } = useParams();
+  const rawLanguage = useMatch("/compiler/:language/*")?.params.language;
   if (rawLanguage && !isLanguage(rawLanguage)) return <Navigate to="/compiler" replace />;
   return <CompilerWorkspace key={rawLanguage || "default"} rawLanguage={rawLanguage}/>;
 }
@@ -55,7 +55,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const language: LanguageId = hasLanguage ? rawLanguage : "python";
   const meta = LANGUAGE_META[language];
   const location = useLocation();
-  const examplesPage = location.pathname.endsWith("/examples");
+  const examplesPage = /\/examples\/?$/.test(location.pathname);
   const storageKey = `bountycode:public-compiler:${language}`;
   const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
   const quickAvailable = import.meta.env.VITE_BOUNTYFORGE_QUICK === "true" && browserCompilerEnabled(language);

@@ -58,6 +58,15 @@ try {
     assert([...assets].every(p=>p.startsWith("/bountyforge/quick/")||p==="/bountyforge/config.mjs"));
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({lang,constrained,navMs,firstMs,editedMs,expected,assets:[...assets]}));
+    if (constrained && lang==="python" && process.argv.includes("--fallback")) {
+      await page.getByLabel("Source code",{exact:true}).fill("print(sum(range(6)))");
+      const startFull=performance.now();
+      await button.click();
+      await page.getByText("Last run · Full compiler",{exact:true}).waitFor({timeout:120000});
+      assert.equal((await output.innerText()).trim(),"15");
+      assert.deepEqual(errors,[]);
+      console.log(JSON.stringify({lang,fullFallbackMs:Math.round(performance.now()-startFull),expected:"15"}));
+    }
     await page.close();
   }
 } finally {await browser.close();}
