@@ -23,7 +23,60 @@ const stdlibChanges = new Set([
   "ristretto/runtime/991ca995e3b3cc96-runner.core.wasm",
   "runtime-inventory.json"
 ]);
-const versions = [STDLIB_PREVIEW, IMAGE_PREVIEW, OVERLAP_PREVIEW, JVM_PREVIEW, EXECUTOR_PREVIEW, RUNTIME_VERSION, PREVIOUS_RUNTIME_VERSION, BASE_RUNTIME_VERSION];
+const DRAFT_PREVIEW = "a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e";
+const draftChanges = new Set(["runtime-inventory.json", "ristretto/assets/index-output-recovery.js"]);
+const NATIVE_COLD_PREVIEW = "93c6b978ba932b09f0e4466141be9896b5eb17c0b9c15790764ca0a94743ecb6";
+const nativeColdChanges = new Set(["runtime-inventory.json","bountyforge/vendor/browsercc/dist/index.js"]);
+const STARTUP_PREVIEW = "172a5e337bd6128b958f714ac211157fcbdf8322692306ad45743580f1dbc69e";
+const startupChanges = new Set(["runtime-inventory.json","bountyforge/vendor/browsercc/dist/index.js",
+  "ristretto/bountyforge/teavm-2837d19af47b34277bc9999d42e90b9bc8b3b8e732dbb3ed7df07d75434f4ea6/worker.mjs"]);
+const PYTHON_BOOTSTRAP_PREVIEW = "5acd30ccfe7ca9e580245d84cebb9b20890b28801ade10c14f2add25f769d01c";
+const pythonBootstrapChanges = new Set(["runtime-inventory.json","bountyforge/worker.mjs",
+  "bountyforge/python-bootstrap-image.mjs","bountyforge/python-bootstrap.9021b9b4da29fb7f.gzip-bin"]);
+const STARTER_PREVIEW = "d0bc5db462d82922cb236719bd86dba4a7294ffc77b61c8e205a1459cd2f8316";
+const starterChanges = new Set([
+  "runtime-inventory.json",
+  "bountyforge/frame.mjs",
+  "ristretto/assets/index-output-recovery.js",
+  "bountyforge/starter-artifact-loader.mjs",
+  "bountyforge/starter-artifacts/4817dc40e0a8352b67add4ea0a00dd9c4fb51ca37d6ca9a9009d5bb66bcafdf9.wasm",
+  "bountyforge/starter-artifacts/268e7082b3491f48c9b1b9220872b999d7a72520d045b2995e60eca2d8908ab4.wasm",
+  "bountyforge/starter-artifacts/1ab8494f15be6b3ff87de44499742122ec969e9e69f4c70e2b187b1e7fddd3be.wasm",
+  "bountyforge/starter-artifacts/59da4066053352078054f56c7875a5cb1214213dcb6e29ad8b97283cce3371e9.wasm",
+  "bountyforge/starter-artifacts/412194f3912d6f0eb72a42fcc34eb43e6960ccc77caa8a2651c37098aa98ed43.json",
+  "bountyforge/starter-artifacts/4fe1d149f71fc800c26bd4ec2875eb4c6c0e32c8c9fc8f17528bdf4bd3581e6d.json"
+]);
+const PYTHON_MODULE_PREVIEW = "a16da637984b750df3534cba418afaa85120fb5cc2bcc035740f660da31b049d";
+const pythonModuleChanges = new Set([
+  "bountyforge/frame.mjs",
+  "bountyforge/worker.mjs",
+  "bountyforge/python-bootstrap-image.mjs",
+  "bountyforge/python-wasm-module.mjs",
+  "bountyforge/vendor/pyodide/pyodide.mjs",
+  "runtime-inventory.json"
+]);
+const COMBINED_MS_PREVIEW = "1ed587377da465cc0230b8ccbe5c0d91f1758f8d7d01cb7b1de925860b6c30f3";
+const combinedMsChanges = new Set([
+  "bountyforge/frame.mjs",
+  "bountyforge/worker.mjs",
+  "bountyforge/python-bootstrap-image.mjs",
+  "bountyforge/python-bootstrap.9021b9b4da29fb7f.gzip-bin",
+  "bountyforge/python-wasm-module.mjs",
+  "bountyforge/vendor/pyodide/pyodide.mjs",
+  "runtime-inventory.json"
+]);
+const JAVA_SDK_PREVIEW = "3e578b894f0f083f9f0f13bf4ca490047ea198c8a7673fb7f41f74f46cb468ee";
+const javaSdkChanges = new Set([
+  "ristretto/bountyforge/teavm-2837d19af47b34277bc9999d42e90b9bc8b3b8e732dbb3ed7df07d75434f4ea6/vendor/compiler.js",
+  "ristretto/bountyforge/teavm-2837d19af47b34277bc9999d42e90b9bc8b3b8e732dbb3ed7df07d75434f4ea6/worker.mjs",
+  "ristretto/bountyforge/teavm-2837d19af47b34277bc9999d42e90b9bc8b3b8e732dbb3ed7df07d75434f4ea6/verified-sdk-stream.mjs",
+  "runtime-inventory.json"
+]);
+const PYTHON_OVERLAP_PREVIEW = "53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3";
+const pythonOverlapChanges = new Set(["runtime-inventory.json","bountyforge/worker.mjs","bountyforge/vendor/pyodide/pyodide.mjs"]);
+const CPP_PCH_PREVIEW = "1314d93e39f7a86449007baf22cc2712f8c8ca6df0ea8e4de152b00bad7e6c0b";
+const cppPchChanges = new Set(["runtime-inventory.json","bountyforge/vendor/browsercc/dist/index.js"]);
+const versions = [CPP_PCH_PREVIEW, PYTHON_OVERLAP_PREVIEW, JAVA_SDK_PREVIEW, COMBINED_MS_PREVIEW, PYTHON_MODULE_PREVIEW, STARTER_PREVIEW, PYTHON_BOOTSTRAP_PREVIEW, STARTUP_PREVIEW, NATIVE_COLD_PREVIEW, DRAFT_PREVIEW, STDLIB_PREVIEW, IMAGE_PREVIEW, OVERLAP_PREVIEW, JVM_PREVIEW, EXECUTOR_PREVIEW, RUNTIME_VERSION, PREVIOUS_RUNTIME_VERSION, BASE_RUNTIME_VERSION];
 const PARENTS = [
   "https://bountycode.pages.dev",
   "https://release-bountyforge-integrat.bountycode.pages.dev",
@@ -116,6 +169,46 @@ function resolveAsset(pathname) {
   if (!(path === "_headers" || path === "serve-host.mjs" ||
       path === "runtime-inventory.json" || path === "host-policy.json" ||
       path.startsWith("bountyforge/") || path.startsWith("ristretto/"))) return null;
+  if (version === CPP_PCH_PREVIEW) {
+    if (cppPchChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = PYTHON_OVERLAP_PREVIEW;
+  }
+  if (version === PYTHON_OVERLAP_PREVIEW) {
+    if (pythonOverlapChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = JAVA_SDK_PREVIEW;
+  }
+  if (version === JAVA_SDK_PREVIEW) {
+    if (javaSdkChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = COMBINED_MS_PREVIEW;
+  }
+  if (version === COMBINED_MS_PREVIEW) {
+    if (combinedMsChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = STARTER_PREVIEW;
+  }
+  if (version === PYTHON_MODULE_PREVIEW) {
+    if (pythonModuleChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = PYTHON_BOOTSTRAP_PREVIEW;
+  }
+  if (version === STARTER_PREVIEW) {
+    if (starterChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = DRAFT_PREVIEW;
+  }
+  if (version === PYTHON_BOOTSTRAP_PREVIEW) {
+    if (pythonBootstrapChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = DRAFT_PREVIEW;
+  }
+  if (version === STARTUP_PREVIEW) {
+    if (startupChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = DRAFT_PREVIEW;
+  }
+  if (version === NATIVE_COLD_PREVIEW) {
+    if (nativeColdChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = DRAFT_PREVIEW;
+  }
+  if (version === DRAFT_PREVIEW) {
+    if (draftChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
+    version = STDLIB_PREVIEW;
+  }
   if (version === STDLIB_PREVIEW) {
     if (stdlibChanges.has(path)) return {path,key:`versions/${version}/${path}`,version};
     if (path === "ristretto/runtime/a58ab04bbbc7b0da-runner.core.wasm") return null;

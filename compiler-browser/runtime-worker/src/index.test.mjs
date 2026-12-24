@@ -3,6 +3,48 @@ import assert from "node:assert/strict";
 import worker, {BASE_RUNTIME_PREFIX, BASE_RUNTIME_VERSION, PREVIOUS_RUNTIME_PREFIX, PREVIOUS_RUNTIME_VERSION, PARENTS, RUNTIME_PREFIX, RUNTIME_VERSION, resolveAsset} from "./index.mjs";
 
 const app = PARENTS[0];
+test("startup and Python bootstrap experiments are separate immutable pins", async () => {
+  const parent="/versions/a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e/";
+  const start="/versions/172a5e337bd6128b958f714ac211157fcbdf8322692306ad45743580f1dbc69e/";
+  const python="/versions/5acd30ccfe7ca9e580245d84cebb9b20890b28801ade10c14f2add25f769d01c/";
+  const native="bountyforge/vendor/browsercc/dist/index.js";
+  const java="ristretto/bountyforge/teavm-2837d19af47b34277bc9999d42e90b9bc8b3b8e732dbb3ed7df07d75434f4ea6/worker.mjs";
+  const image="bountyforge/python-bootstrap.9021b9b4da29fb7f.gzip-bin";
+  for(const [prefix,paths] of [[start,[native,java,"runtime-inventory.json"]],
+    [python,[image,"bountyforge/worker.mjs","bountyforge/python-bootstrap-image.mjs","runtime-inventory.json"]]]){
+    for(const path of paths){
+      assert.equal(resolveAsset(prefix+path).key,prefix.slice(1)+path);
+      assert.equal((await worker.fetch(request(prefix+path),envFor({[RUNTIME_PREFIX+path]:"stale"}))).status,404);
+    }
+  }
+  assert.deepEqual(resolveAsset(python+native),resolveAsset(parent+native));
+  assert.deepEqual(resolveAsset(python+java),resolveAsset(parent+java));
+  assert.deepEqual(resolveAsset(start+"bountyforge/worker.mjs"),resolveAsset(parent+"bountyforge/worker.mjs"));
+  assert.equal(resolveAsset("/"+native).key,RUNTIME_PREFIX+native);
+});
+test("native PCH preview pins the compiler bridge without changing the default", async () => {
+  const path="bountyforge/vendor/browsercc/dist/index.js";
+  const prefix="/versions/93c6b978ba932b09f0e4466141be9896b5eb17c0b9c15790764ca0a94743ecb6/";
+  const parent="/versions/a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e/";
+  for (const changed of [path,"runtime-inventory.json"]) {
+    assert.equal(resolveAsset(prefix+changed).key,prefix.slice(1)+changed);
+    assert.equal((await worker.fetch(request(prefix+changed),envFor({[RUNTIME_PREFIX+changed]:"stale"}))).status,404);
+  }
+  assert.deepEqual(resolveAsset(prefix+"ristretto/assets/index-output-recovery.js"),resolveAsset(parent+"ristretto/assets/index-output-recovery.js"));
+  assert.equal(resolveAsset("/"+path).key,RUNTIME_PREFIX+path);
+});
+test("draft preview pins changed assets and inherits verified parent assets", async () => {
+  const prefix = "/versions/a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e/";
+  const parent = "/versions/7726fdb3a929e0135a82f957851153f50e9f5a8f3a6e7db33a18d931d259d702/";
+  for (const path of ["runtime-inventory.json", "ristretto/assets/index-output-recovery.js"]) {
+    assert.equal(resolveAsset(prefix+path).key, prefix.slice(1)+path);
+    assert.equal((await worker.fetch(request(prefix+path),envFor({[parent.slice(1)+path]:"stale"}))).status,404);
+  }
+  for (const path of ["bountyforge/frame.mjs","ristretto/runtime/991ca995e3b3cc96-runner.core.wasm"]) {
+    assert.deepEqual(resolveAsset(prefix+path), resolveAsset(parent+path));
+  }
+  assert.equal(resolveAsset(prefix+"ristretto/runtime/a58ab04bbbc7b0da-runner.core.wasm"),null);
+});
 test("JDK warmup preview cannot serve an earlier VM core or fall back for changed assets", async () => {
   const prefix = "/versions/7726fdb3a929e0135a82f957851153f50e9f5a8f3a6e7db33a18d931d259d702/";
   assert.equal(resolveAsset(prefix+"ristretto/runtime/a58ab04bbbc7b0da-runner.core.wasm"),null);
@@ -238,4 +280,88 @@ test("allows the documented production Pages origin without allowing lookalikes"
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), production);
   assert.ok(response.headers.get("Content-Security-Policy").includes(production));
+});
+
+test("starter artifact preview pins complete changed inventory and inherits only verified parent", async () => {
+  const prefix="/versions/d0bc5db462d82922cb236719bd86dba4a7294ffc77b61c8e205a1459cd2f8316/";
+  const paths=[
+  "runtime-inventory.json",
+  "bountyforge/frame.mjs",
+  "ristretto/assets/index-output-recovery.js",
+  "bountyforge/starter-artifact-loader.mjs",
+  "bountyforge/starter-artifacts/4817dc40e0a8352b67add4ea0a00dd9c4fb51ca37d6ca9a9009d5bb66bcafdf9.wasm",
+  "bountyforge/starter-artifacts/268e7082b3491f48c9b1b9220872b999d7a72520d045b2995e60eca2d8908ab4.wasm",
+  "bountyforge/starter-artifacts/1ab8494f15be6b3ff87de44499742122ec969e9e69f4c70e2b187b1e7fddd3be.wasm",
+  "bountyforge/starter-artifacts/59da4066053352078054f56c7875a5cb1214213dcb6e29ad8b97283cce3371e9.wasm",
+  "bountyforge/starter-artifacts/412194f3912d6f0eb72a42fcc34eb43e6960ccc77caa8a2651c37098aa98ed43.json",
+  "bountyforge/starter-artifacts/4fe1d149f71fc800c26bd4ec2875eb4c6c0e32c8c9fc8f17528bdf4bd3581e6d.json"
+];
+  for(const path of paths){
+    assert.equal(resolveAsset(prefix+path).key,prefix.slice(1)+path);
+    assert.equal((await worker.fetch(request(prefix+path),envFor({[RUNTIME_PREFIX+path]:"stale"}))).status,404);
+  }
+  const inherited="bountyforge/worker.mjs";
+  assert.deepEqual(resolveAsset(prefix+inherited),resolveAsset("/versions/a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e/"+inherited));
+  assert.equal(resolveAsset("/bountyforge/frame.mjs").key,RUNTIME_PREFIX+"bountyforge/frame.mjs");
+});
+
+test("combined preview pins Python and merged frame, inherits starter artifacts", async () => {
+  const combined="/versions/1ed587377da465cc0230b8ccbe5c0d91f1758f8d7d01cb7b1de925860b6c30f3/";
+  const standalone="/versions/a16da637984b750df3534cba418afaa85120fb5cc2bcc035740f660da31b049d/";
+  const starter="/versions/d0bc5db462d82922cb236719bd86dba4a7294ffc77b61c8e205a1459cd2f8316/";
+  for(const [prefix,paths] of [[combined,["bountyforge/frame.mjs", "bountyforge/worker.mjs", "bountyforge/python-bootstrap-image.mjs", "bountyforge/python-bootstrap.9021b9b4da29fb7f.gzip-bin", "bountyforge/python-wasm-module.mjs", "bountyforge/vendor/pyodide/pyodide.mjs", "runtime-inventory.json"]],[standalone,["bountyforge/frame.mjs", "bountyforge/worker.mjs", "bountyforge/python-bootstrap-image.mjs", "bountyforge/python-wasm-module.mjs", "bountyforge/vendor/pyodide/pyodide.mjs", "runtime-inventory.json"]]])for(const path of paths){
+    assert.equal(resolveAsset(prefix+path).key,prefix.slice(1)+path);
+    assert.equal((await worker.fetch(request(prefix+path),envFor({[RUNTIME_PREFIX+path]:"stale"}))).status,404);
+  }
+  const artifact="bountyforge/starter-artifacts/4817dc40e0a8352b67add4ea0a00dd9c4fb51ca37d6ca9a9009d5bb66bcafdf9.wasm";
+  assert.deepEqual(resolveAsset(combined+artifact),resolveAsset(starter+artifact));
+  assert.equal(resolveAsset("/bountyforge/frame.mjs").key,RUNTIME_PREFIX+"bountyforge/frame.mjs");
+});
+
+test("Java SDK preview fails closed on missing changed assets and inherits combined runtime", async () => {
+  const prefix="/versions/3e578b894f0f083f9f0f13bf4ca490047ea198c8a7673fb7f41f74f46cb468ee/";
+  const parent="/versions/1ed587377da465cc0230b8ccbe5c0d91f1758f8d7d01cb7b1de925860b6c30f3/";
+  for (const path of [
+  "ristretto/bountyforge/teavm-2837d19af47b34277bc9999d42e90b9bc8b3b8e732dbb3ed7df07d75434f4ea6/vendor/compiler.js",
+  "ristretto/bountyforge/teavm-2837d19af47b34277bc9999d42e90b9bc8b3b8e732dbb3ed7df07d75434f4ea6/worker.mjs",
+  "ristretto/bountyforge/teavm-2837d19af47b34277bc9999d42e90b9bc8b3b8e732dbb3ed7df07d75434f4ea6/verified-sdk-stream.mjs",
+  "runtime-inventory.json"
+]) {
+    assert.equal(resolveAsset(prefix+path).key,prefix.slice(1)+path);
+    assert.equal((await worker.fetch(request(prefix+path),envFor({[RUNTIME_PREFIX+path]:"stale"}))).status,404);
+    assert.equal(await (await worker.fetch(request(prefix+path),envFor({[prefix.slice(1)+path]:"new"}))).text(),"new");
+  }
+  for (const path of ["bountyforge/frame.mjs","bountyforge/worker.mjs","ristretto/runtime/991ca995e3b3cc96-runner.core.wasm"]) {
+    assert.deepEqual(resolveAsset(prefix+path),resolveAsset(parent+path));
+  }
+  assert.equal(resolveAsset("/bountyforge/frame.mjs").key,RUNTIME_PREFIX+"bountyforge/frame.mjs");
+});
+
+test("Python overlapping instantiation preview pins loader and worker without falling back to stale assets", async () => {
+  const prefix="/versions/53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3/";
+  const parent="/versions/3e578b894f0f083f9f0f13bf4ca490047ea198c8a7673fb7f41f74f46cb468ee/";
+  for (const path of ["runtime-inventory.json","bountyforge/worker.mjs","bountyforge/vendor/pyodide/pyodide.mjs"]) {
+    assert.equal(resolveAsset(prefix+path).key,prefix.slice(1)+path);
+    assert.equal((await worker.fetch(request(prefix+path),envFor({[RUNTIME_PREFIX+path]:"stale"}))).status,404);
+    assert.equal(await (await worker.fetch(request(prefix+path),envFor({[prefix.slice(1)+path]:"new"}))).text(),"new");
+  }
+  for (const path of ["bountyforge/frame.mjs","bountyforge/python-wasm-module.mjs","ristretto/runtime/991ca995e3b3cc96-runner.core.wasm"]) {
+    assert.deepEqual(resolveAsset(prefix+path),resolveAsset(parent+path));
+  }
+  assert.equal(resolveAsset("/bountyforge/frame.mjs").key,RUNTIME_PREFIX+"bountyforge/frame.mjs");
+});
+
+
+test("C++ PCH preview fails closed for changed assets and inherits Python and Java previews", async () => {
+  const preview="/versions/1314d93e39f7a86449007baf22cc2712f8c8ca6df0ea8e4de152b00bad7e6c0b/";
+  const parent="/versions/53136c1d5f9a83be544e61c09a7e2d829af5933a3d1da8ecbd08763316132ba3/";
+  for(const path of ["runtime-inventory.json","bountyforge/vendor/browsercc/dist/index.js"]) {
+    assert.equal(resolveAsset(preview+path).key,preview.slice(1)+path);
+    assert.equal((await worker.fetch(request(preview+path),envFor({[RUNTIME_PREFIX+path]:"stale"}))).status,404);
+    assert.equal(await (await worker.fetch(request(preview+path),envFor({[preview.slice(1)+path]:"new"}))).text(),"new");
+  }
+  for(const path of ["bountyforge/frame.mjs","bountyforge/worker.mjs","bountyforge/vendor/pyodide/pyodide.mjs","ristretto/assets/index-output-recovery.js"]) {
+    assert.deepEqual(resolveAsset(preview+path),resolveAsset(parent+path));
+  }
+  assert.equal(resolveAsset("/bountyforge/frame.mjs").key,RUNTIME_PREFIX+"bountyforge/frame.mjs");
 });

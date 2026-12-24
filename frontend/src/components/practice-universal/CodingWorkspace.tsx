@@ -271,6 +271,7 @@ function CodingWorkspaceSession({
   const abortRef = useRef<AbortController | null>(null);
   const precompileAbortRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
+  const scheduledDraftLanguage = useRef<string | undefined>(undefined);
   const executionVersionRef = useRef(0);
   const submissionInFlightRef = useRef(false);
 
@@ -284,66 +285,41 @@ function CodingWorkspaceSession({
     precompileAbortRef.current = null;
     const nativeLanguage = currentLanguage === "c" || currentLanguage === "cpp";
     const javaLanguage = currentLanguage === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
-    if (javaLanguage) {
-      const controller = new AbortController();
-      precompileAbortRef.current = controller;
-      setRuntimeProgress(null);
-      setRuntimeStatus("Preparing Java locally while you edit…");
-      const timer = window.setTimeout(() => {
-        precompileTimerRef.current = undefined;
-        void prepareBrowserRuntime("java", controller.signal, progress => {
-          if (precompileAbortRef.current !== controller || controller.signal.aborted) return;
-          if (progress.total > 0) setRuntimeProgress(progress);
-        })
-          .then(() => {
-            if (precompileAbortRef.current === controller && !controller.signal.aborted) {
-              setRuntimeProgress(null);
-              setRuntimeStatus("Java runtime ready.");
-            }
-          })
-          .catch(() => {
-            if (precompileAbortRef.current === controller && !controller.signal.aborted) {
-              setRuntimeProgress(null);
-              setRuntimeStatus("Java preparation failed. Run to retry.");
-            }
-          })
-          .finally(() => { if (precompileAbortRef.current === controller) precompileAbortRef.current = null; });
-      }, 1200);
-      precompileTimerRef.current = timer;
-      return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
-    }
-    if (!nativeLanguage || !browserCompilerEnabled(currentLanguage)) return;
+    if ((!nativeLanguage && !javaLanguage) || !browserCompilerEnabled(currentLanguage)) return;
     let source = code;
     if (!isStandaloneProgram(currentLanguage, source)) {
       const contract = parseFunctionContract(configuration.browserFunction);
-      if (!contract || (functionName && contract.name !== functionName) ||
-          !supportsFunctionContract(currentLanguage, contract) || !testCases.length) return;
-      try {
-        // The harness keeps the wrapper source stable and puts each sample's
-        // values on stdin, so compiling the first visible case prewarms every
-        // later case without sharing student execution state.
-        source = buildFunctionProgram(currentLanguage, code, contract, testCases[0].input).code;
-      } catch { return; }
+      if (contract && (!functionName || contract.name === functionName) &&
+          supportsFunctionContract(currentLanguage, contract) && testCases.length) {
+        try {
+          // The wrapper is source-stable across visible stdin test cases.
+          source = buildFunctionProgram(currentLanguage, code, contract, testCases[0].input).code;
+        } catch { /* A malformed draft remains runnable through the normal path. */ }
+      }
     }
-    if (!isStandaloneProgram(currentLanguage, source)) return;
+    const draftReady = isStandaloneProgram(currentLanguage, source);
     const controller = new AbortController();
     precompileAbortRef.current = controller;
-    const label = currentLanguage === "cpp" ? "C++" : "C";
+    const label = javaLanguage ? "Java" : currentLanguage === "cpp" ? "C++" : "C";
     setRuntimeProgress(null);
-    setRuntimeStatus(`Preparing this ${label} draft locally while you edit…`);
+    setRuntimeStatus(draftReady ? `Preparing this ${label} draft locally while you edit…` : `Preparing ${label} runtime…`);
+    const delay = scheduledDraftLanguage.current === currentLanguage ? 400 : 0;
     const timer = window.setTimeout(() => {
+      scheduledDraftLanguage.current = currentLanguage;
       precompileTimerRef.current = undefined;
-      void precompileBrowserCode(currentLanguage, source, controller.signal, (progress) => {
+      const onProgress = (progress: RuntimeProgress) => {
         if (precompileAbortRef.current !== controller || controller.signal.aborted) return;
         if (progress.loaded === progress.total) {
           setRuntimeProgress(null);
-          setRuntimeStatus(`Compiling ${label} draft…`);
+          setRuntimeStatus(draftReady ? `Compiling ${label} draft…` : `Initializing ${label} runtime…`);
         } else setRuntimeProgress(progress);
-      })
-        .then(() => {
+      };
+      void (draftReady ? precompileBrowserCode(currentLanguage, source, controller.signal, onProgress) :
+        prepareBrowserRuntime(currentLanguage, controller.signal, onProgress))
+        .then(status => {
           if (precompileAbortRef.current === controller && !controller.signal.aborted) {
             setRuntimeProgress(null);
-            setRuntimeStatus("Draft ready.");
+            setRuntimeStatus(status === "compiled" ? "Draft ready." : `${label} runtime ready.`);
           }
         })
         .catch(() => {
@@ -353,10 +329,17 @@ function CodingWorkspaceSession({
           }
         })
         .finally(() => { if (precompileAbortRef.current === controller) precompileAbortRef.current = null; });
-    }, 1200);
+    }, delay);
     precompileTimerRef.current = timer;
     return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
   }, [code, configuration.browserFunction, currentLanguage, functionName, testCases]);
+  useEffect(() => {
+    if (currentLanguage !== "python" || !browserCompilerEnabled(currentLanguage) ||
+        import.meta.env.VITE_BROWSER_PYTHON_PREWARM !== "true") return;
+    const controller = new AbortController();
+    void prepareBrowserRuntime("python", controller.signal).catch(() => {});
+    return () => controller.abort();
+  }, [currentLanguage]);
   const externalAttempts=studentState?.attempts,externalHints=studentState?.hintsUsed;
   useEffect(()=>{
     if(externalAttempts!==undefined)setAttemptCount(n=>Math.max(n,externalAttempts));

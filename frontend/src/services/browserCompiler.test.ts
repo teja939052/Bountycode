@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { precompileBrowserCode } from "./browserCompiler";
+import { precompileBrowserCode, prepareBrowserRuntime } from "./browserCompiler";
 
-it("cancels superseded draft compilation instead of blocking the next run", async () => {
+it("drains a posted superseded draft without destroying compiler initialization", async () => {
   const origin = "https://draft.example.net";
   vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN", origin);
   const sandbox = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "sandbox");
@@ -24,16 +24,18 @@ it("cancels superseded draft compilation instead of blocking the next run", asyn
     };
     const id = start();
     edit.abort("draft-edited");
-    await expect(first).rejects.toThrow("cancelled");
-    expect(frame.isConnected).toBe(false);
+    const rejected = expect(first).rejects.toThrow("cancelled");
     const second = precompileBrowserCode("cpp", "int main(){return 2;}");
     await Promise.resolve();
+    expect(frame.isConnected).toBe(true);
+    expect(post.mock.calls.at(-1)![0].id).toBe(id);
+    receive("precompiled", {id});
+    await rejected;
+    await Promise.resolve();
     const nextFrame = document.querySelector("iframe")!;
-    const nextSource = nextFrame.contentWindow!;
-    const nextPost = vi.spyOn(nextSource, "postMessage").mockImplementation(() => {});
-    const receiveNext = (type:string, extra = {}) => window.dispatchEvent(new MessageEvent("message", {
-      origin, source:nextSource, data:{protocol:"bountyforge-v1", type, ccSplitWorkers:true, ...extra}
-    }));
+    expect(nextFrame).toBe(frame);
+    const nextPost = post;
+    const receiveNext = receive;
     receiveNext("ready");
     const nextRequest = nextPost.mock.calls.at(-1)![0];
     expect(nextRequest.type).toBe("precompile");
@@ -41,7 +43,7 @@ it("cancels superseded draft compilation instead of blocking the next run", asyn
     expect(next).not.toBe(id);
     expect(nextRequest.code).toBe("int main(){return 2;}");
     receiveNext("precompiled", {id:next});
-    await second;
+    await expect(second).resolves.toBe("compiled");
     const third = precompileBrowserCode("c", "int main(){}");
     await Promise.resolve();
     receiveNext("ready");
@@ -53,6 +55,31 @@ it("cancels superseded draft compilation instead of blocking the next run", asyn
     if (sandbox) Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",sandbox);
     else Reflect.deleteProperty(HTMLIFrameElement.prototype,"sandbox");
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  }
+});
+it("retains the loading frame when an unsent preparation is superseded", async () => {
+  vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN", "https://loading.example.net");
+  const sandbox = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,"sandbox");
+  Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",{configurable:true,value:{add:vi.fn()}});
+  try {
+    const edit = new AbortController();
+    const first = prepareBrowserRuntime("cpp",edit.signal);
+    await Promise.resolve();
+    const frame = document.querySelector("iframe")!;
+    edit.abort("draft-edited");
+    await expect(first).rejects.toThrow("cancelled");
+    expect(frame.isConnected).toBe(true);
+    const close = new AbortController();
+    const second = precompileBrowserCode("cpp","int main(){return 1;}",close.signal);
+    await Promise.resolve();
+    expect(document.querySelector("iframe")).toBe(frame);
+    close.abort();
+    await expect(second).rejects.toThrow("cancelled");
+    expect(frame.isConnected).toBe(false);
+  } finally {
+    if(sandbox) Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",sandbox);
+    else Reflect.deleteProperty(HTMLIFrameElement.prototype,"sandbox");
     vi.unstubAllEnvs();
   }
 });
@@ -96,4 +123,51 @@ describe("browser compiler trust boundary", () => {
     expect(() => visiblePracticeCases(Array(21).fill({input:"",expected:""}))).toThrow();
     expect(visiblePracticeCases([{input:"",expected:""}])).toHaveLength(1);
   });
+});
+
+it("requests exact Java draft compilation only from a compatible split runtime", async () => {
+  const origin = "https://java-draft.example.net";
+  vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN", origin);
+  vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS", "true");
+  vi.stubEnv("VITE_BROWSER_JAVA_PREWARM", "true");
+  const sandbox = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "sandbox");
+  Object.defineProperty(HTMLIFrameElement.prototype, "sandbox", {configurable:true, value:{add:vi.fn()}});
+  const code = "public class Main { public static void main(String[] args) {} }";
+  try {
+    const unsupported = precompileBrowserCode("java", code);
+    await Promise.resolve();
+    const frame = document.querySelector("iframe")!;
+    const source = frame.contentWindow!;
+    const post = vi.spyOn(source, "postMessage").mockImplementation(() => {});
+    const receive = (type:string, extra = {}) => window.dispatchEvent(new MessageEvent("message",{
+      origin,source,data:{protocol:"bountyforge-v1",type,...extra}
+    }));
+    receive("ready",{javaSplitWorkers:true});
+    const fallback = post.mock.calls.at(-1)![0];
+    expect(fallback).toMatchObject({type:"prefetch",language:"java"});
+    expect(fallback).not.toHaveProperty("code");
+    receive("prefetch-ready",{id:fallback.id});
+    await expect(unsupported).resolves.toBe("runtime-ready");
+    expect(post.mock.calls.some(([message])=>message.type==="precompile")).toBe(false);
+    expect(frame.isConnected).toBe(true);
+    const supported = precompileBrowserCode("java", code);
+    await Promise.resolve();
+    receive("ready",{javaSplitWorkers:true,javaDraftCompile:true});
+    const request = post.mock.calls.at(-1)![0];
+    expect(request).toMatchObject({type:"precompile",language:"java",code,stdin:""});
+    receive("precompiled",{id:request.id});
+    await expect(supported).resolves.toBe("compiled");
+    // Remove the pooled frame after a simulated runtime failure.
+    const failed = precompileBrowserCode("java",code);
+    await Promise.resolve();
+    receive("ready",{javaDraftCompile:true});
+    receive("unavailable",{id:post.mock.calls.at(-1)![0].id});
+    await expect(failed).rejects.toThrow("failed");
+    expect(frame.isConnected).toBe(false);
+  } finally {
+    if (sandbox) Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",sandbox);
+    else Reflect.deleteProperty(HTMLIFrameElement.prototype,"sandbox");
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  }
 });

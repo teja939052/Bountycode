@@ -161,16 +161,25 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
     const hello=()=>{if(!sent&&!settled&&(!lease.created||!lease.frame.contentDocument))lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"},origin);};
     const retry=window.setInterval(hello,1000);
     const timer = window.setTimeout(() => finish(new Error("Browser runtime preparation timed out.")), 240000);
-    const cancel = () => finish(new Error("Run cancelled."));
-    const finish = (error?: Error) => {
+    const cancel = () => {
+      // Preparing trusted assets is independent of the editor draft.
+      if (signal?.reason === "draft-edited") {
+        if (sent) return;
+        finish(new Error("Run cancelled."), false);
+        return;
+      }
+      finish(new Error("Run cancelled."));
+    };
+    const finish = (error?: Error, discard = Boolean(error)) => {
       if (settled) return;
       settled = true;
       window.clearTimeout(timer);
       window.clearInterval(retry);
       window.removeEventListener("message", receive);
       signal?.removeEventListener("abort", cancel);
-      lease.release(Boolean(error));
-      if (error) reject(error); else resolve();
+      lease.release(discard);
+      if (signal?.aborted) reject(new Error("Run cancelled."));
+      else if (error) reject(error); else resolve();
     };
     const receive = (event: MessageEvent) => {
       if (event.origin !== origin || event.source !== lease.frame.contentWindow || event.data?.protocol !== "bountyforge-v1") return;
@@ -185,7 +194,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
       if (!sent || event.data.id !== id) return;
       if (event.data.type === "prefetch-ready") finish();
       else if (event.data.type === "prefetch-failed") finish(new Error("Browser runtime preparation failed."));
-      else if (event.data.type === "runtime-progress" &&
+      else if (event.data.type === "runtime-progress" && !signal?.aborted &&
           Number.isInteger(event.data.loaded) && Number.isInteger(event.data.total) &&
           event.data.loaded >= 0 && event.data.loaded <= event.data.total) {
         onProgress?.({
@@ -203,22 +212,23 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
     if (signal?.aborted) finish(new Error("Run cancelled."));
   }));
 }
-// Compile the current native draft during an editor idle window. The runtime
+// Compile the current native or static Java draft during an editor idle window. The runtime
 // stores only verified output bytes keyed by the exact source, so Run can skip
 // Clang/LLD when the student has paused editing. This is best-effort UX work:
 // An edit supersedes a draft. A posted compile must drain before we reuse
 // the frame, but a queued obsolete draft can be cancelled immediately.
-export function precompileBrowserCode(language: string, code: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
-  if ((language !== "c" && language !== "cpp") || !isStandaloneProgram(language, code)) return Promise.resolve();
+export function precompileBrowserCode(language: string, code: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<"compiled" | "runtime-ready" | "not-needed"> {
+  if (!(language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) || !isStandaloneProgram(language, code)) return Promise.resolve("not-needed");
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
-  if (code.length > 120000) return Promise.resolve();
+  if (code.length > 120000) return Promise.resolve("not-needed");
   const base = compilerBaseUrl(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   const origin = new URL(base).origin;
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
-  return acquireFrame(base, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
+  return acquireFrame(base, language, true, signal).then(lease => new Promise<"compiled" | "runtime-ready">((resolve, reject) => {
     let settled = false;
     let sent = false;
+    let runtimeOnly = false;
     let handshakeTimer: number | undefined;
     let helloRetry: number | undefined;
     const finish = (error?: Error, discard = Boolean(error)) => {
@@ -230,9 +240,17 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
       signal?.removeEventListener("abort", cancel);
       lease.release(discard);
       if (signal?.aborted) reject(new Error("Run cancelled."));
-      else if (error) reject(error); else resolve();
+      else if (error) reject(error); else resolve(runtimeOnly ? "runtime-ready" : "compiled");
     };
     const cancel = () => {
+      // An editor change invalidates this exact draft, not the trusted compiler.
+      // Drain a posted request under its existing deadline. The next request
+      // still obtains the exclusive frame lease and its own exact source key.
+      if (signal?.reason === "draft-edited") {
+        if (sent) return;
+        finish(new Error("Run cancelled."), false);
+        return;
+      }
       finish(new Error("Run cancelled."));
     };
     const hello = () => {
@@ -243,28 +261,33 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
     const receive = (event: MessageEvent) => {
       if (event.origin !== origin || event.source !== lease.frame.contentWindow || event.data?.protocol !== "bountyforge-v1") return;
       if (event.data.type === "ready" && !sent) {
-        if (event.data.ccSplitWorkers !== true) { finish(new Error("Native compiler split workers are unavailable.")); return; }
+        if (language === "java" && event.data.javaDraftCompile !== true) {
+          if (event.data.javaSplitWorkers !== true) { finish(new Error("Java preparation requires the split runtime.")); return; }
+          runtimeOnly = true;
+        }
+        if (language !== "java" && event.data.ccSplitWorkers !== true) { finish(new Error("Native compiler split workers are unavailable.")); return; }
         sent = true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         if (helloRetry !== undefined) clearInterval(helloRetry);
         handshakeTimer = window.setTimeout(() => finish(new Error("Draft compilation timed out.")), FRAME_QUEUE_DEADLINE_MS);
-        lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1", type:"precompile", id, language, code, stdin:""}, origin);
+        lease.frame.contentWindow?.postMessage(runtimeOnly ? {protocol:"bountyforge-v1",type:"prefetch",id,language} :
+          {protocol:"bountyforge-v1", type:"precompile", id, language, code, stdin:""}, origin);
         return;
       }
       if (!sent || event.data.id !== id) return;
-      if (event.data.type === "runtime-progress" &&
+      if (event.data.type === "runtime-progress" && !signal?.aborted &&
           Number.isInteger(event.data.loaded) && Number.isInteger(event.data.total) &&
           event.data.loaded >= 0 && event.data.loaded <= event.data.total) {
         onProgress?.({loaded: event.data.loaded, total: event.data.total,
           cached: typeof event.data.cached === "boolean" ? event.data.cached : undefined});
         return;
       }
-      if (event.data.type === "precompiled") finish();
+      if ((!runtimeOnly && event.data.type === "precompiled") || (runtimeOnly && event.data.type === "prefetch-ready")) finish();
       else if (event.data.type === "result" && event.data.result?.exit_code !== 124 &&
                typeof event.data.result?.compile_error === "string" && event.data.result.compile_error.length) {
         finish(new Error("Draft contains compiler diagnostics."), false);
       }
-      else if (event.data.type === "unavailable" || event.data.type === "result") finish(new Error("Draft precompilation failed."));
+      else if (event.data.type === "unavailable" || event.data.type === "result" || event.data.type === "prefetch-failed") finish(new Error("Draft precompilation failed."));
     };
     handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize.")), 60000);
     window.addEventListener("message", receive);

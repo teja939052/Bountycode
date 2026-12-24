@@ -1,0 +1,2423 @@
+{
+  "scope": "Local Chromium 158, all requests served from verified local inventory with no outgoing requests, no real CDN or mobile measurements. Fresh context per language; semantic edits change both source and stdout; no preparation lead. C/C++/Java starter smoke is exact-source only.",
+  "decision": "Keep final combined and Python-only previews explicit opt-in. Native driver plan and raw image regress cold latency; reject promotion. Python edited repeat p95 passed 1s gate but true cold did not. Java cold remains seconds.",
+  "verified_assets": 118,
+  "unit_tests": {
+    "passed": 94,
+    "skipped": 1,
+    "failed": 0
+  },
+  "runs": {
+    "python_base_10": {
+      "configuration": {
+        "version": "5acd30ccfe7ca9e580245d84cebb9b20890b28801ade10c14f2add25f769d01c",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 10,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 1063.0999999999767,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.015600000000093133,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 722.6999999999534,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.013799999999930151,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 2,
+          "ms": 901.9000000000233,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.013399999999906868,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 3,
+          "ms": 928.5,
+          "result": {
+            "success": true,
+            "stdout": "49/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.023199999999953435,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 4,
+          "ms": 742.8000000000466,
+          "result": {
+            "success": true,
+            "stdout": "51/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.016399999999906868,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 5,
+          "ms": 810.7999999999302,
+          "result": {
+            "success": true,
+            "stdout": "53/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.012100000000093132,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 6,
+          "ms": 732.5999999999767,
+          "result": {
+            "success": true,
+            "stdout": "55/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.012400000000023283,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 7,
+          "ms": 807.6000000000931,
+          "result": {
+            "success": true,
+            "stdout": "57/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.06659999999997672,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 8,
+          "ms": 760.2999999999302,
+          "result": {
+            "success": true,
+            "stdout": "59/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.017199999999953433,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 9,
+          "ms": 738.1999999999534,
+          "result": {
+            "success": true,
+            "stdout": "61/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.017,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 10,
+          "ms": 819.4000000000233,
+          "result": {
+            "success": true,
+            "stdout": "63/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0165,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "python",
+          "firstMs": 1063.0999999999767,
+          "warmMs": [
+            722.6999999999534,
+            901.9000000000233,
+            928.5,
+            742.8000000000466,
+            810.7999999999302,
+            732.5999999999767,
+            807.6000000000931,
+            760.2999999999302,
+            738.1999999999534,
+            819.4000000000233
+          ],
+          "p95Ms": 928.5,
+          "blocked": []
+        }
+      ]
+    },
+    "python_early_first": {
+      "configuration": {
+        "version": "cc26aa8c6d775805ab2663f0bec2e8ec04bf37d84d8ca6bfb2d6ceb8da601e66",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 3,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 2557.5,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.02979999999993015,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 897.1999999999534,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.00820000000006985,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 2,
+          "ms": 702.9000000000233,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.012,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 3,
+          "ms": 447.5999999999767,
+          "result": {
+            "success": true,
+            "stdout": "49/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.008399999999906867,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "python",
+          "firstMs": 2557.5,
+          "warmMs": [
+            897.1999999999534,
+            702.9000000000233,
+            447.5999999999767
+          ],
+          "p95Ms": 897.1999999999534,
+          "blocked": []
+        }
+      ]
+    },
+    "python_early_repeat": {
+      "configuration": {
+        "version": "cc26aa8c6d775805ab2663f0bec2e8ec04bf37d84d8ca6bfb2d6ceb8da601e66",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 3,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 1147.0999999999767,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.023300000000046565,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 377.20000000006985,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.00820000000006985,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 2,
+          "ms": 411.30000000004657,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.006700000000069849,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 3,
+          "ms": 486.4000000000233,
+          "result": {
+            "success": true,
+            "stdout": "49/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.005599999999976717,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "python",
+          "firstMs": 1147.0999999999767,
+          "warmMs": [
+            377.20000000006985,
+            411.30000000004657,
+            486.4000000000233
+          ],
+          "p95Ms": 486.4000000000233,
+          "blocked": []
+        }
+      ]
+    },
+    "python_stream": {
+      "configuration": {
+        "version": "1866c99a82252e274be062e008d0adc48f1cf27f92f6e90b2e5ab4a17f170af4",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 10,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 1508.1999999999534,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.022300000000046567,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 0,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 359.0999999999767,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.007400000000023283,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 2,
+          "ms": 305.0999999999767,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.005,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 3,
+          "ms": 351,
+          "result": {
+            "success": true,
+            "stdout": "49/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.007400000000023283,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 4,
+          "ms": 431.10000000009313,
+          "result": {
+            "success": true,
+            "stdout": "51/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.08080000000004657,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 1
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 5,
+          "ms": 289.70000000006985,
+          "result": {
+            "success": true,
+            "stdout": "53/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.004400000000023283,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 6,
+          "ms": 315.69999999995343,
+          "result": {
+            "success": true,
+            "stdout": "55/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.005899999999906868,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 7,
+          "ms": 449.29999999993015,
+          "result": {
+            "success": true,
+            "stdout": "57/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0051000000000931325,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 8,
+          "ms": 396.80000000004657,
+          "result": {
+            "success": true,
+            "stdout": "59/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.008400000000023283,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 9,
+          "ms": 541.6000000000931,
+          "result": {
+            "success": true,
+            "stdout": "61/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0155,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 10,
+          "ms": 425.69999999995343,
+          "result": {
+            "success": true,
+            "stdout": "63/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.012,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "python",
+          "firstMs": 1508.1999999999534,
+          "warmMs": [
+            359.0999999999767,
+            305.0999999999767,
+            351,
+            431.10000000009313,
+            289.70000000006985,
+            315.69999999995343,
+            449.29999999993015,
+            396.80000000004657,
+            541.6000000000931,
+            425.69999999995343
+          ],
+          "p95Ms": 541.6000000000931,
+          "blocked": []
+        }
+      ]
+    },
+    "python_verified_before_fallback_hardening": {
+      "configuration": {
+        "version": "93f36ce66bf5f0784b51c6d61fbdc92b8c3357d8b590e1a4045415001a905982",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 10,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 1546.8000000000466,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.017800000000046567,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 0,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 406.60000000009313,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0085,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 2,
+          "ms": 672,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.009899999999906867,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 3,
+          "ms": 764.8000000000466,
+          "result": {
+            "success": true,
+            "stdout": "49/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0125,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 4,
+          "ms": 499.69999999995343,
+          "result": {
+            "success": true,
+            "stdout": "51/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.005,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 5,
+          "ms": 689.4000000000233,
+          "result": {
+            "success": true,
+            "stdout": "53/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.012400000000023283,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 6,
+          "ms": 366.5999999999767,
+          "result": {
+            "success": true,
+            "stdout": "55/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.009099999999976717,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 7,
+          "ms": 417.5999999999767,
+          "result": {
+            "success": true,
+            "stdout": "57/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0055,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 8,
+          "ms": 371.80000000004657,
+          "result": {
+            "success": true,
+            "stdout": "59/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.006099999999976717,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 9,
+          "ms": 489.30000000004657,
+          "result": {
+            "success": true,
+            "stdout": "61/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.009199999999953435,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 10,
+          "ms": 539.9000000000233,
+          "result": {
+            "success": true,
+            "stdout": "63/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.006,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "python",
+          "firstMs": 1546.8000000000466,
+          "warmMs": [
+            406.60000000009313,
+            672,
+            764.8000000000466,
+            499.69999999995343,
+            689.4000000000233,
+            366.5999999999767,
+            417.5999999999767,
+            371.80000000004657,
+            489.30000000004657,
+            539.9000000000233
+          ],
+          "p95Ms": 764.8000000000466,
+          "blocked": []
+        }
+      ]
+    },
+    "python_raw_rejected": {
+      "configuration": {
+        "version": "5c480ae397c8c8fe15b15cffd4905392331c2ef67fc64d91944b57ec949399ec",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 3,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 2756.1999999999534,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.01970000000006985,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 0,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 580.9000000000233,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.009799999999930151,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 2,
+          "ms": 531.5,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0085,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 3,
+          "ms": 574.4000000000233,
+          "result": {
+            "success": true,
+            "stdout": "49/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.015599999999976718,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "python",
+          "firstMs": 2756.1999999999534,
+          "warmMs": [
+            580.9000000000233,
+            531.5,
+            574.4000000000233
+          ],
+          "p95Ms": 580.9000000000233,
+          "blocked": []
+        }
+      ]
+    },
+    "native_driver_plans_rejected": {
+      "configuration": {
+        "version": "aee4e82595a7591af95ee092fd9617b8b349b45178e67573b4e96f5a58a206b6",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 2,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "c",
+          "index": 0,
+          "ms": 5356.800000000047,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 5.303799999999931,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 12,
+            "moduleInitializationMs": 67,
+            "browserccCompileAndLinkMs": 5128,
+            "runtimePreparationMs": 3775,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "trustedDriverPlanHit": 1,
+            "driverCacheHit": 1,
+            "driverMs": 1,
+            "clangSysrootMs": 92,
+            "clangCompileMs": 713,
+            "lldSysrootMs": 216,
+            "lldLinkMs": 142,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "c",
+          "index": 1,
+          "ms": 584.5,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.5838000000000466,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 0,
+            "moduleInitializationMs": 0,
+            "browserccCompileAndLinkMs": 549,
+            "runtimePreparationMs": 0,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "trustedDriverPlanHit": 1,
+            "driverCacheHit": 1,
+            "driverMs": 0,
+            "clangSysrootMs": 166,
+            "clangCompileMs": 127,
+            "lldSysrootMs": 162,
+            "lldLinkMs": 41,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "c",
+          "index": 2,
+          "ms": 447.30000000004657,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.4461999999999534,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 0,
+            "moduleInitializationMs": 0,
+            "browserccCompileAndLinkMs": 435,
+            "runtimePreparationMs": 2,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "trustedDriverPlanHit": 1,
+            "driverCacheHit": 1,
+            "driverMs": 0,
+            "clangSysrootMs": 164,
+            "clangCompileMs": 89,
+            "lldSysrootMs": 91,
+            "lldLinkMs": 41,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 0,
+          "ms": 7930.599999999977,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 7.888099999999977,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 4,
+            "moduleInitializationMs": 50,
+            "browserccCompileAndLinkMs": 7657,
+            "runtimePreparationMs": 1636,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "trustedDriverPlanHit": 1,
+            "driverCacheHit": 1,
+            "driverMs": 3,
+            "clangSysrootMs": 100,
+            "clangCompileMs": 4926,
+            "lldSysrootMs": 365,
+            "lldLinkMs": 451,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 1,
+          "ms": 3875.0999999999767,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 3.874099999999977,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 0,
+            "moduleInitializationMs": 0,
+            "browserccCompileAndLinkMs": 3854,
+            "runtimePreparationMs": 0,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "trustedDriverPlanHit": 1,
+            "driverCacheHit": 1,
+            "driverMs": 0,
+            "clangSysrootMs": 95,
+            "clangCompileMs": 3482,
+            "lldSysrootMs": 100,
+            "lldLinkMs": 130,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 2,
+          "ms": 3335.20000000007,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 3.3331999999999535,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 0,
+            "moduleInitializationMs": 0,
+            "browserccCompileAndLinkMs": 3319,
+            "runtimePreparationMs": 0,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "trustedDriverPlanHit": 1,
+            "driverCacheHit": 1,
+            "driverMs": 0,
+            "clangSysrootMs": 212,
+            "clangCompileMs": 2704,
+            "lldSysrootMs": 128,
+            "lldLinkMs": 154,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "c",
+          "firstMs": 5356.800000000047,
+          "warmMs": [
+            584.5,
+            447.30000000004657
+          ],
+          "p95Ms": 584.5,
+          "blocked": []
+        },
+        {
+          "language": "cpp",
+          "firstMs": 7930.599999999977,
+          "warmMs": [
+            3875.0999999999767,
+            3335.20000000007
+          ],
+          "p95Ms": 3875.0999999999767,
+          "blocked": []
+        }
+      ]
+    },
+    "native_baseline": {
+      "configuration": {
+        "version": "a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 2,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "c",
+          "index": 0,
+          "ms": 3583.100000000093,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 3.540400000000023,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 4,
+            "moduleInitializationMs": 48,
+            "browserccCompileAndLinkMs": 3419,
+            "runtimePreparationMs": 2058,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "driverCacheHit": 0,
+            "driverMs": 199,
+            "clangSysrootMs": 90,
+            "clangCompileMs": 578,
+            "lldSysrootMs": 288,
+            "lldLinkMs": 158,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "c",
+          "index": 1,
+          "ms": 458,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.4511999999999534,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 0,
+            "moduleInitializationMs": 0,
+            "browserccCompileAndLinkMs": 430,
+            "runtimePreparationMs": 0,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "driverCacheHit": 1,
+            "driverMs": 0,
+            "clangSysrootMs": 84,
+            "clangCompileMs": 84,
+            "lldSysrootMs": 149,
+            "lldLinkMs": 84,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "c",
+          "index": 2,
+          "ms": 394.5,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.3937000000000698,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 0,
+            "moduleInitializationMs": 0,
+            "browserccCompileAndLinkMs": 389,
+            "runtimePreparationMs": 0,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "driverCacheHit": 1,
+            "driverMs": 0,
+            "clangSysrootMs": 121,
+            "clangCompileMs": 64,
+            "lldSysrootMs": 111,
+            "lldLinkMs": 64,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 0,
+          "ms": 7372.300000000047,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 7.342600000000093,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 4,
+            "moduleInitializationMs": 30,
+            "browserccCompileAndLinkMs": 7156,
+            "runtimePreparationMs": 1631,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "driverCacheHit": 0,
+            "driverMs": 208,
+            "clangSysrootMs": 98,
+            "clangCompileMs": 4455,
+            "lldSysrootMs": 474,
+            "lldLinkMs": 259,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 1,
+          "ms": 3633.100000000093,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 3.6321999999999535,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 0,
+            "moduleInitializationMs": 0,
+            "browserccCompileAndLinkMs": 3601,
+            "runtimePreparationMs": 0,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "driverCacheHit": 1,
+            "driverMs": 1,
+            "clangSysrootMs": 92,
+            "clangCompileMs": 3239,
+            "lldSysrootMs": 112,
+            "lldLinkMs": 123,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 2,
+          "ms": 2895.1999999999534,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 2.89429999999993,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "chunkAndIntegrityMs": 0,
+            "moduleInitializationMs": 0,
+            "browserccCompileAndLinkMs": 2871,
+            "runtimePreparationMs": 0,
+            "wasmModuleCacheHits": 0,
+            "conservativeNativeSchedule": 0,
+            "driverCacheHit": 1,
+            "driverMs": 0,
+            "clangSysrootMs": 103,
+            "clangCompileMs": 2530,
+            "lldSysrootMs": 92,
+            "lldLinkMs": 103,
+            "programCacheHit": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "c",
+          "firstMs": 3583.100000000093,
+          "warmMs": [
+            458,
+            394.5
+          ],
+          "p95Ms": 458,
+          "blocked": []
+        },
+        {
+          "language": "cpp",
+          "firstMs": 7372.300000000047,
+          "warmMs": [
+            3633.100000000093,
+            2895.1999999999534
+          ],
+          "p95Ms": 3633.100000000093,
+          "blocked": []
+        }
+      ]
+    },
+    "combined_before_hardening": {
+      "configuration": {
+        "version": "1f65dcb9bc366d9e6eb982c489f501109f2b11bd537cb0aeb3860211613e03c1",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": false,
+        "semanticEdits": false,
+        "pause": 0,
+        "warmCount": 1,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "c",
+          "index": 0,
+          "ms": 156.19999999995343,
+          "result": {
+            "success": true,
+            "stdout": "42\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.10190000000002328,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 0,
+            "starterArtifactHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "c",
+          "index": 1,
+          "ms": 2.400000000023283,
+          "result": {
+            "success": true,
+            "stdout": "43\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0013999999999068677,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 0,
+          "ms": 116.10000000009313,
+          "result": {
+            "success": true,
+            "stdout": "1 2 3 4 \n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.07840000000002328,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 0,
+            "starterArtifactHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 1,
+          "ms": 2.300000000046566,
+          "result": {
+            "success": true,
+            "stdout": "1 2 3 4 \n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0013999999999068677,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 1666.0999999999767,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.017,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 0,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 572.1999999999534,
+          "result": {
+            "success": true,
+            "stdout": "43/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.006700000000069849,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "java",
+          "index": 0,
+          "ms": 7189,
+          "result": {
+            "success": true,
+            "stdout": "42\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 7.13540000000014,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "classCacheHit": 0,
+            "starterArtifactHit": 1,
+            "assetsMs": 1523,
+            "immutableModuleCount": 0,
+            "loadingMs": 1692,
+            "readyBeforeClaim": 0,
+            "executorPrepared": 0,
+            "executionJdkImageHit": 0,
+            "executionStage_execution-vm-init": 7024,
+            "executionStage_pristine-vm-claimed": 7024,
+            "executionStage_execution-vm-ready": 7025,
+            "executionLoadingMs": 5333,
+            "executionGuestPolls": 10,
+            "executionGuestYields": 5,
+            "executionGuestPollMs": 120,
+            "executionGuestYieldMs": 0,
+            "executionStage_execution-complete": 7135,
+            "runningMs": 111
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "java",
+          "index": 1,
+          "ms": 160.89999999990687,
+          "result": {
+            "success": true,
+            "stdout": "43\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.09269999999995343,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "assetsMs": 0,
+            "immutableModuleCount": 6,
+            "classCacheHit": 1,
+            "classCacheBytes": 530,
+            "compilerReused": 0,
+            "loadingMs": 0,
+            "readyBeforeClaim": 3,
+            "executorPrepared": 1,
+            "executionJdkImageHit": 1,
+            "executionModuleHits": 6,
+            "executionModuleMisses": 0,
+            "executionStage_execution-vm-init": 5,
+            "executionStage_pristine-vm-claimed": 5,
+            "executionStage_execution-vm-ready": 6,
+            "executionLoadingMs": 5,
+            "executionGuestPolls": 10,
+            "executionGuestYields": 4,
+            "executionGuestPollMs": 90,
+            "executionGuestYieldMs": 0,
+            "executionStage_execution-complete": 92,
+            "runningMs": 87
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "c",
+          "firstMs": 156.19999999995343,
+          "warmMs": [
+            2.400000000023283
+          ],
+          "p95Ms": 2.400000000023283,
+          "blocked": []
+        },
+        {
+          "language": "cpp",
+          "firstMs": 116.10000000009313,
+          "warmMs": [
+            2.300000000046566
+          ],
+          "p95Ms": 2.300000000046566,
+          "blocked": []
+        },
+        {
+          "language": "python",
+          "firstMs": 1666.0999999999767,
+          "warmMs": [
+            572.1999999999534
+          ],
+          "p95Ms": 572.1999999999534,
+          "blocked": []
+        },
+        {
+          "language": "java",
+          "firstMs": 7189,
+          "warmMs": [
+            160.89999999990687
+          ],
+          "p95Ms": 160.89999999990687,
+          "blocked": []
+        }
+      ]
+    },
+    "combined_final_python": {
+      "configuration": {
+        "version": "1ed587377da465cc0230b8ccbe5c0d91f1758f8d7d01cb7b1de925860b6c30f3",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": true,
+        "semanticEdits": true,
+        "pause": 0,
+        "warmCount": 10,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "python",
+          "index": 0,
+          "ms": 1615.5,
+          "result": {
+            "success": true,
+            "stdout": "42/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.018600000000093132,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 0,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 1,
+          "ms": 452.10000000009313,
+          "result": {
+            "success": true,
+            "stdout": "45/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.007199999999953434,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 2,
+          "ms": 448.60000000009313,
+          "result": {
+            "success": true,
+            "stdout": "47/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.004200000000186265,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 3,
+          "ms": 430.89999999990687,
+          "result": {
+            "success": true,
+            "stdout": "49/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.014199999999953434,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 4,
+          "ms": 356.89999999990687,
+          "result": {
+            "success": true,
+            "stdout": "51/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.006899999999906868,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 5,
+          "ms": 354.5,
+          "result": {
+            "success": true,
+            "stdout": "53/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.006200000000186265,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 6,
+          "ms": 478.80000000004657,
+          "result": {
+            "success": true,
+            "stdout": "55/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.012400000000139699,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 7,
+          "ms": 340.69999999995343,
+          "result": {
+            "success": true,
+            "stdout": "57/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.005099999999860301,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 8,
+          "ms": 363.30000000004657,
+          "result": {
+            "success": true,
+            "stdout": "59/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.007,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 9,
+          "ms": 422.70000000018626,
+          "result": {
+            "success": true,
+            "stdout": "61/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.007199999999953434,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "python",
+          "index": 10,
+          "ms": 404.0999999998603,
+          "result": {
+            "success": true,
+            "stdout": "63/1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.007,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "pythonSnapshotRestored": 1,
+            "pythonModuleReused": 1,
+            "runtimeInitializationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "python",
+          "firstMs": 1615.5,
+          "warmMs": [
+            452.10000000009313,
+            448.60000000009313,
+            430.89999999990687,
+            356.89999999990687,
+            354.5,
+            478.80000000004657,
+            340.69999999995343,
+            363.30000000004657,
+            422.70000000018626,
+            404.0999999998603
+          ],
+          "p95Ms": 478.80000000004657,
+          "blocked": []
+        }
+      ]
+    },
+    "combined_final_native_java": {
+      "configuration": {
+        "version": "1ed587377da465cc0230b8ccbe5c0d91f1758f8d7d01cb7b1de925860b6c30f3",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": false,
+        "semanticEdits": false,
+        "pause": 0,
+        "warmCount": 1,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "c",
+          "index": 0,
+          "ms": 103.89999999990687,
+          "result": {
+            "success": true,
+            "stdout": "42\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.05820000000018626,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 0,
+            "starterArtifactHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "c",
+          "index": 1,
+          "ms": 2.2999999998137355,
+          "result": {
+            "success": true,
+            "stdout": "43\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0015,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 0,
+          "ms": 129,
+          "result": {
+            "success": true,
+            "stdout": "1 2 3 4 \n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.06539999999990687,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 0,
+            "starterArtifactHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "cpp",
+          "index": 1,
+          "ms": 2.800000000046566,
+          "result": {
+            "success": true,
+            "stdout": "1 2 3 4 \n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.0016000000000931322,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "programCacheHit": 1,
+            "runtimePreparationMs": 0
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "java",
+          "index": 0,
+          "ms": 9283,
+          "result": {
+            "success": true,
+            "stdout": "42\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 9.251100000000093,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "classCacheHit": 0,
+            "starterArtifactHit": 1,
+            "assetsMs": 2104,
+            "immutableModuleCount": 0,
+            "loadingMs": 2330,
+            "readyBeforeClaim": 0,
+            "executorPrepared": 0,
+            "executionJdkImageHit": 0,
+            "executionStage_execution-vm-init": 9139,
+            "executionStage_pristine-vm-claimed": 9140,
+            "executionStage_execution-vm-ready": 9140,
+            "executionLoadingMs": 6810,
+            "executionGuestPolls": 10,
+            "executionGuestYields": 5,
+            "executionGuestPollMs": 126,
+            "executionGuestYieldMs": 0,
+            "executionStage_execution-complete": 9250,
+            "runningMs": 111
+          },
+          "preparation": null,
+          "oldPreparation": null
+        },
+        {
+          "language": "java",
+          "index": 1,
+          "ms": 180.80000000004657,
+          "result": {
+            "success": true,
+            "stdout": "43\n",
+            "stderr": "",
+            "exit_code": 0,
+            "execution_time": 0.10880000000004657,
+            "output_truncated": false,
+            "source": "browser-practice",
+            "verified": false
+          },
+          "profile": {
+            "assetsMs": 0,
+            "immutableModuleCount": 6,
+            "classCacheHit": 1,
+            "classCacheBytes": 530,
+            "compilerReused": 0,
+            "loadingMs": 0,
+            "readyBeforeClaim": 3,
+            "executorPrepared": 1,
+            "executionJdkImageHit": 1,
+            "executionModuleHits": 6,
+            "executionModuleMisses": 0,
+            "executionStage_execution-vm-init": 6,
+            "executionStage_pristine-vm-claimed": 6,
+            "executionStage_execution-vm-ready": 6,
+            "executionLoadingMs": 6,
+            "executionGuestPolls": 11,
+            "executionGuestYields": 4,
+            "executionGuestPollMs": 106,
+            "executionGuestYieldMs": 0,
+            "executionStage_execution-complete": 109,
+            "runningMs": 102
+          },
+          "preparation": null,
+          "oldPreparation": null
+        }
+      ],
+      "results": [
+        {
+          "language": "c",
+          "firstMs": 103.89999999990687,
+          "warmMs": [
+            2.2999999998137355
+          ],
+          "p95Ms": 2.2999999998137355,
+          "blocked": []
+        },
+        {
+          "language": "cpp",
+          "firstMs": 129,
+          "warmMs": [
+            2.800000000046566
+          ],
+          "p95Ms": 2.800000000046566,
+          "blocked": []
+        },
+        {
+          "language": "java",
+          "firstMs": 9283,
+          "warmMs": [
+            180.80000000004657
+          ],
+          "p95Ms": 180.80000000004657,
+          "blocked": []
+        }
+      ]
+    },
+    "combined_final_tamper": {
+      "configuration": {
+        "version": "1ed587377da465cc0230b8ccbe5c0d91f1758f8d7d01cb7b1de925860b6c30f3",
+        "browser": "158.0.8127.0",
+        "draft": false,
+        "edited": false,
+        "semanticEdits": false,
+        "pause": 0,
+        "warmCount": 3,
+        "firstLead": 0,
+        "firstEdit": 0,
+        "revision": "working-tree"
+      },
+      "observations": [
+        {
+          "language": "python",
+          "tamperedWasmRejected": true,
+          "observation": {
+            "error": "Error: Browser runtime unavailable. Your code is saved; try again."
+          }
+        }
+      ],
+      "results": [
+        {
+          "language": "python",
+          "tamperedWasmRejected": true,
+          "observation": {
+            "error": "Error: Browser runtime unavailable. Your code is saved; try again."
+          }
+        }
+      ]
+    }
+  }
+}

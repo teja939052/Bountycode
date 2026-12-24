@@ -9,6 +9,8 @@ test("TeaVM adapter recovers from diagnostics and internal failure without guest
   const root=await mkdtemp(join(tmpdir(),"bountyforge-adapter-"));
   const previousSelf=globalThis.self;
   const previousFetch=globalThis.fetch;
+  const previousProbe=globalThis.__sdkFetchStarted;
+  globalThis.__sdkFetchStarted=false;
   const messages=[];
   try {
     await mkdir(join(root,"vendor"));
@@ -17,6 +19,7 @@ test("TeaVM adapter recovers from diagnostics and internal failure without guest
     // A deterministic fake compiler tests the actual worker's lifecycle and
     // request protocol. This is deliberately not real Java certification.
     await writeFile(join(root,"vendor/compiler.js"), `
+      if(!globalThis.__sdkFetchStarted)throw Error("SDK download did not overlap compiler loading");
       export function createCompiler() {
         let source="", diagnostic;
         return {
@@ -34,7 +37,7 @@ test("TeaVM adapter recovers from diagnostics and internal failure without guest
       }
     `);
     globalThis.self={addEventListener(){},postMessage(message){messages.push(message)}};
-    globalThis.fetch=async()=>new Response(new Uint8Array([1,2,3]));
+    globalThis.fetch=async()=>{globalThis.__sdkFetchStarted=true;return new Response(new Uint8Array([1,2,3]));};
     await import(pathToFileURL(join(root,"worker.mjs")).href);
     const run=async(id,source,reuse=true)=>{
       await globalThis.self.onmessage({data:{id,source,backend:"js",reuse}});
@@ -58,6 +61,7 @@ test("TeaVM adapter recovers from diagnostics and internal failure without guest
   } finally {
     if(previousSelf===undefined)delete globalThis.self;else globalThis.self=previousSelf;
     globalThis.fetch=previousFetch;
+    if(previousProbe===undefined)delete globalThis.__sdkFetchStarted;else globalThis.__sdkFetchStarted=previousProbe;
     await rm(root,{recursive:true,force:true});
   }
 });

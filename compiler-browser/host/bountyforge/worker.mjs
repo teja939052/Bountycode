@@ -9,11 +9,34 @@ let runtimeCachePromise;
 let runtimeProgress;
 let pyodidePromise;
 let restoredPython = false;
+// Enabled only in generated, immutable experimental packages.
+const packagedPythonBootstrap = null;
+let verifiedPackagedImage;
 function preparePython(snapshot, capture = false) {
-  return pyodidePromise ??= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
-    loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href,
-      ...(snapshot ? {_loadSnapshot:snapshot} : capture ? {_makeSnapshot:true} : {})})
-    .then(py => { restoredPython = Boolean(snapshot); return py; }));
+  return pyodidePromise ??= (async()=>{
+    // Pyodide 0.27.7 accepts a promise for the snapshot. Let its official
+    // loader start Wasm, glue and stdlib loading while the image is verified.
+    const packagedPromise=!snapshot && packagedPythonBootstrap ? import("./python-bootstrap-image.mjs")
+      .then(({loadVerifiedBootstrap})=>loadVerifiedBootstrap({...packagedPythonBootstrap,
+        url:new URL(packagedPythonBootstrap.path,import.meta.url).href})) : undefined;
+    // Observe early rejection while importing the loader; the original
+    // rejection is still consumed by loadPyodide and triggers clean fallback.
+    void packagedPromise?.catch(()=>{});
+    const {loadPyodide}=await import("./vendor/pyodide/pyodide.mjs");
+    const indexURL=new URL("./vendor/pyodide/",import.meta.url).href;
+    const pristine=snapshot||packagedPromise;
+    if(pristine){
+      try {
+        const py=await loadPyodide({indexURL,_loadSnapshot:pristine});
+        restoredPython=true;
+        if(packagedPromise)verifiedPackagedImage=await packagedPromise;
+        return py;
+      }catch(error){
+        if(snapshot)throw error; // Existing captured-image path retains its failure semantics.
+      }
+    }
+    return loadPyodide({indexURL,...(capture?{_makeSnapshot:true}:{})});
+  })();
 }
 let browserCcPromise;
 let wasiPromise;
@@ -175,7 +198,8 @@ self.onmessage = async ({data:{type,language,code,stdin,snapshot,capture}}) => {
       if (capture && !snapshot) {
         // Only during trusted bootstrap, before the frame sends any student data.
         try {
-          const bytes = py.makeMemorySnapshot();
+          const bytes = verifiedPackagedImage ?? py.makeMemorySnapshot();
+          verifiedPackagedImage=undefined;
           if (bytes instanceof Uint8Array && bytes.byteLength <= 32*1024*1024)
             send({type:"python-bootstrap",bytes}, [bytes.buffer]);
         } catch { /* Snapshot support is optional. */ }

@@ -74,6 +74,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const javaPrepareRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
+  const hasScheduledDraft = useRef(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const latestDraft = useRef(code);
@@ -90,7 +91,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     pythonTimer.current = window.setTimeout(() => {
       pythonTimer.current = undefined;
       void prepareBrowserRuntime(language, controller.signal).catch(() => {});
-    }, pythonRuns ? 0 : 300);
+    }, 0);
     return () => { clearTimeout(pythonTimer.current); controller.abort(); };
   }, [examplesPage, language, pythonRuns]);
 
@@ -118,25 +119,30 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     precompileRef.current = null;
-    if (preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || !isStandaloneProgram(language, code)) return;
+    if (examplesPage || preparing || (language !== "c" && language !== "cpp" && !allowPrepare) || !browserCompilerEnabled(language)) return;
+    const draftReady = isStandaloneProgram(language, code);
     const controller = new AbortController();
     precompileRef.current = controller;
     const executionId = executionRef.current;
-    setPrepareMessage(`Preparing this ${meta.name} draft locally while you edit…`);
+    setPrepareMessage(draftReady ? `Preparing this ${meta.name} draft locally while you edit…` : `Preparing ${meta.name} runtime…`);
+    const delay = hasScheduledDraft.current ? 400 : 0;
     const timer = window.setTimeout(() => {
+      hasScheduledDraft.current = true;
       precompileTimerRef.current = undefined;
-      void precompileBrowserCode(language, code, controller.signal, ({loaded,total}) => {
+      const onProgress = ({loaded,total}: RuntimeProgress) => {
         if (controller.signal.aborted || executionId !== executionRef.current || !total) return;
-        setPrepareMessage(loaded === total ? `Compiling ${meta.name} draft…` :
+        setPrepareMessage(loaded === total ? (draftReady ? `Compiling ${meta.name} draft…` : `Initializing ${meta.name} runtime…`) :
           `Loading ${meta.name} compiler modules · ${Math.floor(100 * loaded / total)}%`);
-      })
-        .then(() => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage(`${meta.name} draft ready.`); })
+      };
+      void (draftReady ? precompileBrowserCode(language, code, controller.signal, onProgress) :
+        prepareBrowserRuntime(language, controller.signal, onProgress))
+        .then(status => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage(status === "compiled" ? `${meta.name} draft ready.` : `${meta.name} runtime ready.`); })
         .catch(() => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage("Preparation failed. Run code to retry."); })
         .finally(() => { if (precompileRef.current === controller) precompileRef.current = null; });
-    }, 1200);
+    }, delay);
     precompileTimerRef.current = timer;
     return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
-  }, [code, language, preparing]);
+  }, [code, language, preparing, examplesPage, allowPrepare]);
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
     const title = hasLanguage ? `${meta.name} Online Compiler${suffix} | BountyCode` : `Free Online Compiler | BountyCode`;

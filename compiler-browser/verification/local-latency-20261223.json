@@ -1,0 +1,121 @@
+{
+  "scope": "Local Chromium, exact verified package assets, no external requests; service-call to output DOM update. Not live UI/CDN or physical-device measurements. First run has preparation lead time; warm samples include 1.2s preparation interval.",
+  "runs": [
+    {
+      "configuration": {
+        "version": "fd7ef15a08cb3a827357962c9de3ba0fa3bad387ec65c9e31e61f1bdcec9f550",
+        "browser": "158.0.8127.0",
+        "draft": true,
+        "edited": false,
+        "pause": 1200,
+        "warmCount": 10
+      },
+      "results": [
+        {
+          "language": "c",
+          "firstMs": 2335.8000000000466,
+          "warmMs": [
+            4.900000000139698,
+            6.399999999906868,
+            2,
+            5.199999999953434,
+            5.899999999906868,
+            9.5,
+            11.300000000046566,
+            5.300000000046566,
+            5.599999999860302,
+            2
+          ],
+          "p95Ms": 11.300000000046566,
+          "blocked": []
+        },
+        {
+          "language": "cpp",
+          "firstMs": 6574.40000000014,
+          "warmMs": [
+            15,
+            40,
+            12.900000000139698,
+            29.700000000186265,
+            8.5,
+            20.600000000093132,
+            15.800000000046566,
+            15.300000000046566,
+            21.699999999953434,
+            21.399999999906868
+          ],
+          "p95Ms": 40,
+          "blocked": []
+        },
+        {
+          "language": "python",
+          "firstMs": 2563.6999999999534,
+          "warmMs": [
+            17.9000000001397,
+            32.60000000009313,
+            34.299999999813735,
+            40.89999999990687,
+            46.299999999813735,
+            38.60000000009313,
+            47.300000000046566,
+            27.399999999906868,
+            52.5,
+            39.39999999990687
+          ],
+          "p95Ms": 52.5,
+          "blocked": []
+        },
+        {
+          "language": "java",
+          "firstMs": 6384.899999999907,
+          "warmMs": [
+            256.29999999981374,
+            177,
+            215.19999999995343,
+            214.60000000009313,
+            209.5999999998603,
+            197.19999999995343,
+            182.60000000009313,
+            214.5999999998603,
+            449.20000000018626,
+            240
+          ],
+          "p95Ms": 449.20000000018626,
+          "blocked": []
+        }
+      ]
+    },
+    {
+      "configuration": {
+        "version": "a48c881dd96ef1719653a09170f754b68936eee9bab12b079138a80a2db68e6e",
+        "browser": "158.0.8127.0",
+        "draft": true,
+        "edited": true,
+        "pause": 1200,
+        "warmCount": 10
+      },
+      "results": [
+        {
+          "language": "java",
+          "firstMs": 7573.199999999953,
+          "warmMs": [
+            159.80000000004657,
+            197.60000000009313,
+            381.5999999998603,
+            180.19999999995343,
+            205,
+            205.89999999990687,
+            208.10000000009313,
+            164.80000000004657,
+            222.79999999981374,
+            193.5
+          ],
+          "p95Ms": 381.5999999998603,
+          "blocked": []
+        }
+      ]
+    }
+  ],
+  "decision": "Retain tested Java draft overlap and profile validation. No demonstrated first-run improvement. More aggressive JVM startup scheduling rejected after an early repeat run exceeded 3 seconds.",
+  "warm_target_ms": 500
+}

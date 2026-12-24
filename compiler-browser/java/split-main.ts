@@ -71,11 +71,12 @@ async function prepareImage(assets: Assets) {
 // Capture only version-verified runtime bytes. Never accept executable modules
 // back from an execution worker or share an instance, memory, or a WASI root.
 function retainRuntimeModules(assets: Assets) {
+  const owner = retained;
   compilingModules ??= Promise.all(assets.filter(([name])=>name.endsWith(".wasm"))
     .map(async ([name, bytes]) => {
       const module = await WebAssembly.compile(bytes);
-      if (retained) immutableModules.set(name,module);
-    })).then(()=>{},()=>{ compilingModules = undefined; });
+      if (retained === owner) immutableModules.set(name,module);
+    })).then(()=>{},()=>{ if (retained === owner) compilingModules = undefined; });
 }
 let nextId = 0;
 let idle: ReturnType<typeof setTimeout> | undefined;
@@ -180,9 +181,11 @@ addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
   const origin=event.origin;
-  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaStaticCompiler:staticCompilerPath!==null}); return; }
+  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaStaticCompiler:staticCompilerPath!==null,javaDraftCompile:staticCompilerPath!==null&&!freshReactor}); return; }
   const prefetch=m.type==="prefetch";
-  if (m.language!=="java" || typeof m.id!=="string" || (!prefetch && (m.type!=="run" || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000))) return;
+  const precompile=m.type==="precompile";
+  if (precompile && (!staticCompilerPath || freshReactor)) return;
+  if (m.language!=="java" || typeof m.id!=="string" || (!prefetch && ((m.type!=="run"&&!precompile) || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000))) return;
   if(busy) { send(origin,{type:prefetch?"prefetch-failed":"unavailable",id:m.id}); return; }
   busy=true;
   clearTimeout(idle);
@@ -230,6 +233,7 @@ addEventListener("message", async (event: MessageEvent) => {
     }
     send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:profile});
     if(prefetch) send(origin,{type:type==="result"&&exit===0?"prefetch-ready":"prefetch-failed",id:m.id});
+    else if(precompile && type==="result" && exit===0) send(origin,{type:"precompiled",id:m.id,language:"java"});
     else send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes}});
   }
   function deadline(ms: number, preparation=true) {
@@ -254,7 +258,7 @@ addEventListener("message", async (event: MessageEvent) => {
         try {
           if(raw.type==="phase"){
             if(raw.name==="csp-violation"){finish("unavailable");return;}
-            if(typeof raw.name==="string"&&raw.name.length<=80){profile["staticStage_"+raw.name]=Math.round(performance.now()-started);}
+            if(typeof raw.name==="string"&&/^[A-Za-z0-9_-]{1,45}$/.test(raw.name)){profile["staticStage_"+raw.name]=Math.round(performance.now()-started);}
             if(raw.name==="compile")handle({id,type:"phase",phase:"compiling"} as Event);
             return;
           }
@@ -293,7 +297,7 @@ addEventListener("message", async (event: MessageEvent) => {
       }
       if(raw.type==="worker-stage"){
         const prefix=worker===compiler?"compiler":"execution";
-        if(typeof raw.stage==="string"){profile[prefix+"Stage_"+raw.stage]=Math.round(performance.now()-started);send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:{...profile}});}
+        if(typeof raw.stage==="string"&&/^[A-Za-z0-9_-]{1,45}$/.test(raw.stage)){profile[prefix+"Stage_"+raw.stage]=Math.round(performance.now()-started);send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:{...profile}});}
         return;
       }
       if(raw.type==="compiler-method-profile"){
@@ -322,19 +326,32 @@ addEventListener("message", async (event: MessageEvent) => {
     const reused=Boolean(compiler);
     if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
     if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;moduleImage=undefined;imageOwner=undefined;throw e;});
-    const [url,assets]=await retained;
-    if(finished)return;
-    if (prepareSingleUse && staticCompilerPath) {
-      retainRuntimeModules(assets);
-      const owner = retained;
-      if (imageOwner !== owner) void prepareImage(assets).then(()=>{
-        if (parallelBoot && owner===retained && moduleImage && !finished) prepareExecutor(url,assets);
-      }).catch(()=>{}); // Standard verified ZIP loader remains available.
-      if (cacheJdkImage) prepareExecutor(url,assets);
-    }
-    profile.immutableModuleCount=immutableModules.size;
+    const assetOwner=retained;
+    const assetsReady=assetOwner.then(([url,assets])=>{
+      if(finished || retained!==assetOwner) return undefined;
+      profile.assetsMs=Math.round(performance.now()-started);
+      if (prepareSingleUse && staticCompilerPath) {
+        retainRuntimeModules(assets);
+        if (imageOwner !== assetOwner) void prepareImage(assets).then(()=>{
+          if (parallelBoot && assetOwner===retained && moduleImage && !finished) prepareExecutor(url,assets);
+        }).catch(()=>{}); // Standard verified ZIP loader remains available.
+        if (cacheJdkImage || precompile) prepareExecutor(url,assets);
+      }
+      profile.immutableModuleCount=immutableModules.size;
+      return [url,assets] as [string,Assets];
+    },e=>{
+      if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");}
+      return undefined;
+    });
+    // Static javac does not use the JVM archive. On sufficiently capable
+    // devices load and compile it in parallel with verified execution assets.
+    // Low-memory and legacy configurations preserve sequential loading.
+    const overlap=Boolean(staticCompilerPath && !freshReactor &&
+      ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 0)>=4 &&
+      navigator.hardwareConcurrency>=4);
+    const sequentialAssets=overlap?undefined:await assetsReady;
+    if(finished || (!overlap&&!sequentialAssets))return;
     if(freshReactor&&prefetch){finish("result",0);return;}
-    profile.assetsMs=Math.round(performance.now()-started);
     const cacheKey = prefetch ? "" : await classCacheKey(m.code);
     if(finished)return;
     const cached = cacheKey ? classCache.get(cacheKey) : undefined;
@@ -346,7 +363,10 @@ addEventListener("message", async (event: MessageEvent) => {
     const compileId=++nextId;
     let compiled: number[][] | undefined;
     let compiling=false;
-    const runExecution = (classFiles: ClassFiles) => {
+    const runExecution = async (classFiles: ClassFiles) => {
+      const loaded=await assetsReady;
+      if(finished || !loaded)return;
+      const [url,assets]=loaded;
       if (compiler) compiler.onmessage=null;
       if (freshReactor) discardCompiler();
       phaseChange("executionLoading","initializing"); deadline(240000);
@@ -368,11 +388,22 @@ addEventListener("message", async (event: MessageEvent) => {
       if (prepareSingleUse && !parallelBoot && navigator.hardwareConcurrency >= 4 && ((navigator as Navigator & {deviceMemory?:number}).deviceMemory ?? 0) >= 4)
         prepareExecutor(url, assets);
     };
-    if (cached) { profile.compilerReused=0; runExecution(cached.files); return; }
+    const afterCompile=async (files:ClassFiles)=>{
+      try {
+        if(prefetch || precompile) {
+          if(await assetsReady && !finished)finish("result",0,undefined,true);
+        } else await runExecution(files);
+      } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
+    };
+    if (cached) {
+      profile.compilerReused=0;
+      await afterCompile(cached.files);
+      return;
+    }
     if(compilerRuns>=20)discardCompiler();
     const fresh=!compiler;
     profile.compilerReused=fresh?0:1;
-    compiler??=startWorker(staticCompilerPath?new URL(staticCompilerPath,location.href).href:url);
+    compiler??=startWorker(staticCompilerPath?new URL(staticCompilerPath,location.href).href:sequentialAssets![0]);
     phaseChange("compilerLoading","initializing");
     wire(compiler,compileId,e=>{
       if(e.type==="phase"&&e.phase==="compiling"&&!compiling) {
@@ -394,13 +425,12 @@ addEventListener("message", async (event: MessageEvent) => {
         if(e.fatal||e.exitCode!==undefined&&e.exitCode!==0||!compiled){finish("unavailable");return;}
         compilerRuns++;
         if (cacheKey) rememberClassFiles(cacheKey, compiled);
-        if(prefetch){finish("result",0,undefined,true);return;}
-        runExecution(compiled);
+        void afterCompile(compiled);
         compiled=undefined;
       }
     });
     const source=prefetch?"public class Main { public static void main(String[] args) {} }":m.code;
     if(staticCompilerPath)compiler.postMessage({id:String(compileId),source,backend:"js",reuse:true});
-    else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?assets:undefined);
+    else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?sequentialAssets![1]:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });

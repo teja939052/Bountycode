@@ -2,18 +2,24 @@ import {chromium} from "playwright";
 import assert from "node:assert/strict";
 
 const executor = process.env.BOUNTYFORGE_EXECUTOR_PREVIEW === "true";
-const preview = executor ? "https://codex-runtime-worker-product.bountycode.pages.dev" : "https://codex-runtime-worker-guest-r.bountycode.pages.dev";
-const runtime = executor ? "https://fbe9dee0-bountycode-compiler-runtime.sridevi72901.workers.dev" : "https://bountycode-compiler-runtime.sridevi72901.workers.dev";
-const version = executor ? "7726fdb3a929e0135a82f957851153f50e9f5a8f3a6e7db33a18d931d259d702" : "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889";
+const preview = process.env.BOUNTYFORGE_PREVIEW_ORIGIN ?? (executor ? "https://codex-runtime-worker-product.bountycode.pages.dev" : "https://codex-runtime-worker-guest-r.bountycode.pages.dev");
+const runtime = process.env.BOUNTYFORGE_RUNTIME_ORIGIN ?? (executor ? "https://fbe9dee0-bountycode-compiler-runtime.sridevi72901.workers.dev" : "https://bountycode-compiler-runtime.sridevi72901.workers.dev");
+const version = process.env.BOUNTYFORGE_RUNTIME_VERSION ?? (executor ? "7726fdb3a929e0135a82f957851153f50e9f5a8f3a6e7db33a18d931d259d702" : "9c468ad17e1f7258facb5665b288cce3cf4e663ce020bfad382bf6f5a2122889");
 const pause = Number(process.env.BOUNTYFORGE_EDIT_MS ?? 3800);
 assert(Number.isSafeInteger(pause) && pause>=0 && pause<=30000);
-console.log({preview,runtime,version,pause});
+assert(/^[a-f0-9]{64}$/.test(version));
+const warmLimit = Number(process.env.BOUNTYFORGE_WARM_P95_MS ?? 0);
+assert(Number.isFinite(warmLimit) && warmLimit>=0);
+console.log({preview,runtime,version,pause,warmLimit});
+const editEachRun=process.env.BOUNTYFORGE_EDIT_EACH_RUN==="true";
 const rawInput = process.env.BOUNTYFORGE_RAW_STDIN === "true";
 const isolation = process.env.BOUNTYFORGE_CHECK_FILES === "true";
 const edges = process.env.BOUNTYFORGE_JAVA_EDGES === "true";
 assert(!edges || (!rawInput && !isolation), "Select one Java workload");
 console.log({rawInput,isolation,edges});
 const programs = {
+  c: `#include <stdio.h>\nint main(void){int n; if(scanf("%d",&n)!=1)return 1; printf("%d/1\\n",n+1); return 0;}`,
+  cpp: `#include <iostream>\nint main(){int n; if(!(std::cin>>n))return 1; std::cout<<n+1<<"/1"<<std::endl;}`,
   java: rawInput ? `public class Main {
   static int count;
   public static void main(String[] args) throws Exception {
@@ -117,7 +123,10 @@ try {
       return {stdin:String(input),expected:(input+1)+"/1"};
     });
     for (const {stdin,expected} of cases) {
-      if (samples.length) await page.waitForTimeout(pause);
+      if (samples.length) {
+        if(editEachRun) await page.getByLabel("Source code").fill(programs[language]+(language==="python"?"\n# ":"\n// ")+samples.length+"\n");
+        await page.waitForTimeout(pause);
+      }
       await page.locator("#compiler-stdin").fill(stdin+"\n");
       await page.getByRole("button",{name:"Run code",exact:true}).evaluate((button,expected)=>{
         button.addEventListener("click",()=>{
@@ -144,9 +153,14 @@ try {
     const warmMs = samples.slice(1);
     const sorted = [...warmMs].sort((a,b)=>a-b);
     const n = warmMs.length;
+    const p95Ms=sorted[Math.ceil(n*0.95)-1];
     console.log(language, {firstMs:samples[0],warmMs,
       medianMs:(sorted[Math.floor((n-1)/2)]+sorted[Math.floor(n/2)])/2,
-      p95Ms:sorted[Math.ceil(n*0.95)-1],underOneSecond:warmMs.filter(ms=>ms<1000).length});
+      p95Ms,underOneSecond:warmMs.filter(ms=>ms<1000).length});
+    if(warmLimit) {
+      assert(n>=10,"Latency gate requires at least 10 warm samples");
+      assert(p95Ms<=warmLimit,`${language} warm Run-to-output p95 ${p95Ms}ms exceeds ${warmLimit}ms`);
+    }
     await page.close();
   }
 } finally { await browser.close(); }
