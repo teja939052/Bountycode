@@ -16,3 +16,27 @@
 .foundation-state[data-layout=passage] .foundation-cells{grid-template-columns:minmax(0,1fr)}
 .foundation-state[data-layout=flow] .foundation-cell{position:relative}
 @media(min-width:640px){.foundation-state[data-layout=flow] .foundation-cells{flex-wrap:nowrap;gap:16px}.foundation-state[data-layout=flow] .foundation-cell:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--fv-accent);font-weight:700}}
+
+.fv-graphic{margin-bottom:12px;padding:10px;background:var(--fv-paper);border:1px solid var(--fv-line);border-radius:8px}
+.fv-bar-row{font-size:12px;margin:6px 0}.fv-bar-track{overflow:hidden;height:12px;border-radius:6px;background:var(--fv-tint)}
+.fv-bar-fill{height:100%;background:var(--fv-accent);border-radius:6px;transition:width .3s ease}
+.fv-plane{position:relative;max-width:200px;aspect-ratio:1;margin:0 auto 8px;background-image:linear-gradient(var(--fv-line) 1px,transparent 1px),linear-gradient(90deg,var(--fv-line) 1px,transparent 1px);background-size:10% 10%;border:1px solid var(--fv-line)}
+.fv-axis-x,.fv-axis-y{position:absolute;background:var(--fv-ink);opacity:.6}.fv-axis-x{left:0;top:50%;width:100%;height:1px}.fv-axis-y{top:0;left:50%;height:100%;width:1px}
+.fv-origin,.fv-marker{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%)}.fv-origin{left:50%;top:50%;background:var(--fv-ink)}.fv-marker{background:var(--fv-accent);border:2px solid var(--fv-paper);box-shadow:0 0 0 2px var(--fv-accent);transition:top .35s ease,left .35s ease}
+.fv-shape-wrap{display:flex;justify-content:center;align-items:center;height:160px;max-width:200px;margin:auto}
+.fv-shape{height:auto;max-height:100%;max-width:100%;background:var(--fv-accent);border:2px solid var(--fv-ink);transition:width .3s ease,aspect-ratio .3s ease}
+.fv-shape.triangle{clip-path:polygon(0 100%,100% 100%,50% 0);border:0}.fv-shape.cube{box-shadow:10px -10px 0 var(--fv-line)}
+@media(prefers-reduced-motion:reduce){.fv-bar-fill,.fv-marker,.fv-shape{transition:none}}
+
+.fv-clock{position:relative;max-width:210px;aspect-ratio:1;margin:auto;border:2px solid var(--fv-line);border-radius:50%;background:var(--fv-paper)}
+.fv-clock-number{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600}.fv-clock-hand{position:absolute;bottom:50%;left:50%;transform-origin:50% 100%;width:4px;border-radius:4px;background:var(--fv-ink)}.fv-clock-hour{height:26%;width:6px}.fv-clock-minute{height:36%;background:var(--fv-accent)}.fv-clock-center{position:absolute;top:50%;left:50%;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:50%;background:var(--fv-ink)}
+
+/* Shared graph state colors use stroke/labels as well as fills. */
+.fv-network-node circle { fill: var(--fv-paper); stroke: var(--fv-line); }
+.fv-network-node text { fill: var(--fv-ink); }
+.fv-network-node[data-status="active"] circle { fill: var(--fv-tint); stroke: var(--fv-accent); stroke-width: 3; }
+.fv-network-node[data-status="checked"] circle { fill: var(--fv-tint); stroke: var(--fv-ink); stroke-dasharray: 3 2; }
+.fv-network-node[data-status="match"] circle { fill: #dcfce7; stroke: #15803d; stroke-width: 3; }
+@media (prefers-reduced-motion: no-preference) { .fv-network-node circle { transition: fill 180ms ease, stroke 180ms ease; } }
+
+@media(prefers-reduced-motion:no-preference){.fv-clock-hand{transition:transform .28s ease-out}}

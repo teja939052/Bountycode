@@ -7,12 +7,18 @@ def text(value, limit):
 
 
 def validate_lab(raw):
+    return _validate_lab(raw, min_scenarios=2)
+
+def validate_question_lab(raw):
+    return _validate_lab(raw, min_scenarios=1)
+
+def _validate_lab(raw, *, min_scenarios):
     if not isinstance(raw, dict) or set(raw) != {"version","title","goal","scenarios"}:
         return None
     if raw["version"] != VERSION or not text(raw["title"],120) or not text(raw["goal"],500):
         return None
     scenarios = raw["scenarios"]
-    if not isinstance(scenarios,list) or not 2 <= len(scenarios) <= 4:
+    if not isinstance(scenarios,list) or not min_scenarios <= len(scenarios) <= 4:
         return None
     labels=set()
     for s in scenarios:

@@ -185,3 +185,43 @@ def test_checked_in_topic_index_matches_canonical_taxonomy():
     import json
     from scripts.export_topic_index import DESTINATION, build_index
     assert json.loads(DESTINATION.read_text(encoding="utf-8")) == build_index()
+
+@pytest.mark.parametrize("defect", [None, "changed", "cache", "race", "missing"])
+def test_deployed_cdn_verification(tmp_path, defect):
+    from scripts.verify_public_content_release import verify_cdn
+    directory = tmp_path / "content"
+    from scripts.export_topic_index import build_index
+    pack(fixture_items(), directory, topic_index=build_index())
+    manifest_calls = 0
+    def fetch(url):
+        nonlocal manifest_calls
+        assert url.startswith("https://staging.example.invalid/content/")
+        name = url.split("/content/", 1)[1]
+        raw = (directory / name).read_bytes()
+        policy = "public, max-age=31536000, immutable" if name.startswith("objects/") else "no-store"
+        if name == "manifest.json":
+            manifest_calls += 1
+            if defect == "race" and manifest_calls == 2:
+                raw += b" "
+        if name.startswith("objects/"):
+            if defect == "changed":
+                raw += b" "
+            if defect == "cache":
+                policy = "no-cache"
+            if defect == "missing":
+                raise ValueError("CDN object is not JSON")
+        return raw, policy
+    if defect:
+        with pytest.raises(ValueError, match="CDN"):
+            verify_cdn(directory, "https://staging.example.invalid", fetch=fetch)
+    else:
+        assert verify_cdn(directory, "https://staging.example.invalid/", fetch=fetch)["status"] == "PASS"
+        assert manifest_calls == 2
+
+
+def test_cdn_origin_never_accepts_credentials_or_paths(tmp_path):
+    from scripts.verify_public_content_release import verify_cdn
+    for url in ("http://example.invalid", "https://u:p@example.invalid",
+                "https://example.invalid/private", "https://example.invalid?q=1"):
+        with pytest.raises(ValueError, match="HTTPS origin"):
+            verify_cdn(tmp_path, url)

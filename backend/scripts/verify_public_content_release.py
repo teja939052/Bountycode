@@ -7,6 +7,10 @@ This checks CDN packaging, not the full private question bank or product approva
 import argparse
 import asyncio
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -22,7 +26,6 @@ def inventory(directory):
     if not directory.is_dir() or directory.is_symlink():
         raise ValueError("Missing or symlinked pack directory")
     files = {}
-    import hashlib
     for p in directory.rglob("*"):
         if p.is_symlink():
             raise ValueError("Symlink in content pack")
@@ -128,9 +131,65 @@ def verify_items(items, directory, min_questions=1, min_lessons=1, *, min_visual
             "lessons": counts["lesson"], "manifest_count": manifest["count"],
             "files": len(actual_files) + int(topic_file.is_file()),
             "questions_with_neutral_visual": visual_questions,
+            "sequence_questions": sum(item["kind"] == "question" and "neutral_sequence" in item for item in items),
+            "coding_questions": sum(item.get("format") == "code" for item in items),
             "questions_without_neutral_visual": counts["question"] - visual_questions,
             "canonical_topic_index_verified": topic_file.is_file(),
             "release_authorized": False}
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        raise ValueError("CDN redirect refused")
+
+
+def fetch_public_object(url):
+    # No authentication, cookies, or redirects. Read only bounded JSON bytes.
+    from scripts.export_public_content import MAX_BYTES
+    request = Request(url, headers={"Accept": "application/json", "Accept-Encoding": "identity"})
+    with build_opener(NoRedirect()).open(request, timeout=10) as response:
+        if response.status != 200 or response.headers.get_content_type() != "application/json":
+            raise ValueError("CDN object is not JSON")
+        raw = response.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            raise ValueError("CDN object too large")
+        return raw, response.headers.get("Cache-Control", "")
+
+
+def verify_cdn(directory, origin, *, fetch=fetch_public_object):
+    """Compare every deployed byte with an already verified local pack.
+
+    Manifest is checked before and after objects to reject a concurrent
+    deployment. An HTML SPA fallback, stale cache or partial upload fails.
+    """
+    url = urlsplit(origin)
+    if (url.scheme != "https" or not url.hostname or url.username or url.password
+            or url.path not in ("", "/") or url.query or url.fragment):
+        raise ValueError("An HTTPS origin without a path or credentials is required")
+    prefix = origin.rstrip("/") + "/content/"
+    expected = inventory(directory)
+
+    def check_file(name):
+        raw, cache_control = fetch(prefix + name)
+        if hashlib.sha256(raw).hexdigest() != expected[name]:
+            raise ValueError("CDN bytes differ from verified pack: " + name)
+        directives = {part.strip().lower() for part in cache_control.split(",")}
+        if name == "manifest.json" and "no-store" not in directives:
+            raise ValueError("CDN manifest must not be stored")
+        if name.startswith("objects/") and not {"public", "immutable", "max-age=31536000"} <= directives:
+            raise ValueError("CDN object must be immutable for one year")
+
+    check_file("manifest.json")
+    if "topics.json" not in expected:
+        raise ValueError("Missing verified topic index")
+    check_file("topics.json")
+    # Bounded batch submission rather than queuing the entire content bank.
+    files = sorted(name for name in expected if name.startswith("objects/"))
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for start in range(0, len(files), 64):
+            list(pool.map(check_file, files[start:start + 64]))
+    check_file("manifest.json")
+    return {"status": "PASS", "files": len(expected), "release_authorized": False}
 
 
 async def check(directory, min_questions, min_lessons, *, min_visual_percent=0):
@@ -152,10 +211,14 @@ def main():
     parser.add_argument("--min-lessons", type=int, default=1)
     parser.add_argument("--min-visual-percent", type=int, choices=range(101), default=0,
                         metavar="0-100", help="Required reviewed neutral visual coverage")
+    parser.add_argument("--origin", help="After local verification, check deployed HTTPS origin byte-for-byte")
+    parser.add_argument("--require-question-visuals", action="store_true", help="Require 100% reviewed visuals")
     args = parser.parse_args()
     try:
         result = asyncio.run(check(args.directory, args.min_questions, args.min_lessons,
-                                   min_visual_percent=args.min_visual_percent))
+                                   min_visual_percent=100 if args.require_question_visuals else args.min_visual_percent))
+        if args.origin:
+            result["cdn"] = verify_cdn(args.directory, args.origin)
     except (InsufficientPublicContent, InsufficientVisualCoverage) as exc:
         print(json.dumps(exc.report, sort_keys=True))
         return 1

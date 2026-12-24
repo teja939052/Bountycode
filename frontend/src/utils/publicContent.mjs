@@ -17,15 +17,32 @@ const validMap=m=>plain(m)&&Object.keys(m).length<=MAX_SHARDS&&Object.entries(m)
 export function validNeutral(v){
  return exact(v,['layout','cells','caption'])&&['array','flow','relation','timeline','passage'].includes(v.layout)&&text(v.caption,500)&&Array.isArray(v.cells)&&v.cells.length>=1&&v.cells.length<=12&&v.cells.every(c=>exact(c,['label','value'])&&text(c.label,80)&&text(c.value,180))&&new Set(v.cells.map(c=>c.label)).size===v.cells.length;
 }
+function validPublicVisual(v){
+ if(!plain(v))return false;
+ if(!Object.hasOwn(v,"visual"))return validNeutral(v);
+ if(!exact(v,["layout","cells","caption","visual"])||!validNeutral({layout:v.layout,cells:v.cells,caption:v.caption}))return false;
+ const g=v.visual,num=(x,lo,hi)=>typeof x==="number"&&Number.isFinite(x)&&x>=lo&&x<=hi;
+ if(!plain(g))return false;
+ if(g.kind==="coordinates")return exact(g,["kind","x","y","extent"])&&num(g.extent,1,1e9)&&num(g.x,-g.extent,g.extent)&&num(g.y,-g.extent,g.extent);
+ return g.kind==="clock"&&exact(g,["kind","hour","minute"])&&num(g.hour,0,359.999999)&&num(g.minute,0,359.999999);
+}
+function validNeutralSequence(q){
+ if(!Object.hasOwn(q,"neutral_sequence"))return true;
+ const pages=q.neutral_sequence;
+ if(!validNeutral(q.neutral)||!Array.isArray(pages)||pages.length<1||pages.length>16||!pages.every(validPublicVisual))return false;
+ const first=pages[0],n=q.neutral;
+ return first.layout===n.layout&&first.caption===n.caption&&first.cells.length===n.cells.length&&first.cells.every((c,i)=>c.label===n.cells[i].label&&c.value===n.cells[i].value);
+}
 export function validPublicQuestion(q){
  if(!plain(q))return false;
  const code=q.format==="code",keys=['kind','id','version','title','skill_id','mode','prompt','difficulty',code?'format':'options'];
  if(Object.hasOwn(q,'neutral'))keys.push('neutral');
+ if(Object.hasOwn(q,'neutral_sequence'))keys.push('neutral_sequence');
  return exact(q,keys)&&q.kind==="question"&&q.mode==="public_formative_read_only"&&typeof q.id==='string'&&ID.test(q.id)
   &&text(q.prompt)&&text(q.title)&&text(q.version,200)&&typeof q.skill_id==='string'&&ID.test(q.skill_id)
   &&['easy','medium','hard','beginner','intermediate','advanced','expert'].includes(q.difficulty)
   &&(code||(Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&q.options.every(x=>text(x))))
-  &&(!Object.hasOwn(q,'neutral')||validNeutral(q.neutral));
+  &&(!Object.hasOwn(q,'neutral')||validNeutral(q.neutral))&&validNeutralSequence(q);
 }
 // Keep the client lesson boundary as narrow as the canonical CDN exporter.
 const PHASES=["feel","discover","predict","build","break","transfer","return"];
@@ -48,6 +65,7 @@ export function validPublicLesson(item){
   return exact(scene,required);
  });
 }
+function validShardEntry(e){return exact(e,["id","version","title","skill_id","hash"])&&validEntry({id:e.id,version:e.version,title:e.title,hash:e.hash})&&typeof e.skill_id==="string"&&ID.test(e.skill_id);}
 function validEntry(e){return exact(e,['id','version','title','hash'])&&typeof e.id==='string'&&ID.test(e.id)&&text(e.version,200)&&text(e.title,200)&&typeof e.hash==='string'&&HASH.test(e.hash);}
 
 function bounded(promise,ms){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Cache unavailable")),ms)})]).finally(()=>clearTimeout(timer));}
@@ -113,13 +131,14 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
    const m=await index();if(!m)return null;
    const shard=m.shards[kind+"-"+(await hash(id)).slice(0,2)];if(!shard)return null;
    const list=await object(shard);
-   if(list.schema!==1||!Array.isArray(list.entries))return null;
+   if(!exact(list,["schema","entries"])||list.schema!==1||!Array.isArray(list.entries)||list.entries.length>m.count||!list.entries.every(validShardEntry)||new Set(list.entries.map(e=>e.id)).size!==list.entries.length)return null;
    const matches=list.entries.filter(x=>x?.id===id);
    if(matches.length!==1||typeof matches[0].hash!=="string"||!HASH.test(matches[0].hash))return null;
    const entry=matches[0],payload=await object(entry.hash);
    // A manifest may have expired or been replaced while object reads were in flight.
    if(m!==manifest||now()>=expires)return null;
    if(!plain(payload)||payload.kind!==kind||payload.id!==id||payload.version!==entry.version||payload.mode!=="public_formative_read_only"||(kind==="question"?!validPublicQuestion(payload):!validPublicLesson(payload)))return null;
+   if(payload.skill_id!==entry.skill_id||Array.from(payload.title.trim()).slice(0,200).join("")!==entry.title)return null;
    return structuredClone(payload);
   }catch{return null;}
  }

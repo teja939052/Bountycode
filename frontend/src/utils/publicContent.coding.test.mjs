@@ -22,7 +22,7 @@ test("coding and legacy choice DTOs have disjoint, strict public shapes",()=>{
 test("hash-addressed coding preview uses only public JSON and never auth credentials",async()=>{
   const objects=new Map(),calls=[],q=code();
   const put=async v=>{const raw=JSON.stringify(v),hash=await sha256(raw);objects.set("/content/objects/"+hash+".json",raw);return hash};
-  const key=await put(q),bucket=await put({schema:1,entries:[{id:q.id,version:q.version,hash:key}]});
+  const key=await put(q),bucket=await put({schema:1,entries:[{id:q.id,version:q.version,title:q.title,skill_id:q.skill_id,hash:key}]});
   objects.set("/content/manifest.json",JSON.stringify({schema:1,count:1,shards:{["question-"+(await sha256(q.id)).slice(0,2)]:bucket}}));
   const loader=createContentLoader({fetcher:async(url,opts)=>{calls.push({url,opts});const raw=objects.get(url);return new Response(raw??"",{status:raw?200:404,headers:{"content-type":"application/json"}})}});
   const [a,b]=await Promise.all([loader.get("question",q.id),loader.get("question",q.id)]);

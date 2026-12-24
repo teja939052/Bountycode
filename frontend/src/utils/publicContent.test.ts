@@ -9,7 +9,7 @@ async function fixture(){
    phase,title:phase,narration:"Teaching text",...(phase==="predict"?{prompt:"Choose",options:["A","B"]}:{})
   }))};
  async function put(v){const raw=JSON.stringify(v),key=await hash(raw);objects.set("/content/objects/"+key+".json",raw);return key;}
- const contentHash=await put(payload),shardHash=await put({schema:1,entries:[{id:payload.id,version:payload.version,hash:contentHash}]});
+ const contentHash=await put(payload),shardHash=await put({schema:1,entries:[{id:payload.id,version:payload.version,title:payload.title,skill_id:payload.skill_id,hash:contentHash}]});
  const manifest={schema:1,count:1,shards:{["lesson-"+(await hash(payload.id)).slice(0,2)]:shardHash}};
  objects.set("/content/manifest.json",JSON.stringify(manifest));
  const fetcher=async(url,opts)=>{calls.push({url,opts});const raw=objects.get(url);return new Response(raw??"",{status:raw===undefined?404:200,headers:{"content-type":"application/json"}});};
@@ -117,13 +117,38 @@ describe("paged public discovery",()=>{
  it("loads a neutral public question, rejects a private-field-contaminated object and returns an independent copy",async()=>{
   const f=await fixture(),payload={kind:"question",id:"q.01",version:"1",title:"Question",skill_id:"dsa.arrays",mode:"public_formative_read_only",prompt:"Choose",options:["one","two"],difficulty:"easy",neutral:{layout:"array",caption:"Initial",cells:[{label:"0",value:"4"}]}};
   async function put(v){const raw=JSON.stringify(v),key=await hash(raw);f.objects.set("/content/objects/"+key+".json",raw);return key;}
-  const key=await put(payload),shard=await put({schema:1,entries:[{id:payload.id,version:"1",hash:key}]});
+  const key=await put(payload),shard=await put({schema:1,entries:[{id:payload.id,version:"1",title:payload.title,skill_id:payload.skill_id,hash:key}]});
   f.objects.set("/content/manifest.json",JSON.stringify({schema:1,count:1,shards:{["question-"+(await hash(payload.id)).slice(0,2)]:shard}}));
   const loader=createContentLoader({hash,fetcher:f.fetcher});
   const first=await loader.get("question",payload.id);expect(first).toEqual(payload);
   first.neutral.cells[0].value="modified";expect(await loader.get("question",payload.id)).toEqual(payload);
-  const contaminated=await put({...payload,correct_index:0}),badShard=await put({schema:1,entries:[{id:payload.id,version:"1",hash:contaminated}]});
+  const contaminated=await put({...payload,correct_index:0}),badShard=await put({schema:1,entries:[{id:payload.id,version:"1",title:payload.title,skill_id:payload.skill_id,hash:contaminated}]});
   f.objects.set("/content/manifest.json",JSON.stringify({schema:1,count:1,shards:{["question-"+(await hash(payload.id)).slice(0,2)]:badShard}}));
   expect(await createContentLoader({hash,fetcher:f.fetcher}).get("question",payload.id)).toBeNull();
  });
+});
+
+it("accepts both coding and MCQ sequences while rejecting nested private fields",async()=>{
+ const f=await fixture();
+ const neutral={layout:"array",caption:"Starting values",cells:[{label:"0",value:"4"}]};
+ const second={...neutral,caption:"Second input view",visual:{kind:"coordinates",x:1,y:0,extent:2}};
+ const common={kind:"question",id:"q.combined",version:"1",title:"Example",skill_id:"dsa.arrays",mode:"public_formative_read_only",prompt:"Practice",difficulty:"easy",neutral,neutral_sequence:[neutral,second]};
+ async function put(v){const raw=JSON.stringify(v),key=await hash(raw);f.objects.set("/content/objects/"+key+".json",raw);return key;}
+ async function get(payload,entryPatch={}){
+  const key=await put(payload),shard=await put({schema:1,entries:[{id:common.id,version:common.version,title:common.title,skill_id:common.skill_id,hash:key,...entryPatch}]});
+  f.objects.set("/content/manifest.json",JSON.stringify({schema:1,count:1,shards:{["question-"+(await hash(common.id)).slice(0,2)]:shard}}));
+  return createContentLoader({hash,fetcher:f.fetcher}).get("question",common.id);
+ }
+ for(const variant of [{...common,format:"code"},{...common,options:["one","two"]}]){
+  expect(await get(variant)).toEqual(variant);
+  for(const invalid of [{...variant,hidden_tests:[]},{...variant,correct_index:0},{...variant,solution_sequence:[second]},
+   {...variant,neutral_sequence:[second]},{...variant,neutral_sequence:Array(17).fill(neutral)},
+   {...variant,neutral_sequence:[neutral,{...second,visual:{...second.visual,x:3}}]},
+   {...variant,neutral_sequence:[neutral,{...second,cells:[{label:"0",value:"4",answer:1}]}]}]){
+   expect(await get(invalid)).toBeNull();
+  }
+  expect(await get(variant,{skill_id:"other.skill"})).toBeNull();
+ }
+ expect(await get({...common,format:"code",options:["one","two"]})).toBeNull();
+ expect(publicDestination("/solve/q.combined")).toEqual({kind:"question",id:"q.combined"});
 });

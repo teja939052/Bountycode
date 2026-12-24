@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../services/api";
 import ProblemDetail from "../components/ProblemDetail";
-import VisualState from "../components/learning/VisualState";
+import PracticeVisualSequence from "../components/learning/PracticeVisualSequence";
 import type {PracticeFrame} from "../services/api/releasedPractice";
 import {publicContent} from "../utils/publicContent.mjs";
 import LeetCodeEditorPanel from "../components/leetcode/LeetCodeEditorPanel";
@@ -31,7 +31,7 @@ export default function SolveProblem() {
 
   const [problem, setProblem] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [preview, setPreview] = useState<{id:string;title:string;prompt:string;neutral?:PracticeFrame}|null>(null);
+  const [preview, setPreview] = useState<{id:string;title:string;prompt:string;neutral?:PracticeFrame;neutralSequence?:PracticeFrame[]}|null>(null);
   const [loadedId, setLoadedId] = useState<string|undefined>(undefined);
 
   usePageMeta(
@@ -58,7 +58,7 @@ export default function SolveProblem() {
     // Public CDN content is an informational statement, not a judge input.
     // Keep the editor locked until the live API authorizes this exact route.
     void publicContent.get("question",id).then(payload=>{
-      if(current&&payload?.format==="code")setPreview({id,title:payload.title,prompt:payload.prompt,neutral:payload.neutral});
+      if(current&&payload?.format==="code")setPreview({id,title:payload.title,prompt:payload.prompt,neutral:payload.neutral,neutralSequence:payload.neutral_sequence});
     }).catch(()=>{});
     api.questions.getFull(id).then(data=>{
       if(current&&data?.id===id){setProblem(data);setLoadedId(id);}
@@ -131,7 +131,7 @@ export default function SolveProblem() {
         <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
           <h1 className="text-xl font-semibold">{preview.title}</h1>
           <p className="whitespace-pre-wrap break-words">{preview.prompt}</p>
-          {preview.neutral&&<div className="space-y-2"><p className="text-sm">{preview.neutral.caption}</p><VisualState cells={preview.neutral.cells} layout={preview.neutral.layout}/></div>}
+          {preview.neutral&&<PracticeVisualSequence neutral={preview.neutral} neutralSequence={preview.neutralSequence}/>}
           <p className="text-sm text-slate-600">The editor and submission unlock when the server confirms this question.</p>
         </section>
       </main>;

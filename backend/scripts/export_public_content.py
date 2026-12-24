@@ -39,6 +39,9 @@ def approved_rows(doc):
             raise ValueError("Missing review evidence")
         if not isinstance(row.get("source_sha256"), str) or not re.fullmatch(r"[a-f0-9]{64}", row["source_sha256"]):
             raise ValueError("Exact source hash required")
+        if "neutral_sequence_approved" in row and (
+                row["kind"] != "question" or type(row["neutral_sequence_approved"]) is not bool):
+            raise ValueError("Invalid neutral sequence approval")
         key = (row["kind"], row["id"])
         if key in result:
             raise ValueError("Duplicate public approval")
@@ -108,7 +111,13 @@ def project_question(raw, resolved, row):
         item["format"] = "code"
         visuals = validate_visual_bundle(resolved)
     if visuals is not None:
-        item["neutral"] = visuals["neutral"]
+        # Existing public approvals only cover the legacy first-frame projection.
+        # Full neutral pages/geometry require an explicit independent opt-in.
+        item["neutral"] = {k:v for k,v in visuals["neutral"].items() if k!="visual"}
+        if row.get("neutral_sequence_approved") is True:
+            item["neutral_sequence"] = visuals.get("neutral_sequence") or [visuals["neutral"]]
+    elif row.get("neutral_sequence_approved") is True:
+        raise ValueError("Approved neutral sequence is not available in reviewed source")
     return item
 
 def validate_binding(row, version, digest):
@@ -129,7 +138,7 @@ def validate_projection(item):
     if kind == "question":
         is_code = item.get("format") == "code"
         expected = common | {"prompt", "difficulty"} | ({"format"} if is_code else {"options"})
-        if not expected <= set(item) <= expected | {"neutral"}:
+        if not expected <= set(item) <= expected | {"neutral", "neutral_sequence"}:
             raise ValueError("Unexpected public question fields")
         text(item["prompt"])
         if not is_code:
@@ -140,8 +149,14 @@ def validate_projection(item):
             raise ValueError("Invalid public difficulty")
         if "neutral" in item:
             from app.services.practice_visuals import frame
-            if frame(item["neutral"]) is None:
+            if frame(item["neutral"]) is None or set(item["neutral"])!={"layout","cells","caption"}:
                 raise ValueError("Invalid public neutral visual")
+        if "neutral_sequence" in item:
+            from app.services.practice_visuals import sequence
+            pages = sequence(item["neutral_sequence"], limit=16)
+            if (pages is None or "neutral" not in item or
+                    {k:v for k,v in pages[0].items() if k!="visual"} != item["neutral"]):
+                raise ValueError("Invalid or inconsistent public neutral sequence")
     elif kind == "lesson":
         if set(item) != common | {"objective", "theme", "scenes"}:
             raise ValueError("Unexpected public lesson fields")

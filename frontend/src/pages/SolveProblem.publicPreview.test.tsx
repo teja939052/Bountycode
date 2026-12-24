@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import {act,cleanup,render,screen} from "@testing-library/react";
+import {act,cleanup,render,screen,fireEvent} from "@testing-library/react";
 import {afterEach,describe,expect,it,vi} from "vitest";
 import {MemoryRouter,Route,Routes} from "react-router-dom";
 import SolveProblem from "./SolveProblem";
@@ -20,12 +20,14 @@ afterEach(()=>{cleanup();io.get.mockReset();io.detail.mockReset()});
 
 describe("coding CDN preview",()=>{
   it("renders the statement and visual before the server responds, but not the editor",async()=>{
-    io.get.mockResolvedValue(statement);
+    io.get.mockResolvedValue({...statement,neutral_sequence:[statement.neutral,{...statement.neutral,caption:"Second array view"}]});
     let confirm!: (value:unknown)=>void;
     io.detail.mockReturnValue(new Promise(resolve=>{confirm=resolve}));
     mount();
     expect(await screen.findByText(statement.prompt)).toBeVisible();
     expect(screen.getByText("Initial array")).toBeVisible();
+    fireEvent.click(screen.getByRole("button",{name:"Next view"}));
+    expect(screen.getByText("Second array view")).toBeVisible();
     expect(screen.queryByRole("button",{name:"Submit code"})).toBeNull();
     expect(io.get).toHaveBeenCalledWith("question","code.sample");
     await act(async()=>confirm({id:"code.sample",title:"Server-confirmed problem"}));
