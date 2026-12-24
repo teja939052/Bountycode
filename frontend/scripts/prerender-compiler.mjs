@@ -40,7 +40,9 @@ if (runtime) {
   const tailwind = (await import("tailwindcss")).default;
   const config = (await import("../tailwind.config.js")).default;
   const source = await readFile(new URL("../src/pages/PublicCompiler.tsx",import.meta.url),"utf8");
-  const {css} = await postcss([tailwind({...config,content:[{raw:source,extension:"tsx"}]})])
+  // The app-wide safelist expands dynamic dashboard colours to over 1 MB.
+  // This page spells out each class, including its conditional variants.
+  const {css} = await postcss([tailwind({...config,safelist:[],content:[{raw:source,extension:"tsx"}]})])
     .process("@tailwind base;@tailwind components;@tailwind utilities;",{from:undefined});
   stylesheetTags = `<link rel="preconnect" href="${runtime}"><link rel="modulepreload" href="/${entry.fileName}"><style>${css}</style>`;
 }
@@ -76,6 +78,8 @@ const routes = [
 for (const [route, language, examples] of routes) {
   const target = fileURLToPath(new URL(`.${route}/index.html`, dist));
   await mkdir(dirname(target), { recursive: true });
-  await writeFile(target, page(route, language, examples), "utf8");
+  const html = page(route, language, examples);
+  if (runtime && Buffer.byteLength(html) > 65536) throw Error(`Oversized compiler page: ${route}`);
+  await writeFile(target, html, "utf8");
 }
 console.log(`Prerendered ${routes.length} public compiler routes.`);
