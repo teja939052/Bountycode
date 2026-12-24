@@ -26,6 +26,7 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.base import BaseHTTPMiddleware
 import httpx
+from asyncpg.exceptions import InvalidAuthorizationSpecificationError
 
 from app.config import get_settings
 from app.database import init_db, close_db, ping_db
@@ -156,6 +157,13 @@ async def lifespan(app: FastAPI):
                 await init_db()
                 logger.info("Database initialized successfully")
                 break
+            except InvalidAuthorizationSpecificationError:
+                # Retrying the same rejected credentials only delays diagnosis.
+                # Never log the connection string or the raw driver message.
+                raise RuntimeError(
+                    "PostgreSQL rejected authentication. Check SUPABASE_DB_URL "
+                    "for the correct host, username and URL-encoded database password."
+                ) from None
             except Exception as e:
                 if attempt == 2:
                     logger.error(f"Failed to initialize database after 3 attempts: {e}")
@@ -163,26 +171,9 @@ async def lifespan(app: FastAPI):
                 logger.warning(f"Database init attempt {attempt + 1} failed: {e}")
                 await asyncio.sleep(2)
         
-        # The release catalog is database-gated and resolves immutable source files.
-        # Do not load draft banks or invoke removed synchronous loaders.
-        try:
-            from app.services.question_store import count_trusted_questions
-            released_count = await count_trusted_questions()
-            logger.info("Student-visible released practice questions: %d", released_count)
-            if released_count == 0:
-                logger.warning("No student-visible practice questions released")
-        except Exception as e:
-            logger.warning("Released practice catalog check failed: %s", e)
-
-        # Initialize PostgreSQL health checker
-        try:
-            db_ok = await ping_db()
-            if db_ok:
-                logger.info("Database health check passed")
-            else:
-                logger.warning("Database health check failed - retrying on next request")
-        except Exception as e:
-            logger.warning(f"Database health check initialization failed: {e}")
+        # init_db already verifies the production connection. Keep catalog
+        # enumeration in release checks: counting here builds every public DTO
+        # on each wake. Serving still verifies each release on access.
 
         # Initialize feature flags (in-memory, no DB dependency)
         try:
@@ -201,15 +192,6 @@ async def lifespan(app: FastAPI):
         except Exception as e:
             logger.warning(f"Migration check failed (continuing in degraded mode): {e}")
 
-        # Verify database connectivity
-        try:
-            if await ping_db():
-                logger.info("PostgreSQL connectivity verified")
-            else:
-                logger.warning("PostgreSQL connectivity check failed")
-        except Exception as e:
-            logger.warning(f"PostgreSQL connectivity verification failed: {e}")
-        
         # Initialize cache
         redis_url = getattr(settings, 'REDIS_URL', '')
         try:

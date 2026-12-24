@@ -19,7 +19,6 @@ from app.models.identity import User
 from app.services.ai_resume import analyze_resume, optimize_ats, generate_resume_content
 from app.services.resume_parser import extract_text_from_pdf
 from app.services.export import export_to_docx, export_to_pdf
-from app.services.ats_semantic import semantic_score, section_scores, semantic_gaps
 from app.services.ats_enhanced import calculate_ats_score as keyword_ats_score
 from app.services.postgres_gamification import record_practice as pg_record_practice
 from app.repositories.assessments import ResumeMetadataRepository

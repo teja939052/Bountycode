@@ -556,7 +556,9 @@ async def require_admin(user=Depends(get_current_user), request: Request = None)
         if request is None:
             raise HTTPException(status_code=403, detail="Administrator MFA required")
         from app.services.supabase_identity import verified_claims
-        token = _extract_token(request)
+        # Use the same bearer-first credential as get_current_user, even
+        # when a legacy cookie is still present in this browser.
+        token = _extract_token(request, await security(request))
         claims = await verified_claims(token)
         if claims.get("aal") != "aal2":
             raise HTTPException(status_code=403, detail="Administrator MFA verification required")

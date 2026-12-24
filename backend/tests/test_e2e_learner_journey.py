@@ -40,6 +40,7 @@ async def test_verified_identity_bootstrap_and_restore_persist_same_learner(rele
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         before = await client.get("/api/v1/auth/supabase/session", headers=headers)
         assert before.status_code == 409
+        assert before.json()["detail"] == "ACCOUNT_SETUP_REQUIRED"
         created = await client.post("/api/v1/auth/supabase/session", headers=headers)
         assert created.status_code == 200, created.text
         uid = created.json()["user"]["id"]
@@ -47,9 +48,13 @@ async def test_verified_identity_bootstrap_and_restore_persist_same_learner(rele
         assert replay.status_code == 200 and replay.json()["user"]["id"] == uid
         retired = await client.post("/api/v1/auth/register", json={"email":email,"name":"Fixture","password":"StrongPass123!"})
         assert retired.status_code == 410
+    supabase_identity._fetch_identity.reset_mock()
+    supabase_identity.verified_claims.reset_mock()
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as new_client:
         restored = await new_client.get("/api/v1/auth/supabase/session", headers=headers)
         assert restored.status_code == 200 and restored.json()["user"]["id"] == uid
+        supabase_identity.verified_claims.assert_awaited_once_with("fixture-only")
+        supabase_identity._fetch_identity.assert_not_awaited()
     async with factory.begin() as db:
         user = (await db.execute(select(User).where(User.supabase_auth_user_id == subject))).scalar_one()
         assert str(user.id) == uid and user.email_verified
