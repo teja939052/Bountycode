@@ -3,7 +3,11 @@ import {createContentLoader,publicDestination,validNeutral} from "./publicConten
 const hash=async text=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text))),x=>x.toString(16).padStart(2,"0")).join("");
 async function fixture(){
  const objects=new Map(),calls=[];
- const payload={kind:"lesson",id:"demo.01",version:"1",mode:"public_formative_read_only",scenes:[]};
+ const payload={kind:"lesson",id:"demo.01",version:"1",mode:"public_formative_read_only",
+  title:"Example",skill_id:"dsa.arrays",objective:"Trace an array",theme:"iris",
+  scenes:["feel","discover","predict","build","break","transfer","return"].map(phase=>({
+   phase,title:phase,narration:"Teaching text",...(phase==="predict"?{prompt:"Choose",options:["A","B"]}:{})
+  }))};
  async function put(v){const raw=JSON.stringify(v),key=await hash(raw);objects.set("/content/objects/"+key+".json",raw);return key;}
  const contentHash=await put(payload),shardHash=await put({schema:1,entries:[{id:payload.id,version:payload.version,hash:contentHash}]});
  const manifest={schema:1,count:1,shards:{["lesson-"+(await hash(payload.id)).slice(0,2)]:shardHash}};

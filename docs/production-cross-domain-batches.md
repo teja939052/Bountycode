@@ -248,3 +248,33 @@ assessments, answer keys, hidden tests, and private post-answer explanations
 are not exported under this contract. The 10,000 full-bank product target is
 not automatically equivalent to a 10,000 public-statement target. No public
 approval, deployment authorization or new paid infrastructure is implied.
+
+### Coding statement delivery and legacy archive review
+
+Public question objects now also support an explicitly approved, trusted
+coding statement with the discriminator `format: "code"`. Existing MCQ objects
+remain wire-compatible. Coding objects include only identity, title, skill,
+version, difficulty, statement, and optional reviewed neutral visual. Tests,
+hints, reference implementations, starter code, signatures, solution frames,
+and grading contracts remain absent. The existing `/solve/:id` page can show
+that read-only statement and neutral visual before the authenticated detail
+request completes. It cannot open the editor from a CDN payload, and a rejected
+live request withdraws the preview. No change to official grading.
+
+To produce an operator-only worklist of the isolated legacy archive, from
+`backend`:
+
+```sh
+python -m scripts.release_preflight --legacy-archive --output /private/archive-review.json
+```
+
+Each identifiable archive record has a source hash and pending review fields,
+including records failing structural validation. The report does not copy
+prompts, grading keys or solutions and does not register or publish content.
+The isolated source is still excluded from the serving bank registry. SQL
+and interview statements remain outside the public projection contract.
+
+Verified on the current archive: 11,776 unique IDs, 6,671 structurally valid
+records (5,659 code, 864 single-choice, 148 interview), 5,105 structural
+failures, and 11,776 undecided formative/assessment scope records. None is
+automatically entitled to CDN delivery.

@@ -82,20 +82,31 @@ def project_lesson(raw, slug):
             "mode":"public_formative_read_only"}
 
 def project_question(raw, resolved, row):
-    """Explicit MCQ practice projection; source must declare formative intent."""
+    """Reviewed formative statement projection; never export grading material."""
     if raw.get("assessment_only") is not False or any(k in raw for k in ("cognitive_protocol","cognitive_check")):
         raise ValueError("Reserved, protocol or ambiguous item")
-    if resolved.get("format") != "single":
-        raise ValueError("Only reviewed single-choice practice statements initially supported")
+    format_ = resolved.get("format")
+    if format_ not in {"single", "code"}:
+        raise ValueError("Only reviewed single-choice and coding statements supported")
     item = {"kind":"question","id":text(resolved["id"]),"version":text(resolved["version"]),
             "title":text(resolved.get("title") or resolved["question"]),
             "skill_id":text(resolved["skill_id"]),"prompt":text(resolved["question"]),
-            "options":strings(resolved["options"]),"difficulty":text(resolved["difficulty"]),
+            "difficulty":text(resolved["difficulty"]),
             "mode":"public_formative_read_only"}
     # Only independently reviewed, neutral public visuals may travel with a statement.
     # The exact source approval binds the whole source; hints and solutions stay private.
-    from app.services.practice_visuals import practice_visuals
-    visuals = practice_visuals(resolved, hints_used=0, answered=False)
+    from app.services.practice_visuals import practice_visuals, validate_visual_bundle
+    if format_ == "single":
+        item["options"] = strings(resolved["options"])
+        visuals = practice_visuals(resolved, hints_used=0, answered=False)
+    else:
+        # A distinct wire discriminator prevents the MCQ encounter from ever
+        # treating this statement as a choice question. No starter code,
+        # examples, tests, hints, solution or execution contract is exported.
+        if resolved.get("trust_status") != "TRUSTED" or resolved.get("serving_status") != "PUBLISHED":
+            raise ValueError("Coding release must be trusted and published")
+        item["format"] = "code"
+        visuals = validate_visual_bundle(resolved)
     if visuals is not None:
         item["neutral"] = visuals["neutral"]
     return item
@@ -116,13 +127,15 @@ def validate_projection(item):
     common = {"kind", "id", "version", "title", "skill_id", "mode"}
     kind = item.get("kind")
     if kind == "question":
-        expected = common | {"prompt", "options", "difficulty"}
+        is_code = item.get("format") == "code"
+        expected = common | {"prompt", "difficulty"} | ({"format"} if is_code else {"options"})
         if not expected <= set(item) <= expected | {"neutral"}:
             raise ValueError("Unexpected public question fields")
         text(item["prompt"])
-        options = strings(item["options"])
-        if not 2 <= len(options) <= 6 or any(not x.strip() for x in options):
-            raise ValueError("Invalid public options")
+        if not is_code:
+            options = strings(item["options"])
+            if not 2 <= len(options) <= 6 or any(not x.strip() for x in options):
+                raise ValueError("Invalid public options")
         if item["difficulty"] not in {"easy", "medium", "hard", "beginner", "intermediate", "advanced", "expert"}:
             raise ValueError("Invalid public difficulty")
         if "neutral" in item:

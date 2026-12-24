@@ -17,10 +17,15 @@ const validMap=m=>plain(m)&&Object.keys(m).length<=MAX_SHARDS&&Object.entries(m)
 export function validNeutral(v){
  return exact(v,['layout','cells','caption'])&&['array','flow','relation','timeline','passage'].includes(v.layout)&&text(v.caption,500)&&Array.isArray(v.cells)&&v.cells.length>=1&&v.cells.length<=12&&v.cells.every(c=>exact(c,['label','value'])&&text(c.label,80)&&text(c.value,180))&&new Set(v.cells.map(c=>c.label)).size===v.cells.length;
 }
-function validQuestion(q){
- const keys=['kind','id','version','title','skill_id','mode','prompt','options','difficulty'];
+export function validPublicQuestion(q){
+ if(!plain(q))return false;
+ const code=q.format==="code",keys=['kind','id','version','title','skill_id','mode','prompt','difficulty',code?'format':'options'];
  if(Object.hasOwn(q,'neutral'))keys.push('neutral');
- return exact(q,keys)&&text(q.prompt)&&text(q.title)&&text(q.version,200)&&typeof q.skill_id==='string'&&ID.test(q.skill_id)&&['easy','medium','hard','beginner','intermediate','advanced','expert'].includes(q.difficulty)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&q.options.every(x=>text(x))&&(!Object.hasOwn(q,'neutral')||validNeutral(q.neutral));
+ return exact(q,keys)&&q.kind==="question"&&q.mode==="public_formative_read_only"&&typeof q.id==='string'&&ID.test(q.id)
+  &&text(q.prompt)&&text(q.title)&&text(q.version,200)&&typeof q.skill_id==='string'&&ID.test(q.skill_id)
+  &&['easy','medium','hard','beginner','intermediate','advanced','expert'].includes(q.difficulty)
+  &&(code||(Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&q.options.every(x=>text(x))))
+  &&(!Object.hasOwn(q,'neutral')||validNeutral(q.neutral));
 }
 // Keep the client lesson boundary as narrow as the canonical CDN exporter.
 const PHASES=["feel","discover","predict","build","break","transfer","return"];
@@ -114,7 +119,7 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
    const entry=matches[0],payload=await object(entry.hash);
    // A manifest may have expired or been replaced while object reads were in flight.
    if(m!==manifest||now()>=expires)return null;
-   if(!plain(payload)||payload.kind!==kind||payload.id!==id||payload.version!==entry.version||payload.mode!=="public_formative_read_only"||(kind==="question"?!validQuestion(payload):!validPublicLesson(payload)))return null;
+   if(!plain(payload)||payload.kind!==kind||payload.id!==id||payload.version!==entry.version||payload.mode!=="public_formative_read_only"||(kind==="question"?!validPublicQuestion(payload):!validPublicLesson(payload)))return null;
    return structuredClone(payload);
   }catch{return null;}
  }
@@ -169,11 +174,11 @@ function publicVault(){
  };
 }
 export const publicContent=createContentLoader({persistent:publicVault()});
-// Only plain internal lesson/practice destinations are eligible for speculative public reads.
+// Only plain internal lesson/practice/coding destinations are eligible for speculative public reads.
 // Assessment, reference-answer, repair and arbitrary URLs must never be prefetched here.
 export function publicDestination(path){
  if(typeof path!=="string")return null;
- const m=/^\/(lessons|prepare\/practice)\/([^/?#]+)$/.exec(path);
+ const m=/^\/(lessons|prepare\/practice|solve)\/([^/?#]+)$/.exec(path);
  if(!m)return null;
  try{const id=decodeURIComponent(m[2]);return ID.test(id)?{kind:m[1]==="lessons"?"lesson":"question",id}:null;}catch{return null;}
 }
