@@ -12,7 +12,7 @@ export default defineConfig({
     css: true,
     include: ["src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     // Native Node test suites run separately via npm run test:node.
-    exclude: [...configDefaults.exclude, "src/components/bc2/**/*.test.mjs", "src/utils/learningTimeline.test.mjs", "src/utils/cresnelContext.test.mjs", "src/utils/cresnelVoice.test.mjs", "src/utils/diagnosticPrivacy.test.mjs", "src/utils/codeDraftCache.test.mjs"],
+    exclude: [...configDefaults.exclude, "src/components/bc2/**/*.test.mjs", "src/utils/learningTimeline.test.mjs", "src/utils/cresnelContext.test.mjs", "src/utils/cresnelVoice.test.mjs", "src/utils/diagnosticPrivacy.test.mjs", "src/utils/codeDraftCache.test.mjs", "src/utils/dryRunModel.test.mjs", "src/utils/pythonTraceHarness.test.mjs", "src/utils/runtimeEvidence.test.mjs"],
     testTimeout: 10000,
     pool: "threads",
     coverage: {

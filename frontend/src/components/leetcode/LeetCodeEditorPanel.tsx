@@ -7,6 +7,7 @@ import { browserCompilerEnabled, runBrowserCode, runBrowserTests, isStandalonePr
 import { parseFunctionContract, supportsFunctionContract } from "../../services/browserFunctionHarness";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { Mentor } from "../../design-system/Mentor";
+import StudentSourceTrace from "../learning/StudentSourceTrace";
 
 const LANGUAGES = [
   { id: "python", label: "Python" },
@@ -93,7 +94,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState<string>("");
-  const [mode, setMode] = useState<"sample" | "result" | "submissions">("sample");
+  const [mode, setMode] = useState<"sample" | "result" | "submissions" | "trace">("sample");
   const [captainMessage, setCaptainMessage] = useState<string>("");
   const [captainLoading, setCaptainLoading] = useState(false);
   const [captainMood, setCaptainMood] = useState<"welcome" | "briefing" | "proud" | "encouraging" | "serious" | "celebrating">("encouraging");
@@ -236,7 +237,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
         <div className="flex flex-wrap items-center gap-2">
           <select
             value={language}
-            onChange={(e) => setLanguage(e.target.value)}
+            onChange={(e) => {const next=e.target.value;setLanguage(next);if(mode==="trace"&&!["c","cpp","python","java"].includes(next))setMode("sample");}}
             className="rounded-xl border border-brand-primary/15 bg-white px-3 py-2 text-xs text-text-primary outline-none"
           >
             {LANGUAGES.map((lang) => (
@@ -326,6 +327,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
             >
               Submissions
             </button>
+            {["c","cpp","python","java"].includes(language)&&<button type="button" onClick={()=>setMode("trace")} aria-pressed={mode==="trace"} className={`rounded-full px-3 py-1.5 text-xs font-semibold ${mode==="trace"?"bg-brand-primary text-white":"bg-white text-brand-muted"}`}>Visual trace</button>}
             <div className="ml-auto flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.22em] text-brand-muted">
               <Timer size={11} />
               LeetCode mode
@@ -412,6 +414,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
             </div>
           )}
 
+          {mode === "trace" && <StudentSourceTrace key={problemId+":"+language} code={code} language={language} disabled={running||submitting}/>}
           {mode === "submissions" && (
             <div className="rounded-2xl border border-dashed border-brand-primary/20 bg-brand-bg p-5 text-sm text-brand-muted">
               Submission history is shown in the full compiler and the backend record keeps the solved state.

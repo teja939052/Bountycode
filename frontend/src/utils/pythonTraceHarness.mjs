@@ -108,7 +108,7 @@ export function parsePythonTrace(result,nonce,lineCount){
   if(!e||!Number.isSafeInteger(e.line)||e.line<1||e.line>lineCount||!["line","return","exception"].includes(e.event)||typeof e.scope!=="string"||!e.scope||e.scope.length>64||!e.variables||typeof e.variables!=="object"||Array.isArray(e.variables))return unavailable("Invalid observed event.");
   const vars=Object.entries(e.variables);
   if(vars.length>5||vars.some(([k,v])=>!k||k.length>64||typeof v!=="string"||v.length>80))return unavailable("Invalid observed local values.");
-  steps.push({line:e.line,action:e.event==="line"?"Before line executes":e.event==="return"?"Frame exit event":"Exception event",explanation:"Scope: "+e.scope+". Captured by the instrumented browser run; not independent evidence.",variables:Object.fromEntries(vars)});
+  steps.push({line:e.line,observed_event:e.event,scope:e.scope,action:e.event==="line"?"Before line executes":e.event==="return"?"Frame exit event":"Exception event",explanation:"Scope: "+e.scope+". Captured by the instrumented browser run; not independent evidence.",variables:Object.fromEntries(vars)});
  }
  return {success:true,source:"browser_instrumented",execution_verified:false,steps,stdout:p.stdout,
   truncated:p.truncated||p.output_truncated,guest_error:p.error,guest_stderr:p.stderr,output_truncated:p.output_truncated,message:"Instrumented Python practice. Line events show state before execution; instrumentation can change behavior and is not tamper-proof."};

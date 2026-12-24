@@ -12,6 +12,11 @@ export function reviewedRun(raw){
  if(c!==null&&(!plain(c)||Object.keys(c).length!==3||!["time","space","assumptions"].every(k=>nonblank(c[k],240))))return null;
  return {title:raw.title,scenarios:[{label:"Worked example",frames:raw.frames.map(f=>({caption:f.caption,layout:f.layout,cells:clone(f.cells)}))}],complexity:c?{...c}:null};
 }
+export function sourceArtifactRun(raw){
+ if(!plain(raw)||raw.version!=="revision-source-replay-v1"||raw.provenance!=="source_artifact"||raw.execution_verified!==false||!nonblank(raw.title,120)||!Array.isArray(raw.frames)||raw.frames.length<1||raw.frames.length>80)return null;
+ if(raw.frames.some(f=>!plain(f)||Object.keys(f).length!==3||!layouts.has(f.layout)||!nonblank(f.caption,500)||!cellsOk(f.cells)))return null;
+ return {title:raw.title,scenarios:[{label:"Source walkthrough",frames:raw.frames.map(f=>({caption:f.caption,layout:f.layout,cells:clone(f.cells)}))}],complexity:null};
+}
 export function labRuns(lab){
  if(!plain(lab)||lab.version!=="guided-trace-v1"||!nonblank(lab.title,120)||!Array.isArray(lab.scenarios)||lab.scenarios.length<1||lab.scenarios.length>4)return null;
  const scenarios=[];

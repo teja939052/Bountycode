@@ -256,16 +256,28 @@ def answer(item_id,language=""):
             if lang in LANGS and isinstance(value,dict) and isinstance(value.get("source"),str):
                 implementations[lang]=value["source"]
     # Source answer letters are preserved, not silently regraded.
-    # Analyse only the explicitly identified Python reference; never run code.
-    analysis = {}
-    if "python" in implementations and language in ("", "python"):
-        from app.services.static_code_analysis import analyze_python_structure
-        analysis["python"] = analyze_python_structure(implementations["python"])
-    return {"id":item_id,"version":revision_version(item_id),"reference_analysis":analysis,"answer":plain(first_present(raw,"correct_answer","answer_text","answer","reference_solution","solution")),
+    # Inspect existing source only after the authorized reference is opened.
+    # Python uses AST; C/C++/Java expose lexical landmarks, never runtime traces.
+    from app.services.source_analysis import inspect_source, LANGUAGES
+    from app.services.revision_visuals import source_replay
+    analysis = {lang: inspect_source(code, lang) for lang, code in implementations.items()
+                if lang in LANGUAGES and (not language or lang == language)}
+    reference_code = plain(raw.get("reference_code") or raw.get("solution_code") or raw.get("corrected_code") or raw.get("repaired_code"))
+    explicit_lang = raw.get("language") or (item["languages"][0] if len(item["languages"]) == 1 else "")
+    if reference_code and isinstance(explicit_lang, str) and explicit_lang in LANGUAGES and explicit_lang not in implementations and (not language or language == explicit_lang):
+        analysis[explicit_lang] = inspect_source(reference_code, explicit_lang)
+    # Code-output and debugging questions often have authored question source
+    # but no separate reference implementation. Inspect that source only
+    # after answer reveal; never reinterpret it as an optimal solution.
+    question_code = plain(raw.get("question_code") or raw.get("code_snippet") or raw.get("starter_code") or raw.get("code"))
+    question_analysis = None
+    if question_code and isinstance(explicit_lang, str) and explicit_lang in LANGUAGES and (not language or language == explicit_lang):
+        question_analysis = {"language": explicit_lang, "trace": inspect_source(question_code, explicit_lang)}
+    return {"id":item_id,"version":revision_version(item_id),"reference_analysis":analysis,"question_analysis":question_analysis,"source_replay":source_replay(raw),"reference_code_language":explicit_lang if isinstance(explicit_lang, str) and explicit_lang in LANGUAGES and explicit_lang in analysis and explicit_lang not in implementations else None,"answer":plain(first_present(raw,"correct_answer","answer_text","answer","reference_solution","solution")),
             "answer_key":plain(first_present(raw,"correct_option_id","answer_key","correct_index")),
             "explanation":plain(raw.get("explanation") or raw.get("solution") or raw.get("reference_solution")),
             "reference_implementations":{k:v for k,v in implementations.items() if not language or k==language},
-            "reference_code":plain(raw.get("reference_code") or raw.get("solution_code") or raw.get("corrected_code") or raw.get("repaired_code")),
+            "reference_code":reference_code,
             "graded":False,"mode":"reference_review"}
 
 

@@ -38,7 +38,9 @@ export function normalizeTrace(raw,lineCount){
   const vars=s.variables??s.vars;
   const cells=!staticAnalysis&&vars&&typeof vars==="object"&&!Array.isArray(vars)?Object.entries(vars).slice(0,12).map(([label,v])=>({label:label.slice(0,80),value:valueText(v)})):[];
   const structure=raw.source==="static_ast"&&staticAnalysis?sourceStructure(s.source_structure,line,lineCount):undefined;
-  steps.push({line,action:clean(s.action)||clean(s.explanation)||"Trace event",explanation:clean(s.explanation),cells,...(structure?{structure}:{})});
+  const observedEvent=observed&&["line","return","exception"].includes(s.observed_event)?s.observed_event:undefined;
+  const scope=observed&&typeof s.scope==="string"&&s.scope.trim()?clean(s.scope,64):undefined;
+  steps.push({line,...(observedEvent?{observedEvent}:{}),...(scope?{scope}:{}),action:clean(s.action)||clean(s.explanation)||"Trace event",explanation:clean(s.explanation),cells,...(structure?{structure}:{})});
  }
  const complete=recorded&&raw.complete===true&&raw.truncated!==true&&raw.steps.length<=200;
  return {kind:recorded?"recorded":observed?"observed":staticAnalysis?"static":"illustrative",source:raw.source,steps,

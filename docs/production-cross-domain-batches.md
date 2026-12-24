@@ -278,3 +278,39 @@ Verified on the current archive: 11,776 unique IDs, 6,671 structurally valid
 records (5,659 code, 864 single-choice, 148 interview), 5,105 structural
 failures, and 11,776 undecided formative/assessment scope records. None is
 automatically entitled to CDN delivery.
+
+### Question-specific source visuals and formative code tracing
+
+Extended the existing founder-authorized revision library without changing
+its source banks, grading or CDN approvals. Existing structured source
+artifacts (CPU intervals, allocation steps, resident pages, disk positions,
+explicit arrow traces and source diagrams) are projected after reference
+reveal into bounded source-artifact frames and rendered by the shared replay
+player with 1.5× default speed, step seeking, and state comparison. These are
+source snapshots, not newly verified execution or claims of optimality.
+Pre-answer source datasets display as relational tables and data sequences;
+public examples display exact arrays when the source is valid JSON, otherwise
+the original input/output text.
+
+Reference source maps support existing Python (static AST) and C/C++/Java
+(static lexical landmarks) implementations, plus original question source
+after answer reveal. Formative coding workspaces have opt-in source inspection
+and Python browser observation with user-supplied stdin, an exception-event
+jump, and displayed snapshot comparisons. Independent-assessment workspaces
+do not opt into the new assistance panel. Reference maps cannot request runtime
+observation through that panel. Hidden tests, reference keys and private
+grading contracts were not added to CDN assets.
+
+Read-only scan of the exact 26 approved revision source files: 7,210 records;
+1,514 distinct records had at least one supported visual/source-map/example
+artifact. Overlapping coverage: 261 source walkthroughs (509 frames), 332
+datasets, 500 source examples, 504 reference-source-map questions (2,004
+successful language-specific maps), and 440 original-question source maps.
+Other source records need question-specific authored or independently
+validated artifacts. This is not a count of public CDN approvals or verified
+algorithm executions.
+
+All 7,210 accessible reference records contain existing explanation text. The
+revision dialog now uses a source-preserving reading navigator when multiple
+sentences are present, with an option to read the original complete text.
+Reading segments are not counted as question-specific algorithm animations.

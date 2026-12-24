@@ -97,6 +97,7 @@ export function CodingWorkshopPage({ language, lessonId, exerciseData, onComplet
           functionName: exerciseData.functionName,
           browserFunction: exerciseData.browserFunction,
           difficulty: "lesson",
+          allowVisualTrace: true,
           maxAttempts: exerciseData.maxAttempts,
           hints: exerciseData.hints,
         }}

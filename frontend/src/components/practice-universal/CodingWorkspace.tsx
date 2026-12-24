@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
+import StudentSourceTrace from "../learning/StudentSourceTrace";
 import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
 import { buildFunctionProgram, parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
@@ -221,6 +222,7 @@ interface CodingWorkspaceProps {
     hints?: Array<{ level: number; text: string }>;
     lockLanguage?: boolean;
     allowVerifiedSubmit?: boolean;
+    allowVisualTrace?: boolean;
   };
   studentState?: {
     attempts: number;
@@ -651,6 +653,8 @@ function CodingWorkspaceSession({
           {configuration.hints.slice(0, hintLevel).map((hint) => <p key={hint.level}>Hint {hint.level}: {hint.text}</p>)}
         </div>
       )}
+
+      {configuration.allowVisualTrace === true && <div className="px-4"><StudentSourceTrace code={code} language={currentLanguage} disabled={running}/></div>}
 
       {/* Captain Byte Panel */}
       <CaptainBytePanel

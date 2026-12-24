@@ -11,14 +11,14 @@ import {clampCursor, changedCells} from "../../utils/learningTimeline.mjs";
 import GuideCreature from "./GuideCreature";
 import "./cresnelReview.css";
 
-type Props={code:string;language?:string;stdin?:string;className?:string;providedTrace?:unknown};
+type Props={code:string;language?:string;stdin?:string;className?:string;providedTrace?:unknown;allowObservation?:boolean};
 export default function CodeTracer(props:Props){
  // Remount synchronously when the source/input identity changes. An older
  // async response or playback cursor must never appear against new source.
  const identity=JSON.stringify([props.code,props.language??"python",props.stdin??""]);
  return <TraceSession key={identity} {...props}/>;
 }
-function TraceSession({code,language="python",stdin="",className="",providedTrace}:Props){
+function TraceSession({code,language="python",stdin="",className="",providedTrace,allowObservation=true}:Props){
  const [trace,setTrace]=useState<NormalizedTrace|null>(null),[index,setIndex]=useState(0),[busy,setBusy]=useState(false);
  const [playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1.5);
  const epoch=useRef(0),localTrace=useRef<AbortController|null>(null);
@@ -40,7 +40,7 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
   }finally{if(epoch.current===run)setBusy(false)}
  }
  async function observePython(){
-  if(busy||localTrace.current||language!=="python"||!browserCompilerEnabled(language))return;
+  if(!allowObservation||busy||localTrace.current||language!=="python"||!browserCompilerEnabled(language))return;
   const run=++epoch.current,controller=new AbortController();localTrace.current=controller;
   setTrace(null);setIndex(0);setPlaying(false);setBusy(true);
   try{
@@ -53,7 +53,9 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
  }
  const steps=trace?.steps??[],step=steps[index],last=index>=steps.length-1;
  const previous=index>0?steps[index-1]:undefined;
- const comparable=trace?.kind==="recorded"&&previous&&step&&previous.cells.length>0&&step.cells.length>0;
+ const comparable=previous&&step&&previous.cells.length>0&&step.cells.length>0&&
+  (trace?.kind==="recorded"||(trace?.kind==="observed"&&!!step.scope&&step.scope===previous.scope));
+ const exceptionIndex=trace?.kind==="observed"?steps.findIndex(s=>s.observedEvent==="exception"):-1;
  const cells=comparable?changedCells(previous.cells,step.cells):step?.cells??[];
  useEffect(()=>{
   if(!playing||!steps.length)return;
@@ -77,10 +79,11 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
   {trace?.diagnostic&&<><p role="alert" className="cr-note">Syntax{trace.diagnostic.line?" · line "+trace.diagnostic.line:""}: {trace.diagnostic.message}</p><DiagnosticHints key={trace.diagnostic.line+":"+trace.diagnostic.message} kind="syntax"/></>}
   <TraceControls index={index} length={steps.length} playing={playing} speed={speed} onSpeed={setSpeed} onMove={move} onReset={()=>move(0)} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setIndex(0);setPlaying(true)}}}/>
   {trace?.truncated&&<p className="cr-note">This trace is truncated; additional events or statements may not be shown.</p>}
-  {trace?.guestError&&<p role="alert">Guest ended with {trace.guestError}. The observed events may be partial.</p>}
+  {exceptionIndex>=0&&<div className="rounded-lg border p-3 text-sm"><button type="button" className="underline" onClick={()=>move(exceptionIndex)}>Jump to first observed exception event</button><p className="text-xs text-slate-600">An exception event may be handled by the program; this is not proof of the root cause.</p></div>}
+  {trace?.guestError&&<><p role="alert">Guest ended with {trace.guestError}. The observed events may be partial.</p><DiagnosticHints kind="runtime" scope={trace.guestError}/></>}
   {trace?.guestStderr&&<pre className="cr-note whitespace-pre-wrap">{trace.guestStderr}</pre>}
   {(trace?.kind==="recorded"||trace?.kind==="observed")&&trace.output!==null&&<div className="cr-result"><strong>{trace.kind==="observed"?"Instrumented run output":"Reported runtime output"}</strong><pre>{trace.output||"(empty)"}</pre></div>}
-  {language==="python"&&browserCompilerEnabled(language)&&<div className="space-y-2"><p className="cr-note">Optional: run the current source in the isolated browser with line instrumentation. Captures up to 80 events and five local values per event; instrumentation can alter behavior and is not used for grading.</p><button type="button" disabled={busy||!code.trim()} onClick={()=>void observePython()}>Observe Python execution</button>{busy&&localTrace.current&&<button type="button" onClick={()=>localTrace.current?.abort()}>Stop observation</button>}</div>}
+  {allowObservation&&language==="python"&&browserCompilerEnabled(language)&&<div className="space-y-2"><p className="cr-note">Optional: run the current source in the isolated browser with line instrumentation. Captures up to 80 events and five local values per event; instrumentation can alter behavior and is not used for grading.</p><button type="button" disabled={busy||!code.trim()} onClick={()=>void observePython()}>Observe Python execution</button>{busy&&localTrace.current&&<button type="button" onClick={()=>localTrace.current?.abort()}>Stop observation</button>}</div>}
   {providedTrace===undefined&&<button type="button" disabled={busy||!code.trim()} onClick={()=>void requestTrace()}>{trace?"Inspect source again":"Inspect source"}</button>}
  </section>
 }
