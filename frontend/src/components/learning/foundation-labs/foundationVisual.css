@@ -40,3 +40,8 @@
 @media (prefers-reduced-motion: no-preference) { .fv-network-node circle { transition: fill 180ms ease, stroke 180ms ease; } }
 
 @media(prefers-reduced-motion:no-preference){.fv-clock-hand{transition:transform .28s ease-out}}
+
+@media(prefers-reduced-motion:no-preference){
+ .source-reading-frame{animation:source-reading-enter 180ms ease-out both}
+ @keyframes source-reading-enter{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}

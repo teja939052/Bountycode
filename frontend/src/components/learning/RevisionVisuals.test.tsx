@@ -46,3 +46,35 @@ it("navigates original explanation text without dropping or inventing source con
  fireEvent.click(screen.getByRole("button",{name:"Read all"}));
  expect(screen.getByText(text)).toBeVisible();
 });
+
+it("animates source explanation at reading speed and stops when switching to full text",async()=>{
+ const {default:Reader}=await import("./SourceExplanationReader");
+ const {act}=await import("@testing-library/react");
+ vi.useFakeTimers();
+ try{
+  render(<Reader text="First compare the values. Then identify the result."/>);
+  fireEvent.click(screen.getByRole("button",{name:"Play"}));
+  act(()=>vi.advanceTimersByTime(1500));
+  expect(screen.getByText("Then identify the result.")).toBeVisible();
+  expect(screen.getByRole("button",{name:"Replay"})).toBeVisible();
+  fireEvent.click(screen.getByRole("button",{name:"Replay"}));
+  fireEvent.click(screen.getByRole("button",{name:"Read all"}));
+  act(()=>vi.advanceTimersByTime(5000));
+  expect(screen.getByText("First compare the values. Then identify the result.")).toBeVisible();
+ }finally{vi.useRealTimers();}
+});
+it("shows literal question values without deriving an answer",async()=>{
+ const {default:Inline}=await import("./SourceInlineVisual");
+ render(<Inline text="Find the next value: 4, 8, 12."/>);
+ expect(screen.getByLabelText("Values from the source")).toBeVisible();
+ expect(screen.getByText("12",{exact:true})).toBeVisible();
+ expect(screen.queryByText("16",{exact:true})).toBeNull();
+});
+
+it("compares the learner choice with the exact source key without grading",async()=>{
+ const {default:Compare}=await import("./SourceChoiceCompare");
+ render(<Compare options={[{id:"B",text:"Two"},{id:"A",text:"One"}]} selected="B" answerKey="A" answerText="One"/>);
+ expect(screen.getByText("Source answer")).toBeVisible();
+ expect(screen.getByText("Your choice")).toBeVisible();
+ expect(screen.getByText(/no independent grade/)).toBeVisible();
+});
