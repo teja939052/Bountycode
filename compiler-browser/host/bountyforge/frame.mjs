@@ -12,7 +12,12 @@ function dropSpare() {
 }
 // This interpreter receives no student program until consumed exactly once.
 function primePython() {
-  if (sparePython || document.hidden) return;
+  if (document.hidden) return;
+  if (sparePython) {
+    clearTimeout(spareExpiry);
+    spareExpiry = setTimeout(dropSpare, 60000);
+    return;
+  }
   try {
     const fresh = new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
     sparePython = fresh;
@@ -65,7 +70,15 @@ addEventListener("message", (event) => {
     return;
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "hello") {
-    send(event.origin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:true});
+    send(event.origin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:true,pythonPrime:true});
+    return;
+  }
+  // One empty interpreter per visible frame. Run may consume it while it
+  // loads. The worker awaits the same initialization promise in either case.
+  if (!active && event.source === parent && isAllowedParent(event.origin) &&
+      m?.protocol === protocol && m.type === "prime-python" &&
+      typeof m.id === "string" && m.id && m.language === "python") {
+    primePython();
     return;
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "prefetch" && ["c","cpp"].includes(m.language) && typeof m.id === "string") {
@@ -159,7 +172,8 @@ addEventListener("message", (event) => {
     if (terminateWorker || m.language === "python") { worker?.terminate(); worker = undefined; }
     active = false;
     send(origin, {id:m.id, ...message});
-    if (m.language === "python" && m.prepareNext === true && message.result?.success) primePython();
+    if (m.language === "python" && m.prepareNext === true && message.result &&
+        message.result.exit_code !== 124) primePython();
   }
   try {
     if (m.language === "python") {
@@ -195,4 +209,4 @@ addEventListener("message", (event) => {
 // The parent sends hello retries, so a missing ancestor-origin hint remains
 // recoverable without weakening the allowlist.
 const ancestorOrigin = globalThis.location?.ancestorOrigins?.[0] || "";
-if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:true});
+if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:true,pythonPrime:true});

@@ -8,7 +8,8 @@ import { visualizer } from "rollup-plugin-visualizer";
 const compilerRuntimeByBranch = {
   "release/bountyforge-integration": "https://fd4c0920.bountyforge-runtime.pages.dev",
   "integration/bountyforge-production": "https://054b9bb6.bountyforge-runtime.pages.dev",
-  main: "https://054b9bb6.bountyforge-runtime.pages.dev",
+  "bc-fast-0172": "https://e0f02d21.bountyforge-runtime.pages.dev",
+  main: "https://e0f02d21.bountyforge-runtime.pages.dev",
 };
 const runtimeOrigin = compilerRuntimeByBranch[process.env.CF_PAGES_BRANCH];
 if (process.env.CF_PAGES === "1" && runtimeOrigin) {

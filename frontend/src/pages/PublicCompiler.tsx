@@ -8,6 +8,7 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
 import { canBackgroundCompile } from "../services/browserCompiler";
+import { usePythonWarmup } from "../hooks/usePythonWarmup";
 import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
@@ -57,6 +58,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const examplesPage = location.pathname.endsWith("/examples");
   const storageKey = `bountycode:public-compiler:${language}`;
   const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
+  usePythonWarmup(examplesPage ? "" : language, code);
   const [stdin, setStdin] = useState("");
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
@@ -128,18 +130,20 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     setPhase("initializing");
     setPrepareMessage(`Preparing ${meta.name} locally while you edit…`);
     void prepareBrowserRuntime(language, controller.signal, ({loaded,total}) => {
-      if (runtimePrepareRef.current !== controller || controller.signal.aborted || !total) return;
+      if (runtimePrepareRef.current !== controller || controller.signal.aborted || abortRef.current || !total) return;
       setProgress({loaded,total});
     })
       .then(() => {
         if (runtimePrepareRef.current === controller && !controller.signal.aborted) {
           setRuntimeReadyLanguage(language);
-          setProgress(null);
-          setPrepareMessage(`${meta.name} runtime ready.`);
+          if (!abortRef.current) {
+            setProgress(null);
+            setPrepareMessage(`${meta.name} runtime ready.`);
+          }
         }
       })
       .catch(() => {
-        if (runtimePrepareRef.current === controller && !controller.signal.aborted) {
+        if (runtimePrepareRef.current === controller && !controller.signal.aborted && !abortRef.current) {
           setProgress(null);
           setPrepareMessage("Runtime preparation failed. Run code to retry.");
         }
@@ -160,7 +164,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     precompileRef.current = null;
-    if (preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || runtimeReadyLanguage !== language || !isStandaloneProgram(language, code)) return;
+    if (abortRef.current || preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || runtimeReadyLanguage !== language || !isStandaloneProgram(language, code)) return;
     const controller = new AbortController();
     precompileRef.current = controller;
     const executionId = executionRef.current;
@@ -208,16 +212,22 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     finally { if (javaPrepareRef.current === controller) javaPrepareRef.current = null; if (executionId === executionRef.current) { setPreparing(false); setProgress(null); } }
   };
   const run = async () => {
-    if (running) return;
-    clearTimeout(precompileTimerRef.current);
-    precompileTimerRef.current = undefined;
+    // React state is committed asynchronously; the controller is the
+    // synchronous single-flight guard for both clicks and keyboard shortcuts.
+    if (abortRef.current) return;
+    if (precompileTimerRef.current !== undefined) {
+      clearTimeout(precompileTimerRef.current);
+      precompileTimerRef.current = undefined;
+      precompileRef.current?.abort();
+      precompileRef.current = null;
+    }
     if (!runtimePrepareRef.current) setPrepareMessage("");
     const executionId = ++executionRef.current;
-    abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
-    setPreparing(false); setRunning(true); setOutput(""); setError(""); setProgress(null); setPhase("connecting");
+    const controller = new AbortController(); abortRef.current = controller;
+    setPreparing(false); setRunning(true); setOutput(""); setError(""); setProgress(null); setRuntimeMetrics(null); setRuntimeProfile(null); setPhase("connecting");
     try {
       const result = await runBrowserCode(language, code, stdin, controller.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); });
-      if (executionId !== executionRef.current) return;
+      if (controller.signal.aborted || executionId !== executionRef.current) return;
       setOutput(result.stdout || "(program completed with no output)");
       if (result.stderr || result.compile_error || result.exit_code !== 0) setError(result.compile_error || result.stderr || `Program exited with code ${result.exit_code}.`);
     } catch (err) { if (!controller.signal.aborted && executionId === executionRef.current) { setPhase("failed"); setError(err instanceof Error ? err.message : "The browser runtime could not execute this program."); } }
@@ -233,12 +243,13 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const stop = () => {
     executionRef.current += 1;
     clearTimeout(precompileTimerRef.current);
-    abortRef.current?.abort();
-    runtimePrepareRef.current?.abort();
-    javaPrepareRef.current?.abort();
-    precompileRef.current?.abort();
+    precompileTimerRef.current = undefined;
+    abortRef.current?.abort(); abortRef.current = null;
+    runtimePrepareRef.current?.abort(); runtimePrepareRef.current = null;
+    javaPrepareRef.current?.abort(); javaPrepareRef.current = null;
+    precompileRef.current?.abort(); precompileRef.current = null;
     setRuntimeReadyLanguage(null);
-    setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setPhase("cancelled");
+    setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setRuntimeMetrics(null); setRuntimeProfile(null); setPhase("cancelled");
   };
   const reset = () => { stop(); updateCode(meta.starter); setStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };
   const download = () => { const url = URL.createObjectURL(new Blob([code], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = meta.filename; a.click(); URL.revokeObjectURL(url); };
@@ -259,7 +270,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
         {prepareMessage} {running && "Your run will start automatically."}
       </p>}
     {error && !running && <div className="mx-auto mt-4 max-w-7xl rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Browser practice failed. Your source and input remain on this device. Server fallback is disabled for guest compiler sessions until its authentication and isolation guarantees are certified.</div>}
-    <div className="sr-only" aria-live="polite">Runtime phase: {preparing ? "preparing" : phase === "initializing" && !running ? prepareMessage : phase}{runtimeMetrics ? `; runtime initialization ${runtimeMetrics.reused ? "reused" : "cold"}` : ""}{runtimeProfile ? `; profile ${Object.entries(runtimeProfile.phases).map(([name, ms]) => `${name} ${ms}ms`).join(", ")}` : ""}</div>
+    <div className="sr-only" aria-live="polite">Runtime phase: {preparing ? "preparing" : phase === "initializing" && !running ? prepareMessage : phase}{runtimeMetrics ? `; runtime initialization ${runtimeMetrics.primed ? "started in advance" : runtimeMetrics.reused ? "reused" : "cold"}` : ""}{runtimeProfile ? `; profile ${Object.entries(runtimeProfile.phases).map(([name, ms]) => `${name} ${ms}ms`).join(", ")}` : ""}</div>
     <header className="border-b border-[#dfe9e2] bg-white/90 backdrop-blur sticky top-0 z-30"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6"><a href="/" className="flex items-center gap-3" aria-label="BountyCode home"><img src="/assets/logo/bountycode-icon.svg" className="h-9 w-9" alt="" /><span className="font-display text-lg font-extrabold tracking-tight">bounty<span className="text-[#1f7a5c]">code</span><i className="text-[#d6a553]">.</i></span></a><nav className="hidden items-center gap-6 text-sm font-semibold text-[#526158] md:flex"><a href="/#learning" className="hover:text-[#1f7a5c]">Learn</a><a href="/prepare" className="hover:text-[#1f7a5c]">Prepare</a><span className="text-[#1f7a5c]">Online Compiler</span></nav><div className="flex items-center gap-2"><a href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-[#526158] hover:bg-[#eef6f0] sm:inline-flex">Sign in</a><a href="/register" className="rounded-full bg-[#1f7a5c] px-4 py-2 text-sm font-bold text-white hover:bg-[#185d46]">Start learning</a></div></div></header>
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
       <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-[#1f7a5c]">Powered by BountyForge</p><h1 className="max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">{hasLanguage ? meta.name : "Free"} online compiler</h1><p className="mt-3 max-w-2xl text-base leading-7 text-[#5f6e65]">Write, compile and execute {meta.name} directly in your browser. Your draft stays on this device; official assessment grading remains server-verified.</p></div><div className="flex flex-wrap gap-2 text-xs font-semibold text-[#526158]"><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">No installation</span><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">No signup</span><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">Four languages</span></div></div>

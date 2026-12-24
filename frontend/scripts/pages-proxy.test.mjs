@@ -36,8 +36,24 @@ test("network failures return structured 502",async(t)=>{
  assert.equal(res.status,502);
 });
 
+test("stalled health and profile reads are cancelled before browser retry",async(t)=>{
+ t.mock.timers.enable({apis:["setTimeout"]});
+ t.mock.method(globalThis,"fetch",async(url,init)=>new Promise((resolve,reject)=>{
+  init.signal.addEventListener("abort",()=>reject(init.signal.reason));
+ }));
+ for(const path of ["auth/supabase/session","health/live"]){
+  const pending=onRequest({request:new Request("https://pages.example.test/api/v1/"+path),env});
+  t.mock.timers.tick(12000);
+  const res=await pending;
+  assert.equal(res.status,504);
+  assert.equal(res.headers.get("cache-control"),"no-store");
+  assert.equal((await res.json()).code,"BACKEND_TIMEOUT");
+ }
+});
+
 test("Render startup HTML becomes retryable JSON",async(t)=>{
  t.mock.method(globalThis,"fetch",async(url,init)=>{
+  assert.equal(init.signal,undefined);
   assert.equal(init.headers.get("accept"),"application/json");
   return new Response("<html>Render starting</html>",{status:200,headers:{"Content-Type":"text/html"}});
  });

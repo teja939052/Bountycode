@@ -179,7 +179,7 @@ function AnimatedRoutes() {
 
   // Track page views for analytics (throttled: once per path, StrictMode-safe)
   useEffect(() => {
-    if (!ANALYTICS_ENABLED) return;
+    if (!ANALYTICS_ENABLED || location.pathname === "/auth/callback") return;
     if (lastTrackedPath.current === location.pathname) return;
     lastTrackedPath.current = location.pathname;
 
@@ -800,7 +800,7 @@ function PageSuspense({ children }) {
 function AppContent() {
   const launchLocation = useLocation();
   const signedIn = useAuthStore(s => Boolean(s.user));
-  const focusedLaunch = signedIn || ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname) || launchLocation.pathname.startsWith("/prepare") || launchLocation.pathname === "/compiler" || launchLocation.pathname.startsWith("/compiler/");
+  const focusedLaunch = signedIn || ["/", "/login", "/register", "/auth/callback", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname) || launchLocation.pathname.startsWith("/prepare") || launchLocation.pathname === "/compiler" || launchLocation.pathname.startsWith("/compiler/");
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({
@@ -944,8 +944,12 @@ export default function App() {
     // The callback must process OAuth/recovery tokens before app hydration.
     if (window.location.pathname !== "/auth/callback") void loadUser();
     if (!isSupabaseGoogle) return;
-    const handleSession = () => {
-      if (window.location.pathname !== "/auth/callback") void loadUser();
+    const handleSession = (event:Event) => {
+      if (window.location.pathname === "/auth/callback") return;
+      const detail=(event as CustomEvent).detail;
+      if(detail?.identityChanged)useAuthStore.getState().invalidateSession();
+      if(detail?.signedOut){useAuthStore.setState({user:null,loading:false});return;}
+      void loadUser();
     };
     window.addEventListener("bounty-auth-session", handleSession);
     return () => window.removeEventListener("bounty-auth-session", handleSession);

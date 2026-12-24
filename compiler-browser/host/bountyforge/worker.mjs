@@ -231,11 +231,11 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
   try {
     send({type:"phase", phase:"initializing"});
     if (language === "python") {
-      send({type:"phase", phase:"initializing"});
       const initStart = performance.now();
+      const primed = Boolean(pyodidePromise);
       const py = await initializePython();
       profile.phases.runtimeInitializationMs = Math.round(performance.now() - initStart);
-      send({type:"runtime-metrics", language, reused:false, initializationCount:1});
+      send({type:"runtime-metrics", language, primed, reused:false, initializationCount:1});
       const bytes = new TextEncoder().encode(stdin);
       let offset = 0;
       py.setStdin({read(buffer) {

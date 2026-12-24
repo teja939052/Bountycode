@@ -1,15 +1,16 @@
 import { buildFunctionProgram, functionOutputMatches, parseFunctionContract, supportsFunctionContract } from "./browserFunctionHarness";
 import type { FunctionContract } from "./browserFunctionHarness";
+import {normalizeBrowserObservation,normalizeRuntimePhase,runtimeProfile,canCompareObservation} from "../utils/runtimeEvidence.mjs";
 // Practice-only execution. Never use this result as assessment evidence.
 export type BrowserLanguage = "c" | "cpp" | "python" | "java";
 export type PracticeResult = {
   success: boolean; stdout: string; stderr: string; compile_error?: string;
-  exit_code: number; execution_time: number; source: "browser-practice"; verified: false;
+  exit_code: number; execution_time: number; output_truncated?:boolean; source: "browser-practice"; verified: false;
 };
 export type VisibleCase = { input: string; expected: string; isHidden?: boolean; is_hidden?: boolean };
 export type RuntimeProgress = { loaded: number; total: number; cached?: boolean };
 export type RuntimePhase = "connecting" | "downloading" | "verifying" | "initializing" | "compiling" | "executing" | "completed" | "cancelled" | "failed";
-export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initializationCount: number };
+export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initializationCount: number; primed?: boolean };
 export type RuntimeProfile = { language: BrowserLanguage; phases: Record<string, number> };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
@@ -43,7 +44,6 @@ export function isStandaloneProgram(language: string, code: string): boolean {
   if (language === "python") return /^if\s+__name__\s*==|^(?:print|input)\s*\(/m.test(code);
   return false;
 }
-const MAX_OUTPUT = 65536;
 // A Run may arrive while the same-language prewarm is still downloading and
 // initializing the shared compiler frame. Let it join that work instead of
 // failing at the old 60-second queue boundary.
@@ -151,10 +151,56 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
     else entry!.waiters.splice(before, 0, waiter);
   });
 }
+type Warmup = { controller: AbortController; listeners: Set<(p: RuntimeProgress) => void>; users: number; promise: Promise<void> };
+const warmups = new Map<string, Warmup>();
 export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
-  if (language !== "c" && language !== "cpp" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
+  if (language !== "c" && language !== "cpp" && language !== "python" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
+  if (language === "python" && !canBackgroundCompile()) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
-  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  let origin: string;
+  try { origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin); }
+  catch (error) { return Promise.reject(error); }
+  const key = origin + ":" + language;
+  let task = warmups.get(key);
+  if (!task) {
+    const controller = new AbortController();
+    const listeners = new Set<(p: RuntimeProgress) => void>();
+    const promise = prepareBrowserRuntimeOnce(origin, language, controller.signal, p => {
+      for (const listener of listeners) listener(p);
+    });
+    task = {controller, listeners, users: 0, promise};
+    warmups.set(key, task);
+    const current = task;
+    const forget = () => { if (warmups.get(key) === current) warmups.delete(key); };
+    void promise.then(forget, forget);
+  }
+  const current = task;
+  current.users++;
+  return new Promise<void>((resolve, reject) => {
+    let settled = false;
+    const listener = (p: RuntimeProgress) => {
+      try { onProgress?.(p); } catch (error) { finish(error); }
+    };
+    const finish = (error?: unknown) => {
+      if (settled) return;
+      settled = true;
+      signal?.removeEventListener("abort", cancel);
+      current.listeners.delete(listener);
+      if (--current.users === 0 && warmups.get(key) === current) {
+        // Detach synchronously so an immediate retry cannot join aborted work.
+        warmups.delete(key);
+        current.controller.abort();
+      }
+      if (error !== undefined) reject(error); else resolve();
+    };
+    const cancel = () => finish(new Error("Run cancelled."));
+    current.listeners.add(listener);
+    signal?.addEventListener("abort", cancel, {once: true});
+    void current.promise.then(() => finish(), finish);
+    if (signal?.aborted) cancel();
+  });
+}
+function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, signal: AbortSignal, onProgress: (progress: RuntimeProgress) => void): Promise<void> {
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
   return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
@@ -162,7 +208,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
     let sent = false;
     const hello=()=>{if(!sent&&!settled&&(!lease.created||!lease.frame.contentDocument))lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"},origin);};
     const retry=window.setInterval(hello,1000);
-    const timer = window.setTimeout(() => finish(new Error("Browser runtime preparation timed out.")), 240000);
+    const timer = window.setTimeout(() => finish(new Error("Browser runtime preparation timed out.")), language === "python" ? 5000 : 240000);
     const cancel = () => finish(new Error("Run cancelled."));
     const finish = (error?: Error) => {
       if (settled) return;
@@ -180,6 +226,15 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
         if (language === "java" && event.data.javaSplitWorkers !== true) { finish(new Error("Java preparation requires the split runtime.")); return; }
         sent = true;
         window.clearInterval(retry);
+        if (language === "python") {
+          // This is a hint, never a readiness claim. Release the frame
+          // immediately so Run can use the worker even mid-initialization.
+          if (event.data.pythonPrime === true && event.data.pythonSingleUse === true && canBackgroundCompile()) {
+            lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prime-python",id,language}, origin);
+          }
+          finish();
+          return;
+        }
         lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language,
           prepareNext:language === "java" && canBackgroundCompile()}, origin);
         return;
@@ -278,19 +333,7 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
   }));
 }
 export function normalizePracticeResult(value: unknown): PracticeResult {
-  if (!value || typeof value !== "object") throw new Error("Invalid compiler response");
-  const r = value as Record<string, unknown>;
-  if (typeof r.success !== "boolean" || typeof r.stdout !== "string" ||
-      typeof r.stderr !== "string" || !Number.isInteger(r.exit_code) ||
-      typeof r.execution_time !== "number" || !Number.isFinite(r.execution_time) ||
-      r.execution_time < 0 || (r.compile_error !== undefined && typeof r.compile_error !== "string")) {
-    throw new Error("Invalid compiler response");
-  }
-  return { success: r.success && r.exit_code === 0 && !r.compile_error,
-    stdout: r.stdout.slice(0, MAX_OUTPUT), stderr: r.stderr.slice(0, MAX_OUTPUT),
-    compile_error: typeof r.compile_error === "string" ? r.compile_error.slice(0, MAX_OUTPUT) : undefined,
-    exit_code: r.exit_code as number, execution_time: r.execution_time,
-    source: "browser-practice", verified: false };
+  return normalizeBrowserObservation(value);
 }
 export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void): Promise<PracticeResult> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
@@ -324,7 +367,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     const finish = (error?: Error, result?: PracticeResult) => {
       if (settled) return;
       settled = true;
-      cleanup(Boolean(error) || (language === "java" && result?.exit_code === 124));
+      cleanup(Boolean(error) || result?.exit_code === 124);
       if (error) reject(error); else resolve(result!);
     };
     const cancel = () => finish(new Error("Run cancelled."));
@@ -348,8 +391,10 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         onPhase?.("failed");
         finish(new Error("Browser runtime unavailable. Your code is saved; try again."));
       } else if (sent && message.id === id && message.type === "phase") {
-        onPhase?.(message.phase as RuntimePhase);
-        if ((message.phase === "executing" || message.phase === "running") && !executionPhaseStarted) {
+        const phase=normalizeRuntimePhase(message.phase);
+        if(!phase||["completed","cancelled","failed"].includes(phase))return;
+        onPhase?.(phase);
+        if (phase === "executing" && !executionPhaseStarted) {
           executionPhaseStarted = true;
           if (lifecycleTimer !== undefined) clearTimeout(lifecycleTimer);
           if (executionTimer !== undefined) clearTimeout(executionTimer);
@@ -359,10 +404,11 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
           Number.isInteger(message.loaded) && Number.isInteger(message.total) && message.loaded >= 0 && message.loaded <= message.total) {
         onProgress?.({ loaded: message.loaded, total: message.total });
       } else if (sent && message.id === id && message.type === "runtime-metrics" &&
-          supportsBrowserLanguage(message.language) && typeof message.reused === "boolean" && Number.isInteger(message.initializationCount)) {
-        onMetrics?.({language: message.language, reused: message.reused, initializationCount: message.initializationCount});
-      } else if (sent && message.id === id && message.type === "runtime-profile" && supportsBrowserLanguage(message.language) && message.phases && typeof message.phases === "object") {
-        onProfile?.({language: message.language, phases: message.phases as Record<string, number>});
+          message.language===language && typeof message.reused === "boolean" && Number.isSafeInteger(message.initializationCount) && message.initializationCount>=0) {
+        onMetrics?.({language: message.language, reused: message.reused, initializationCount: message.initializationCount,
+          ...(language === "python" && message.primed === true ? {primed:true} : {})});
+      } else if (sent && message.id === id && message.type === "runtime-profile") {
+        const profile=runtimeProfile(message,language);if(profile)onProfile?.(profile);
       }
     };
     handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize. Check connectivity or try again.")), 60000);
@@ -391,8 +437,8 @@ export async function runBrowserTests(language: string, code: string, cases: Vis
     onPhase?.("connecting",index+1,cases.length);
     const result = await runBrowserCode(language, program.code, program.stdin, signal,undefined,phase=>onPhase?.(phase,index+1,cases.length));
     results.push({ input: test.input, expected: test.expected, actual: result.stdout,
-      passed: result.success && (contract ? functionOutputMatches(result.stdout,test.expected,contract) : compare(result.stdout) === compare(test.expected)),
-      error: result.compile_error || result.stderr, execution_time: result.execution_time, is_hidden: false });
+      passed: canCompareObservation(result) && (contract ? functionOutputMatches(result.stdout,test.expected,contract) : compare(result.stdout) === compare(test.expected)),
+      error: result.output_truncated ? "Output incomplete; comparison unavailable." : result.compile_error || result.stderr, execution_time: result.execution_time, is_hidden: false });
     if (result.compile_error) break;
   }
   const passed_count = results.filter(r => r.passed).length;

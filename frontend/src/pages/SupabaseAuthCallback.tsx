@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import useAuthStore from "../store/authStore";
-import { finishAuthRedirect, hasSupabaseSession, syncAppProfile } from "../services/auth/supabaseClient";
+import { finishAuthRedirect, hasSupabaseSession, prepareAuthBackend, syncAppProfile } from "../services/auth/supabaseClient";
 import { destinationAfterLogin } from "../utils/ownerRouting";
 
 export default function SupabaseAuthCallback() {
@@ -13,7 +13,14 @@ export default function SupabaseAuthCallback() {
   const [verified, setVerified] = useState(false);
   const [slow, setSlow] = useState(false);
   const [retry, setRetry] = useState(0);
-  const exchanged = useRef(location.state?.oneTap === true && hasSupabaseSession());
+  const mounted = useRef(false);
+  const exchanged = useRef(!location.search && !location.hash && hasSupabaseSession() &&
+    (location.state?.oneTap === true || window.history.state?.bcProfilePending === true));
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
 
   useEffect(() => {
     if (running.current) return;
@@ -23,21 +30,25 @@ export default function SupabaseAuthCallback() {
         setError("");
         setSlow(false);
         if (!exchanged.current) {
-        const result = await finishAuthRedirect(window.location.search, window.location.hash);
-        // Remove tokens and one-time codes from browser history immediately.
-        window.history.replaceState(window.history.state, "", "/auth/callback");
-        if (result.recovery) {
-          navigate("/reset-password", { replace: true });
-          return;
-        }
-        exchanged.current = true;
+          prepareAuthBackend();
+          const result = await finishAuthRedirect(window.location.search, window.location.hash);
+          if (!mounted.current) return;
+          // Reload during a cold start resumes profile lookup without reusing a PKCE code.
+          window.history.replaceState({...window.history.state, bcProfilePending: !result.recovery}, "", "/auth/callback");
+          if (result.recovery) {
+            navigate("/reset-password", { replace: true });
+            return;
+          }
+          exchanged.current = true;
         }
         setVerified(true);
         try {
-          const { user, token } = await syncAppProfile();
+          const { user, token } = await syncAppProfile(true);
+          if (!mounted.current) return;
           setAuth(user, token);
           navigate(destinationAfterLogin(user), { replace: true });
         } catch (err) {
+          if (!mounted.current) return;
           if ((err as Error).message === "LEGACY_CLAIM_REQUIRED") {
             navigate("/auth/link-account", { replace: true });
             return;
@@ -45,7 +56,7 @@ export default function SupabaseAuthCallback() {
           throw err;
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Sign-in failed. Please try again.");
+        if (mounted.current) setError(err instanceof Error ? err.message : "Sign-in failed. Please try again.");
       } finally { running.current = false; }
     })();
   }, [navigate, setAuth, retry]);
@@ -67,7 +78,8 @@ export default function SupabaseAuthCallback() {
         <Link className="mt-6 inline-block text-emerald-700 underline" to="/login">Back to sign in</Link>
       </> : <>
         <div aria-label="Connecting account" className="mx-auto mt-6 h-9 w-9 animate-spin motion-reduce:animate-none rounded-full border-4 border-green-200 border-t-green-700" />
-        <p className="mt-4 text-slate-600">{!verified ? "Checking your secure session…" : slow ? "Your sign-in is verified. We’re connecting to your learning workspace. No need to sign in again." : "Opening your learning workspace…"}</p>
+        <p role="status" className="mt-4 text-slate-600">{!verified ? "Checking your secure session…" : slow ? "Your sign-in is saved. We’ll keep trying to open your workspace. You can refresh this page without signing in again." : "Opening your learning workspace…"}</p>
+        {slow && <Link className="mt-5 inline-block text-emerald-800 underline" to="/compiler" target="_blank" rel="noopener noreferrer">Open the compiler in a new tab while you wait</Link>}
       </>}
     </section>
   </main>;

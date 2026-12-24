@@ -38,6 +38,13 @@ export async function onRequest({request, env}) {
   const jsonOnly = /^\/api\/v1\/(auth\/(?:supabase\/(?:session|claim)|me|refresh|login|register)\/?$|health\/(?:live|ready|ping)\/?$)/.test(incoming.pathname);
   if (jsonOnly) headers.set("Accept", "application/json");
   const init = {method:request.method,headers,redirect:"manual"};
+  // Keep stalled Render connections inside the browser's 20s attempt budget.
+  // Only time out reads here. Account establishment and claims can write.
+  const bootstrapRead = request.method === "GET" &&
+    /^\/api\/v1\/(?:auth\/supabase\/session|health\/live)\/?$/.test(incoming.pathname);
+  const controller = bootstrapRead ? new AbortController() : null;
+  if (controller) init.signal = controller.signal;
+  const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
   if (!["GET","HEAD"].includes(request.method)) {
     init.body = request.body;
     init.duplex = "half";
@@ -54,6 +61,12 @@ export async function onRequest({request, env}) {
     result.headers.set("Cache-Control","private, no-store");
     return result;
   } catch {
+    if (controller?.signal.aborted) {
+      return Response.json({detail:"Workspace connection timed out",code:"BACKEND_TIMEOUT"},
+        {status:504,headers:{"Cache-Control":"no-store","Retry-After":"2"}});
+    }
     return Response.json({detail:"Backend temporarily unreachable"},{status:502,headers:{"Cache-Control":"no-store"}});
+  } finally {
+    if (timer !== null) clearTimeout(timer);
   }
 }

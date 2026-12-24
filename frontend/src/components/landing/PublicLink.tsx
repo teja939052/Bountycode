@@ -1,4 +1,5 @@
 import {Link,useLocation,useNavigate,type LinkProps} from "react-router-dom";
+import {prepareAuthBackend} from "../../services/auth/supabaseClient";
 
 type Transition={finished:Promise<void>;updateCallbackDone:Promise<void>;skipTransition?:()=>void};
 type TransitionDocument=Document&{startViewTransition?:(callback:()=>void|Promise<void>)=>Transition};
@@ -20,8 +21,13 @@ function awaitRoute(id:string,skip:()=>void){
  * limited to public routes, and never holds up a slow route's render. */
 export default function PublicLink(props:LinkProps){
  const navigate=useNavigate(),location=useLocation();
- const {onClick,to,replace,state,target,...rest}=props;
- return <Link {...rest} to={to} replace={replace} state={state} target={target} onClick={event=>{
+ const {onClick,onPointerEnter,onFocus,to,replace,state,target,...rest}=props;
+ const prepare = () => {
+  if (location.pathname === "/" && (to === "/login" || to === "/register")) prepareAuthBackend();
+ };
+ return <Link {...rest} to={to} replace={replace} state={state} target={target}
+  onPointerEnter={event=>{onPointerEnter?.(event);prepare();}}
+  onFocus={event=>{onFocus?.(event);prepare();}} onClick={event=>{
   onClick?.(event);
   const doc=document as TransitionDocument;
   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||
