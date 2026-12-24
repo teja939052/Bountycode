@@ -2,7 +2,8 @@ import {describe,it,expect} from "vitest";
 import {recoveredSimulationBindings,recoveredDemos} from "./RecoveredSimulationSlot";
 import {recoveredSimulationIdentities} from "./recoveredSimulationIdentities";
 import {contrastBindings} from "../contrastBindings";
-import {transferBindings} from "../transferBindings";
+import {transferBindings,transferBindingFor} from "../transferBindings";
+import {expansion01TransferBindings} from "../expansion01TransferBindings";
 import {reasoningBindings} from "../reasoningBindings";
 import {eliminationBindings} from "../eliminationBindings";
 import {matchesLearningBinding} from "../learningBindingIdentity";
@@ -20,9 +21,11 @@ describe("Consolidated learning workspace inventory",()=>{
   }
  });
  it("keeps teaching workspace identities distinct",()=>{
-  const ids=[...Object.keys(recoveredSimulationBindings),...Object.keys(contrastBindings),...Object.keys(transferBindings),...Object.keys(reasoningBindings),...Object.keys(eliminationBindings)];
+  const ids=[...Object.keys(recoveredSimulationBindings),...Object.keys(contrastBindings),...Object.keys(transferBindings),...Object.keys(expansion01TransferBindings),...Object.keys(reasoningBindings),...Object.keys(eliminationBindings)];
   expect(ids).toHaveLength(2094);
   expect(new Set(ids).size).toBe(2094);
+  expect(Object.keys(expansion01TransferBindings)).toHaveLength(44);
+  for(const [slug,binding] of Object.entries(expansion01TransferBindings))expect(transferBindingFor(slug)).toEqual(binding);
  });
  it("produces nonempty traces for every recovered default model",()=>{
   for(const demo of Object.values(recoveredDemos)){
