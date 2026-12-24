@@ -7,7 +7,7 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { canBackgroundCompile } from "../services/browserCompiler";
+import { canBackgroundCompile, warmQuickPractice } from "../services/browserCompiler";
 import { usePythonWarmup } from "../hooks/usePythonWarmup";
 import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 
@@ -58,14 +58,19 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const examplesPage = location.pathname.endsWith("/examples");
   const storageKey = `bountycode:public-compiler:${language}`;
   const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
-  usePythonWarmup(examplesPage ? "" : language, code);
-  const [stdin, setStdin] = useState("");
+  const quickAvailable = import.meta.env.VITE_BOUNTYFORGE_QUICK === "true" && browserCompilerEnabled(language);
+  const [fullOnly,setFullOnly] = useState(false);
+  const quick = quickAvailable && !fullOnly;
+  const [lastEngine,setLastEngine] = useState("");
+  useEffect(()=>{ if (quick && !examplesPage) return warmQuickPractice(); },[quick,examplesPage]);
+  usePythonWarmup(examplesPage || quick ? "" : language, code);
+  const [stdin, setStdin] = useState(() => code === meta.starter && (language==="c" || language==="java") ? "41" : "");
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   const [running, setRunning] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [prepareMessage, setPrepareMessage] = useState("");
-  const allowPrepare = language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
+  const allowPrepare = !quick && language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
   const [progress, setProgress] = useState<RuntimeProgress | null>(null);
   const [phase, setPhase] = useState<RuntimePhase>("connecting");
   const [runtimeMetrics, setRuntimeMetrics] = useState<RuntimeMetrics | null>(null);
@@ -112,6 +117,9 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     runtimePrepareRef.current?.abort();
     runtimePrepareRef.current = null;
     setRuntimeReadyLanguage(null);
+    setPrepareMessage("");
+    setPreparing(false);
+    if (quick) return;
     // C/C++ and the split Java runtime can prepare safely in the background.
     // Java used to require a manual button click here, so a student opening
     // /compiler/java paid the full preparation cost at Run even when the
@@ -155,7 +163,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
         }
       });
     return () => { controller.abort(); };
-  }, [language, meta.name]);
+  }, [language, meta.name, quick]);
 
   // Compile a draft only after the runtime is ready. A code edit now cancels
   // just this short compile and retains the prepared runtime frame.
@@ -226,8 +234,10 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     const controller = new AbortController(); abortRef.current = controller;
     setPreparing(false); setRunning(true); setOutput(""); setError(""); setProgress(null); setRuntimeMetrics(null); setRuntimeProfile(null); setPhase("connecting");
     try {
-      const result = await runBrowserCode(language, code, stdin, controller.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); });
+      setLastEngine("");
+      const result = await runBrowserCode(language, code, stdin, controller.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); }, quick);
       if (controller.signal.aborted || executionId !== executionRef.current) return;
+      setLastEngine(result.engine==="quick" ? "Quick mode" : "Full compiler");
       setOutput(result.stdout || "(program completed with no output)");
       if (result.stderr || result.compile_error || result.exit_code !== 0) setError(result.compile_error || result.stderr || `Program exited with code ${result.exit_code}.`);
     } catch (err) { if (!controller.signal.aborted && executionId === executionRef.current) { setPhase("failed"); setError(err instanceof Error ? err.message : "The browser runtime could not execute this program."); } }
@@ -251,7 +261,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     setRuntimeReadyLanguage(null);
     setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setRuntimeMetrics(null); setRuntimeProfile(null); setPhase("cancelled");
   };
-  const reset = () => { stop(); updateCode(meta.starter); setStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };
+  const reset = () => { stop(); updateCode(meta.starter); setStdin(language==="c" || language==="java" ? "41" : ""); setLastEngine(""); setOutput(""); setError(""); removeDraft(storageKey); };
   const download = () => { const url = URL.createObjectURL(new Blob([code], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = meta.filename; a.click(); URL.revokeObjectURL(url); };
   const upload = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; event.target.value = ""; if (file.size > 120000) { setError("Source file exceeds the 120 KB upload limit."); return; } const reader = new FileReader(); reader.onerror = () => setError("Could not read the source file."); reader.onload = () => updateCode(String(reader.result || "")); reader.readAsText(file); };
   useEffect(() => {
@@ -262,7 +272,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [code, stdin, running, preparing, storageKey]);
+  }, [code, stdin, running, preparing, storageKey, quick]);
 
   return <div className="min-h-screen bg-[#f7faf7] text-[#17211b]">
     {(language === "c" || language === "cpp") && prepareMessage &&
@@ -273,6 +283,11 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     <div className="sr-only" aria-live="polite">Runtime phase: {preparing ? "preparing" : phase === "initializing" && !running ? prepareMessage : phase}{runtimeMetrics ? `; runtime initialization ${runtimeMetrics.primed ? "started in advance" : runtimeMetrics.reused ? "reused" : "cold"}` : ""}{runtimeProfile ? `; profile ${Object.entries(runtimeProfile.phases).map(([name, ms]) => `${name} ${ms}ms`).join(", ")}` : ""}</div>
     <header className="border-b border-[#dfe9e2] bg-white/90 backdrop-blur sticky top-0 z-30"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6"><a href="/" className="flex items-center gap-3" aria-label="BountyCode home"><img src="/assets/logo/bountycode-icon.svg" className="h-9 w-9" alt="" /><span className="font-display text-lg font-extrabold tracking-tight">bounty<span className="text-[#1f7a5c]">code</span><i className="text-[#d6a553]">.</i></span></a><nav className="hidden items-center gap-6 text-sm font-semibold text-[#526158] md:flex"><a href="/#learning" className="hover:text-[#1f7a5c]">Learn</a><a href="/prepare" className="hover:text-[#1f7a5c]">Prepare</a><span className="text-[#1f7a5c]">Online Compiler</span></nav><div className="flex items-center gap-2"><a href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-[#526158] hover:bg-[#eef6f0] sm:inline-flex">Sign in</a><a href="/register" className="rounded-full bg-[#1f7a5c] px-4 py-2 text-sm font-bold text-white hover:bg-[#185d46]">Start learning</a></div></div></header>
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+      {quickAvailable && <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[#cfe2d4] bg-white px-4 py-3 text-sm text-[#36584c]">
+        <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={fullOnly} disabled={running} onChange={e=>setFullOnly(e.target.checked)} />Always use full compiler</label>
+        <span className="flex-1 basis-72">{quick ? "Quick mode runs basic integer and output programs. Other code loads the full compiler automatically." : "Full language tools run on this device. The first download may take a while."}</span>
+        <span role="status" className="font-bold">{running ? (quick && phase==="connecting" ? "Checking quick mode…" : "Using full compiler…") : lastEngine && "Last run · "+lastEngine}</span>
+      </div>}
       <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-[#1f7a5c]">Powered by BountyForge</p><h1 className="max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">{hasLanguage ? meta.name : "Free"} online compiler</h1><p className="mt-3 max-w-2xl text-base leading-7 text-[#5f6e65]">Write, compile and execute {meta.name} directly in your browser. Your draft stays on this device; official assessment grading remains server-verified.</p></div><div className="flex flex-wrap gap-2 text-xs font-semibold text-[#526158]"><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">No installation</span><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">No signup</span><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">Four languages</span></div></div>
       <div className="mb-5 flex flex-wrap gap-2" aria-label="Compiler languages">{languageIds.map(id => <Link key={id} to={examplesPage ? `/compiler/${id}/examples` : `/compiler/${id}`} className={`rounded-full border px-4 py-2 text-sm font-bold transition ${id === language && hasLanguage ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#cfe2d4] bg-white text-[#526158] hover:border-[#1f7a5c] hover:text-[#1f7a5c]"}`}>{LANGUAGE_META[id].name}</Link>)}<a href={`/compiler/${language}/examples`} className="ml-auto inline-flex items-center gap-2 rounded-full border border-[#d6e4da] bg-white px-4 py-2 text-sm font-bold text-[#526158] hover:border-[#1f7a5c] hover:text-[#1f7a5c]">Examples <ExternalLink size={15}/></a></div>
       {examplesPage && <section className="mb-6 rounded-3xl border border-[#dbe9df] bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b57b2d]">{meta.name} examples</p><h2 className="mt-2 text-2xl font-black">Start with a small, working idea.</h2><p className="mt-2 text-sm text-[#5f6e65]">Read the example, change it, then run it. The same workspace powers independent practice inside BountyCode.</p><div className="mt-4 flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-bold">{currentExample.title}</h3><p className="text-sm text-[#5f6e65]">{currentExample.description}</p></div><button onClick={() => { updateCode(currentExample.code); setStdin(currentExample.stdin); }} className="rounded-full bg-[#eef6f0] px-4 py-2 text-sm font-bold text-[#1f7a5c]">Open example</button></div></section>}

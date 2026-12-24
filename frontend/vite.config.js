@@ -2,20 +2,21 @@ import path from "path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
+import { quickOrigin } from "./scripts/quick-origin.mjs";
 
 // Match the exact parent-origin policy of each immutable runtime deployment.
 // Unrelated preview branches must not silently inherit production compiler access.
 const compilerRuntimeByBranch = {
   "release/bountyforge-integration": "https://fd4c0920.bountyforge-runtime.pages.dev",
   "integration/bountyforge-production": "https://054b9bb6.bountyforge-runtime.pages.dev",
-  "bc-fast-0172": "https://e0f02d21.bountyforge-runtime.pages.dev",
-  main: "https://e0f02d21.bountyforge-runtime.pages.dev",
 };
-const runtimeOrigin = compilerRuntimeByBranch[process.env.CF_PAGES_BRANCH];
+const quick = quickOrigin(process.env);
+const runtimeOrigin = quick || compilerRuntimeByBranch[process.env.CF_PAGES_BRANCH];
 if (process.env.CF_PAGES === "1" && runtimeOrigin) {
   Object.assign(process.env, {
     VITE_BROWSER_COMPILER_ENABLED: "true",
     VITE_BROWSER_COMPILER_ORIGIN: runtimeOrigin,
+    VITE_BOUNTYFORGE_QUICK: quick ? "true" : "false",
     VITE_BROWSER_JAVA_SPLIT_WORKERS: "true",
     VITE_BROWSER_JAVA_PREWARM: "true",
   });

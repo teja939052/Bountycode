@@ -1,5 +1,6 @@
 import {afterEach, beforeEach, expect, it, vi} from "vitest";
 import {prepareBrowserRuntime, runBrowserCode} from "./browserCompiler";
+import {releaseQuickFrame} from "./quickPractice";
 
 const origin = "https://warmup.example.net";
 let sandbox: PropertyDescriptor | undefined;
@@ -12,11 +13,64 @@ beforeEach(() => {
   Object.defineProperty(HTMLIFrameElement.prototype, "sandbox", {configurable:true, value:{add:vi.fn()}});
 });
 afterEach(async () => {
+  releaseQuickFrame();
   await vi.advanceTimersByTimeAsync(10 * 60_000 + 1);
   document.querySelectorAll("iframe").forEach(frame => frame.remove());
   if (sandbox) Object.defineProperty(HTMLIFrameElement.prototype, "sandbox", sandbox);
   else Reflect.deleteProperty(HTMLIFrameElement.prototype, "sandbox");
   vi.restoreAllMocks(); vi.unstubAllEnvs(); vi.useRealTimers();
+});
+it("binds quick results to the right origin, window and run, and strips grading claims",async()=>{
+  vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+  const run = runBrowserCode("java","source","27",undefined,undefined,undefined,undefined,undefined,true);
+  const frame=document.querySelector("iframe")!;
+  expect(frame.src).toBe(origin+"/bountyforge/quick/");
+  const source=frame.contentWindow!;
+  const post=vi.spyOn(source,"postMessage").mockImplementation(()=>{});
+  const send=(type:string,data={},sender=origin,owner:Window=source)=>window.dispatchEvent(new MessageEvent("message",{
+    source:owner,origin:sender,data:{protocol:"bountyforge-quick-v1",type,...data},
+  }));
+  send("ready",{},"https://wrong.example");
+  send("ready",{},origin,window);
+  expect(post).not.toHaveBeenCalled();
+  send("ready");
+  const request=post.mock.calls[0][0];
+  expect(request).toMatchObject({type:"run",language:"java",code:"source",stdin:"27"});
+  const result={success:true,stdout:"28",stderr:"",exit_code:0,execution_time:0.001,verified:true,xp:999};
+  send("complete",{id:"old",result:{...result,stdout:"wrong"}});
+  send("complete",{id:request.id,result});
+  const observed=await run;
+  expect(observed).toMatchObject({stdout:"28",engine:"quick",verified:false});
+  expect(observed).not.toHaveProperty("xp");
+});
+it("does not start the full compiler after quick mode was cancelled",async()=>{
+  vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+  const controller=new AbortController();
+  const run=runBrowserCode("c","code","",controller.signal,undefined,undefined,undefined,undefined,true);
+  controller.abort();
+  await expect(run).rejects.toThrow("cancelled");
+  expect(document.querySelector("iframe")).toBeNull();
+});
+it("forwards the unmodified source and input to the full compiler on a quick miss",async()=>{
+  vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+  const code="print(sum(range(5)))";
+  const run=runBrowserCode("python",code,"raw",undefined,undefined,undefined,undefined,undefined,true);
+  const frame=document.querySelector("iframe")!;
+  const src=frame.contentWindow!;
+  const quick=vi.spyOn(src,"postMessage").mockImplementation(()=>{});
+  const emit=(data:object)=>window.dispatchEvent(new MessageEvent("message",{origin,source:src,data}));
+  const protocol="bountyforge-quick-v1";
+  emit({protocol,type:"ready"});
+  emit({protocol,type:"complete",id:quick.mock.calls[0][0].id,result:null});
+  await vi.advanceTimersByTimeAsync(0);
+  const full=document.querySelectorAll("iframe")[1].contentWindow!;
+  const post=vi.spyOn(full,"postMessage").mockImplementation(()=>{});
+  const send=(data:object)=>window.dispatchEvent(new MessageEvent("message",{origin,source:full,data:{protocol:"bountyforge-v1",...data}}));
+  send({type:"ready"});
+  const request=post.mock.calls[0][0];
+  expect(request).toMatchObject({code,stdin:"raw",language:"python"});
+  send({type:"result",id:request.id,result:{success:true,stdout:"10",stderr:"",exit_code:0,execution_time:1}});
+  await expect(run).resolves.toMatchObject({stdout:"10",verified:false});
 });
 async function frameBridge() {
   await Promise.resolve();

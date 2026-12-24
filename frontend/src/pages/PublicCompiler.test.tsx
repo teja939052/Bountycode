@@ -8,6 +8,7 @@ vi.mock("@monaco-editor/react", () => ({ default: () => null }));
 vi.mock("../services/browserCompiler", () => ({
   browserCompilerEnabled: () => true,
   canBackgroundCompile: vi.fn(() => false),
+  warmQuickPractice: vi.fn(),
   isStandaloneProgram: () => true,
   prepareBrowserRuntime: vi.fn(),
   precompileBrowserCode: vi.fn(),
@@ -32,7 +33,20 @@ function workspace() {
 
 describe("public compiler execution lifecycle", () => {
   beforeEach(() => runMock.mockReset());
-  afterEach(cleanup);
+  afterEach(()=>{cleanup(); vi.unstubAllEnvs();});
+
+  it("runs quick mode by default when available and respects an explicit full run",async()=>{
+    vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+    runMock.mockResolvedValueOnce({...result("9"),engine:"quick"}).mockResolvedValueOnce(result("9"));
+    workspace();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(runMock.mock.calls[0][8]).toBe(true);
+    expect(screen.getByText("Last run · Quick mode")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox",{name:"Always use full compiler"}));
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(runMock.mock.calls[1][8]).toBe(false);
+    expect(screen.getByText("Last run · Full compiler")).toBeInTheDocument();
+  });
 
   it("requests an empty Python runtime on eligible editor visits and cancels on exit", () => {
     vi.mocked(canBackgroundCompile).mockReturnValueOnce(true);

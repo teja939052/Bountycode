@@ -2,7 +2,9 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import {quickOrigin} from "./quick-origin.mjs";
 const dist = new URL("../dist/", import.meta.url);
+const runtime = quickOrigin(process.env);
 const canonicalOrigin = process.env.PUBLIC_CANONICAL_ORIGIN || "https://bountycode.pages.dev";
 const languages = {
   c: { name: "C", title: "Online C Compiler", description: "Write, compile and run C online in your browser with BountyCode.", example: "Read a number, transform it, and print the result." },
@@ -31,7 +33,12 @@ function page(route, language, examples = false) {
   const canonical = `${canonicalOrigin}${route}`;
   const schema = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: title.replace(" | BountyCode", ""), applicationCategory: "DeveloperApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, url: canonical });
   const head = `<title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><script type="application/ld+json">${schema}</script>${stylesheetTags}`;
-  return `<!doctype html><html lang="en"><head>${head}</head><body>${staticBody(language, examples)}${scriptTags}</body></html>`;
+  // Load only the small sandbox, in parallel with the editor. No program,
+  // input, credentials or full runtime is sent during navigation.
+  const bridge = !examples && runtime
+    ? `<iframe hidden data-bf-quick title="Isolated quick practice" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="${runtime}/bountyforge/quick/"></iframe>`
+    : "";
+  return `<!doctype html><html lang="en"><head>${head}</head><body>${bridge}${staticBody(language, examples)}${scriptTags}</body></html>`;
 }
 
 const routes = [

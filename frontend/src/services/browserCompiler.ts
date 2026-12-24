@@ -1,9 +1,11 @@
 import { buildFunctionProgram, functionOutputMatches, parseFunctionContract, supportsFunctionContract } from "./browserFunctionHarness";
 import type { FunctionContract } from "./browserFunctionHarness";
+import {prepareQuickFrame,releaseQuickFrame,runQuick} from "./quickPractice";
 import {normalizeBrowserObservation,normalizeRuntimePhase,runtimeProfile,canCompareObservation} from "../utils/runtimeEvidence.mjs";
 // Practice-only execution. Never use this result as assessment evidence.
 export type BrowserLanguage = "c" | "cpp" | "python" | "java";
 export type PracticeResult = {
+  engine?: "quick" | "full";
   success: boolean; stdout: string; stderr: string; compile_error?: string;
   exit_code: number; execution_time: number; output_truncated?:boolean; source: "browser-practice"; verified: false;
 };
@@ -335,12 +337,32 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
 export function normalizePracticeResult(value: unknown): PracticeResult {
   return normalizeBrowserObservation(value);
 }
-export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void): Promise<PracticeResult> {
+export function warmQuickPractice() {
+  try {
+    const origin=compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN,location.origin);
+    prepareQuickFrame(origin);
+    return releaseQuickFrame;
+  } catch { return undefined; }
+}
+export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void, tryQuick=false): Promise<PracticeResult> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   preconnectCompiler(origin);
+  if (tryQuick && import.meta.env.VITE_BOUNTYFORGE_QUICK === "true") {
+    onPhase?.("connecting");
+    const raw = await runQuick(origin,language,code,stdin,signal).catch(()=>null);
+    if (signal?.aborted) throw new Error("Run cancelled.");
+    if (raw) {
+      const result=normalizePracticeResult(raw);
+      if (canCompareObservation(result)) {
+        onPhase?.("completed");
+        return {...result,engine:"quick"};
+      }
+    }
+    onPhase?.("downloading");
+  }
   const id = crypto.randomUUID();
   const lease = await acquireFrame(origin, language, language !== "java" || import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true", signal, false);
   const {frame} = lease;
