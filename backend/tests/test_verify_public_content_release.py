@@ -122,3 +122,66 @@ async def test_empty_manifest_reports_blocker_without_database_access(tmp_path, 
     assert exc.value.report["missing_questions"] == 10
     assert exc.value.report["missing_lessons"] == 5
     collect.assert_not_awaited()
+
+
+def test_verifies_actual_exporter_output_with_canonical_topics(tmp_path):
+    from scripts.export_topic_index import build_index, write_index
+    items = fixture_items()
+    directory = tmp_path / "content"
+    pack(items, directory, topic_index=build_index())
+    report = verify_items(items, directory, require_topics=True)
+    assert report["canonical_topic_index_verified"] is True
+    assert report["files"] == len(inventory(directory))
+    write_index(directory / "topics.json", build_index())
+    assert verify_items(items, directory, require_topics=True)["status"] == "PASS"
+
+
+def test_missing_or_stale_topics_fail_release_preflight(tmp_path):
+    items = fixture_items()
+    directory = tmp_path / "content"
+    pack(items, directory)
+    with pytest.raises(ValueError, match="Missing or oversized canonical topic index"):
+        verify_items(items, directory, require_topics=True)
+    (directory / "topics.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="Canonical topic index differs"):
+        verify_items(items, directory)
+
+
+def test_visual_coverage_gate_requires_valid_neutral_frames(tmp_path):
+    from scripts.verify_public_content_release import InsufficientVisualCoverage
+    items = fixture_items()
+    directory = tmp_path / "content"
+    pack(items, directory)
+    assert verify_items(items, directory)["questions_without_neutral_visual"] == 1
+    with pytest.raises(InsufficientVisualCoverage) as exc:
+        verify_items(items, directory, min_visual_percent=100)
+    assert exc.value.report["missing_visual_questions"] == 1
+    assert exc.value.report["release_authorized"] is False
+    items[0]["neutral"] = {"layout":"array", "caption":"Initial state",
+                           "cells":[{"label":"0", "value":"1"}]}
+    directory = tmp_path / "visual-content"
+    pack(items, directory)
+    assert verify_items(items, directory, min_visual_percent=100)["questions_with_neutral_visual"] == 1
+    items[0]["neutral"]["cells"][0]["correct"] = True
+    with pytest.raises(ValueError, match="Invalid public neutral visual"):
+        verify_items(items, directory, min_visual_percent=100)
+
+
+def test_partial_visual_coverage_rounds_up(tmp_path):
+    from scripts.verify_public_content_release import InsufficientVisualCoverage
+    items = fixture_items()
+    items[0]["neutral"] = {"layout":"array", "caption":"Initial state",
+                           "cells":[{"label":"0", "value":"1"}]}
+    items.append({k:v for k,v in items[0].items() if k != "neutral"} | {"id":"sample.second"})
+    directory = tmp_path / "content"
+    pack(items, directory)
+    assert verify_items(items, directory, min_visual_percent=50)["status"] == "PASS"
+    with pytest.raises(InsufficientVisualCoverage) as exc:
+        verify_items(items, directory, min_visual_percent=51)
+    assert exc.value.report["missing_visual_questions"] == 1
+
+
+def test_checked_in_topic_index_matches_canonical_taxonomy():
+    import json
+    from scripts.export_topic_index import DESTINATION, build_index
+    assert json.loads(DESTINATION.read_text(encoding="utf-8")) == build_index()

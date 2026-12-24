@@ -222,3 +222,29 @@ Added eight persistent native pytest regression fixtures for the CDN verifier an
 The three tracked release artifacts still contain zero approvals/objects: app/data/releases/lesson_approvals.json and app/data/releases/public_content_approvals.json under backend; frontend/public/content/manifest.json. Existing reference revision inventory is not equivalent to published independent assessment inventory. Do not invent review approvals or claim completion from the raw inventory estimate.
 
 Final release decision remains NOT_VERIFIED. In a clean candidate checkout with the correct local test services, run the existing engineering/bountyops.py pipeline. Independently, from backend in the approved read-only content database environment, run python -m scripts.verify_public_content_release against the actual intended CDN pack; use --min-questions and --min-lessons to reflect the reviewed public launch scope (not to bypass or conflate private targets). This verifier is a separate product preflight, not automatically invoked by ship; the baseline runs its fixtures. Complete the remaining product gates recorded in Batch 36 before the guarded shipping controller is used. No CI dispatch, main promotion or production deployment. No additional numbered feature expansion.
+
+### Public question CDN verification correction
+
+The exact-pack verifier now accepts the canonical topic index produced by the
+actual export command, rejects missing/stale topic indexes in release preflight,
+and supports an explicit reviewed neutral-frame coverage floor. The checked-in
+topic index has been regenerated from the current taxonomy. The read-only
+readiness report separates explicitly formative single-choice candidates,
+non-empty hint metadata and structurally valid neutral/solution/walkthrough
+metadata from live release eligibility. It also counts unavailable bank files
+as unscanned. These checks neither create nor approve questions.
+
+For the proposed 10,000 public formative questions with neutral illustrations,
+run from `backend` against the intended, reviewed deployment pack:
+
+```sh
+python -m scripts.verify_public_content_release --min-questions 10000 --min-lessons 1 --min-visual-percent 100
+```
+
+The 100% floor measures neutral public illustrations only, not verified
+post-answer animations or runtime AST traces. The exporter currently supports
+explicitly approved single-choice formative statements; coding, SQL, reserved
+assessments, answer keys, hidden tests, and private post-answer explanations
+are not exported under this contract. The 10,000 full-bank product target is
+not automatically equivalent to a 10,000 public-statement target. No public
+approval, deployment authorization or new paid infrastructure is implied.

@@ -11,7 +11,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.export_public_content import APPROVALS, approved_rows, collect, pack
+from scripts.export_public_content import APPROVALS, approved_rows, collect, pack, MAX_BYTES
+from scripts.export_topic_index import build_index
 
 DEFAULT_PACK = Path(__file__).resolve().parents[2] / "frontend/public/content"
 
@@ -27,7 +28,7 @@ def inventory(directory):
             raise ValueError("Symlink in content pack")
         if p.is_file():
             name = p.relative_to(directory).as_posix()
-            if name != "manifest.json" and not (
+            if name not in {"manifest.json", "topics.json"} and not (
                 p.parent == directory / "objects"
                 and p.suffix == ".json"
                 and len(p.stem) == 64
@@ -35,7 +36,7 @@ def inventory(directory):
             ):
                 raise ValueError("Unexpected public pack file: " + name)
             digest = hashlib.sha256(p.read_bytes()).hexdigest()
-            if name != "manifest.json" and p.stem != digest:
+            if name not in {"manifest.json", "topics.json"} and p.stem != digest:
                 raise ValueError("Invalid public object hash: " + name)
             files[name] = digest
     if "manifest.json" not in files:
@@ -72,14 +73,48 @@ def require_floors(counts, min_questions, min_lessons, stage):
         raise InsufficientPublicContent(counts, min_questions, min_lessons, stage)
 
 
-def verify_items(items, directory, min_questions=1, min_lessons=1):
+class InsufficientVisualCoverage(ValueError):
+    def __init__(self, questions, visual_questions, required_percent):
+        self.report = {
+            "status": "NOT_VERIFIED", "error_type": type(self).__name__,
+            "stage": "resolved_public_visual_inventory",
+            "questions": questions, "questions_with_neutral_visual": visual_questions,
+            "min_visual_percent": required_percent,
+            "missing_visual_questions": max(0, (questions * required_percent + 99) // 100 - visual_questions),
+            "release_authorized": False,
+        }
+        super().__init__("Insufficient reviewed public neutral visuals")
+
+
+def verify_items(items, directory, min_questions=1, min_lessons=1, *, min_visual_percent=0,
+                 require_topics=False):
     counts = Counter(item["kind"] for item in items)
     require_floors(counts, min_questions, min_lessons, "resolved_approved_inventory")
+    if type(min_visual_percent) is not int or not 0 <= min_visual_percent <= 100:
+        raise ValueError("Visual coverage floor must be an integer percentage")
+    # Only resolved, reviewed projections reach here; validate every payload
+    # at the sink before counting its neutral frame as coverage.
+    from scripts.export_public_content import validate_projection
+    for item in items:
+        validate_projection(item)
+    visual_questions = sum(item["kind"] == "question" and "neutral" in item for item in items)
+    if visual_questions * 100 < counts["question"] * min_visual_percent:
+        raise InsufficientVisualCoverage(counts["question"], visual_questions, min_visual_percent)
     with TemporaryDirectory() as tmp:
         expected = Path(tmp) / "content"
         manifest = pack(items, expected)
         actual_files = inventory(directory)
         expected_files = inventory(expected)
+        # The standalone topic exporter uses pretty JSON, while the pack
+        # exporter uses compact canonical JSON. Both must contain precisely
+        # the authoritative taxonomy; do not compare their formatting.
+        topic_file = directory / "topics.json"
+        if require_topics or "topics.json" in actual_files:
+            if "topics.json" not in actual_files or topic_file.stat().st_size > MAX_BYTES:
+                raise ValueError("Missing or oversized canonical topic index")
+            if json.loads(topic_file.read_bytes()) != build_index():
+                raise ValueError("Canonical topic index differs from taxonomy")
+            actual_files.pop("topics.json")
         if actual_files != expected_files:
             missing = sorted(expected_files.keys() - actual_files.keys())
             extra = sorted(actual_files.keys() - expected_files.keys())
@@ -91,10 +126,14 @@ def verify_items(items, directory, min_questions=1, min_lessons=1):
             )
     return {"status": "PASS", "questions": counts["question"],
             "lessons": counts["lesson"], "manifest_count": manifest["count"],
-            "files": len(actual_files), "release_authorized": False}
+            "files": len(actual_files) + int(topic_file.is_file()),
+            "questions_with_neutral_visual": visual_questions,
+            "questions_without_neutral_visual": counts["question"] - visual_questions,
+            "canonical_topic_index_verified": topic_file.is_file(),
+            "release_authorized": False}
 
 
-async def check(directory, min_questions, min_lessons):
+async def check(directory, min_questions, min_lessons, *, min_visual_percent=0):
     rows = approved_rows(json.loads(APPROVALS.read_text(encoding="utf-8")))
     # Fail before connecting to the database if the approval manifest cannot
     # possibly meet the requested public release floors. Manifest rows are not
@@ -102,7 +141,8 @@ async def check(directory, min_questions, min_lessons):
     require_floors(Counter(kind for kind, _ in rows), min_questions, min_lessons,
                    "approval_manifest")
     items = await collect(rows)
-    return verify_items(items, directory, min_questions, min_lessons)
+    return verify_items(items, directory, min_questions, min_lessons,
+                        min_visual_percent=min_visual_percent, require_topics=True)
 
 
 def main():
@@ -110,10 +150,13 @@ def main():
     parser.add_argument("--directory", type=Path, default=DEFAULT_PACK)
     parser.add_argument("--min-questions", type=int, default=1)
     parser.add_argument("--min-lessons", type=int, default=1)
+    parser.add_argument("--min-visual-percent", type=int, choices=range(101), default=0,
+                        metavar="0-100", help="Required reviewed neutral visual coverage")
     args = parser.parse_args()
     try:
-        result = asyncio.run(check(args.directory, args.min_questions, args.min_lessons))
-    except InsufficientPublicContent as exc:
+        result = asyncio.run(check(args.directory, args.min_questions, args.min_lessons,
+                                   min_visual_percent=args.min_visual_percent))
+    except (InsufficientPublicContent, InsufficientVisualCoverage) as exc:
         print(json.dumps(exc.report, sort_keys=True))
         return 1
     except Exception as exc:

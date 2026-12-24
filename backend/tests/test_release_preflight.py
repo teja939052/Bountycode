@@ -25,3 +25,23 @@ def test_preflight_flags_missing_identity_and_minutes():
 def test_duplicate_and_bad_answer_are_not_hash_bound_candidates():
     r = scan_bank("fixture", [mcq(), mcq(), mcq(id="q2", correct_index=9)])["items"]
     assert all("error" in row and "hash" not in row for row in r)
+
+
+def test_visual_inventory_is_structural_not_release_evidence():
+    frame = {"layout":"array", "caption":"Initial state", "cells":[{"label":"x", "value":"3"}]}
+    q = mcq(assessment_only=False, hints=["Add one"],
+            practice_visuals={"version":"practice-visual-v1","review_status":"HUMAN_REVIEWED",
+                              "neutral":frame,"hints":[None],"solution":None},
+            practice_walkthrough={"version":"practice-walkthrough-v1","review_status":"HUMAN_REVIEWED",
+                                  "title":"Example","answer":"4","frames":[frame,frame],"complexity":None})
+    row = scan_bank("fixture",[q])["items"][0]
+    assert row["explicit_formative_single"] is True
+    assert row["nonempty_hints"] is True and row["public_option_count_supported"] is True
+    assert row["valid_neutral_visual_metadata"] is True
+    assert row["valid_guided_solution_metadata"] is False
+    assert row["valid_walkthrough_metadata"] is True
+    assert row["publication_authorized"] is False
+    q["practice_walkthrough"]["answer"] = "3"
+    assert scan_bank("fixture",[q])["items"][0]["valid_walkthrough_metadata"] is False
+    q["assessment_only"] = True
+    assert scan_bank("fixture",[q])["items"][0]["explicit_formative_single"] is False

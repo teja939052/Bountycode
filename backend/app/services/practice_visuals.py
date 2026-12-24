@@ -25,12 +25,13 @@ def frame(raw):
         return None
     return deepcopy(raw)
 
-def practice_visuals(q, *, hints_used, answered):
-    if not isinstance(q,dict) or type(hints_used) is not int or hints_used < 0:
-        return None
-    if (q.get("assessment_only") is not False or q.get("format") != "single"
-            or q.get("trust_status") != "TRUSTED" or q.get("serving_status") != "PUBLISHED"
-            or "cognitive_protocol" in q or "cognitive_check" in q):
+def validate_visual_bundle(q):
+    """Private, structural review-tool validation; does not authorize serving.
+
+    May contain answer-bearing material. Never return this from an API or
+    publish it to the CDN. The release/attempt boundary remains below.
+    """
+    if not isinstance(q, dict):
         return None
     visual = q.get("practice_visuals")
     if (not isinstance(visual,dict) or set(visual)!={"version","review_status","neutral","hints","solution"}
@@ -52,6 +53,20 @@ def practice_visuals(q, *, hints_used, answered):
         solution = validate_lab(visual["solution"])
         if solution is None:
             return None
+    return {"neutral": neutral, "hints": deepcopy(hints), "solution": solution}
+
+
+def practice_visuals(q, *, hints_used, answered):
+    if not isinstance(q,dict) or type(hints_used) is not int or hints_used < 0:
+        return None
+    if (q.get("assessment_only") is not False or q.get("format") != "single"
+            or q.get("trust_status") != "TRUSTED" or q.get("serving_status") != "PUBLISHED"
+            or "cognitive_protocol" in q or "cognitive_check" in q):
+        return None
+    bundle = validate_visual_bundle(q)
+    if bundle is None:
+        return None
+    neutral, hints, solution = bundle["neutral"], bundle["hints"], bundle["solution"]
     # No answer-bearing lab before a persisted accepted formative attempt.
     result={"neutral":neutral,"hints":[frame(h) if h is not None else None for h in hints[:max(0,hints_used)]]}
     if answered is True and solution is not None:

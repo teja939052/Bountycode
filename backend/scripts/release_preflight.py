@@ -13,6 +13,8 @@ from app.services.question_governance import BANK_OWNERSHIP
 from app.services.question_store import BACKEND_ROOT
 from app.services.question_release import digest, normalize_question
 from app.services.skill_taxonomy import graph_skill_id
+from app.services.practice_visuals import validate_visual_bundle
+from app.services.practice_walkthrough import validate_walkthrough
 
 
 def scan_bank(bank, payload):
@@ -38,6 +40,20 @@ def scan_bank(bank, payload):
             row["hash"] = digest(raw)
             row["format"] = q["format"]
             row["topic"] = q["topic"]
+            formative = (q["format"] == "single" and raw.get("assessment_only") is False
+                         and "cognitive_protocol" not in raw and "cognitive_check" not in raw)
+            row["explicit_formative_single"] = formative
+            if formative:
+                hints = q.get("hints")
+                row["nonempty_hints"] = (isinstance(hints, list) and bool(hints)
+                                         and all(isinstance(h, str) and h.strip() for h in hints))
+                row["public_option_count_supported"] = 2 <= len(q["options"]) <= 6
+                bundle = validate_visual_bundle(q)
+                row["valid_neutral_visual_metadata"] = bundle is not None
+                row["valid_guided_solution_metadata"] = bundle is not None and bundle["solution"] is not None
+                row["valid_walkthrough_metadata"] = validate_walkthrough(
+                    q.get("practice_walkthrough"), q["options"][q["correct_index"]]
+                ) is not None
             row["canonical_skill"] = next((sid for name in ("canonical_skill_id", "skill_id", "canonical_skill")
                                             if (sid := graph_skill_id(raw.get(name))) is not None), None)
             minutes = raw.get("estimated_minutes")
@@ -72,7 +88,7 @@ def build_report():
         for item in bank["items"]:
             if item.get("id"):
                 locations[item["id"]].append(bank["bank"])
-    duplicate_ids = {qid: sorted(set(loc)) for qid, loc in locations.items() if len(loc) > 1}
+    duplicate_ids = {qid: sorted(set(loc)) for qid, loc in locations.items() if len(set(loc)) > 1}
     for bank in banks:
         for item in bank["items"]:
             if item.get("id") in duplicate_ids:
