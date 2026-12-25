@@ -1,7 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from pydantic import BaseModel, Field
-from typing import List, Optional, Dict, Any
-from app.middleware.auth import get_current_user
+from typing import List, Optional, Dict, Any, Literal
+from uuid import UUID
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.database import get_session
+from app.models.operations import AnalyticsEvent
+from app.middleware.auth import get_current_user, optional_get_current_user
 from app.services.code_executor import CodeExecutionEngine
 from app.services.job_queue import get_job_queue, Job, JobType, JobStatus
 from app.services.websocket_manager import get_connection_manager, WSEvents
@@ -53,6 +57,47 @@ class JobStatusResponse(BaseModel):
     status: str
     result: Optional[Dict[str, Any]] = None
     error: Optional[str] = None
+
+
+class CompilerTelemetryRequest(BaseModel):
+    """Code-free Quick/Full practice telemetry."""
+
+    language: Literal["c", "cpp", "python", "java"]
+    engine: Literal["quick", "full", "server"]
+    duration_ms: float = Field(..., ge=0, le=300000)
+    lesson_path: str = Field(default="/compiler", min_length=1, max_length=255)
+    success: bool = False
+    quick_candidate: bool = False
+    fallback_reason: Optional[Literal["not_ready", "runtime_error", "timeout"]] = None
+
+
+@router.post("/telemetry", status_code=202)
+async def record_compiler_telemetry(
+    req: CompilerTelemetryRequest,
+    session: AsyncSession = Depends(get_session),
+    user=Depends(optional_get_current_user),
+):
+    """Record compiler path and timing without storing source, stdin or output."""
+    try:
+        user_id = UUID(str(user["id"])) if user and user.get("id") else None
+        session.add(AnalyticsEvent(
+            user_id=user_id,
+            event_type="compiler_practice_run",
+            properties={
+                "language": req.language,
+                "engine": req.engine,
+                "duration_ms": round(req.duration_ms),
+                "lesson_path": req.lesson_path,
+                "success": req.success,
+                "quick_candidate": req.quick_candidate,
+                "fallback_reason": req.fallback_reason,
+            },
+        ))
+        await session.commit()
+        return {"recorded": True}
+    except Exception:
+        await session.rollback()
+        return {"recorded": False}
 
 
 @router.post("/execute")
