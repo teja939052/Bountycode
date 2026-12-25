@@ -134,16 +134,16 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     setRuntimeReadyLanguage(null);
     setPrepareMessage("");
     setPreparing(false);
-    if (quick) return;
-    // C/C++ and the split Java runtime can prepare safely in the background.
-    // Java used to require a manual button click here, so a student opening
-    // /compiler/java paid the full preparation cost at Run even when the
-    // staging build explicitly enabled Java prewarming. The Java bridge keeps
-    // the compiler worker separate from each disposable execution worker.
-    const canAutoPrepare = language === "c" || language === "cpp" ||
+    // Prepare the current language's full runtime while the student reads or
+    // edits. Quick mode remains the visible fast lane, while complex source
+    // can reuse this isolated frame instead of starting a cold download at
+    // the first Run click. The explicit compiler page is user intent, so this
+    // applies on constrained devices too.
+    const canAutoPrepare = language === "c" || language === "cpp" || language === "python" ||
       (language === "java" && allowPrepare);
     if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
-    if (!canBackgroundCompile()) {
+    const forcePrewarm = quick;
+    if (!forcePrewarm && !canBackgroundCompile()) {
       setPrepareMessage("Automatic preparation deferred. Run code when ready.");
       return;
     }
@@ -151,12 +151,17 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     runtimePrepareRef.current = controller;
     setPreparing(true);
     setPhase("initializing");
-    setPrepareMessage(`Preparing ${meta.name} locally while you edit…`);
-    void prepareBrowserRuntime(language, controller.signal, ({loaded,total}) => {
-      if (runtimePrepareRef.current !== controller || controller.signal.aborted || abortRef.current || !total) return;
-      setProgress({loaded,total});
-    })
-      .then(() => {
+    setPrepareMessage(`Preparing the full ${meta.name} compiler locally while you edit…`);
+    const prepare = forcePrewarm
+      ? prepareBrowserRuntime(language, controller.signal, ({loaded,total}) => {
+        if (runtimePrepareRef.current !== controller || controller.signal.aborted || abortRef.current || !total) return;
+        setProgress({loaded,total});
+      }, true)
+      : prepareBrowserRuntime(language, controller.signal, ({loaded,total}) => {
+        if (runtimePrepareRef.current !== controller || controller.signal.aborted || abortRef.current || !total) return;
+        setProgress({loaded,total});
+      });
+    void Promise.resolve(prepare).then(() => {
         if (runtimePrepareRef.current === controller && !controller.signal.aborted) {
           setRuntimeReadyLanguage(language);
           if (!abortRef.current) {

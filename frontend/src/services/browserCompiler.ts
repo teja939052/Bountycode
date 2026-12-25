@@ -155,9 +155,12 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
 }
 type Warmup = { controller: AbortController; listeners: Set<(p: RuntimeProgress) => void>; users: number; promise: Promise<void> };
 const warmups = new Map<string, Warmup>();
-export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
+export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, force = false): Promise<void> {
   if (language !== "c" && language !== "cpp" && language !== "python" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
-  if (language === "python" && !canBackgroundCompile()) return Promise.resolve();
+  // A visible compiler page is explicit user intent. Its full runtime may be
+  // prepared even on a constrained device, so a complex first Run can reuse
+  // the isolated frame instead of beginning the download after the click.
+  if (language === "python" && !canBackgroundCompile() && !force) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   let origin: string;
   try { origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin); }
@@ -169,7 +172,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
     const listeners = new Set<(p: RuntimeProgress) => void>();
     const promise = prepareBrowserRuntimeOnce(origin, language, controller.signal, p => {
       for (const listener of listeners) listener(p);
-    });
+    }, force);
     task = {controller, listeners, users: 0, promise};
     warmups.set(key, task);
     const current = task;
@@ -202,7 +205,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
     if (signal?.aborted) cancel();
   });
 }
-function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, signal: AbortSignal, onProgress: (progress: RuntimeProgress) => void): Promise<void> {
+function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, signal: AbortSignal, onProgress: (progress: RuntimeProgress) => void, force = false): Promise<void> {
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
   return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
@@ -231,14 +234,14 @@ function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, si
         if (language === "python") {
           // This is a hint, never a readiness claim. Release the frame
           // immediately so Run can use the worker even mid-initialization.
-          if (event.data.pythonPrime === true && event.data.pythonSingleUse === true && canBackgroundCompile()) {
+          if (event.data.pythonPrime === true && event.data.pythonSingleUse === true && (canBackgroundCompile() || force)) {
             lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prime-python",id,language}, origin);
           }
           finish();
           return;
         }
         lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language,
-          prepareNext:language === "java" && canBackgroundCompile()}, origin);
+          prepareNext:language === "java" && (canBackgroundCompile() || force)}, origin);
         return;
       }
       if (!sent || event.data.id !== id) return;

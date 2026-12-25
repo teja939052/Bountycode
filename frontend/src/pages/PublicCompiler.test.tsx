@@ -66,6 +66,14 @@ describe("public compiler execution lifecycle", () => {
     expect(screen.getByText("Last run · Full compiler")).toBeInTheDocument();
   });
 
+  it("prewarms the full runtime alongside Quick mode", () => {
+    vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+    vi.mocked(canBackgroundCompile).mockReturnValue(false);
+    vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);
+    workspace();
+    expect(prepareBrowserRuntime).toHaveBeenCalledWith("python", expect.any(AbortSignal), expect.any(Function), true);
+  });
+
   it("requests an empty Python runtime on eligible editor visits and cancels on exit", () => {
     vi.mocked(canBackgroundCompile).mockReturnValueOnce(true);
     vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);

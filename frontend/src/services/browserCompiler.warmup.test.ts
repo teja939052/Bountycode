@@ -112,6 +112,14 @@ it("primes Python without sending student data and hands the frame directly to R
   await expect(run).resolves.toMatchObject({stdout:"42",verified:false});
   expect(metrics).toHaveBeenCalledWith({language:"python",primed:true,reused:false,initializationCount:1});
 });
+it("allows an explicit compiler page to prewarm Python on a constrained device", async () => {
+  const warm = prepareBrowserRuntime("python", undefined, undefined, true);
+  const {frame,post,emit} = await frameBridge();
+  emit("ready",{pythonPrime:true,pythonSingleUse:true});
+  await warm;
+  expect(frame.isConnected).toBe(true);
+  expect(post.mock.calls.some(([message]) => message.type === "prime-python")).toBe(true);
+});
 it.each([{}, {pythonPrime:true}, {pythonSingleUse:true}])("skips incompatible Python bridges %j",async flags=>{
   const warm = prepareBrowserRuntime("python");
   const {post,emit} = await frameBridge();
