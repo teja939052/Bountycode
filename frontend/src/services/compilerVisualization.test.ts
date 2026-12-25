@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import { buildCompilerVisualTrace } from "./compilerVisualization";
+
+describe("BountyForge deterministic visual lens", () => {
+  it("shows the array boundary without pretending it executed the program", () => {
+    const source = `int arr[] = {10, 20, 30, 40, 50};
+int n = 5;
+for (int i = 0; i <= n; i++) {
+  cout << arr[i] << endl;
+}`;
+    const trace = buildCompilerVisualTrace({ language: "cpp", source });
+
+    expect(trace.evidence).toBe("static-analysis");
+    expect(trace.complete).toBe(true);
+    expect(trace.diagnostics[0]).toContain("past the last valid index");
+    expect(trace.frames.some((item) => item.kind === "error" && item.detail.includes("arr[5]"))).toBe(true);
+    expect(trace.suggestion?.code).toContain("i < n");
+  });
+
+  it("keeps unsupported programs useful and bounded", () => {
+    const trace = buildCompilerVisualTrace({ language: "python", source: "print('hello')" });
+
+    expect(trace.frames).toHaveLength(1);
+    expect(trace.frames[0].kind).toBe("complete");
+    expect(trace.frames[0].detail).toContain("Run the program");
+    expect(trace.evidence).not.toBe("runtime-trace");
+  });
+
+  it("detects an unclosed native block before building a misleading replay", () => {
+    const trace = buildCompilerVisualTrace({ language: "c", source: "int main() {\n  return 0;" });
+
+    expect(trace.frames[0].title).toBe("A block is still open");
+    expect(trace.frames[0].kind).toBe("warning");
+    expect(trace.frames.some((item) => item.id === "array-declared")).toBe(false);
+  });
+});

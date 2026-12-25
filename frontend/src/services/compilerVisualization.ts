@@ -1,0 +1,176 @@
+export type VisualLanguage = "c" | "cpp" | "python" | "java";
+
+export type VisualEvidence = "static-analysis" | "runtime-trace" | "authored-conceptual";
+
+export type VisualFrame = {
+  id: string;
+  line?: number;
+  title: string;
+  detail: string;
+  variables: Record<string, string | number>;
+  array?: { name: string; values: number[]; activeIndex?: number };
+  kind: "state" | "warning" | "error" | "complete";
+};
+
+export type VisualSuggestion = {
+  title: string;
+  detail: string;
+  code: string;
+};
+
+export type CompilerVisualTrace = {
+  version: "bountyforge-visual-v1";
+  runId: string;
+  language: VisualLanguage;
+  codeHash: string;
+  evidence: VisualEvidence;
+  complete: boolean;
+  frames: VisualFrame[];
+  diagnostics: string[];
+  suggestion?: VisualSuggestion;
+};
+
+export type CompilerVisualRequest = {
+  language: VisualLanguage;
+  source: string;
+  runId?: string;
+};
+
+const MAX_SOURCE = 120_000;
+const MAX_FRAMES = 40;
+
+function hashSource(source: string): string {
+  // Fast, deterministic cache key. This is an identity for the visual lens,
+  // not a security or grading hash.
+  let hash = 2166136261;
+  for (let index = 0; index < source.length; index += 1) {
+    hash ^= source.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+function lineOf(source: string, index: number): number {
+  return source.slice(0, Math.max(0, index)).split("\n").length;
+}
+
+function frame(
+  id: string,
+  line: number | undefined,
+  title: string,
+  detail: string,
+  variables: Record<string, string | number> = {},
+  options: Partial<Pick<VisualFrame, "array" | "kind">> = {},
+): VisualFrame {
+  return { id, line, title, detail, variables, kind: "state", ...options };
+}
+
+function parseNumbers(value: string): number[] {
+  return value
+    .split(",")
+    .map((item) => Number(item.trim()))
+    .filter((item) => Number.isFinite(item))
+    .slice(0, 20);
+}
+
+function detectUnbalancedBraces(source: string, language: VisualLanguage): VisualFrame | null {
+  if (language === "python") return null;
+  const withoutStrings = source.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, "");
+  let depth = 0;
+  for (let index = 0; index < withoutStrings.length; index += 1) {
+    if (withoutStrings[index] === "{") depth += 1;
+    if (withoutStrings[index] === "}") depth -= 1;
+    if (depth < 0) {
+      return frame("unbalanced-brace", lineOf(source, index), "Unexpected closing brace", "The structure closes before an opening block is available.", {}, { kind: "error" });
+    }
+  }
+  if (depth > 0) {
+    return frame("unbalanced-brace", undefined, "A block is still open", "Check the braces around the last function, loop or conditional.", {}, { kind: "warning" });
+  }
+  return null;
+}
+
+function buildArrayLoopTrace(request: CompilerVisualRequest, source: string, codeHash: string): CompilerVisualTrace | null {
+  const arrayMatch = source.match(/\b(?:int|long|short|float|double)\s+([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*=\s*\{([^{}]*)\}/m)
+    || source.match(/\b([A-Za-z_]\w*)\s*=\s*\[([^\[\]]*)\]/m);
+  if (!arrayMatch) return null;
+  const arrayName = arrayMatch[1];
+  const values = parseNumbers(arrayMatch[2]);
+  if (!values.length) return null;
+
+  const access = new RegExp(`\\b${arrayName.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")}\\s*\\[\\s*([A-Za-z_]\\w*)\\s*\\]`);
+  const accessMatch = source.match(access);
+  if (!accessMatch) return null;
+  const indexName = accessMatch[1];
+  const loopPattern = new RegExp(`for\\s*\\([^;]*\\b${indexName}\\s*=\\s*(\\d+)\\s*;\\s*${indexName}\\s*(<=|<)\\s*([A-Za-z_]\\w*|\\d+)`, "m");
+  const loopMatch = source.match(loopPattern);
+  if (!loopMatch) return null;
+  const start = Number(loopMatch[1]);
+  const operator = loopMatch[2];
+  const boundToken = loopMatch[3];
+  const boundMatch = source.match(new RegExp(`\\b(?:int|long|short|size_t)?\\s*${boundToken}\\s*=\\s*(\\d+)`));
+  const bound = /^\\d+$/.test(boundToken) ? Number(boundToken) : Number(boundMatch?.[1] ?? values.length);
+  const loopLine = lineOf(source, source.indexOf(loopMatch[0]));
+  const accessLine = lineOf(source, source.indexOf(accessMatch[0]));
+  const frames: VisualFrame[] = [
+    frame("array-declared", lineOf(source, arrayMatch.index ?? 0), "Memory allocated", `${arrayName} contains ${values.length} values. Valid indices are 0 through ${values.length - 1}.`, { [arrayName]: `${values.length} cells` }, { array: { name: arrayName, values } }),
+  ];
+  const limit = Math.min(MAX_FRAMES - 2, Math.max(0, bound - start + (operator === "<=" ? 1 : 0)));
+  for (let offset = 0; offset < limit; offset += 1) {
+    const index = start + offset;
+    if (index >= values.length) {
+      frames.push(frame(`array-oob-${index}`, accessLine, "Memory boundary crossed", `${indexName} = ${index} satisfies the loop condition, but ${arrayName}[${index}] is outside the ${values.length}-cell array.`, { [indexName]: index, [arrayName]: "out of bounds" }, { array: { name: arrayName, values, activeIndex: index }, kind: "error" }));
+      break;
+    }
+    frames.push(frame(`array-read-${index}`, accessLine, `Read ${arrayName}[${index}]`, `The program reads the value ${values[index]} from cell ${index}.`, { [indexName]: index, value: values[index] }, { array: { name: arrayName, values, activeIndex: index } }));
+  }
+  const hasBoundaryRisk = operator === "<=" && bound >= values.length;
+  const suggestion = hasBoundaryRisk
+    ? { title: "Use the exclusive upper bound", detail: `An array of length ${values.length} stops at index ${values.length - 1}.`, code: source.replace(loopMatch[0], loopMatch[0].replace(`${indexName} <=`, `${indexName} <`)) }
+    : undefined;
+  if (!frames.some((item) => item.kind === "error")) frames.push(frame("trace-complete", loopLine, "Loop completed safely", "Every observed array access stayed inside the allocated memory.", { [arrayName]: "safe" }, { array: { name: arrayName, values }, kind: "complete" }));
+  return { version: "bountyforge-visual-v1", runId: request.runId ?? `visual-${codeHash}`, language: request.language, codeHash, evidence: "static-analysis", complete: true, frames: frames.slice(0, MAX_FRAMES), diagnostics: hasBoundaryRisk ? ["The loop condition may permit one access past the last valid index."] : [], suggestion };
+}
+
+export function buildCompilerVisualTrace(request: CompilerVisualRequest): CompilerVisualTrace {
+  const source = request.source.slice(0, MAX_SOURCE);
+  const codeHash = hashSource(source);
+  const runId = request.runId ?? `visual-${codeHash}`;
+  const structuralIssue = detectUnbalancedBraces(source, request.language);
+  if (structuralIssue) {
+    return { version: "bountyforge-visual-v1", runId, language: request.language, codeHash, evidence: "static-analysis", complete: true, frames: [structuralIssue], diagnostics: [structuralIssue.detail] };
+  }
+  const trace = buildArrayLoopTrace({ ...request, source, runId }, source, codeHash);
+  if (trace) return trace;
+  return {
+    version: "bountyforge-visual-v1", runId, language: request.language, codeHash,
+    evidence: "static-analysis", complete: true,
+    frames: [frame("no-supported-lens", undefined, "Code lens ready", "Run the program for authoritative output. Visualize currently exposes deterministic array and loop evidence for this draft.", {}, { kind: "complete" })],
+    diagnostics: [],
+  };
+}
+
+export function analyzeCompilerVisualTrace(request: CompilerVisualRequest, signal?: AbortSignal): Promise<CompilerVisualTrace> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) { reject(new DOMException("Analysis cancelled", "AbortError")); return; }
+    if (typeof Worker === "function") {
+      try {
+        const worker = new Worker(new URL("./compilerVisualization.worker.ts", import.meta.url), { type: "module" });
+        const cancel = () => { worker.terminate(); reject(new DOMException("Analysis cancelled", "AbortError")); };
+        worker.onmessage = (event: MessageEvent<CompilerVisualTrace>) => { worker.terminate(); resolve(event.data); };
+        worker.onerror = () => { worker.terminate(); reject(new Error("Visual analysis worker failed")); };
+        signal?.addEventListener("abort", cancel, { once: true });
+        worker.postMessage(request);
+        return;
+      } catch {
+        // Older browsers and test environments can use the same bounded
+        // deterministic reducer on the event loop as a safe fallback.
+      }
+    }
+    const timer = setTimeout(() => {
+      if (signal?.aborted) { reject(new DOMException("Analysis cancelled", "AbortError")); return; }
+      resolve(buildCompilerVisualTrace(request));
+    }, 0);
+    signal?.addEventListener("abort", () => { clearTimeout(timer); reject(new DOMException("Analysis cancelled", "AbortError")); }, { once: true });
+  });
+}

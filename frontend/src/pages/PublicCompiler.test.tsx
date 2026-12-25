@@ -75,6 +75,17 @@ describe("public compiler execution lifecycle", () => {
     expect(prepareBrowserRuntime).not.toHaveBeenCalled();
   });
 
+  it("opens the visual lens without starting or blocking execution", async () => {
+    vi.stubEnv("VITE_BOUNTYFORGE_QUICK", "true");
+    workspace();
+    fireEvent.click(screen.getByRole("button", { name: "Open BountyForge visual lens" }));
+    expect(runMock).not.toHaveBeenCalled();
+    expect(screen.getByText("Building a visual replay off the execution path…")).toBeInTheDocument();
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 5)));
+    expect(screen.getByText("Static code lens")).toBeInTheDocument();
+    expect(runMock).not.toHaveBeenCalled();
+  });
+
   it("requests an empty Python runtime on eligible editor visits and cancels on exit", () => {
     vi.mocked(canBackgroundCompile).mockReturnValueOnce(true);
     vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);
