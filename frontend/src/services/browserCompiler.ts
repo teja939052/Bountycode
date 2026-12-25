@@ -390,20 +390,32 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return result;
   const source = candidate as Record<string, unknown>;
   if (source.version !== "bountyforge-runtime-v1" || source.evidence !== "runtime-trace" || typeof source.complete !== "boolean" || typeof source.truncated !== "boolean" || typeof source.executionMs !== "number" || !Number.isFinite(source.executionMs) || !Array.isArray(source.events)) return result;
-  const events = source.events.filter((item): item is Record<string, unknown> => {
+  const allowedKinds = new Set<CompilerRuntimeTrace["events"][number]["kind"]>(["allocation", "loop-check", "memory-read", "variable-write", "output", "operation", "diagnostic", "complete"]);
+  const normalizePayload = (value: unknown): Record<string, string | number> | undefined => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+    const payload: Record<string, string | number> = {};
+    for (const [key, item] of Object.entries(value as Record<string, unknown>).slice(0, 16)) {
+      if (!/^[A-Za-z_][A-Za-z0-9_.-]{0,63}$/.test(key)) continue;
+      if (typeof item === "string" && item.length <= 240) payload[key] = item;
+      else if (typeof item === "number" && Number.isFinite(item) && Math.abs(item) <= 1_000_000_000) payload[key] = item;
+    }
+    return Object.keys(payload).length ? payload : undefined;
+  };
+  const boundedEvents = source.events.slice(0, 256);
+  const events = boundedEvents.filter((item): item is Record<string, unknown> => {
     if (!item || typeof item !== "object" || Array.isArray(item)) return false;
     const candidate = item as Record<string, unknown>;
     const lineIsValid = candidate.line === undefined || (Number.isInteger(candidate.line) && Number(candidate.line) >= 1);
-    return typeof candidate.id === "string" && typeof candidate.kind === "string" && typeof candidate.label === "string" && candidate.evidence === "runtime-trace" && lineIsValid;
+    return typeof candidate.id === "string" && typeof candidate.kind === "string" && allowedKinds.has(candidate.kind as CompilerRuntimeTrace["events"][number]["kind"]) && typeof candidate.label === "string" && candidate.evidence === "runtime-trace" && lineIsValid;
   }).slice(0, 256).map((item) => ({
     id: String(item.id).slice(0, 120),
     kind: item.kind as CompilerRuntimeTrace["events"][number]["kind"],
     label: String(item.label).slice(0, 180),
     evidence: "runtime-trace" as const,
     ...(item.line !== undefined ? {line: Number(item.line)} : {}),
-    ...(item.payload && typeof item.payload === "object" && !Array.isArray(item.payload) ? {payload: item.payload as Record<string, string | number>} : {}),
+    ...(normalizePayload(item.payload) ? {payload: normalizePayload(item.payload)} : {}),
   }));
-  if (!events.length) return result;
+  if (!events.length || events.length !== boundedEvents.length) return result;
   return {...result, trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: source.complete, truncated: source.truncated, events, executionMs: source.executionMs}};
 }
 export function warmQuickPractice() {
