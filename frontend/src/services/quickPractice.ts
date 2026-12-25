@@ -34,7 +34,11 @@ export function runQuick(origin:string,language:string,code:string,stdin:string,
   return new Promise(resolve=>{
     let sent=false, settled=false;
     const post=(message:Record<string,unknown>)=>frame.contentWindow?.postMessage({protocol,id,...message},origin);
-    const hello=()=>{ if (!sent && !frame.contentDocument) post({type:"hello"}); };
+    // The bridge is intentionally retained between Quick runs. Re-handshake
+    // every run instead of checking contentDocument, because an already
+    // loaded iframe otherwise never receives a second hello and waits for the
+    // deadline before falling back to the full compiler.
+    const hello=()=>{ if (!sent) post({type:"hello"}); };
     const finish=(result:unknown,discard=false)=>{
       if (settled) return;
       settled=true;
