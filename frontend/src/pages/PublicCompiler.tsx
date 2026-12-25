@@ -70,6 +70,8 @@ import {
 import { getCachedVisualTrace, putCachedVisualTrace } from "../services/compilerVisualCache";
 import type { BrowserVisualRuntimeTrace } from "../services/browserCompiler";
 import { recordBountyForgeEvidence } from "../services/bountyForgeEvidence";
+import RuntimeTheatre from "../components/bountyforge/RuntimeTheatre";
+import ParallelUniverse from "../components/bountyforge/ParallelUniverse";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = {
@@ -318,8 +320,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const [visualFrameIndex, setVisualFrameIndex] = useState(0);
   const [visualPlaying, setVisualPlaying] = useState(false);
   const [runtimeVisualTrace, setRuntimeVisualTrace] = useState<BrowserVisualRuntimeTrace | null>(null);
-  const [runtimeVisualEventIndex, setRuntimeVisualEventIndex] = useState(0);
-  const [runtimeVisualPlaying, setRuntimeVisualPlaying] = useState(false);
   const [runtimeTraceLoading, setRuntimeTraceLoading] = useState(false);
   const [runtimeTraceError, setRuntimeTraceError] = useState("");
   const [fullscreen, setFullscreen] = useState(false);
@@ -355,8 +355,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     latestDraft.current = value;
     setCode(value);
     setRuntimeVisualTrace(null);
-    setRuntimeVisualEventIndex(0);
-    setRuntimeVisualPlaying(false);
     setRuntimeTraceError("");
     clearTimeout(draftTimer.current);
     draftTimer.current = setTimeout(
@@ -438,19 +436,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     }, 800); // 1.5x playback: 1200ms base / 1.5
     return () => window.clearInterval(timer);
   }, [visualPlaying, visualTrace]);
-  useEffect(() => {
-    if (!runtimeVisualPlaying || !runtimeVisualTrace?.events.length) return;
-    const timer = window.setInterval(() => {
-      setRuntimeVisualEventIndex((current) => {
-        if (current >= runtimeVisualTrace.events.length - 1) {
-          setRuntimeVisualPlaying(false);
-          return current;
-        }
-        return current + 1;
-      });
-    }, 667); // Runtime evidence playback uses the same 1.5x teaching rhythm.
-    return () => window.clearInterval(timer);
-  }, [runtimeVisualPlaying, runtimeVisualTrace]);
   // Keep runtime preparation alive while the student edits. The immutable
   // compiler assets are much more expensive to load than a draft compile.
   useEffect(() => {
@@ -719,7 +704,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
 
   const currentExample = useMemo(() => meta.examples[0], [meta.examples]);
   const activeVisualFrame = visualTrace?.frames[visualFrameIndex] ?? null;
-  const activeRuntimeEvent = runtimeVisualTrace?.events[runtimeVisualEventIndex] ?? null;
   const captureRuntimeTrace = async () => {
     if (runtimeTraceLoading) return;
     runtimeTraceControllerRef.current?.abort();
@@ -731,8 +715,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       const trace = await runBrowserVisualTrace(language, code, stdin, controller.signal);
       if (!controller.signal.aborted) {
         setRuntimeVisualTrace(trace);
-        setRuntimeVisualEventIndex(0);
-        setRuntimeVisualPlaying(false);
         void recordBountyForgeEvidence({
           runId: `runtime-${compilerVisualCodeHash(code)}`,
           language,
@@ -1489,22 +1471,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                   {activeVisualFrame.array ? <div className="mt-4 flex flex-wrap gap-2">{activeVisualFrame.array.values.map((value, index) => <div key={`${index}-${value}`} className={`min-w-14 rounded-xl border p-2 text-center ${activeVisualFrame.array?.activeIndex === index ? "border-[#d6a553] bg-[#fff8e8]" : "border-[#dbe9df] bg-white"}`}><div className="font-mono text-xs text-[#718077]">[{index}]</div><div className="mt-1 font-mono font-black">{value}</div></div>)}</div> : <p className="mt-4 rounded-xl border border-dashed border-[#dbe9df] p-5 text-sm text-[#718077]">No memory structure is supported by this lens yet.</p>}
                   {visualTrace.causalChain.length > 0 && <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">Causal error chain</p><div className="mt-3 space-y-3">{visualTrace.causalChain.map((cause, index) => <button key={cause.id} type="button" onClick={() => { const frameIndex = visualTrace.frames.findIndex((item) => item.line === cause.line); if (frameIndex >= 0) setVisualFrameIndex(frameIndex); }} className="block w-full rounded-xl border border-[#f1d5a4] bg-[#fffaf0] p-3 text-left"><span className="text-[11px] font-black text-[#8a5a22]">{index + 1}. {cause.title}</span><span className="mt-1 block text-xs leading-5 text-[#526158]">{cause.detail}</span>{cause.line && <span className="mt-1 block font-mono text-[10px] text-[#718077]">Source line {cause.line} · {cause.evidence}</span>}</button>)}</div></div>}
                   <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718077]">Evidence</p><p className="mt-1 text-sm font-bold text-[#1f7a5c]">{visualTrace.evidence}</p><p className="mt-1 text-xs text-[#718077]">Draft hash {visualTrace.codeHash} · no AI call · no grading state changed</p></div>
-                  {runtimeVisualTrace && activeRuntimeEvent && <div className="mt-5 border-t border-[#e3ece5] pt-4">
-                    <p className="text-xs font-black uppercase tracking-[0.18em] text-[#1f7a5c]">Actual runtime evidence</p>
-                    <p className="mt-1 text-xs text-[#526158]">{runtimeVisualTrace.events.length} bounded events · {runtimeVisualTrace.executionMs.toFixed(1)} ms · {runtimeVisualTrace.complete ? "complete" : "truncated"}</p>
-                    <div className="mt-3 rounded-xl border border-[#cfe2d4] bg-white p-3" aria-live="polite">
-                      <div className="flex items-center justify-between gap-3"><span className="text-[11px] font-black uppercase tracking-[0.16em] text-[#1f7a5c]">Step {runtimeVisualEventIndex + 1} / {runtimeVisualTrace.events.length}</span><span className="rounded-full bg-[#e7f4ea] px-2 py-1 text-[10px] font-bold text-[#1f7a5c]">{activeRuntimeEvent.kind}</span></div>
-                      <p className="mt-2 text-sm font-bold text-[#17211b]">{activeRuntimeEvent.label}</p>
-                      {activeRuntimeEvent.payload && <p className="mt-1 break-words font-mono text-xs text-[#718077]">{Object.entries(activeRuntimeEvent.payload).map(([key, value]) => `${key}=${value}`).join(" ")}</p>}
-                    </div>
-                    <div className="mt-3 flex items-center gap-2" aria-label="Runtime evidence playback controls">
-                      <button type="button" onClick={() => { setRuntimeVisualPlaying(false); setRuntimeVisualEventIndex((index) => Math.max(0, index - 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Previous runtime event"><ChevronLeft size={15} /></button>
-                      <button type="button" onClick={() => setRuntimeVisualPlaying((playing) => !playing)} className="inline-flex items-center gap-2 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#185d46]" aria-label={runtimeVisualPlaying ? "Pause runtime evidence" : "Play runtime evidence"}>{runtimeVisualPlaying ? <Pause size={14} /> : <Play size={14} />} {runtimeVisualPlaying ? "Pause" : "Play"} · 1.5×</button>
-                      <button type="button" onClick={() => { setRuntimeVisualPlaying(false); setRuntimeVisualEventIndex((index) => Math.min(runtimeVisualTrace.events.length - 1, index + 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Next runtime event"><ChevronRight size={15} /></button>
-                    </div>
-                    <input type="range" min="0" max={Math.max(0, runtimeVisualTrace.events.length - 1)} value={runtimeVisualEventIndex} onChange={(event) => { setRuntimeVisualPlaying(false); setRuntimeVisualEventIndex(Number(event.target.value)); }} className="mt-3 w-full accent-[#1f7a5c]" aria-label="Runtime evidence timeline" />
-                    <div className="mt-3 flex max-h-40 flex-wrap gap-2 overflow-y-auto" aria-label="Runtime evidence steps">{runtimeVisualTrace.events.slice(0, 64).map((item, index) => <button key={item.id} type="button" onClick={() => { setRuntimeVisualPlaying(false); setRuntimeVisualEventIndex(index); }} className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${index === runtimeVisualEventIndex ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#dbe9df] text-[#526158] hover:border-[#1f7a5c]"}`}>{index + 1}. {item.kind}</button>)}</div>
-                  </div>}
+                  <ParallelUniverse trace={visualTrace} />
+                  {runtimeVisualTrace && <RuntimeTheatre trace={runtimeVisualTrace} />}
                 </div>
               </div>
             )}
