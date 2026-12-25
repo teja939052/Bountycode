@@ -7,7 +7,7 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { canBackgroundCompile, warmQuickPractice } from "../services/browserCompiler";
+import { warmQuickPractice } from "../services/browserCompiler";
 import { usePythonWarmup } from "../hooks/usePythonWarmup";
 import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 
@@ -148,11 +148,10 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     // On a constrained device, protect the isolated Quick lane while the
     // starter remains Quick-compatible. As soon as the draft becomes complex
     // this expression flips and the full runtime starts before Run.
-    const protectQuick = quick && !canBackgroundCompile();
-    // Java's full runtime is the largest cold-start risk. Keep the isolated
-    // Quick iframe available, but start installing the full Java runtime in a
-    // separate frame immediately so typing time hides the download.
-    const canAutoPrepare = (!protectQuick || language === "java") && (language === "c" || language === "cpp" || language === "python" ||
+    // Keep the isolated Quick iframe available, but start installing the full
+    // language runtime in a separate frame immediately. This makes typing
+    // time hide the expensive first download for every supported language.
+    const canAutoPrepare = (language === "c" || language === "cpp" || language === "python" ||
       (language === "java" && javaRuntimeConfigured));
     if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
     // Keep this preparation alive when source changes from Quick-compatible
