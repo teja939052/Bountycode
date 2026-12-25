@@ -49,7 +49,9 @@ describe("public compiler execution lifecycle", () => {
     vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);
     await act(async()=>{render(<MemoryRouter initialEntries={["/compiler/"+lang+"/"]}><PublicCompiler /></MemoryRouter>);});
     const calls=vi.mocked(prepareBrowserRuntime).mock.calls;
-    expect(calls.map(([language])=>language)).toEqual([lang]);
+    expect(calls.length).toBeGreaterThanOrEqual(1);
+    expect(calls.every(([language]) => language === lang)).toBe(true);
+    expect(calls.some(([, , , force]) => force === true)).toBe(true);
     expect(runMock).not.toHaveBeenCalled();
   });
 

@@ -14,7 +14,7 @@ export function usePythonWarmup(language: string, draft: string) {
       const controller = new AbortController();
       pending = controller;
       renewAt = performance.now() + 30_000;
-      void prepareBrowserRuntime("python", controller.signal)
+      void Promise.resolve(prepareBrowserRuntime("python", controller.signal))
         .catch(() => { /* Run can initialize its own worker. */ })
         .finally(() => { if (pending === controller) pending = undefined; });
     };

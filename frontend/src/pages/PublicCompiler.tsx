@@ -142,11 +142,10 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     const canAutoPrepare = language === "c" || language === "cpp" || language === "python" ||
       (language === "java" && allowPrepare);
     if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
-    const forcePrewarm = quick;
-    if (!forcePrewarm && !canBackgroundCompile()) {
-      setPrepareMessage("Automatic preparation deferred. Run code when ready.");
-      return;
-    }
+    // Keep this preparation alive when source changes from Quick-compatible
+    // syntax to a complex program. It is the same visible compiler page and
+    // the retained frame is exactly what the full Run needs.
+    const forcePrewarm = true;
     const controller = new AbortController();
     runtimePrepareRef.current = controller;
     setPreparing(true);
@@ -183,7 +182,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
         }
       });
     return () => { controller.abort(); };
-  }, [language, meta.name, quick]);
+  }, [language, meta.name]);
 
   // Compile a draft only after the runtime is ready. A code edit now cancels
   // just this short compile and retains the prepared runtime frame.
