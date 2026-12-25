@@ -1,6 +1,6 @@
 import {WASI,File,OpenFile,ConsoleStdout} from "./vendor/wasi/dist/index.js";
 import {validProgram} from "./cc-program-cache.mjs";
-import {terminalRuntimeTrace} from "./runtime-trace.mjs";
+import {instrumentedRuntimeTrace, terminalRuntimeTrace} from "./runtime-trace.mjs";
 // Disposable worker: never loads Clang, LLD, the sysroot or a previous guest instance.
 let used=false;
 self.onmessage=async({data})=>{
@@ -27,16 +27,24 @@ self.onmessage=async({data})=>{
    const status=wasi.start(instance);
    append("stdout",out.decode());append("stderr",err.decode());
    const exit_code=typeof status==="number"?status:0;
+   const observedTrace=data.trace===true
+     ? instrumentedRuntimeTrace({language:data.language||"native",stdout,stderr,exitCode:exit_code,executionMs:performance.now()-started})
+     : null;
+   if (observedTrace) stderr=observedTrace.stderr;
    const executionMs=performance.now()-started;
    self.postMessage({type:"result",result:{success:exit_code===0,stdout,stderr,exit_code,execution_time:executionMs/1000,
-     ...(data.trace===true?{trace:terminalRuntimeTrace({language:data.language||"native",stdout,stderr,exitCode:exit_code,executionMs})}: {})}});
+     ...(data.trace===true?{trace:observedTrace?.trace || terminalRuntimeTrace({language:data.language||"native",stdout,stderr,exitCode:exit_code,executionMs})}: {})}});
  }catch(error){
    const message="\n"+String(error);
    const suffix=message.slice(0,limit);
    stdout=stdout.slice(0,limit-suffix.length);
    stderr=stderr.slice(0,limit-stdout.length-suffix.length)+suffix;
    const executionMs=performance.now()-started;
+   const observedTrace=data.trace===true
+     ? instrumentedRuntimeTrace({language:data.language||"native",stdout,stderr,exitCode:1,executionMs})
+     : null;
+   if (observedTrace) stderr=observedTrace.stderr;
    self.postMessage({type:"result",result:{success:false,stdout,stderr,exit_code:1,execution_time:executionMs/1000,
-     ...(data.trace===true?{trace:terminalRuntimeTrace({language:data.language||"native",stdout,stderr,exitCode:1,executionMs})}: {})}});
+     ...(data.trace===true?{trace:observedTrace?.trace || terminalRuntimeTrace({language:data.language||"native",stdout,stderr,exitCode:1,executionMs})}: {})}});
  }
 };

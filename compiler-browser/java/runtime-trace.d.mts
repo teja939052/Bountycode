@@ -19,3 +19,22 @@ export declare function terminalRuntimeTrace(input: {
   }>;
   executionMs: number;
 };
+
+export declare function instrumentSource(language: string, source: string): {
+  source: string;
+  instrumented: boolean;
+  supported: number[];
+  unsupported: string[];
+};
+
+export declare function instrumentedRuntimeTrace(input: {
+  language: string;
+  stdout?: string;
+  stderr?: string;
+  exitCode?: number;
+  executionMs?: number;
+  truncated?: boolean;
+}): {
+  trace: ReturnType<typeof terminalRuntimeTrace>;
+  stderr: string;
+};

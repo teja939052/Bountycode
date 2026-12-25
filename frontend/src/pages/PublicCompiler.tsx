@@ -411,6 +411,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
           complete: trace.complete,
           truncated: false,
           analysisMs: performance.now() - analysisStartedAt,
+          unsupportedConstruct: trace.syntaxNodes.some((node) => node.kind === "unsupported"),
         });
       })
       .catch((analysisError) => {
@@ -727,10 +728,23 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
           complete: trace.complete,
           truncated: trace.truncated,
           executionMs: trace.executionMs,
+          cacheHit: Boolean(trace.profile?.phases.programCacheHit || trace.profile?.phases.classCacheHit),
         });
       }
     } catch (error) {
-      if (!controller.signal.aborted) setRuntimeTraceError(error instanceof Error ? error.message : "Runtime visual evidence is unavailable for this draft.");
+      if (!controller.signal.aborted) {
+        setRuntimeTraceError(error instanceof Error ? error.message : "Runtime visual evidence is unavailable for this draft.");
+        void recordBountyForgeEvidence({
+          runId: `runtime-${compilerVisualCodeHash(code)}`,
+          language,
+          engine: "full",
+          evidence: "runtime-trace",
+          eventCount: 0,
+          complete: false,
+          truncated: false,
+          workerFailure: true,
+        });
+      }
     } finally {
       if (runtimeTraceControllerRef.current === controller) {
         runtimeTraceControllerRef.current = null;

@@ -1,6 +1,6 @@
 import {conservativeNativeSchedule} from "./native-schedule.mjs";
 import {verifiedNativeResponse} from "./native-stream.mjs";
-import {terminalRuntimeTrace} from "./runtime-trace.mjs";
+import {instrumentSource, terminalRuntimeTrace} from "./runtime-trace.mjs";
 const CAP = 65536;
 const send = self.postMessage.bind(self);
 let active = false;
@@ -391,7 +391,9 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
       profile.phases.moduleInitializationMs = Math.round(performance.now() - moduleStart);
       send({type:"runtime-metrics", language, reused, initializationCount:reused ? 0 : 1});
       const compileStart = performance.now();
-      const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",onStage:stage,compileOnly:type==="compile-only",
+      const sourceForCompile = trace === true ? instrumentSource(language, code) : {source: code, instrumented: false, supported: [], unsupported: []};
+      if (trace === true) profile.phases.traceInstrumentationSupported = sourceForCompile.supported.length;
+      const build = await compile({source:sourceForCompile.source,fileName:language==="c"?"main.c":"main.cpp",onStage:stage,compileOnly:type==="compile-only",
         flags:nativeFlags(language)});
       profile.phases.browserccCompileAndLinkMs = Math.round(performance.now() - compileStart);
       if (build.profile && typeof build.profile === "object") Object.assign(profile.phases, build.profile);

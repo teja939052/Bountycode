@@ -1,7 +1,7 @@
 import { loadRuntime } from "../shared/runtime";
 import { loadWorker } from "../shared/worker-client";
 import type { Event, Request } from "../shared/protocol";
-import { terminalRuntimeTrace } from "./runtime-trace.mjs";
+import { instrumentedRuntimeTrace, instrumentSource, terminalRuntimeTrace } from "./runtime-trace.mjs";
 const allowedParents: string[] = __BOUNTYFORGE_PARENTS__;
 const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
@@ -45,9 +45,13 @@ addEventListener("message", async (event: MessageEvent) => {
     recordPhase("finished");
     parent.postMessage({protocol,type:"runtime-profile",id:m.id,language:"java",phases:profile},event.origin);
     const executionMs=performance.now()-start;
+    const observedTrace=m.trace===true&&!compile_error
+      ? instrumentedRuntimeTrace({language:"java",stdout,stderr,exitCode:exit_code,executionMs})
+      : null;
+    if (observedTrace) stderr=observedTrace.stderr;
     parent.postMessage({protocol, type, id:m.id, result:{success:exit_code===0 && !compile_error,
       stdout, stderr, exit_code, compile_error, execution_time:executionMs/1000,
-      ...(m.trace===true&&!compile_error?{trace:terminalRuntimeTrace({language:"java",stdout,stderr,exitCode:exit_code,executionMs})}: {})}},event.origin);
+      ...(m.trace===true&&!compile_error?{trace:observedTrace?.trace || terminalRuntimeTrace({language:"java",stdout,stderr,exitCode:exit_code,executionMs})}: {})}},event.origin);
   }
   function deadline(ms: number) {
     clearTimeout(timer);
@@ -99,7 +103,7 @@ addEventListener("message", async (event: MessageEvent) => {
     };
     // Standard Main.java contract, same as BountyCode's existing Java starter.
     const request: Request = {id:1,action:"run",language:"java",javaVersion:21,
-      className:"Main",source:m.code,stdin:m.stdin,includeBytecode:false};
+      className:"Main",source:m.trace===true ? instrumentSource("java",m.code).source : m.code,stdin:m.stdin,includeBytecode:false};
     // Each iframe owns a fresh worker; transfer, rather than duplicate, the runtime archives.
     const transfer = [...new Set(assets.map(([,bytes]) => bytes.buffer))];
     worker.postMessage({request,assets}, transfer);

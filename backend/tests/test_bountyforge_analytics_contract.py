@@ -9,6 +9,7 @@ from app.database import get_session
 from app.middleware.auth import optional_get_current_user
 from app.routes import analytics
 from app.routes.analytics import _safe_properties
+from app.services import admin_analytics
 
 
 def test_visual_evidence_removes_program_data_and_keeps_bounded_metrics():
@@ -129,3 +130,40 @@ def test_visual_evidence_migration_uses_a_unique_event_key():
     assert "COALESCE(user_id" in migration
     assert "properties->>'event_id'" in migration
     assert "properties ? 'event_id'" in migration
+
+
+@pytest.mark.asyncio
+async def test_compiler_visual_aggregation_reports_operational_rates():
+    class ColumnsResult:
+        def scalars(self):
+            return iter(("event_type", "properties", "created_at"))
+
+    class RowsResult:
+        def mappings(self):
+            class Mappings:
+                def all(self):
+                    return [{
+                        "language": "python", "engine": "full", "runs": 4,
+                        "cache_hits": 3, "worker_failures": 1,
+                        "unsupported_constructs": 2, "avg_execution_ms": 180,
+                        "avg_event_count": 9,
+                    }]
+            return Mappings()
+
+    class FakeSession:
+        async def execute(self, query, *_args, **_params):
+            if "pg_attribute" in str(query):
+                return ColumnsResult()
+            return RowsResult()
+
+    result = await admin_analytics.compiler_visual(FakeSession(), 7)
+    assert result["totals"] == {
+        "runs": 4,
+        "cache_hits": 3,
+        "worker_failures": 1,
+        "unsupported_constructs": 2,
+    }
+    assert result["cache_hit_rate"] == 75.0
+    assert result["worker_failure_rate"] == 25.0
+    assert result["unsupported_construct_rate"] == 50.0
+    assert result["by_language_engine"][0]["language"] == "python"

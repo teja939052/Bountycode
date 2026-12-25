@@ -27,6 +27,9 @@ export type BountyForgeEvidenceInput = {
   assistedCorrection?: boolean;
   independentCorrection?: boolean;
   hintUsed?: boolean;
+  cacheHit?: boolean;
+  workerFailure?: boolean;
+  unsupportedConstruct?: boolean;
 };
 
 type PendingEvidence = {
@@ -74,6 +77,9 @@ function toProperties(input: BountyForgeEvidenceInput): Record<string, string | 
   if (input.assistedCorrection !== undefined) properties.assisted_correction = Boolean(input.assistedCorrection);
   if (input.independentCorrection !== undefined) properties.independent_correction = Boolean(input.independentCorrection);
   if (input.hintUsed !== undefined) properties.hint_used = Boolean(input.hintUsed);
+  if (input.cacheHit !== undefined) properties.cache_hit = Boolean(input.cacheHit);
+  if (input.workerFailure !== undefined) properties.worker_failure = Boolean(input.workerFailure);
+  if (input.unsupportedConstruct !== undefined) properties.unsupported_construct = Boolean(input.unsupportedConstruct);
   return properties;
 }
 

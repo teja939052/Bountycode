@@ -9,6 +9,7 @@ type RuntimeTheatreProps = {
 type TheatreScene = {
   variables: Array<[string, string | number]>;
   allocations: number[];
+  callStack: string[];
   reads: number;
   outputs: string[];
   operations: number;
@@ -17,6 +18,7 @@ type TheatreScene = {
 function sceneAt(events: VisualEvent[], index: number): TheatreScene {
   const variables = new Map<string, string | number>();
   const allocations: number[] = [];
+  const callStack: string[] = [];
   let reads = 0;
   let outputs: string[] = [];
   let operations = 0;
@@ -25,12 +27,16 @@ function sceneAt(events: VisualEvent[], index: number): TheatreScene {
       const value = item.payload.value;
       if (typeof value === "string" || typeof value === "number") variables.set(item.payload.name, value);
     }
-    if (item.kind === "allocation" && typeof item.payload?.length === "number") allocations.push(item.payload.length);
+    if (item.kind === "allocation") {
+      const size = item.payload?.size;
+      if (typeof size === "number") allocations.push(size);
+    }
+    if (item.kind === "call") callStack.push(item.label.replace(/^Observed\s+/i, ""));
     if (item.kind === "memory-read") reads += 1;
     if (item.kind === "output" && item.payload?.value !== undefined) outputs = [...outputs, String(item.payload.value)].slice(-8);
     if (item.kind === "operation") operations += 1;
   });
-  return { variables: [...variables.entries()], allocations, reads, outputs, operations };
+  return { variables: [...variables.entries()], allocations, callStack, reads, outputs, operations };
 }
 
 function kindTone(kind: VisualEvent["kind"]): string {
@@ -51,6 +57,8 @@ function EventLens({ event }: { event: VisualEvent }) {
           ? "Output was produced"
           : event.kind === "diagnostic"
             ? "The lens found a diagnostic"
+            : event.kind === "call"
+              ? "A call frame was entered"
             : "Execution advanced";
   return (
     <div className={`rounded-2xl border p-4 ${kindTone(event.kind)}`} aria-live="polite">
@@ -108,6 +116,7 @@ export default function RuntimeTheatre({ trace }: RuntimeTheatreProps) {
             <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#1f7a5c]">{scene.variables.length}</p><p className="text-[10px] font-bold text-[#718077]">variables</p></div>
             <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#315d8f]">{scene.reads}</p><p className="text-[10px] font-bold text-[#718077]">memory reads</p></div>
             <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#8a5a22]">{scene.operations}</p><p className="text-[10px] font-bold text-[#718077]">operations</p></div>
+            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#6a4c93]">{scene.callStack.length}</p><p className="text-[10px] font-bold text-[#718077]">call frames</p></div>
           </div>
         </div>
       </div>
@@ -116,6 +125,7 @@ export default function RuntimeTheatre({ trace }: RuntimeTheatreProps) {
           <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#718077]">Variable theatre</p>
           {scene.variables.length ? <div className="mt-3 flex flex-wrap gap-2">{scene.variables.map(([name, value]) => <div key={name} className="rounded-xl border border-[#cfe2d4] bg-white px-3 py-2"><span className="font-mono text-xs font-bold text-[#1f7a5c]">{name}</span><span className="ml-2 font-mono text-xs text-[#526158]">{value}</span></div>)}</div> : <p className="mt-3 text-xs text-[#718077]">No variable writes have occurred in this scene.</p>}
           {scene.allocations.length > 0 && <div className="mt-4"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#718077]">Memory cells</p><div className="mt-2 flex flex-wrap gap-2">{scene.allocations.map((length, cell) => <div key={`${cell}-${length}`} className="rounded-lg border border-[#cbdcf2] bg-[#f5f9ff] px-2.5 py-2 text-center"><span className="block font-mono text-sm font-black text-[#315d8f]">{length}</span><span className="text-[10px] text-[#718077]">cells · block {cell + 1}</span></div>)}</div></div>}
+          {scene.callStack.length > 0 && <div className="mt-4"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#718077]">Observed call stack</p><div className="mt-2 space-y-1">{scene.callStack.slice(-8).map((call, callIndex) => <div key={`${call}-${callIndex}`} className="rounded-lg border border-[#ddcfee] bg-[#fbf7ff] px-2.5 py-2 font-mono text-xs text-[#6a4c93]">{scene.callStack.length - callIndex}. {call}</div>)}</div></div>}
         </div>
         <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
           <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#718077]">Output stream</p>

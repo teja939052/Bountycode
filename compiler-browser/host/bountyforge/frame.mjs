@@ -45,7 +45,7 @@ const programs=createProgramCache();
 // Immutable guest modules can be cloned into a fresh worker. The worker still
 // receives a new WASI instance, stdin and filesystem on every run.
 const guestModules=new Map();
-function guestModuleKey(language,source){return JSON.stringify([language,source]);}
+function guestModuleKey(language,source,mode="normal"){return JSON.stringify([language,mode,source]);}
 function cacheGuestModule(key,bytes){
   let promise=guestModules.get(key);
   if(promise)return {promise,hit:true};
@@ -162,11 +162,12 @@ addEventListener("message", (event) => {
     try{
       send(origin,{id:m.id,type:"phase",phase:"initializing"});
       timer=setTimeout(()=>timeout(false),240000);
-      const cached=programs.get(m.language,m.code);
+      const cacheMode=m.trace===true?"trace":"normal";
+      const cached=programs.get(m.language,m.code,cacheMode);
       if(cached){
         profile={programCacheHit:1,runtimePreparationMs:0};
         if (precompile) { end({type:"precompiled",language:m.language}); return; }
-        runGuest(cached,guestModuleKey(m.language,m.code),m.trace===true);return;
+        runGuest(cached,guestModuleKey(m.language,m.code,cacheMode),m.trace===true);return;
       }
       ccCompiler = acquireCcCompiler(m.language);
       ccCompiler.onerror=ccCompiler.onmessageerror=()=>end({type:"unavailable"},true);
@@ -175,15 +176,15 @@ addEventListener("message", (event) => {
         if(data?.type==="runtime-profile"){profile={...data.phases,programCacheHit:0};return;}
         if(data?.type==="compiled-program"){
           if(!validProgram(data.bytes)){end({type:"unavailable"},true);return;}
-          programs.put(m.language,m.code,data.bytes);ccCompiler.onmessage=null;
+          programs.put(m.language,m.code,data.bytes,cacheMode);ccCompiler.onmessage=null;
           if (precompile) { end({type:"precompiled",language:m.language}); return; }
-          runGuest(data.bytes,guestModuleKey(m.language,m.code),m.trace===true);return;
+          runGuest(data.bytes,guestModuleKey(m.language,m.code,cacheMode),m.trace===true);return;
         }
         if(data?.type==="result"){if(data.result?.success)end({type:"unavailable"},true);else end(data);return;}
         if(data?.type==="unavailable"){end(data,true);return;}
         if(["runtime-progress","runtime-metrics","runtime-stage","phase"].includes(data?.type))send(origin,{id:m.id,...data});
       };
-      ccCompiler.postMessage({type:"compile-only",language:m.language,code:m.code,stdin:""});
+      ccCompiler.postMessage({type:"compile-only",language:m.language,code:m.code,stdin:"",trace:m.trace===true});
     }catch{end({type:"unavailable"},true);}
     return;
   }

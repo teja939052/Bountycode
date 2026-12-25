@@ -2,7 +2,7 @@ export type VisualLanguage = "c" | "cpp" | "python" | "java";
 
 export type VisualEvidence = "static-analysis" | "runtime-trace" | "authored-conceptual";
 
-export type VisualEventKind = "allocation" | "loop-check" | "memory-read" | "variable-write" | "output" | "operation" | "diagnostic" | "complete";
+export type VisualEventKind = "allocation" | "loop-check" | "memory-read" | "variable-write" | "output" | "operation" | "call" | "diagnostic" | "complete";
 
 export type CompilerRuntimeTrace = {
   version: "bountyforge-runtime-v1";
@@ -24,10 +24,12 @@ export type VisualEvent = {
 
 export type SyntaxNode = {
   id: string;
-  kind: "program" | "function" | "loop" | "branch" | "declaration" | "access";
+  kind: "program" | "function" | "loop" | "branch" | "declaration" | "access" | "unsupported";
   label: string;
   line: number;
   parentId: string;
+  parser?: "python-v1" | "c-v1" | "cpp-v1" | "java-v1";
+  confidence?: "high" | "bounded";
 };
 
 export type CausalLink = {
@@ -110,23 +112,89 @@ function event(id: string, kind: VisualEventKind, line: number | undefined, labe
   return { id, kind, line, label, evidence: "static-analysis", payload };
 }
 
-function buildSyntaxMap(source: string, language: VisualLanguage): SyntaxNode[] {
-  const nodes: SyntaxNode[] = [{ id: "program", kind: "program", label: `${language.toUpperCase()} program`, line: 1, parentId: "program" }];
-  const lines = source.split("\n");
-  lines.forEach((text, index) => {
+const PARSER_LIMIT = 80;
+
+function syntaxNode(
+  language: VisualLanguage,
+  line: number,
+  kind: SyntaxNode["kind"],
+  label: string,
+  parentId = "program",
+): SyntaxNode {
+  return {
+    id: `${kind}-${line}-${Math.abs(label.length)}`,
+    kind,
+    label: label.slice(0, 72),
+    line,
+    parentId,
+    parser: `${language}-v1`,
+    confidence: kind === "unsupported" ? "bounded" : "high",
+  };
+}
+
+function maskedSourceLine(text: string): string {
+  return text
+    .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, (match) => " ".repeat(match.length))
+    .replace(/\/\/.*$/g, "")
+    .replace(/\/\*.*?\*\//g, "");
+}
+
+function parsePythonSyntax(source: string): SyntaxNode[] {
+  const nodes: SyntaxNode[] = [syntaxNode("python", 1, "program", "PYTHON program")];
+  const stack: Array<{ indent: number; id: string }> = [{ indent: -1, id: "program" }];
+  source.split("\n").forEach((text, index) => {
     const line = index + 1;
     const trimmed = text.trim();
-    if (!trimmed || trimmed.startsWith("//") || trimmed.startsWith("#") || trimmed.startsWith("/*")) return;
-    const functionMatch = language === "python"
-      ? trimmed.match(/^def\s+([A-Za-z_]\w*)\s*\(/)
-      : trimmed.match(/^(?:[A-Za-z_:<>*&]+\s+)+([A-Za-z_]\w*)\s*\([^;]*\)\s*\{?/);
-    if (functionMatch) nodes.push({ id: `function-${line}`, kind: "function", label: `function ${functionMatch[1]}`, line, parentId: "program" });
-    if (/\b(for|while)\b/.test(trimmed)) nodes.push({ id: `loop-${line}`, kind: "loop", label: trimmed.slice(0, 72), line, parentId: "program" });
-    if (/\b(if|else|switch|elif)\b/.test(trimmed)) nodes.push({ id: `branch-${line}`, kind: "branch", label: trimmed.slice(0, 72), line, parentId: "program" });
-    if (/\b(?:int|long|short|float|double|String|var|let|const)\b/.test(trimmed) || /^\w+\s*=/.test(trimmed)) nodes.push({ id: `declaration-${line}`, kind: "declaration", label: trimmed.slice(0, 72), line, parentId: "program" });
-    if (/\w+\s*\[\s*\w+\s*\]/.test(trimmed)) nodes.push({ id: `access-${line}`, kind: "access", label: trimmed.slice(0, 72), line, parentId: "program" });
+    if (!trimmed || trimmed.startsWith("#")) return;
+    const indent = text.length - text.trimStart().length;
+    while (stack.length > 1 && indent <= stack.at(-1)!.indent) stack.pop();
+    const parentId = stack.at(-1)!.id;
+    const add = (kind: SyntaxNode["kind"], label: string, nest = false) => {
+      const node = syntaxNode("python", line, kind, label, parentId);
+      nodes.push(node);
+      if (nest) stack.push({ indent, id: node.id });
+    };
+    if (/^(?:async\s+)?def\s+([A-Za-z_]\w*)\s*\(/.test(trimmed)) add("function", trimmed, true);
+    else if (/^(?:for|while)\b/.test(trimmed)) add("loop", trimmed, true);
+    else if (/^(?:if|elif|else)\b/.test(trimmed)) add("branch", trimmed, true);
+    else if (/^(?:try|except|finally|with|match|case|class|async|yield|lambda)\b/.test(trimmed)) add("unsupported", `Parser boundary: ${trimmed}`);
+    if (/^[A-Za-z_]\w*\s*=|\b(?::=)\b/.test(trimmed)) add("declaration", trimmed);
+    if (/[A-Za-z_]\w*\s*\[.+\]/.test(trimmed)) add("access", trimmed);
   });
-  return nodes.slice(0, 80);
+  return nodes.slice(0, PARSER_LIMIT);
+}
+
+function parseCLikeSyntax(source: string, language: Exclude<VisualLanguage, "python">): SyntaxNode[] {
+  const nodes: SyntaxNode[] = [syntaxNode(language, 1, "program", `${language.toUpperCase()} program`)];
+  const lines = source.split("\n");
+  let parentId = "program";
+  lines.forEach((text, index) => {
+    const line = index + 1;
+    const trimmed = maskedSourceLine(text).trim();
+    if (!trimmed || trimmed.startsWith("#")) return;
+    const add = (kind: SyntaxNode["kind"], label: string) => {
+      const node = syntaxNode(language, line, kind, label, parentId);
+      nodes.push(node);
+      if (kind === "function") parentId = node.id;
+    };
+    const functionMatch = trimmed.match(/^(?:[A-Za-z_][\w:<>*&]*\s+)+([A-Za-z_]\w*)\s*\([^;]*\)\s*\{?/);
+    if (functionMatch && !/^(?:if|for|while|switch)\b/.test(trimmed)) add("function", `function ${functionMatch[1]}`);
+    if (/\b(?:for|while)\b/.test(trimmed)) add("loop", trimmed);
+    if (/\b(?:if|else|switch|case|catch)\b/.test(trimmed)) add("branch", trimmed);
+    if (/\b(?:int|long|short|float|double|char|bool|boolean|String|size_t|auto|var|const)\b/.test(trimmed) || /^\w+\s*=/.test(trimmed)) add("declaration", trimmed);
+    if (/\w+\s*\[\s*[^\]]+\s*\]/.test(trimmed)) add("access", trimmed);
+    if (/\b(?:class|struct|namespace|template|lambda|try|catch|goto|synchronized|interface|enum)\b/.test(trimmed)) add("unsupported", `Parser boundary: ${trimmed}`);
+    if (/^}/.test(trimmed)) parentId = "program";
+  });
+  return nodes.slice(0, PARSER_LIMIT);
+}
+
+/** Deterministic, language-specific bounded parser adapters. Unsupported
+ * constructs are represented explicitly so the UI never implies a complete
+ * AST when the adapter only recognized a safe subset. */
+export function buildSyntaxMap(source: string, language: VisualLanguage): SyntaxNode[] {
+  if (language === "python") return parsePythonSyntax(source);
+  return parseCLikeSyntax(source, language);
 }
 
 function parseNumbers(value: string): number[] {

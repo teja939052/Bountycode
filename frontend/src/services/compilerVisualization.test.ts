@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCompilerVisualTrace } from "./compilerVisualization";
+import { buildCompilerVisualTrace, buildSyntaxMap } from "./compilerVisualization";
 
 describe("BountyForge deterministic visual lens", () => {
   it("shows the array boundary without pretending it executed the program", () => {
@@ -52,5 +52,22 @@ for (int i = 0; i <= n; i++) {
     expect(trace.causalChain.length).toBeGreaterThan(0);
     expect(trace.diagnostics.join(" ")).toContain(diagnostic);
     expect(trace.events.every((item) => item.evidence === "static-analysis")).toBe(true);
+  });
+
+  it.each([
+    ["c", "int main() { int value = 1; for (int i = 0; i < 2; i++) value += i; }", "c-v1"],
+    ["cpp", "int main() { std::vector<int> values; while (values.empty()) break; }", "cpp-v1"],
+    ["python", "def total(items):\n    for item in items:\n        value = item\n    return value", "python-v1"],
+    ["java", "class Main { static void main(String[] args) { int value = 1; if (value > 0) System.out.println(value); } }", "java-v1"],
+  ] as const)("uses the %s parser adapter with explicit confidence", (language, source, parser) => {
+    const nodes = buildSyntaxMap(source, language);
+    expect(nodes[0]).toMatchObject({ kind: "program", parser, confidence: "high" });
+    expect(nodes.some((node) => node.kind === "declaration" || node.kind === "function")).toBe(true);
+    expect(nodes.every((node) => node.parser === parser)).toBe(true);
+  });
+
+  it("marks parser boundaries instead of presenting unsupported syntax as an AST", () => {
+    const nodes = buildSyntaxMap("class Demo:\n    try:\n        return lambda x: x + 1\n    except Exception:\n        pass", "python");
+    expect(nodes.some((node) => node.kind === "unsupported" && node.confidence === "bounded")).toBe(true);
   });
 });

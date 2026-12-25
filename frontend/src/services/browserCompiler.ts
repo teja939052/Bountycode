@@ -16,7 +16,7 @@ export type RuntimeProgress = { loaded: number; total: number; cached?: boolean 
 export type RuntimePhase = "connecting" | "downloading" | "verifying" | "initializing" | "compiling" | "executing" | "completed" | "cancelled" | "failed";
 export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initializationCount: number; primed?: boolean };
 export type RuntimeProfile = { language: BrowserLanguage; phases: Record<string, number> };
-export type BrowserVisualRuntimeTrace = CompilerRuntimeTrace & { language: BrowserLanguage; engine?: "quick" | "full" };
+export type BrowserVisualRuntimeTrace = CompilerRuntimeTrace & { language: BrowserLanguage; engine?: "quick" | "full"; profile?: RuntimeProfile };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
@@ -66,10 +66,11 @@ export async function runBrowserVisualTrace(language: string, code: string, stdi
 }
 export async function runBrowserFullVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
   if (!supportsBrowserLanguage(language)) throw new Error("Full runtime tracing is unavailable for this language.");
-  const result = await runBrowserCode(language, code, stdin, signal, undefined, undefined, undefined, undefined, false, true);
+  let profile: RuntimeProfile | undefined;
+  const result = await runBrowserCode(language, code, stdin, signal, undefined, undefined, undefined, value => { profile = value; }, false, true);
   const trace = result.trace;
   if (!trace || trace.evidence !== "runtime-trace" || !trace.events.length) throw new Error("The Full runtime could not produce bounded trace evidence.");
-  return { ...trace, language, engine: "full" };
+  return { ...trace, language, engine: "full", ...(profile ? {profile} : {}) };
 }
 // Conservative entrypoint check for LeetCode-style function-only templates.
 export function isStandaloneProgram(language: string, code: string): boolean {
@@ -390,7 +391,7 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return result;
   const source = candidate as Record<string, unknown>;
   if (source.version !== "bountyforge-runtime-v1" || source.evidence !== "runtime-trace" || typeof source.complete !== "boolean" || typeof source.truncated !== "boolean" || typeof source.executionMs !== "number" || !Number.isFinite(source.executionMs) || !Array.isArray(source.events)) return result;
-  const allowedKinds = new Set<CompilerRuntimeTrace["events"][number]["kind"]>(["allocation", "loop-check", "memory-read", "variable-write", "output", "operation", "diagnostic", "complete"]);
+  const allowedKinds = new Set<CompilerRuntimeTrace["events"][number]["kind"]>(["allocation", "loop-check", "memory-read", "variable-write", "output", "operation", "call", "diagnostic", "complete"]);
   const normalizePayload = (value: unknown): Record<string, string | number> | undefined => {
     if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
     const payload: Record<string, string | number> = {};

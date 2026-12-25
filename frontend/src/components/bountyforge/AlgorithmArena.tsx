@@ -42,6 +42,7 @@ function eventTitle(event: VisualEvent | undefined): string {
     "variable-write": "Update variable",
     output: "Write output",
     operation: "Execute operation",
+    call: "Enter call frame",
     diagnostic: "Inspect diagnostic",
     complete: "Complete execution",
   };
@@ -73,8 +74,14 @@ function ArrayRenderer({ frame, evidence }: { frame?: VisualFrame; evidence: str
   );
 }
 
-function StructureRenderer({ family, frame, event, evidence }: { family: ArenaFamily; frame?: VisualFrame; event?: VisualEvent; evidence: string }) {
+function StructureRenderer({ family, frame, event, evidence, events, index }: { family: ArenaFamily; frame?: VisualFrame; event?: VisualEvent; evidence: string; events: VisualEvent[]; index: number }) {
   const runtimeValue = event?.kind === "variable-write" ? event.payload?.value : undefined;
+  const observed = events.slice(0, index + 1);
+  const stack = observed.filter((item) => item.kind === "call").map((item) => item.label.replace(/^Observed\s+/i, "")).slice(-8);
+  const heap = observed.filter((item) => item.kind === "allocation").map((item) => ({
+    size: item.payload?.size ?? item.payload?.length ?? "unknown",
+    address: item.payload?.value ?? "observed",
+  })).slice(-8);
   return (
     <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4" aria-label="Algorithm Arena semantic renderer">
       <div className="flex items-center justify-between gap-3">
@@ -82,6 +89,8 @@ function StructureRenderer({ family, frame, event, evidence }: { family: ArenaFa
         <span className="rounded-full border border-[#cbdcf2] bg-[#f5f9ff] px-2 py-1 text-[10px] font-black text-[#315d8f]">{familyLabels[family]}</span>
       </div>
       <ArrayRenderer frame={frame} evidence={evidence} />
+      {stack.length > 0 && <div className="mt-3 rounded-xl border border-[#ddcfee] bg-[#fbf7ff] p-3" aria-label="Observed call stack renderer"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#6a4c93]">Observed call stack</p><div className="mt-2 space-y-1">{stack.map((name, stackIndex) => <div key={`${name}-${stackIndex}`} className="rounded-lg border border-[#ddcfee] bg-white px-2.5 py-2 font-mono text-xs text-[#6a4c93]">frame {stackIndex + 1} · {name}</div>)}</div></div>}
+      {heap.length > 0 && <div className="mt-3 rounded-xl border border-[#cbdcf2] bg-[#f5f9ff] p-3" aria-label="Observed heap allocation renderer"><p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#315d8f]">Observed heap allocations</p><div className="mt-2 grid gap-2 sm:grid-cols-2">{heap.map((allocation, allocationIndex) => <div key={`${allocationIndex}-${allocation.size}`} className="rounded-lg border border-[#cbdcf2] bg-white px-2.5 py-2 font-mono text-xs text-[#315d8f]">block {allocationIndex + 1} · {String(allocation.size)} bytes · {String(allocation.address)}</div>)}</div></div>}
       {runtimeValue !== undefined && (
         <div className="mt-3 rounded-xl border border-[#cfe2d4] bg-white p-3">
           <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#718077]">Observed value</p>
@@ -150,7 +159,7 @@ export default function AlgorithmArena({ source, trace, runtimeTrace }: Algorith
           <p className="mt-1 text-xs leading-5 text-[#526158]">{event?.label || "No bounded event is available for this draft."}</p>
           {event?.line && <p className="mt-2 font-mono text-[10px] text-[#718077]">source line {event.line} · {event.evidence}</p>}
         </div>
-        <StructureRenderer family={family} frame={frame} event={event} evidence={evidence} />
+        <StructureRenderer family={family} frame={frame} event={event} evidence={evidence} events={events} index={index} />
       </div>
 
       <div className="mt-4" aria-label="Algorithm Arena playback controls">
