@@ -29,6 +29,26 @@ test("runtime evidence maps observable output back to the original source line",
   }
 });
 
+test("C++ range loops expose bounded per-iteration evidence without changing output", () => {
+  const source = '#include <iostream>\n#include <vector>\nint main(){ std::vector<int> values{4,1,3}; for(int value : values) std::cout << value << \' \'; }';
+  const result = quickResult("cpp", source, "", true);
+  assert.equal(result.stdout, "4 1 3 ");
+  assert.equal(result.trace.complete, true);
+  assert.deepEqual(result.trace.events.filter((event) => event.kind === "loop-check").map((event) => event.payload.index), [0, 1, 2]);
+  assert.deepEqual(result.trace.events.filter((event) => event.kind === "variable-write" && event.payload.name === "value").map((event) => event.payload.value), [4, 1, 3]);
+  assert.equal(result.trace.events.filter((event) => event.kind === "output").length, 3);
+});
+
+test("Quick runtime failures return source-linked diagnostic evidence", () => {
+  const source = '#include <stdio.h>\nint main(){ printf("%d", 8/0); }';
+  const result = quickResult("c", source, "", true);
+  assert.equal(result.success, false);
+  assert.equal(result.trace.complete, true);
+  assert.equal(result.trace.events[0].kind, "diagnostic");
+  assert.ok(result.trace.events[0].line >= 2);
+  assert.match(result.trace.events[0].label, /zero/i);
+});
+
 test("runtime evidence is bounded and reports truncation instead of growing without limit", () => {
   const source = Array.from({ length: 100 }, () => "print(1)").join("\n");
   const result = quickResult("python", source, "", true);

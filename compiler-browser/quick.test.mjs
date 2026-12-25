@@ -19,7 +19,7 @@ const cases=[
 ];
 const page=readFileSync(new URL("../frontend/src/pages/PublicCompiler.tsx",import.meta.url),"utf8");
 for (const [language,output] of Object.entries({c:"42\n",cpp:"1 2 3 4 \n",python:"[1, 2, 3, 4]\n",java:"42\n"})) {
-  const raw=page.split("  "+language+": { name: ")[1].split("starter: ")[1].split(String.fromCharCode(96))[1];
+  const raw=page.split("  "+language+": {")[1].split("starter: ")[1].split(String.fromCharCode(96))[1];
   const code=JSON.parse('"'+raw.replaceAll('"','\\"')+'"');
   cases.push([language,code,"41",output]);
 }

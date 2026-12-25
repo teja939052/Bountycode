@@ -3,6 +3,9 @@
 // rewriting, host bindings, back edges or unbounded allocation. Any ambiguity
 // (including runtime-dependent semantics) sends the original to the full tier.
 const unsupported = Symbol("full runtime required");
+function runtimeGuard(ok, line, reason) {
+  if (!ok) throw { __quickRuntimeFailure: true, line: Number.isInteger(line) && line >= 1 ? line : 1, reason };
+}
 function need(ok) { if (!ok) throw unsupported; }
 const id = /^[A-Za-z][A-Za-z0-9_]*$/;
 const reserved = new Set(("int void public class static new return for while do if else switch case break continue " +
@@ -170,6 +173,7 @@ export function compileQuick(language,code) {
     if (eat("for")) {
       expect("(","int"); const item = name(); expect(":");
       const s = name(); need(symbols.get(s)==="vector" && !symbols.has(item));
+      symbols.set(item,"int");
       expect(")");
       const block=eat("{");
       expect("std","::","cout","<<",item);
@@ -180,7 +184,7 @@ export function compileQuick(language,code) {
         else separator=textLiteral();
       }
       expect(";"); if (block) expect("}");
-      emit("load",s); emit("printEach",separator);
+      emit("load",s); emit("printEach",{separator,item});
       return;
     }
     expect("std","::");
@@ -258,7 +262,7 @@ export function compileQuick(language,code) {
 }
 
 function execute(ops,language,stdin,trace=false) {
-  need(typeof stdin==="string" && stdin.length<=50000);
+  runtimeGuard(typeof stdin==="string" && stdin.length<=50000, 1, "Input exceeds the practice limit.");
   const stack=[], vars=new Map();
   const input = language==="python" ? stdin.split("\n") : stdin.split(/[ \t\n\r]+/).filter(Boolean);
   let at=0, stdout="", truncated=false;
@@ -269,7 +273,7 @@ function execute(ops,language,stdin,trace=false) {
     events.push({id:`runtime-${events.length}`,kind,line:lineNumber,label,evidence:"runtime-trace",payload});
   };
   const summary=value=>Array.isArray(value)?`array(${value.length})`:typeof value === "string" ? value.slice(0,120) : value;
-  const write = s => { need(stdout.length+s.length<=65536); stdout+=s; };
+  const write = (s, line) => { runtimeGuard(stdout.length+s.length<=65536, line, "Program output exceeded the practice limit."); stdout+=s; };
   const ascending=(a,b)=>a-b;
   for (let opIndex=0; opIndex<ops.length; opIndex++) {
     const [op,arg,line]=ops[opIndex];
@@ -277,16 +281,16 @@ function execute(ops,language,stdin,trace=false) {
     switch (op) {
       case "constant": stack.push(arg); break;
       case "line": {
-        need(at<input.length-1 || (at===input.length-1 && input[at]!==""));
+        runtimeGuard(at<input.length-1 || (at===input.length-1 && input[at]!==""), line, "The program requested an input line that was not provided.");
         const inputLine=input[at++].replace(/\r$/,"");
-        need(!/[^\t -~]/.test(inputLine));
+        runtimeGuard(!/[^\t -~]/.test(inputLine), line, "Input contains characters outside the practice contract.");
         stack.push(inputLine); emit("memory-read","Read input line",{value:summary(inputLine)},line); break;
       }
       case "strip": stack.push(stack.pop().trim()); break;
       case "upper": stack.push(stack.pop().toUpperCase()); break;
       case "read": {
         const token=input[at++];
-        need(token && /^[ \t]*[+-]?[0-9]{1,10}[ \t]*\r?$/.test(token));
+        runtimeGuard(token && /^[ \t]*[+-]?[0-9]{1,10}[ \t]*\r?$/.test(token), line, "Input does not match the integer contract.");
         stack.push(integer(Number(token))); emit("memory-read","Read integer input",{value:Number(token)},line); break;
       }
       case "load": stack.push(vars.get(arg)); emit("memory-read",`Read ${arg}`,{value:summary(vars.get(arg))},line); break;
@@ -295,19 +299,35 @@ function execute(ops,language,stdin,trace=false) {
       case "array": { const value=stack.splice(stack.length-arg,arg); stack.push(value); emit("allocation","Create array",{length:value.length},line); break; }
       case "sort": vars.get(arg).sort(ascending); emit("operation",`Sort ${arg}`,{},line); break;
       case "sortedList": { const value="["+stack.pop().slice().sort(ascending).join(", ")+"]"; write(value); emit("output","Write sorted output",{value},line); break; }
-      case "printEach": for (const n of stack.pop()) { write(String(n)+arg); emit("output","Write value",{value:n},line); } break;
-      case "print": { const value=String(stack.pop()); write(value); emit("output","Write value",{value},line); break; }
-      case "text": write(arg); emit("output","Write text",{value:arg.slice(0,120)},line); break;
+      case "printEach": {
+        const values = stack.pop();
+        const separator = arg && typeof arg === "object" ? arg.separator : arg;
+        const item = arg && typeof arg === "object" ? arg.item : undefined;
+        runtimeGuard(Array.isArray(values) && values.length <= 256, line, "The loop input exceeds the bounded Quick trace limit.");
+        for (let iteration = 0; iteration < values.length; iteration += 1) {
+          const value = values[iteration];
+          if (item) {
+            vars.set(item, value);
+            emit("variable-write",`Set ${item}`,{name:item,value},line);
+          }
+          emit("loop-check",`Visit ${item || "item"} at index ${iteration}`,{index:iteration,value},line);
+          write(String(value)+separator, line);
+          emit("output","Write value",{value,index:iteration},line);
+        }
+        break;
+      }
+      case "print": { const value=String(stack.pop()); write(value, line); emit("output","Write value",{value},line); break; }
+      case "text": write(arg, line); emit("output","Write text",{value:arg.slice(0,120)},line); break;
       default: {
         const b=stack.pop(), a=stack.pop();
-        if (op==="/" || op==="%") need(b!==0 && !(a===-2147483648 && b===-1));
+        if (op==="/" || op==="%") runtimeGuard(b!==0 && !(a===-2147483648 && b===-1), line, "Division or remainder by zero is not defined for this program.");
         const n=op==="+" ? a+b : op==="-" ? a-b : op==="*" ? a*b :
           op==="/" ? Math.trunc(a/b) : language==="python" && a%b && (a<0)!==(b<0) ? a%b+b : a%b;
         stack.push(integer(n));
       }
     }
   }
-  need(stack.length===0);
+  runtimeGuard(stack.length===0, ops.at(-1)?.[2] ?? 1, "The Quick runtime could not reduce the program to a complete result.");
   return trace ? {stdout,events,truncated} : stdout;
 }
 
@@ -320,6 +340,16 @@ export function quickResult(language,code,stdin,trace=false) {
     return {success:true, stdout, stderr:"", exit_code:0, execution_time:(performance.now()-start)/1000,
       ...(tracing ? {trace:{version:"bountyforge-runtime-v1",evidence:"runtime-trace",complete:!result.truncated,truncated:result.truncated,events:result.events,executionMs:performance.now()-start}} : {})};
   } catch (e) {
+    if (e && typeof e === "object" && e.__quickRuntimeFailure === true) {
+      const tracing = trace === true;
+      if (!tracing) return null;
+      const runtimeTrace = {
+        version:"bountyforge-runtime-v1", evidence:"runtime-trace", complete:true, truncated:false,
+        events:[{id:"runtime-diagnostic",kind:"diagnostic",line:e.line,label:e.reason,evidence:"runtime-trace",payload:{reason:e.reason}}],
+        executionMs:performance.now()-start,
+      };
+      return {success:false, stdout:"", stderr:e.reason, exit_code:1, execution_time:(performance.now()-start)/1000, trace:runtimeTrace};
+    }
     if (e!==unsupported) throw e;
     return null;
   }
