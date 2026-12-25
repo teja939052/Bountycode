@@ -69,6 +69,7 @@ import {
 } from "../services/compilerVisualization";
 import { getCachedVisualTrace, putCachedVisualTrace } from "../services/compilerVisualCache";
 import type { BrowserVisualRuntimeTrace } from "../services/browserCompiler";
+import { recordBountyForgeEvidence } from "../services/bountyForgeEvidence";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = {
@@ -387,6 +388,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     const controller = new AbortController();
     visualControllerRef.current = controller;
     setVisualizing(true);
+    const analysisStartedAt = performance.now();
     const codeHash = compilerVisualCodeHash(code);
     void getCachedVisualTrace("guest-public-compiler", language, codeHash)
       .then((cached) => cached ?? analyzeCompilerVisualTrace({ language, source: code }, controller.signal))
@@ -396,6 +398,16 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         setVisualFrameIndex(0);
         setVisualPlaying(false);
         void putCachedVisualTrace("guest-public-compiler", trace);
+        void recordBountyForgeEvidence({
+          runId: trace.runId,
+          language,
+          engine: "static",
+          evidence: trace.evidence,
+          eventCount: trace.events.length,
+          complete: trace.complete,
+          truncated: false,
+          analysisMs: performance.now() - analysisStartedAt,
+        });
       })
       .catch((analysisError) => {
         if (!controller.signal.aborted)
@@ -699,7 +711,19 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     setRuntimeTraceError("");
     try {
       const trace = await runBrowserVisualTrace(language, code, stdin, controller.signal);
-      if (!controller.signal.aborted) setRuntimeVisualTrace(trace);
+      if (!controller.signal.aborted) {
+        setRuntimeVisualTrace(trace);
+        void recordBountyForgeEvidence({
+          runId: `runtime-${compilerVisualCodeHash(code)}`,
+          language,
+          engine: "quick",
+          evidence: trace.evidence,
+          eventCount: trace.events.length,
+          complete: trace.complete,
+          truncated: trace.truncated,
+          executionMs: trace.executionMs,
+        });
+      }
     } catch (error) {
       if (!controller.signal.aborted) setRuntimeTraceError(error instanceof Error ? error.message : "Runtime visual evidence is unavailable for this draft.");
     } finally {

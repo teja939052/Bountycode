@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
@@ -14,6 +14,7 @@ from app.services.analytics import (
     get_company_stats,
     get_insights,
 )
+from app.models.operations import AnalyticsEvent
 
 router = APIRouter(prefix="/api/v1/analytics", tags=["analytics"])
 
@@ -44,8 +45,42 @@ async def insights(user=Depends(get_current_user)):
 
 
 class PageViewEvent(BaseModel):
-    event: str = "page_view"
-    path: str = Field(min_length=1, max_length=255)
+    event: str = Field(default="page_view", min_length=2, max_length=100, pattern=r"^[a-z][a-z0-9_.-]*$")
+    path: str | None = Field(default=None, min_length=1, max_length=255)
+    properties: dict[str, object] = Field(default_factory=dict)
+
+    @field_validator("properties")
+    @classmethod
+    def bounded_properties(cls, value: dict[str, object]) -> dict[str, object]:
+        if len(value) > 32:
+            raise ValueError("at most 32 analytics properties are allowed")
+        return value
+
+
+LEARNING_EVENTS = {
+    "lesson_started", "discovery_completed", "hint_used", "build_attempted",
+    "build_failed", "build_passed", "transfer_attempted", "mastery_achieved",
+    "boss_started", "boss_passed", "next_level_started", "map_view",
+    "map_repair_open", "map_sail", "compiler_visual_evidence",
+}
+
+
+def _safe_properties(properties: dict[str, object]) -> dict[str, object]:
+    """Keep telemetry useful while preventing source/output or large blobs from being stored."""
+    safe: dict[str, object] = {}
+    for key, value in properties.items():
+        if not isinstance(key, str) or len(key) > 64:
+            continue
+        lowered = key.lower()
+        if lowered in {"source", "code", "stdout", "stderr", "input", "stdin", "answer", "token"}:
+            continue
+        if isinstance(value, bool) or value is None:
+            safe[key] = value
+        elif isinstance(value, (int, float)) and abs(value) <= 1_000_000_000:
+            safe[key] = value
+        elif isinstance(value, str) and len(value) <= 240:
+            safe[key] = value
+    return safe
 
 
 @router.post("/track", status_code=202)
@@ -55,17 +90,30 @@ async def track_page_view(
     session: AsyncSession = Depends(get_session),
     user=Depends(optional_get_current_user),
 ):
-    """Count privacy-minimal page views; never trust user identity from event JSON."""
+    """Record privacy-minimal product telemetry; never trust identity from JSON.
+
+    The route is shared by the existing learning analytics client and the
+    BountyForge evidence bridge. Evidence is deliberately metrics-only: source
+    code, program output and input are rejected before persistence.
+    """
     if request.headers.get("Sec-GPC") == "1" or request.headers.get("DNT") == "1":
         return {"accepted": False}
-    if body.event != "page_view":
-        raise HTTPException(422, "Unsupported event")
-    normalized_path = clean_page(body.path)
-    if normalized_path is None:
-        return {"accepted": False}
-    await record_page(
-        session, path=normalized_path,
+    if body.event == "page_view":
+        normalized_path = clean_page(body.path or "")
+        if normalized_path is None:
+            return {"accepted": False}
+        await record_page(
+            session, path=normalized_path,
+            user_id=UUID(user["id"]) if user else None,
+            device="unknown", source="unknown", country="",
+        )
+        return {"accepted": True}
+
+    if body.event not in LEARNING_EVENTS:
+        raise HTTPException(422, "Unsupported analytics event")
+    session.add(AnalyticsEvent(
         user_id=UUID(user["id"]) if user else None,
-        device="unknown", source="unknown", country="",
-    )
+        event_type=body.event,
+        properties=_safe_properties(body.properties),
+    ))
     return {"accepted": True}

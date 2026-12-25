@@ -202,6 +202,89 @@ function buildArrayLoopTrace(request: CompilerVisualRequest, source: string, cod
   return { version: "bountyforge-visual-v1", runId: request.runId ?? `visual-${codeHash}`, language: request.language, codeHash, evidence: "static-analysis", complete: true, frames: frames.slice(0, MAX_FRAMES), diagnostics: hasBoundaryRisk ? ["The loop condition may permit one access past the last valid index."] : [], events: frames.flatMap((item) => item.event ? [item.event] : []), syntaxNodes: buildSyntaxMap(source, request.language), causalChain, suggestion };
 }
 
+function buildCausalRiskTrace(request: CompilerVisualRequest, source: string, codeHash: string): CompilerVisualTrace | null {
+  const syntaxNodes = buildSyntaxMap(source, request.language);
+  const candidates: Array<{
+    id: string;
+    match: RegExpMatchArray;
+    title: string;
+    detail: string;
+    diagnostic: string;
+    kind: "warning" | "error";
+  }> = [];
+  const division = source.match(/(?:\/|%)\s*0+(?![\d.])/m);
+  if (division) candidates.push({
+    id: "division-by-zero",
+    match: division,
+    title: "A zero divisor is visible",
+    detail: "This operation has a zero denominator. If this path executes, the result is invalid or the runtime will raise an error.",
+    diagnostic: "Static analysis found division or remainder by zero on a visible code path.",
+    kind: "error",
+  });
+  const infiniteLoop = request.language === "python"
+    ? source.match(/\bwhile\s+True\s*:/m)
+    : source.match(/\bwhile\s*\(\s*(?:true|1)\s*\)/m);
+  if (infiniteLoop && !/\bbreak\b/.test(source.slice((infiniteLoop.index ?? 0)))) candidates.push({
+    id: "unbounded-loop",
+    match: infiniteLoop,
+    title: "The loop has no visible exit",
+    detail: "The condition is always true and this static lens found no break after the loop starts. The program may run until its time limit.",
+    diagnostic: "Static analysis found a potentially unbounded loop.",
+    kind: "warning",
+  });
+  let nullAccess = request.language === "python"
+    ? source.match(/\bNone\s*\./m)
+    : source.match(/\bnull\s*(?:\.|->)/m);
+  if (!nullAccess) {
+    const nullAssignment = source.match(/\b([A-Za-z_]\w*)\s*=\s*(?:null|None)\b/m);
+    if (nullAssignment) {
+      const escapedName = nullAssignment[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      nullAccess = source.match(new RegExp(`\\b${escapedName}\\s*(?:\\.|->)`, "m"));
+    }
+  }
+  if (nullAccess) candidates.push({
+    id: "null-access",
+    match: nullAccess,
+    title: "A null-like value is dereferenced",
+    detail: "The receiver is visibly null-like at this source location. If it remains null at runtime, the member access will fail.",
+    diagnostic: "Static analysis found a member access on a null-like literal.",
+    kind: "error",
+  });
+  if (!candidates.length) return null;
+
+  const frames: VisualFrame[] = candidates.slice(0, MAX_FRAMES).map((candidate, index) => {
+    const line = lineOf(source, candidate.match.index ?? 0);
+    return frame(`${candidate.id}-${index}`, line, candidate.title, candidate.detail, {}, {
+      kind: candidate.kind,
+      event: event(`${candidate.id}-${index}`, "diagnostic", line, candidate.title),
+    });
+  });
+  const causalChain: CausalLink[] = candidates.slice(0, MAX_FRAMES).map((candidate, index) => {
+    const line = lineOf(source, candidate.match.index ?? 0);
+    return {
+      id: `cause-${candidate.id}-${index}`,
+      title: candidate.title,
+      detail: candidate.detail,
+      line,
+      dependsOn: index ? `cause-${candidates[index - 1].id}-${index - 1}` : undefined,
+      evidence: "static-analysis" as const,
+    };
+  });
+  return {
+    version: "bountyforge-visual-v1",
+    runId: request.runId ?? `visual-${codeHash}`,
+    language: request.language,
+    codeHash,
+    evidence: "static-analysis",
+    complete: true,
+    frames,
+    diagnostics: candidates.map((candidate) => candidate.diagnostic),
+    events: frames.flatMap((item) => item.event ? [item.event] : []),
+    syntaxNodes,
+    causalChain,
+  };
+}
+
 export function buildCompilerVisualTrace(request: CompilerVisualRequest): CompilerVisualTrace {
   const source = request.source.slice(0, MAX_SOURCE);
   const codeHash = compilerVisualCodeHash(source);
@@ -213,6 +296,8 @@ export function buildCompilerVisualTrace(request: CompilerVisualRequest): Compil
   }
   const trace = buildArrayLoopTrace({ ...request, source, runId }, source, codeHash);
   if (trace) return trace;
+  const causalRisk = buildCausalRiskTrace({ ...request, source, runId }, source, codeHash);
+  if (causalRisk) return causalRisk;
   return {
     version: "bountyforge-visual-v1", runId, language: request.language, codeHash,
     evidence: "static-analysis", complete: true,

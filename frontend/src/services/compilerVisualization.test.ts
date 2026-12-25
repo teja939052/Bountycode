@@ -40,4 +40,17 @@ for (int i = 0; i <= n; i++) {
     expect(trace.frames[0].kind).toBe("warning");
     expect(trace.frames.some((item) => item.id === "array-declared")).toBe(false);
   });
+
+  it.each([
+    ["c", "int main() { int x = 4 / 0; return x; }", "division or remainder by zero"],
+    ["python", "while True:\n    print('waiting')", "potentially unbounded loop"],
+    ["java", "class Main { void run() { String value = null; value.length(); } }", "null-like literal"],
+  ] as const)("labels %s causal risks as static evidence", (language, source, diagnostic) => {
+    const trace = buildCompilerVisualTrace({ language, source });
+
+    expect(trace.evidence).toBe("static-analysis");
+    expect(trace.causalChain.length).toBeGreaterThan(0);
+    expect(trace.diagnostics.join(" ")).toContain(diagnostic);
+    expect(trace.events.every((item) => item.evidence === "static-analysis")).toBe(true);
+  });
 });
