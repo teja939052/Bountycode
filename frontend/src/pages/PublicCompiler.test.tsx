@@ -45,7 +45,7 @@ describe("public compiler execution lifecycle", () => {
     vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS","true");
     vi.stubEnv("VITE_BROWSER_JAVA_PREWARM","true");
     localStorage.setItem("bountycode:public-compiler:"+lang,source);
-    vi.mocked(canBackgroundCompile).mockReturnValueOnce(true);
+    vi.mocked(canBackgroundCompile).mockReturnValue(true);
     vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);
     await act(async()=>{render(<MemoryRouter initialEntries={["/compiler/"+lang+"/"]}><PublicCompiler /></MemoryRouter>);});
     const calls=vi.mocked(prepareBrowserRuntime).mock.calls;
@@ -68,12 +68,11 @@ describe("public compiler execution lifecycle", () => {
     expect(screen.getByText("Last run · Full compiler")).toBeInTheDocument();
   });
 
-  it("prewarms the full runtime alongside Quick mode", () => {
+  it("does not prewarm the full runtime on a constrained Quick device", () => {
     vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
     vi.mocked(canBackgroundCompile).mockReturnValue(false);
-    vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);
     workspace();
-    expect(prepareBrowserRuntime).toHaveBeenCalledWith("python", expect.any(AbortSignal), expect.any(Function), true);
+    expect(prepareBrowserRuntime).not.toHaveBeenCalled();
   });
 
   it("requests an empty Python runtime on eligible editor visits and cancels on exit", () => {

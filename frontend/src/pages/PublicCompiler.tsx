@@ -150,19 +150,13 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     setRuntimeReadyLanguage(null);
     setPrepareMessage("");
     setPreparing(false);
-    // Prepare the current language's full runtime while the student reads or
-    // edits. Quick mode remains the visible fast lane, while complex source
-    // can reuse this isolated frame instead of starting a cold download at
-    // the first Run click. The explicit compiler page is user intent, so this
-    // applies on constrained devices too.
-    // On a constrained device, protect the isolated Quick lane while the
-    // starter remains Quick-compatible. As soon as the draft becomes complex
-    // this expression flips and the full runtime starts before Run.
-    // Keep the isolated Quick iframe responsive on constrained devices. On a
-    // capable device, install the full language runtime in the seeded frame
-    // while the student edits; on a constrained device, Quick always wins.
-    const protectQuick = quick && !canBackgroundCompile();
-    const canAutoPrepare = !protectQuick && (language === "c" || language === "cpp" || language === "python" ||
+    // Prepare Full only during an idle-friendly background window. On a slow
+    // device, Quick and typing stay ahead of compiler installation; signed-in
+    // non-Quick runs can use the server fallback instead of starting a large
+    // local download on the critical path.
+    const backgroundAllowed = canBackgroundCompile();
+    const protectQuick = quick && !backgroundAllowed;
+    const canAutoPrepare = backgroundAllowed && !protectQuick && (language === "c" || language === "cpp" || language === "python" ||
       (language === "java" && javaRuntimeConfigured));
     if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
     // Keep this preparation alive when source changes from Quick-compatible
@@ -312,7 +306,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     try {
       setLastEngine("");
       const browserRun = runBrowserCode(language, code, stdin, browserController.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); }, quick);
-      const useServerFallback = !quick && (language === "python" || language === "java") && hasServerCompilerSession();
+      const useServerFallback = !quick && hasServerCompilerSession();
       let fallbackStarted = false;
       let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
       const runServerFallback = async () => {
