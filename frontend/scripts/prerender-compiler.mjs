@@ -6,6 +6,8 @@ import {quickOrigin} from "./quick-origin.mjs";
 const dist = new URL("../dist/", import.meta.url);
 const runtime = quickOrigin(process.env);
 const canonicalOrigin = process.env.PUBLIC_CANONICAL_ORIGIN || "https://bountycode.pages.dev";
+const rawBuildSha = process.env.VITE_BUILD_SHA || process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || "";
+const buildSha = /^[0-9a-f]{7,64}$/i.test(rawBuildSha) ? rawBuildSha : "local";
 const languages = {
   c: { name: "C", title: "Online C Compiler", description: "Write, compile and run C online in your browser with BountyCode.", example: "Read a number, transform it, and print the result." },
   cpp: { name: "C++", title: "Online C++ Compiler", description: "Write, compile and run C++ online in your browser with BountyCode.", example: "Use vectors, algorithms and standard input in a fast browser workspace." },
@@ -28,7 +30,7 @@ if (runtime) {
     define:Object.fromEntries(Object.entries({
       VITE_BROWSER_COMPILER_ORIGIN:runtime,VITE_BROWSER_COMPILER_ENABLED:"true",
       VITE_BOUNTYFORGE_QUICK:"true",VITE_BROWSER_JAVA_SPLIT_WORKERS:"true",
-      VITE_BROWSER_JAVA_PREWARM:"true",
+      VITE_BROWSER_JAVA_PREWARM:"true",VITE_BUILD_SHA:buildSha,
     }).map(([key,value])=>["import.meta.env."+key,JSON.stringify(value)])),
     build:{target:"es2020",outDir:fileURLToPath(dist),emptyOutDir:false,copyPublicDir:false,
       rollupOptions:{input:fileURLToPath(new URL("../src/compiler-entry.tsx",import.meta.url))}},
@@ -62,7 +64,7 @@ function page(route, language, examples = false) {
   const description = item ? `${item.description} ${examples ? "Browse runnable programming examples." : "No signup required."}` : "Write, compile and run C, C++, Python and Java online in your browser with BountyCode.";
   const canonical = `${canonicalOrigin}${route}`;
   const schema = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: title.replace(" | BountyCode", ""), applicationCategory: "DeveloperApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, url: canonical });
-  const head = `<title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><script type="application/ld+json">${schema}</script>${stylesheetTags}`;
+  const head = `<title>${title}</title><meta name="description" content="${description}"><meta name="bountycode-build" content="${buildSha}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><script type="application/ld+json">${schema}</script>${stylesheetTags}`;
   // Load only the small sandbox, in parallel with the editor. No program,
   // input, credentials or full runtime is sent during navigation.
   const bridge = !examples && runtime

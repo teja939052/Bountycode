@@ -22,9 +22,9 @@ This tracker distinguishes implemented code from independently verified capabili
 | Four-language AST parity | Pending | No parser parity suite | Capability adapters are not yet certified |
 | Parallel Universe | Partial / verified | `ParallelUniverse.test.tsx` + focused UI suite | Synchronized incorrect-versus-suggested static replay is source-derived and explicitly labeled assisted correction; independent corrected runtime evidence remains pending |
 | Algorithm Arena | Partial / verified | `AlgorithmArena.test.tsx` + focused UI suite | Lazy-loaded universal event stage recognizes source-derived families, renders evidenced arrays/values, and supports play, pause, reverse, jump and scrubbing; stack/heap/graph renderers remain explicit gaps |
-| Learning intelligence bridge | Partial / verified | `LearningBridge.test.tsx` + focused UI suite | Signed-in visual sessions read existing repair missions and due SRS cards, with links into the canonical plan; no mission/mastery write is performed and independent correction evidence remains pending |
+| Learning intelligence bridge | Partial / verified | `LearningBridge.test.tsx` + focused UI suite | Signed-in visual sessions read existing repair missions and due SRS cards, link into the canonical repair page and explicitly distinguish server-issued independent retest availability; no mission/mastery write is performed |
 | Observability/BountyOps | Partial / verified | Sanitized `compiler_visual_evidence` event + analytics contract tests + engine attribution | Cache/runtime/evidence metrics distinguish static, Quick and Full visual captures; dashboards, alerting and live DB verification remain pending |
-| Production integration | Blocked by release gate | Not deployed; visual layers are lazy-split from the compiler page | Main and production remain unchanged |
+| Production integration | Blocked by release gate | Not deployed; visual layers are lazy-split from the compiler page; candidate HTML exposes `meta[name=bountycode-build]` | `bc-fast-0172` is paired with the immutable runtime that allows its preview origin; production remains unchanged |
 
 ## Verified commands
 
@@ -35,6 +35,7 @@ This tracker distinguishes implemented code from independently verified capabili
 - `npx vitest run src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/LearningBridge.test.tsx src/components/bountyforge/ParallelUniverse.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx src/services/compilerVisualization.test.ts src/services/bountyForgeEvidence.test.ts src/services/compilerVisualCache.test.ts --environment jsdom --pool=forks --maxWorkers=1` (8 files, 25 tests)
 - `npx vitest run src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/LearningBridge.test.tsx src/components/bountyforge/ParallelUniverse.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx src/services/compilerVisualization.test.ts src/services/bountyForgeEvidence.test.ts src/services/compilerVisualCache.test.ts --environment jsdom --pool=forks --maxWorkers=1` (8 files, 26 tests)
 - `node --test compiler-browser/quick.test.mjs compiler-browser/host/bountyforge/quick/compiler.runtime-trace.test.mjs` (21 tests)
+- `node --test compiler-browser/quick-origin.test.mjs`
 - `npx tsc --noEmit --pretty false`
 - `python -m pytest tests/test_bountyforge_analytics_contract.py -q`
 - `npm run build`

@@ -686,6 +686,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     setProperty("og:title", title);
     setProperty("og:description", description);
     setProperty("og:url", `${CANONICAL_ORIGIN}${route}`);
+    setMeta("bountycode-build", import.meta.env.VITE_BUILD_SHA || "local");
     const id = "bountycode-compiler-schema";
     document.getElementById(id)?.remove();
     const script = document.createElement("script");

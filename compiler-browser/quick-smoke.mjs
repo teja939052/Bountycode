@@ -9,6 +9,8 @@ const app = new URL(process.argv[2]).origin;
 assert(["https://bc-fast-0172.bountycode.pages.dev","https://bountycode.pages.dev"].includes(app));
 const origin=quickOrigin({CF_PAGES:"1",CF_PAGES_BRANCH:"main"});
 const constrained=process.argv.includes("--constrained");
+const expectedBuildIndex=process.argv.indexOf("--expected-build");
+const expectedBuild=expectedBuildIndex >= 0 ? process.argv[expectedBuildIndex+1] : "";
 const cases={
   c:["-23",'#include <stdio.h>\nint main(void) { int k; scanf("%d",&k); printf("%d\\n", k*3-2); return 0; }',"-7","-5",'#include <stdio.h>\nint main(void) { int k; scanf("%d",&k); printf("%d\\n", k+2); return 0; }'],
   cpp:["-14",'#include <iostream>\nint main(){ int k; std::cin >> k; std::cout << k*2 << std::endl; }',"-7","0",'#include <iostream>\nint main(){ int k; std::cin >> k; std::cout << k+7 << std::endl; }'],
@@ -34,6 +36,7 @@ try {
     }
     const start=performance.now();
     await page.goto(app+"/compiler/"+lang+"/",{waitUntil:"domcontentloaded",timeout:60000});
+    if (expectedBuild) assert.equal(await page.locator('meta[name="bountycode-build"]').getAttribute("content"), expectedBuild, `preview build mismatch for ${lang}`);
     const button=page.getByRole("button",{name:"Run code",exact:true});
     const output=page.locator('pre[aria-live="polite"]');
     await button.waitFor({timeout:30000});

@@ -17,6 +17,11 @@ type RepairMission = {
   status?: string;
 };
 
+type RepairResponse = {
+  missions?: RepairMission[];
+  verified_retest_enabled?: boolean;
+};
+
 function listFrom<T>(value: unknown, key: string): T[] {
   if (Array.isArray(value)) return value as T[];
   if (value && typeof value === "object" && Array.isArray((value as Record<string, unknown>)[key])) return (value as Record<string, unknown>)[key] as T[];
@@ -37,6 +42,7 @@ export default function LearningBridge({ trace, authenticated }: LearningBridgeP
   const [dueReviews, setDueReviews] = useState<unknown[]>([]);
   const [loading, setLoading] = useState(false);
   const [available, setAvailable] = useState(false);
+  const [verifiedRetestEnabled, setVerifiedRetestEnabled] = useState(false);
   const matchingMission = useMemo(() => missions.find((mission) => missionMatchesTrace(mission, trace)), [missions, trace]);
 
   useEffect(() => {
@@ -44,13 +50,17 @@ export default function LearningBridge({ trace, authenticated }: LearningBridgeP
       setMissions([]);
       setDueReviews([]);
       setAvailable(false);
+      setVerifiedRetestEnabled(false);
       return;
     }
     let active = true;
     setLoading(true);
     void Promise.allSettled([missionApi.listRepairMissions(), srsApi.getDue(3)]).then(([missionResult, dueResult]) => {
       if (!active) return;
-      if (missionResult.status === "fulfilled") setMissions(listFrom<RepairMission>(missionResult.value, "missions"));
+      if (missionResult.status === "fulfilled") {
+        setMissions(listFrom<RepairMission>(missionResult.value, "missions"));
+        setVerifiedRetestEnabled((missionResult.value as RepairResponse).verified_retest_enabled === true);
+      }
       if (dueResult.status === "fulfilled") setDueReviews(listFrom<unknown>(dueResult.value, "cards"));
       setAvailable(missionResult.status === "fulfilled" || dueResult.status === "fulfilled");
       setLoading(false);
@@ -75,6 +85,7 @@ export default function LearningBridge({ trace, authenticated }: LearningBridgeP
             <p className="mt-2 text-sm font-black text-[#17211b]">{matchingMission.title || "Open repair mission"}</p>
             {matchingMission.description && <p className="mt-1 text-xs leading-5 text-[#526158]">{matchingMission.description}</p>}
             <Link className="mt-3 inline-block rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea]" to={`/repair/${encodeURIComponent(matchingMission.skill_id)}?mission=${encodeURIComponent(matchingMission.mission_id)}`}>Open recorded repair</Link>
+            <p className="mt-2 text-[11px] leading-5 text-[#718077]">{verifiedRetestEnabled ? "The server will issue the independent retest from this repair." : "The visual lens cannot close this mission. The repair page remains the source of truth for an independent check."}</p>
           </> : <p className="mt-2 text-xs leading-5 text-[#718077]">No open repair mission matched this lens. The deterministic explanation remains advisory.</p>}
         </div>
         <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
