@@ -28,4 +28,16 @@ describe("BountyForge Runtime Theatre", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next runtime event" }));
     expect(screen.getByText("7", { selector: "pre" })).toBeInTheDocument();
   });
+
+  it("shows a source-linked failure chain only for observed runtime diagnostics", () => {
+    const diagnosticTrace: CompilerRuntimeTrace = {
+      ...trace,
+      events: [{ id: "runtime-diagnostic", kind: "diagnostic", line: 4, label: "Division or remainder by zero is not defined for this program.", evidence: "runtime-trace", payload: { reason: "division-by-zero" } }],
+    };
+    render(<RuntimeTheatre trace={diagnosticTrace} />);
+
+    expect(screen.getByRole("region", { name: "Observed runtime failure chain" })).toBeInTheDocument();
+    expect(screen.getAllByText("Division or remainder by zero is not defined for this program.")).toHaveLength(2);
+    expect(screen.getByText(/Source line 4/)).toBeInTheDocument();
+  });
 });

@@ -69,6 +69,7 @@ export default function RuntimeTheatre({ trace }: RuntimeTheatreProps) {
   const [playing, setPlaying] = useState(false);
   const event = trace.events[index];
   const scene = useMemo(() => sceneAt(trace.events, index), [trace.events, index]);
+  const diagnostics = useMemo(() => trace.events.filter((item) => item.kind === "diagnostic"), [trace.events]);
 
   useEffect(() => {
     setIndex(0);
@@ -121,6 +122,24 @@ export default function RuntimeTheatre({ trace }: RuntimeTheatreProps) {
           <pre className="mt-3 min-h-16 whitespace-pre-wrap rounded-xl bg-[#17211b] p-3 font-mono text-xs text-[#e7f4ea]">{scene.outputs.join("") || "Waiting for output…"}</pre>
         </div>
       </div>
+      {diagnostics.length > 0 && <section className="mt-4 rounded-2xl border border-[#f1d5a4] bg-[#fffaf0] p-4" aria-label="Observed runtime failure chain">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#8a5a22]">Observed runtime failure chain</p>
+            <p className="mt-1 text-xs leading-5 text-[#6f5635]">Ordered only from diagnostic events emitted by this run. No static guess or AI explanation has been added.</p>
+          </div>
+          <span className="rounded-full border border-[#e8c681] px-2 py-1 text-[10px] font-black text-[#8a5a22]">runtime evidence</span>
+        </div>
+        <ol className="mt-3 space-y-2">
+          {diagnostics.map((item, diagnosticIndex) => <li key={item.id}>
+            <button type="button" onClick={() => { setPlaying(false); const target = trace.events.findIndex((candidate) => candidate.id === item.id); if (target >= 0) setIndex(target); }} className="w-full rounded-xl border border-[#f1d5a4] bg-white p-3 text-left hover:border-[#d6a553]">
+              <span className="text-[11px] font-black text-[#8a5a22]">{diagnosticIndex + 1}. Observed diagnostic</span>
+              <span className="mt-1 block text-sm font-bold text-[#17211b]">{item.label}</span>
+              {item.line && <span className="mt-1 block font-mono text-[10px] text-[#718077]">Source line {item.line} · step {trace.events.findIndex((candidate) => candidate.id === item.id) + 1}</span>}
+            </button>
+          </li>)}
+        </ol>
+      </section>}
       <div className="mt-4" aria-label="Runtime evidence playback controls">
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => { setPlaying(false); setIndex((current) => Math.max(0, current - 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Previous runtime event"><ChevronLeft size={15} /></button>
