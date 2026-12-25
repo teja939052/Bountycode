@@ -18,6 +18,7 @@ This tracker distinguishes implemented code from independently verified capabili
 | Causal Error Intelligence | Partial / verified | Three-step boundary chain test | Static evidence only; proven vs suspected still needs full model |
 | Versioned artifact cache | Implemented / verified | `compilerVisualCache.test.ts` | IndexedDB with in-memory fallback; guest scope in public compiler |
 | Actual runtime tracing | Partial / verified | `compiler.runtime-trace.test.mjs` | Bounded Quick runtime emits real events for C/C++/Python/Java; Full runtime and source-line mapping still pending |
+| Rebuilt runtime artifact | Partial / verified | `.runtime-runtime-trace-preview` + package verifier + browser round-trip | Rebuilt Quick bridge/compiler into a verified local package; 112 hashes passed; not deployed |
 | Four-language AST parity | Pending | No parser parity suite | Capability adapters are not yet certified |
 | Parallel Universe | Pending | No synchronized trace contract | Requires actual or reviewed reference evidence |
 | Learning intelligence bridge | Pending | No evidence contract integration | Watching/applying correction must not award mastery |
@@ -40,6 +41,8 @@ Host-side Quick reducer smoke benchmark, 30 traced executions per language, meas
 | C++ | 3 | 0.045 ms | 490 bytes |
 | Python | 9 | 0.082 ms | 1,177 bytes |
 | Java | 8 | 0.160 ms | 1,066 bytes |
+
+Browser artifact round-trip against the rebuilt local package: Python `x = 2; print(x)` returned `success=true`, stdout `2\n`, evidence `runtime-trace`, 9 events, `complete=true`. The test used the real isolated iframe and module worker with runtime-origin requests intercepted to the rebuilt package; it was not a production deployment. Preview inventory SHA-256: `f9cb52cb68d8d0be3fc824794a7d581629f1f407779433a9f2dc3116e1f7a891`.
 
 ## Release blockers
 
