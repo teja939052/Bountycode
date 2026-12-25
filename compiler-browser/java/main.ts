@@ -1,6 +1,7 @@
 import { loadRuntime } from "../shared/runtime";
 import { loadWorker } from "../shared/worker-client";
 import type { Event, Request } from "../shared/protocol";
+import { terminalRuntimeTrace } from "./runtime-trace.mjs";
 const allowedParents: string[] = __BOUNTYFORGE_PARENTS__;
 const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
@@ -43,8 +44,10 @@ addEventListener("message", async (event: MessageEvent) => {
     worker?.terminate();
     recordPhase("finished");
     parent.postMessage({protocol,type:"runtime-profile",id:m.id,language:"java",phases:profile},event.origin);
+    const executionMs=performance.now()-start;
     parent.postMessage({protocol, type, id:m.id, result:{success:exit_code===0 && !compile_error,
-      stdout, stderr, exit_code, compile_error, execution_time:(performance.now()-start)/1000}},event.origin);
+      stdout, stderr, exit_code, compile_error, execution_time:executionMs/1000,
+      ...(m.trace===true&&!compile_error?{trace:terminalRuntimeTrace({language:"java",stdout,stderr,exitCode:exit_code,executionMs})}: {})}},event.origin);
   }
   function deadline(ms: number) {
     clearTimeout(timer);
