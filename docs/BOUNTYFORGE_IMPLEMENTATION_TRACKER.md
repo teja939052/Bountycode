@@ -23,7 +23,7 @@ This tracker distinguishes implemented code from independently verified capabili
 | Parallel Universe | Partial / verified | `ParallelUniverse.test.tsx` + focused UI suite | Synchronized incorrect-versus-suggested static replay is source-derived and explicitly labeled assisted correction; independent corrected runtime evidence remains pending |
 | Algorithm Arena | Partial / verified | `AlgorithmArena.test.tsx` + focused UI suite | Lazy-loaded universal event stage recognizes source-derived families, renders evidenced arrays/values, and supports play, pause, reverse, jump and scrubbing; stack/heap/graph renderers remain explicit gaps |
 | Learning intelligence bridge | Partial / verified | `LearningBridge.test.tsx` + focused UI suite | Signed-in visual sessions read existing repair missions and due SRS cards, with links into the canonical plan; no mission/mastery write is performed and independent correction evidence remains pending |
-| Observability/BountyOps | Partial / verified | Sanitized `compiler_visual_evidence` event + analytics contract tests | Cache/runtime/evidence metrics have a delivery path; dashboards, alerting and live DB verification remain pending |
+| Observability/BountyOps | Partial / verified | Sanitized `compiler_visual_evidence` event + analytics contract tests + engine attribution | Cache/runtime/evidence metrics distinguish static, Quick and Full visual captures; dashboards, alerting and live DB verification remain pending |
 | Production integration | Blocked by release gate | Not deployed; visual layers are lazy-split from the compiler page | Main and production remain unchanged |
 
 ## Verified commands

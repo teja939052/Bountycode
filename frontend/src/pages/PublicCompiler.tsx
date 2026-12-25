@@ -720,7 +720,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         void recordBountyForgeEvidence({
           runId: `runtime-${compilerVisualCodeHash(code)}`,
           language,
-          engine: "quick",
+          engine: trace.engine ?? "quick",
           evidence: trace.evidence,
           eventCount: trace.events.length,
           complete: trace.complete,

@@ -16,7 +16,7 @@ export type RuntimeProgress = { loaded: number; total: number; cached?: boolean 
 export type RuntimePhase = "connecting" | "downloading" | "verifying" | "initializing" | "compiling" | "executing" | "completed" | "cancelled" | "failed";
 export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initializationCount: number; primed?: boolean };
 export type RuntimeProfile = { language: BrowserLanguage; phases: Record<string, number> };
-export type BrowserVisualRuntimeTrace = CompilerRuntimeTrace & { language: BrowserLanguage };
+export type BrowserVisualRuntimeTrace = CompilerRuntimeTrace & { language: BrowserLanguage; engine?: "quick" | "full" };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
@@ -53,7 +53,7 @@ export async function runBrowserVisualTrace(language: string, code: string, stdi
       const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
       const raw = await runQuick(origin, language, code, stdin, signal, true);
       const trace = (raw as { trace?: CompilerRuntimeTrace } | null)?.trace;
-      if (trace?.evidence === "runtime-trace") return { ...trace, language };
+      if (trace?.evidence === "runtime-trace") return { ...trace, language, engine: "quick" };
     } catch (error) {
       if (signal?.aborted) throw new Error("Run cancelled.");
       quickError = error;
@@ -68,7 +68,7 @@ export async function runBrowserFullVisualTrace(language: string, code: string, 
   const result = await runBrowserCode(language, code, stdin, signal, undefined, undefined, undefined, undefined, false, true);
   const trace = result.trace;
   if (!trace || trace.evidence !== "runtime-trace" || !trace.events.length) throw new Error("The Full runtime could not produce bounded trace evidence.");
-  return { ...trace, language };
+  return { ...trace, language, engine: "full" };
 }
 // Conservative entrypoint check for LeetCode-style function-only templates.
 export function isStandaloneProgram(language: string, code: string): boolean {
