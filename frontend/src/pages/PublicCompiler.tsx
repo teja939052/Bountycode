@@ -7,7 +7,7 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { canBackgroundCompile, warmQuickPractice } from "../services/browserCompiler";
+import { warmQuickPractice } from "../services/browserCompiler";
 import { usePythonWarmup } from "../hooks/usePythonWarmup";
 import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 
@@ -203,12 +203,13 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     setPrepareMessage(`Preparing this ${meta.name} draft locally while you edit…`);
     const timer = window.setTimeout(() => {
       precompileTimerRef.current = undefined;
-      if (abortRef.current || !canBackgroundCompile()) {
+      // This is the explicit compiler page, so precompile the visible draft
+      // even on constrained devices. Practice pages remain conservative, but
+      // delaying this here makes the first complex Run pay initialization a
+      // second time after the immutable runtime has already been installed.
+      if (abortRef.current) {
         precompileRef.current = null;
-        setPrepareMessage(abortRef.current ? "" :
-          runtimeReadyLanguage === language
-            ? meta.name + " runtime ready. Draft preparation is deferred on this device."
-            : "Draft preparation deferred. Run code when ready.");
+        setPrepareMessage("");
         return;
       }
       void precompileBrowserCode(language, code, controller.signal, ({loaded,total}) => {
