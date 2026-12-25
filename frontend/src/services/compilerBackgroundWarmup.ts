@@ -10,7 +10,10 @@ function connectionAllowsWarmup() {
 }
 
 export function scheduleCompilerBackgroundWarmup() {
-  if (scheduled || typeof window === "undefined" || !connectionAllowsWarmup()) return;
+  // Compiler pages have their own visible preparation controller. Running the
+  // landing-page installer there would race that controller and its 20s abort
+  // could cancel a legitimate user-requested warmup.
+  if (scheduled || typeof window === "undefined" || location.pathname.startsWith("/compiler") || !connectionAllowsWarmup()) return;
   scheduled = true;
 
   let resumeTimer: number | undefined;
