@@ -89,7 +89,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   // Java can still use Quick mode for the starter, but its full runtime is
   // large enough that waiting for the first complex edit is unacceptable.
   // Start installing it as soon as the visible compiler page opens.
-  const allowPrepare = !quick && javaRuntimeConfigured;
+  const allowPrepare = javaRuntimeConfigured;
   const [progress, setProgress] = useState<RuntimeProgress | null>(null);
   const [phase, setPhase] = useState<RuntimePhase>("connecting");
   const [runtimeMetrics, setRuntimeMetrics] = useState<RuntimeMetrics | null>(null);
@@ -149,7 +149,10 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     // starter remains Quick-compatible. As soon as the draft becomes complex
     // this expression flips and the full runtime starts before Run.
     const protectQuick = quick && !canBackgroundCompile();
-    const canAutoPrepare = !protectQuick && (language === "c" || language === "cpp" || language === "python" ||
+    // Java's full runtime is the largest cold-start risk. Keep the isolated
+    // Quick iframe available, but start installing the full Java runtime in a
+    // separate frame immediately so typing time hides the download.
+    const canAutoPrepare = (!protectQuick || language === "java") && (language === "c" || language === "cpp" || language === "python" ||
       (language === "java" && javaRuntimeConfigured));
     if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
     // Keep this preparation alive when source changes from Quick-compatible
