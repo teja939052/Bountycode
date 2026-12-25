@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import text
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
 from app.services.founder_analytics import clean_page, record_page
@@ -111,9 +111,24 @@ async def track_page_view(
 
     if body.event not in LEARNING_EVENTS:
         raise HTTPException(422, "Unsupported analytics event")
+    safe_properties = _safe_properties(body.properties)
+    event_id = safe_properties.get("event_id")
+    if body.event == "compiler_visual_evidence" and isinstance(event_id, str):
+        user_id = UUID(user["id"]) if user else None
+        existing = await session.execute(
+            select(AnalyticsEvent.id)
+            .where(
+                AnalyticsEvent.event_type == body.event,
+                AnalyticsEvent.properties["event_id"].as_string() == event_id,
+                AnalyticsEvent.user_id.is_(None) if user_id is None else AnalyticsEvent.user_id == user_id,
+            )
+            .limit(1)
+        )
+        if existing.scalar_one_or_none() is not None:
+            return {"accepted": True, "deduplicated": True}
     session.add(AnalyticsEvent(
         user_id=UUID(user["id"]) if user else None,
         event_type=body.event,
-        properties=_safe_properties(body.properties),
+        properties=safe_properties,
     ))
     return {"accepted": True}

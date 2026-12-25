@@ -37,10 +37,20 @@ type PendingEvidence = {
 };
 
 const memoryQueue = new Map<string, PendingEvidence>();
+let flushPromise: Promise<number> | null = null;
 
-function eventId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
-  return `bf-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+function stableEventId(input: BountyForgeEvidenceInput): string {
+  if (input.eventId) return input.eventId;
+  // A run id is already unique for a compiler capture. Keeping the derived key
+  // stable makes a retry of the same capture idempotent even if the caller
+  // reconstructs the input after a navigation.
+  const seed = `${input.runId}|${input.language}|${input.engine}|${input.evidence}`;
+  let hash = 2166136261;
+  for (let index = 0; index < seed.length; index += 1) {
+    hash ^= seed.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return `bf-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 }
 
 function boundedInteger(value: number, maximum: number): number {
@@ -50,7 +60,7 @@ function boundedInteger(value: number, maximum: number): number {
 function toProperties(input: BountyForgeEvidenceInput): Record<string, string | number | boolean> {
   const properties: Record<string, string | number | boolean> = {
     schema: BOUNTYFORGE_EVIDENCE_SCHEMA,
-    event_id: input.eventId || eventId(),
+    event_id: stableEventId(input),
     run_id: input.runId.slice(0, 120),
     language: input.language,
     engine: input.engine,
@@ -87,19 +97,34 @@ async function queueEvidence(properties: Record<string, string | number | boolea
   const db = await openDatabase();
   if (!db) return;
   await new Promise<void>((resolve) => {
-    const request = db.transaction(STORE, "readwrite").objectStore(STORE).put(item);
-    request.onsuccess = () => resolve();
-    request.onerror = () => resolve();
+    const transaction = db.transaction(STORE, "readwrite");
+    const store = transaction.objectStore(STORE);
+    const request = store.put(item);
+    request.onsuccess = () => {
+      const all = store.getAll();
+      all.onsuccess = () => {
+        const records = (all.result as PendingEvidence[]).sort((left, right) => left.queuedAt - right.queuedAt);
+        records.slice(0, Math.max(0, records.length - MAX_PENDING)).forEach((record) => store.delete(record.key));
+      };
+    };
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => resolve();
+    transaction.onabort = () => resolve();
   });
 }
 
 async function pendingEvidence(): Promise<PendingEvidence[]> {
   const db = await openDatabase();
-  if (!db) return [...memoryQueue.values()];
+  if (!db) return [...memoryQueue.values()].sort((left, right) => left.queuedAt - right.queuedAt).slice(0, MAX_PENDING);
   return new Promise((resolve) => {
     const request = db.transaction(STORE, "readonly").objectStore(STORE).getAll();
-    request.onsuccess = () => resolve((request.result as PendingEvidence[]).slice(0, MAX_PENDING));
-    request.onerror = () => resolve([...memoryQueue.values()]);
+    request.onsuccess = () => {
+      const byKey = new Map<string, PendingEvidence>();
+      for (const item of request.result as PendingEvidence[]) byKey.set(item.key, item);
+      for (const item of memoryQueue.values()) byKey.set(item.key, item);
+      resolve([...byKey.values()].sort((left, right) => left.queuedAt - right.queuedAt).slice(0, MAX_PENDING));
+    };
+    request.onerror = () => resolve([...memoryQueue.values()].sort((left, right) => left.queuedAt - right.queuedAt));
   });
 }
 
@@ -114,20 +139,47 @@ async function removePending(item: PendingEvidence): Promise<void> {
   });
 }
 
-export async function flushBountyForgeEvidenceQueue(): Promise<number> {
-  let delivered = 0;
-  for (const item of await pendingEvidence()) {
-    const response = await analyticsApi.track("compiler_visual_evidence", item.properties);
-    if (response === null || response === undefined) break;
-    await removePending(item);
-    delivered += 1;
-  }
-  return delivered;
+function isOffline(): boolean {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+function flushQueueOnce(): Promise<number> {
+  if (flushPromise) return flushPromise;
+  flushPromise = (async () => {
+    if (isOffline()) return 0;
+    let delivered = 0;
+    for (const item of await pendingEvidence()) {
+      let response: unknown;
+      try {
+        response = await analyticsApi.track("compiler_visual_evidence", item.properties);
+      } catch {
+        response = null;
+      }
+      if (response === null || response === undefined) break;
+      await removePending(item);
+      if (!(typeof response === "object" && (response as { accepted?: boolean }).accepted === false)) delivered += 1;
+    }
+    return delivered;
+  })().finally(() => { flushPromise = null; });
+  return flushPromise;
+}
+
+export function flushBountyForgeEvidenceQueue(): Promise<number> {
+  return flushQueueOnce();
 }
 
 export async function recordBountyForgeEvidence(input: BountyForgeEvidenceInput): Promise<"delivered" | "queued" | "skipped"> {
   const properties = toProperties(input);
-  const response = await analyticsApi.track("compiler_visual_evidence", properties);
+  if (isOffline()) {
+    await queueEvidence(properties);
+    return "queued";
+  }
+  let response: unknown;
+  try {
+    response = await analyticsApi.track("compiler_visual_evidence", properties);
+  } catch {
+    response = null;
+  }
   if (response && typeof response === "object" && (response as { accepted?: boolean }).accepted === false) return "skipped";
   if (response !== null && response !== undefined) return "delivered";
   await queueEvidence(properties);
@@ -136,4 +188,7 @@ export async function recordBountyForgeEvidence(input: BountyForgeEvidenceInput)
 
 if (typeof window !== "undefined") {
   window.addEventListener("online", () => { void flushBountyForgeEvidenceQueue(); });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void flushBountyForgeEvidenceQueue();
+  });
 }

@@ -17,7 +17,7 @@ describe("LearningBridge", () => {
     render(<MemoryRouter><LearningBridge trace={trace} authenticated /></MemoryRouter>);
 
     expect(await screen.findByText("Learning bridge · canonical state")).toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: "Open recorded repair" })).toHaveAttribute("href", "/repair/dsa.arrays?mission=repair-1");
+    expect(await screen.findByRole("link", { name: "Open independent retest path" })).toHaveAttribute("href", "/repair/dsa.arrays?mission=repair-1");
     expect(screen.getByText("1 review due")).toBeInTheDocument();
     expect(screen.getByText(/visual lens cannot close this mission/i)).toBeInTheDocument();
     await waitFor(() => expect(missionApi.listRepairMissions).toHaveBeenCalledTimes(1));

@@ -72,3 +72,46 @@ async def test_track_route_returns_accepted_and_persists_only_safe_evidence():
     assert len(session.added) == 1
     assert session.added[0].event_type == "compiler_visual_evidence"
     assert session.added[0].properties == {"language": "c", "event_count": 14}
+
+
+@pytest.mark.asyncio
+async def test_visual_evidence_event_id_is_idempotent_for_reconnect_retries():
+    app = FastAPI()
+    app.include_router(analytics.router)
+
+    class FakeResult:
+        def scalar_one_or_none(self):
+            return "already-recorded"
+
+    class FakeSession:
+        def __init__(self):
+            self.added = []
+            self.queries = 0
+
+        def add(self, item):
+            self.added.append(item)
+
+        async def execute(self, _query):
+            self.queries += 1
+            return FakeResult()
+
+    session = FakeSession()
+
+    async def session_override():
+        yield session
+
+    async def user_override():
+        return {"id": "00000000-0000-0000-0000-000000000001"}
+
+    app.dependency_overrides[get_session] = session_override
+    app.dependency_overrides[optional_get_current_user] = user_override
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.post("/api/v1/analytics/track", json={
+            "event": "compiler_visual_evidence",
+            "properties": {"event_id": "reconnect-key", "language": "python", "event_count": 18},
+        })
+
+    assert response.status_code == 202
+    assert response.json() == {"accepted": True, "deduplicated": True}
+    assert session.queries == 1
+    assert session.added == []

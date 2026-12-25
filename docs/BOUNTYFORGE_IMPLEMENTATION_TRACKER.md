@@ -22,8 +22,8 @@ This tracker distinguishes implemented code from independently verified capabili
 | Four-language AST parity | Pending | No parser parity suite | Capability adapters are not yet certified |
 | Parallel Universe | Partial / verified | `ParallelUniverse.test.tsx` + focused UI suite | Synchronized incorrect-versus-suggested static replay is source-derived and explicitly labeled assisted correction; independent corrected runtime evidence remains pending |
 | Algorithm Arena | Partial / verified | `AlgorithmArena.test.tsx` + focused UI suite | Lazy-loaded universal event stage recognizes source-derived families, renders evidenced arrays/values, and supports play, pause, reverse, jump and scrubbing; stack/heap/graph renderers remain explicit gaps |
-| Learning intelligence bridge | Partial / verified | `LearningBridge.test.tsx` + focused UI suite | Signed-in visual sessions read existing repair missions and due SRS cards, link into the canonical repair page and explicitly distinguish server-issued independent retest availability; no mission/mastery write is performed |
-| Observability/BountyOps | Partial / verified | Sanitized `compiler_visual_evidence` event + analytics contract tests + engine attribution | Cache/runtime/evidence metrics distinguish static, Quick and Full visual captures; dashboards, alerting and live DB verification remain pending |
+| Learning intelligence bridge | Partial / verified | `LearningBridge.test.tsx` + focused UI suite + offline evidence queue tests | Signed-in visual sessions read existing repair missions and due SRS cards, link into the canonical independent-retest path, and explicitly distinguish server-issued retest availability; visual evidence is metrics-only, bounded, stable-keyed, queued offline and flushed on reconnect/visibility; no mission/mastery write is performed |
+| Observability/BountyOps | Partial / verified | Sanitized `compiler_visual_evidence` event + analytics contract tests + engine attribution + event-key dedupe test | Cache/runtime/evidence metrics distinguish static, Quick and Full visual captures; reconnect retries are idempotent by `event_id`; dashboards, alerting, deployed DB verification and live telemetry aggregation remain pending |
 | Production integration | Blocked by release gate | Not deployed; visual layers are lazy-split from the compiler page; candidate HTML exposes `meta[name=bountycode-build]` | `bc-fast-0172` is paired with the immutable runtime that allows its preview origin; production remains unchanged |
 
 ## Verified commands
@@ -62,6 +62,6 @@ Algorithm Arena is lazy-loaded with the other independent visual layers. Its foc
 
 1. Add language-specific Full-runtime instrumentation and source mapping for the native C/C++ and Java engines, with execution-parity tests; Full Python is opt-in and bounded, not yet a four-language parity claim.
 2. Replace the bounded syntax map with independently tested parser adapters; unsupported constructs must remain explicit.
-3. Verify the sanitized telemetry contract against the deployed database and add cache-hit, worker-failure and unsupported-construct aggregation.
+3. Verify the sanitized telemetry contract and event-key dedupe against the deployed database, then add cache-hit, worker-failure and unsupported-construct aggregation.
 4. Connect evidence to the canonical repair/mastery services without allowing visual completion or assisted correction to award mastery.
 5. Run browser accessibility, low-end responsive and performance regression gates before production promotion.
