@@ -25,7 +25,7 @@ test("runtime evidence maps observable output back to the original source line",
     const result = quickResult(language, source, stdin, true);
     const outputEvents = result.trace.events.filter((event) => event.kind === "output");
     assert.ok(outputEvents.length > 0, language);
-    assert.ok(outputEvents.every((event) => event.line === (language === "python" ? 2 : language === "java" ? 2 : 2)), language);
+    assert.ok(outputEvents.every((event) => event.line === 2), language);
   }
 });
 
