@@ -169,7 +169,8 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
           }
         }
       })
-      .catch(() => {
+      .catch((error) => {
+        console.warn("BountyForge full compiler prewarm failed", error instanceof Error ? error.message : error);
         if (runtimePrepareRef.current === controller && !controller.signal.aborted && !abortRef.current) {
           setProgress(null);
           setPrepareMessage("Runtime preparation failed. Run code to retry.");
