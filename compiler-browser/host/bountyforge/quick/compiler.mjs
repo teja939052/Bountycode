@@ -310,9 +310,7 @@ export function quickResult(language,code,stdin) {
 
 if (typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope) {
   self.onmessage = ({data}) => {
-    self.onmessage = null;
     try { self.postMessage(quickResult(data.language,data.code,data.stdin)); }
     catch { self.postMessage(null); }
-    self.close();
   };
 }

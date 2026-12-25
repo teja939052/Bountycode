@@ -4,13 +4,15 @@ const protocol = "bountyforge-quick-v1";
 let active, worker;
 function drop() {
   if (active) clearTimeout(active.timer);
+  active = undefined;
   worker?.terminate();
-  active = worker = undefined;
+  worker = undefined;
 }
 function finish(result) {
-  if (!active) return drop();
+  if (!active) return;
   const {origin,id} = active;
-  drop();
+  clearTimeout(active.timer);
+  active = undefined;
   parent.postMessage({protocol,id,type:"complete",result},origin);
 }
 function prepare() {
@@ -18,7 +20,11 @@ function prepare() {
   const fresh = new Worker(new URL("./compiler.mjs",import.meta.url),{type:"module"});
   worker = fresh;
   fresh.onmessage = e => { if (fresh === worker) finish(e.data); };
-  fresh.onerror = fresh.onmessageerror = () => { if (fresh === worker) finish(null); };
+  fresh.onerror = fresh.onmessageerror = () => {
+    if (fresh !== worker) return;
+    worker = undefined;
+    finish(null);
+  };
 }
 addEventListener("message",({source,origin,data:m})=>{
   if (source !== parent || !allowedParents.includes(origin) || m?.protocol !== protocol) return;

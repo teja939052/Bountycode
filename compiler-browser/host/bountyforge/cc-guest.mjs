@@ -12,13 +12,17 @@ self.onmessage=async({data})=>{
    if(stream==="stdout")stdout+=text;else stderr+=text;
  };
  try{
-   if(!validProgram(data?.bytes)||typeof data.stdin!=="string"||data.stdin.length>50000)throw Error("Invalid execution request");
+   if((data?.module === undefined && !validProgram(data?.bytes)) ||
+      (data?.module !== undefined && !(data.module instanceof WebAssembly.Module)) ||
+      typeof data.stdin!=="string"||data.stdin.length>50000)throw Error("Invalid execution request");
    const out=new TextDecoder(),err=new TextDecoder();
    const fds=[new OpenFile(new File(new TextEncoder().encode(data.stdin))),new ConsoleStdout(b=>append("stdout",out.decode(b,{stream:true}))),new ConsoleStdout(b=>append("stderr",err.decode(b,{stream:true})))];
    const wasi=new WASI([],[],fds);
    // Bound instantiation too: a Wasm start section can execute before wasi.start.
    self.postMessage({type:"running"});
-   const {instance}=await WebAssembly.instantiate(data.bytes,{wasi_snapshot_preview1:wasi.wasiImport});
+   const module = data.module instanceof WebAssembly.Module ? data.module : await WebAssembly.compile(data.bytes);
+   const instantiated=await WebAssembly.instantiate(module,{wasi_snapshot_preview1:wasi.wasiImport});
+   const instance=instantiated instanceof WebAssembly.Instance ? instantiated : instantiated.instance;
    const status=wasi.start(instance);
    append("stdout",out.decode());append("stderr",err.decode());
    const exit_code=typeof status==="number"?status:0;

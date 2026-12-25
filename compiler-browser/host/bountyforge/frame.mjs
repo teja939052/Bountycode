@@ -41,6 +41,21 @@ let ccCompilerRuns = 0;
 // versa). This is a lifecycle guard, not a compiler semantic change.
 const CC_COMPILER_MAX_RUNS = 16;
 const programs=createProgramCache();
+// Immutable guest modules can be cloned into a fresh worker. The worker still
+// receives a new WASI instance, stdin and filesystem on every run.
+const guestModules=new Map();
+function guestModuleKey(language,source){return JSON.stringify([language,source]);}
+function cacheGuestModule(key,bytes){
+  let promise=guestModules.get(key);
+  if(promise)return {promise,hit:true};
+  promise=WebAssembly.compile(bytes).then(module=>{
+    guestModules.set(key,Promise.resolve(module));
+    while(guestModules.size>4)guestModules.delete(guestModules.keys().next().value);
+    return module;
+  }).catch(error=>{guestModules.delete(key);throw error;});
+  guestModules.set(key,promise);
+  return {promise,hit:false};
+}
 function discardCcCompiler(){ccGuest?.terminate();ccGuest=undefined;ccCompiler?.terminate();ccCompiler=undefined;ccCompilerLanguage=undefined;ccCompilerRuns=0;}
 function acquireCcCompiler(language) {
   if (ccCompiler && (ccCompilerLanguage !== language || ccCompilerRuns >= CC_COMPILER_MAX_RUNS)) discardCcCompiler();
@@ -51,7 +66,7 @@ function acquireCcCompiler(language) {
   ccCompilerRuns += 1;
   return ccCompiler;
 }
-function disposeRuntime(){active=false;dropSpare();discardCcCompiler();programs.clear();worker?.terminate();worker=undefined;}
+function disposeRuntime(){active=false;dropSpare();discardCcCompiler();programs.clear();guestModules.clear();worker?.terminate();worker=undefined;}
 addEventListener("pagehide",()=>disposeRuntime());
 function isAllowedParent(origin) {
   if (allowedParents.includes(origin)) return true;
@@ -123,10 +138,11 @@ addEventListener("message", (event) => {
       send(origin,{id:m.id,...message});
     };
     const timeout=(execution)=>end({type:"result",result:{success:false,stdout:"",stderr:execution?"Time Limit: execution exceeded 10 seconds":"Time Limit: compiler preparation exceeded its deadline",exit_code:124,execution_time:0,cc_guest_timeout:execution}},!execution);
-    const runGuest=bytes=>{
+    const runGuest=(bytes,key)=>{
       if(finished)return;
       try{
         if(!validProgram(bytes))throw Error("Invalid compiler output");
+        const moduleCache=cacheGuestModule(key,bytes);
         ccGuest=new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"});
         ccGuest.onerror=ccGuest.onmessageerror=()=>end({type:"unavailable"});
         ccGuest.onmessage=({data})=>{
@@ -134,7 +150,8 @@ addEventListener("message", (event) => {
           if(data?.type==="running"&&!guestStarted){guestStarted=true;clearTimeout(timer);timer=setTimeout(()=>timeout(true),10000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
           else if(data?.type==="result")end(guestStarted?data:{type:"unavailable"});
         };
-        const copy=bytes.slice();ccGuest.postMessage({bytes:copy,stdin:m.stdin},[copy.buffer]);
+        if(moduleCache.hit) moduleCache.promise.then(module=>{if(!finished)ccGuest?.postMessage({module,stdin:m.stdin});}).catch(()=>{if(!finished){const copy=bytes.slice();ccGuest?.postMessage({bytes:copy,stdin:m.stdin},[copy.buffer]);}});
+        else {const copy=bytes.slice();ccGuest.postMessage({bytes:copy,stdin:m.stdin},[copy.buffer]);}
       }catch{end({type:"unavailable"});}
     };
     try{
@@ -144,7 +161,7 @@ addEventListener("message", (event) => {
       if(cached){
         profile={programCacheHit:1,runtimePreparationMs:0};
         if (precompile) { end({type:"precompiled",language:m.language}); return; }
-        runGuest(cached);return;
+        runGuest(cached,guestModuleKey(m.language,m.code));return;
       }
       ccCompiler = acquireCcCompiler(m.language);
       ccCompiler.onerror=ccCompiler.onmessageerror=()=>end({type:"unavailable"},true);
@@ -155,7 +172,7 @@ addEventListener("message", (event) => {
           if(!validProgram(data.bytes)){end({type:"unavailable"},true);return;}
           programs.put(m.language,m.code,data.bytes);ccCompiler.onmessage=null;
           if (precompile) { end({type:"precompiled",language:m.language}); return; }
-          runGuest(data.bytes);return;
+          runGuest(data.bytes,guestModuleKey(m.language,m.code));return;
         }
         if(data?.type==="result"){if(data.result?.success)end({type:"unavailable"},true);else end(data);return;}
         if(data?.type==="unavailable"){end(data,true);return;}
