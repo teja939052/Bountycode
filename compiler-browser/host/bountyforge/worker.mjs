@@ -13,9 +13,105 @@ let browserCcPromise;
 let wasiPromise;
 const preparedNative = new Set();
 const CACHE_BUDGET_MS = 1000;
+const PYTHON_TRACE_LIMIT = 256;
 function initializePython() {
   return pyodidePromise ||= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
     loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
+}
+function enablePythonTrace(py) {
+  py.runPython(`
+import json as __bf_json
+import sys as __bf_sys
+__bf_trace_events = []
+__bf_trace_previous = {}
+__bf_trace_truncated = False
+__bf_trace_last_line = None
+def __bf_trace_value(value):
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    if isinstance(value, (list, tuple)) and len(value) <= 16:
+        try:
+            return __bf_json.dumps([__bf_trace_value(item) for item in value], separators=(',', ':'))
+        except Exception:
+            return '<sequence>'
+    return '<' + type(value).__name__ + '>'
+def __bf_trace(frame, event, arg):
+    global __bf_trace_truncated, __bf_trace_last_line, __bf_trace_previous
+    if frame.f_code.co_filename != '<student>':
+        return __bf_trace
+    line = int(frame.f_lineno)
+    __bf_trace_last_line = line
+    if len(__bf_trace_events) >= ${PYTHON_TRACE_LIMIT}:
+        __bf_trace_truncated = True
+        return None
+    current = {}
+    for name, value in frame.f_locals.items():
+        if not str(name).startswith('__bf_'):
+            try:
+                current[str(name)] = __bf_trace_value(value)
+            except Exception:
+                current[str(name)] = '<unavailable>'
+    for name, value in current.items():
+        if __bf_trace_previous.get(name, object()) != value:
+            if len(__bf_trace_events) >= ${PYTHON_TRACE_LIMIT}:
+                __bf_trace_truncated = True
+                return None
+            __bf_trace_events.append({
+                'kind': 'variable-write',
+                'line': line,
+                'label': 'Set ' + name,
+                'payload': {'name': name, 'value': value},
+            })
+    __bf_trace_previous = current
+    if len(__bf_trace_events) < ${PYTHON_TRACE_LIMIT}:
+        __bf_trace_events.append({
+            'kind': 'operation',
+            'line': line,
+            'label': 'Executed line ' + str(line),
+            'payload': {'phase': str(event)},
+        })
+    else:
+        __bf_trace_truncated = True
+        return None
+    return __bf_trace
+__bf_sys.settrace(__bf_trace)
+`);
+}
+function readPythonTrace(py, started, stdout = "") {
+  try {
+    py.runPython("__bf_sys.settrace(None)");
+    const raw = String(py.runPython("__bf_json.dumps(__bf_trace_events, separators=(',', ':'))"));
+    const parsed = JSON.parse(raw);
+    const truncated = Boolean(py.runPython("bool(__bf_trace_truncated)"));
+    const lastLine = Number(py.runPython("__bf_trace_last_line or 1"));
+    const events = Array.isArray(parsed) ? parsed.slice(0, PYTHON_TRACE_LIMIT).filter(item => item && Number.isInteger(item.line) && item.line >= 1).map((item, index) => ({
+      id: `runtime-python-full-${index}`,
+      kind: ["allocation", "loop-check", "memory-read", "variable-write", "output", "operation", "diagnostic", "complete"].includes(item.kind) ? item.kind : "operation",
+      line: item.line,
+      label: typeof item.label === "string" ? item.label.slice(0, 180) : "Executed Python instruction",
+      evidence: "runtime-trace",
+      ...(item.payload && typeof item.payload === "object" ? {payload: item.payload} : {}),
+    })) : [];
+    if (stdout && events.length < PYTHON_TRACE_LIMIT) events.push({
+      id: `runtime-python-full-${events.length}`,
+      kind: "output",
+      line: Number.isInteger(lastLine) && lastLine >= 1 ? lastLine : 1,
+      label: "Write program output",
+      evidence: "runtime-trace",
+      payload: {value: stdout.slice(0, CAP)},
+    });
+    return {
+      version: "bountyforge-runtime-v1",
+      evidence: "runtime-trace",
+      complete: !truncated,
+      truncated,
+      events,
+      executionMs: performance.now() - started,
+    };
+  } catch {
+    try { py.runPython("__bf_sys.settrace(None)"); } catch { /* worker will be discarded on a hard fault */ }
+    return null;
+  }
 }
 function nativeFlags(language) {
   return language === "c"
@@ -189,7 +285,7 @@ async function readNativeChunk(url, size, signal) {
     signal?.removeEventListener("abort",abort);
   }
 }
-self.onmessage = async ({data:{type,language,code,stdin}}) => {
+self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
   if (type === "prefetch" && language === "python") {
     try { await initializePython(); send({type:"prefetch-ready", language}); }
     catch (error) { send({type:"prefetch-failed", language, error:String(error?.message || error)}); }
@@ -218,13 +314,14 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
     if (size > CAP) throw new Error("Output limit exceeded");
     if (stream === "stdout") stdout += value; else stderr += value;
   };
-  const result = (exit_code, compile_error) => {
+  const result = (exit_code, compile_error, runtimeTrace = null) => {
     active = false;
     send({type:"runtime-profile", language, phases:profile.phases});
     send({type:"result", result:{
     success: exit_code === 0 && !compile_error, stdout, stderr, exit_code,
     ...(compile_error ? {compile_error:compile_error.slice(0,CAP)} : {}),
-    execution_time:(performance.now()-start)/1000
+    execution_time:(performance.now()-start)/1000,
+    ...(runtimeTrace ? {trace: runtimeTrace} : {})
     }});
   };
   let running = false;
@@ -253,6 +350,7 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
         try { Object.defineProperty(self,key,{value:undefined,writable:false,configurable:false}); } catch { /* CSP remains the network boundary */ }
       }
       running = true; send({type:"phase", phase:"executing"}); send({type:"running"});
+      if (trace === true) enablePythonTrace(py);
       try {
         // Compile explicitly, then execute in a fresh Python globals mapping.
         // The Pyodide instance is retained, but student names are not stored
@@ -266,11 +364,13 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
           try { py.globals.delete("__bf_compiled"); py.globals.delete("__bf_source"); } catch { /* best effort */ }
         }
         pythonRuns += 1;
-        append("stdout",out.decode()); append("stderr",err.decode()); result(0);
+        append("stdout",out.decode()); append("stderr",err.decode());
+        result(0, undefined, trace === true ? readPythonTrace(py, start, stdout) : null);
       } catch(error) {
         const message = String(error);
-        if (/SyntaxError|IndentationError|TabError/.test(message)) result(1,message);
-        else { stderr = (stderr+"\n"+message).slice(0,CAP); result(1); }
+        const runtimeTrace = trace === true ? readPythonTrace(py, start, stdout) : null;
+        if (/SyntaxError|IndentationError|TabError/.test(message)) result(1,message,runtimeTrace);
+        else { stderr = (stderr+"\n"+message).slice(0,CAP); result(1, undefined, runtimeTrace); }
       }
     } else if (language === "c" || language === "cpp") {
       send({type:"phase", phase:"downloading"});

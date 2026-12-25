@@ -219,7 +219,7 @@ addEventListener("message", (event) => {
       }
     };
     worker.onerror = worker.onmessageerror = () => finish({type:"unavailable"},true);
-    worker.postMessage({language:m.language, code:m.code, stdin:m.stdin});
+      worker.postMessage({language:m.language, code:m.code, stdin:m.stdin, trace:m.trace === true});
   } catch { finish({type:"unavailable"}); }
 });
 // Do not broadcast to every configured parent. Browsers report a

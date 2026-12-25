@@ -110,7 +110,7 @@ describe("public compiler execution lifecycle", () => {
     expect(await screen.findByText("Step 1 / 2")).toBeInTheDocument();
     expect(screen.getByText("constant instruction")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Next runtime event" }));
-    expect(screen.getByText("Step 2 / 2")).toBeInTheDocument();
+    expect(await screen.findByText("Step 2 / 2")).toBeInTheDocument();
     expect(screen.getByText("Write value")).toBeInTheDocument();
   });
 

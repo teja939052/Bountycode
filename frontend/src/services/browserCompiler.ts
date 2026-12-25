@@ -9,6 +9,7 @@ export type PracticeResult = {
   engine?: "quick" | "full" | "server";
   success: boolean; stdout: string; stderr: string; compile_error?: string;
   exit_code: number; execution_time: number; output_truncated?:boolean; source: "browser-practice"; verified: false;
+  trace?: CompilerRuntimeTrace;
 };
 export type VisibleCase = { input: string; expected: string; isHidden?: boolean; is_hidden?: boolean };
 export type RuntimeProgress = { loaded: number; total: number; cached?: boolean };
@@ -46,11 +47,27 @@ export function browserCompilerEnabled(language: string) {
 }
 export async function runBrowserVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
-  if (import.meta.env.VITE_BOUNTYFORGE_QUICK !== "true") throw new Error("Runtime visual evidence is not enabled for this build.");
-  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
-  const raw = await runQuick(origin, language, code, stdin, signal, true);
-  const trace = (raw as { trace?: CompilerRuntimeTrace } | null)?.trace;
-  if (!trace || trace.evidence !== "runtime-trace") throw new Error("This program is outside the bounded runtime-trace capability.");
+  let quickError: unknown;
+  if (import.meta.env.VITE_BOUNTYFORGE_QUICK === "true") {
+    try {
+      const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+      const raw = await runQuick(origin, language, code, stdin, signal, true);
+      const trace = (raw as { trace?: CompilerRuntimeTrace } | null)?.trace;
+      if (trace?.evidence === "runtime-trace") return { ...trace, language };
+    } catch (error) {
+      if (signal?.aborted) throw new Error("Run cancelled.");
+      quickError = error;
+    }
+  }
+  if (language === "python") return runBrowserFullVisualTrace(language, code, stdin, signal);
+  if (quickError instanceof Error) throw quickError;
+  throw new Error("This program is outside the bounded runtime-trace capability.");
+}
+export async function runBrowserFullVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
+  if (language !== "python") throw new Error("Full runtime tracing is currently available only for Python.");
+  const result = await runBrowserCode(language, code, stdin, signal, undefined, undefined, undefined, undefined, false, true);
+  const trace = result.trace;
+  if (!trace || trace.evidence !== "runtime-trace" || !trace.events.length) throw new Error("The Full runtime could not produce bounded trace evidence.");
   return { ...trace, language };
 }
 // Conservative entrypoint check for LeetCode-style function-only templates.
@@ -367,7 +384,21 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
   }));
 }
 export function normalizePracticeResult(value: unknown): PracticeResult {
-  return normalizeBrowserObservation(value);
+  const result = normalizeBrowserObservation(value);
+  const candidate = value && typeof value === "object" ? (value as {trace?: unknown}).trace : undefined;
+  if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return result;
+  const source = candidate as Record<string, unknown>;
+  if (source.version !== "bountyforge-runtime-v1" || source.evidence !== "runtime-trace" || typeof source.complete !== "boolean" || typeof source.truncated !== "boolean" || typeof source.executionMs !== "number" || !Number.isFinite(source.executionMs) || !Array.isArray(source.events)) return result;
+  const events = source.events.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item) && typeof (item as Record<string, unknown>).id === "string" && typeof (item as Record<string, unknown>).kind === "string" && typeof (item as Record<string, unknown>).label === "string" && (item as Record<string, unknown>).evidence === "runtime-trace" && Number.isInteger((item as Record<string, unknown>).line) && Number((item as Record<string, unknown>).line) >= 1).slice(0, 256).map((item) => ({
+    id: String(item.id).slice(0, 120),
+    kind: item.kind as CompilerRuntimeTrace["events"][number]["kind"],
+    line: Number(item.line),
+    label: String(item.label).slice(0, 180),
+    evidence: "runtime-trace" as const,
+    ...(item.payload && typeof item.payload === "object" && !Array.isArray(item.payload) ? {payload: item.payload as Record<string, string | number>} : {}),
+  }));
+  if (!events.length) return result;
+  return {...result, trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: source.complete, truncated: source.truncated, events, executionMs: source.executionMs}};
 }
 export function warmQuickPractice() {
   try {
@@ -376,7 +407,7 @@ export function warmQuickPractice() {
     return releaseQuickFrame;
   } catch { return undefined; }
 }
-export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void, tryQuick=false): Promise<PracticeResult> {
+export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void, tryQuick=false, trace=false): Promise<PracticeResult> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
@@ -438,7 +469,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         if (helloRetry !== undefined) clearInterval(helloRetry);
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);
-        frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin,
+        frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin, trace,
           prepareNext: (singleUsePython || language === "java") && canBackgroundCompile() }, origin);
       } else if (sent && message.id === id && message.type === "result") {
         try { const result = normalizePracticeResult(message.result); onPhase?.(result.success ? "completed" : "failed"); finish(undefined, result); }
