@@ -2,7 +2,16 @@ export type VisualLanguage = "c" | "cpp" | "python" | "java";
 
 export type VisualEvidence = "static-analysis" | "runtime-trace" | "authored-conceptual";
 
-export type VisualEventKind = "allocation" | "loop-check" | "memory-read" | "diagnostic" | "complete";
+export type VisualEventKind = "allocation" | "loop-check" | "memory-read" | "variable-write" | "output" | "operation" | "diagnostic" | "complete";
+
+export type CompilerRuntimeTrace = {
+  version: "bountyforge-runtime-v1";
+  evidence: "runtime-trace";
+  complete: boolean;
+  truncated: boolean;
+  events: VisualEvent[];
+  executionMs: number;
+};
 
 export type VisualEvent = {
   id: string;
