@@ -85,7 +85,11 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [running, setRunning] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [prepareMessage, setPrepareMessage] = useState("");
-  const allowPrepare = !quick && language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
+  const javaRuntimeConfigured = language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
+  // Java can still use Quick mode for the starter, but its full runtime is
+  // large enough that waiting for the first complex edit is unacceptable.
+  // Start installing it as soon as the visible compiler page opens.
+  const allowPrepare = !quick && javaRuntimeConfigured;
   const [progress, setProgress] = useState<RuntimeProgress | null>(null);
   const [phase, setPhase] = useState<RuntimePhase>("connecting");
   const [runtimeMetrics, setRuntimeMetrics] = useState<RuntimeMetrics | null>(null);
@@ -140,7 +144,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     // the first Run click. The explicit compiler page is user intent, so this
     // applies on constrained devices too.
     const canAutoPrepare = language === "c" || language === "cpp" || language === "python" ||
-      (language === "java" && allowPrepare);
+      (language === "java" && javaRuntimeConfigured);
     if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
     // Keep this preparation alive when source changes from Quick-compatible
     // syntax to a complex program. It is the same visible compiler page and
