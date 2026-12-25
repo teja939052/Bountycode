@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import PublicCompiler from "./PublicCompiler";
-import { canBackgroundCompile, prepareBrowserRuntime, runBrowserCode, type PracticeResult } from "../services/browserCompiler";
+import { canBackgroundCompile, prepareBrowserRuntime, runBrowserCode, runBrowserVisualTrace, type PracticeResult } from "../services/browserCompiler";
 
 vi.mock("@monaco-editor/react", () => ({ default: () => null }));
 vi.mock("../services/browserCompiler", () => ({
@@ -13,9 +13,11 @@ vi.mock("../services/browserCompiler", () => ({
   prepareBrowserRuntime: vi.fn(),
   precompileBrowserCode: vi.fn(),
   runBrowserCode: vi.fn(),
+  runBrowserVisualTrace: vi.fn(),
 }));
 
 const runMock = vi.mocked(runBrowserCode);
+const visualTraceMock = vi.mocked(runBrowserVisualTrace);
 const result = (stdout: string): PracticeResult => ({
   stdout, stderr: "", success: true, exit_code: 0, execution_time: 1,
   source: "browser-practice", verified: false,
@@ -33,6 +35,7 @@ function workspace() {
 
 describe("public compiler execution lifecycle", () => {
   beforeEach(() => runMock.mockReset());
+  beforeEach(() => visualTraceMock.mockReset());
   afterEach(()=>{cleanup(); localStorage.clear(); vi.clearAllMocks(); vi.unstubAllEnvs();});
 
   it.each([
@@ -84,6 +87,32 @@ describe("public compiler execution lifecycle", () => {
     await act(async () => new Promise((resolve) => setTimeout(resolve, 5)));
     expect(screen.getByText("Static code lens")).toBeInTheDocument();
     expect(runMock).not.toHaveBeenCalled();
+  });
+
+  it("plays actual runtime evidence independently from the static replay", async () => {
+    vi.stubEnv("VITE_BOUNTYFORGE_QUICK", "true");
+    visualTraceMock.mockResolvedValue({
+      version: "bountyforge-runtime-v1",
+      evidence: "runtime-trace",
+      complete: true,
+      truncated: false,
+      executionMs: 1,
+      language: "python",
+      events: [
+        { id: "runtime-0", kind: "operation", label: "constant instruction", evidence: "runtime-trace", payload: { op_index: 0 } },
+        { id: "runtime-1", kind: "output", label: "Write value", evidence: "runtime-trace", payload: { value: 2 } },
+      ],
+    });
+    workspace();
+    fireEvent.click(screen.getByRole("button", { name: "Open BountyForge visual lens" }));
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 5)));
+    fireEvent.click(screen.getByRole("button", { name: "Capture actual runtime trace" }));
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(screen.getByText("Step 1 / 2")).toBeInTheDocument();
+    expect(screen.getByText("constant instruction")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next runtime event" }));
+    expect(screen.getByText("Step 2 / 2")).toBeInTheDocument();
+    expect(screen.getByText("Write value")).toBeInTheDocument();
   });
 
   it("requests an empty Python runtime on eligible editor visits and cancels on exit", () => {

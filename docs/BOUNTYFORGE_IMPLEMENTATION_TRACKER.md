@@ -12,7 +12,7 @@ This tracker distinguishes implemented code from independently verified capabili
 | Independent worker | Implemented / verified | Production build emits `compilerVisualization.worker` | Cancellable, bounded reducer |
 | Normal Run isolation | Implemented / verified | `PublicCompiler.test.tsx` | Visualize does not call the run function |
 | Shared visual event protocol | Implemented / verified | `compilerVisualization.test.ts` | Allocation, loop-check, memory-read, diagnostic, complete |
-| Execution Cinema | Partial / verified | Focused UI tests + four-language iframe round-trip | Replay controls, jump-to-frame, 1.5x; actual bounded Quick events are shown separately from static replay |
+| Execution Cinema | Partial / verified | Focused UI tests + four-language iframe round-trip | Static and actual bounded Quick timelines have jump-to-step, scrubber and 1.5x playback; Full trace still pending |
 | Memory Theatre | Partial / verified | Causal reducer tests | Array/loop memory cells only |
 | AST Explorer | Partial / verified | Syntax-map reducer tests | Bounded source map; not a complete parser |
 | Causal Error Intelligence | Partial / verified | Boundary-chain tests + division/loop/null causal tests | Deterministic static risks are source-linked; runtime-aware causal parity is still pending |
