@@ -72,6 +72,7 @@ import type { BrowserVisualRuntimeTrace } from "../services/browserCompiler";
 import { recordBountyForgeEvidence } from "../services/bountyForgeEvidence";
 import RuntimeTheatre from "../components/bountyforge/RuntimeTheatre";
 import ParallelUniverse from "../components/bountyforge/ParallelUniverse";
+import LearningBridge from "../components/bountyforge/LearningBridge";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = {
@@ -1472,6 +1473,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                   {visualTrace.causalChain.length > 0 && <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">Causal error chain</p><div className="mt-3 space-y-3">{visualTrace.causalChain.map((cause, index) => <button key={cause.id} type="button" onClick={() => { const frameIndex = visualTrace.frames.findIndex((item) => item.line === cause.line); if (frameIndex >= 0) setVisualFrameIndex(frameIndex); }} className="block w-full rounded-xl border border-[#f1d5a4] bg-[#fffaf0] p-3 text-left"><span className="text-[11px] font-black text-[#8a5a22]">{index + 1}. {cause.title}</span><span className="mt-1 block text-xs leading-5 text-[#526158]">{cause.detail}</span>{cause.line && <span className="mt-1 block font-mono text-[10px] text-[#718077]">Source line {cause.line} · {cause.evidence}</span>}</button>)}</div></div>}
                   <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718077]">Evidence</p><p className="mt-1 text-sm font-bold text-[#1f7a5c]">{visualTrace.evidence}</p><p className="mt-1 text-xs text-[#718077]">Draft hash {visualTrace.codeHash} · no AI call · no grading state changed</p></div>
                   <ParallelUniverse trace={visualTrace} />
+                  <LearningBridge trace={visualTrace} authenticated={hasServerCompilerSession()} />
                   {runtimeVisualTrace && <RuntimeTheatre trace={runtimeVisualTrace} />}
                 </div>
               </div>
