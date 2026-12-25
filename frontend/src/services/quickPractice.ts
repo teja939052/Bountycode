@@ -58,7 +58,12 @@ export function runQuick(origin:string,language:string,code:string,stdin:string,
         post({type:"run",language,code,stdin});
       } else if (sent && data.type==="complete" && data.id===id) finish(data.result);
     };
-    const deadline=window.setTimeout(cancel,3500);
+    const device=navigator as Navigator & {deviceMemory?:number};
+    // A full compiler prewarm may share CPU with this isolated Quick frame on
+    // low-end devices. Give Quick enough room to finish instead of converting
+    // a transient scheduling delay into a heavyweight full-runtime fallback.
+    const constrained=(device.deviceMemory !== undefined && device.deviceMemory <= 2) || (navigator.hardwareConcurrency || Infinity) <= 2;
+    const deadline=window.setTimeout(cancel,constrained ? 10000 : 3500);
     const retry=window.setInterval(hello,250);
     window.addEventListener("message",receive);
     frame.addEventListener("load",hello);
