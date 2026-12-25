@@ -12,7 +12,7 @@ This tracker distinguishes implemented code from independently verified capabili
 | Independent worker | Implemented / verified | Production build emits `compilerVisualization.worker` | Cancellable, bounded reducer |
 | Normal Run isolation | Implemented / verified | `PublicCompiler.test.tsx` | Visualize does not call the run function |
 | Shared visual event protocol | Implemented / verified | `compilerVisualization.test.ts` | Allocation, loop-check, memory-read, diagnostic, complete |
-| Execution Cinema | Partial / verified | Focused UI tests + four-language iframe round-trip + `full-python-trace-smoke.mjs` | Static, bounded Quick and opt-in Full Python timelines have jump-to-step, scrubber and 1.5x playback; Full C/C++/Java trace remains pending |
+| Execution Cinema | Partial / verified | Focused UI tests + four-language iframe round-trip + `full-python-trace-smoke.mjs` + `AlgorithmArena.test.tsx` | Static, bounded Quick and opt-in Full Python timelines have jump-to-step, scrubber, reverse replay and 1.5x playback; Full C/C++/Java trace remains pending |
 | Memory Theatre | Partial / verified | `RuntimeTheatre.test.tsx` + focused UI suite + Full Python browser smoke | Actual bounded Quick and Full Python events render variables, operations and output; array/loop and native/Java Full coverage remain pending |
 | AST Explorer | Partial / verified | Syntax-map reducer tests | Bounded source map; not a complete parser |
 | Causal Error Intelligence | Partial / verified | Boundary-chain tests + division/loop/null causal tests | Deterministic static risks are source-linked; runtime-aware causal parity is still pending |
@@ -21,6 +21,7 @@ This tracker distinguishes implemented code from independently verified capabili
 | Rebuilt runtime artifact | Partial / verified | `.runtime-runtime-trace-preview` and `.runtime-python-full-trace-preview` + package verifiers + browser round-trips | Quick preview has 112 verified hashes; the Python-only Full-trace preview has 80 verified hashes and a live-origin browser smoke; neither artifact is deployed |
 | Four-language AST parity | Pending | No parser parity suite | Capability adapters are not yet certified |
 | Parallel Universe | Partial / verified | `ParallelUniverse.test.tsx` + focused UI suite | Synchronized incorrect-versus-suggested static replay is source-derived and explicitly labeled assisted correction; independent corrected runtime evidence remains pending |
+| Algorithm Arena | Partial / verified | `AlgorithmArena.test.tsx` + focused UI suite | Lazy-loaded universal event stage recognizes source-derived families, renders evidenced arrays/values, and supports play, pause, reverse, jump and scrubbing; stack/heap/graph renderers remain explicit gaps |
 | Learning intelligence bridge | Partial / verified | `LearningBridge.test.tsx` + focused UI suite | Signed-in visual sessions read existing repair missions and due SRS cards, with links into the canonical plan; no mission/mastery write is performed and independent correction evidence remains pending |
 | Observability/BountyOps | Partial / verified | Sanitized `compiler_visual_evidence` event + analytics contract tests | Cache/runtime/evidence metrics have a delivery path; dashboards, alerting and live DB verification remain pending |
 | Production integration | Blocked by release gate | Not deployed; visual layers are lazy-split from the compiler page | Main and production remain unchanged |
@@ -31,6 +32,7 @@ This tracker distinguishes implemented code from independently verified capabili
 - `npx vitest run src/services/compilerVisualization.test.ts src/services/bountyForgeEvidence.test.ts src/services/compilerVisualCache.test.ts src/pages/PublicCompiler.test.tsx --environment jsdom --pool=forks --maxWorkers=1`
 - `npx vitest run src/components/bountyforge/RuntimeTheatre.test.tsx src/components/bountyforge/ParallelUniverse.test.tsx src/pages/PublicCompiler.test.tsx src/services/compilerVisualization.test.ts src/services/bountyForgeEvidence.test.ts src/services/compilerVisualCache.test.ts --environment jsdom --pool=forks --maxWorkers=1` (6 files, 22 tests)
 - `npx vitest run src/components/bountyforge/LearningBridge.test.tsx src/components/bountyforge/ParallelUniverse.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx --environment jsdom --pool=forks --maxWorkers=1` (4 files, 14 tests)
+- `npx vitest run src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/LearningBridge.test.tsx src/components/bountyforge/ParallelUniverse.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx src/services/compilerVisualization.test.ts src/services/bountyForgeEvidence.test.ts src/services/compilerVisualCache.test.ts --environment jsdom --pool=forks --maxWorkers=1` (8 files, 25 tests)
 - `npx tsc --noEmit --pretty false`
 - `python -m pytest tests/test_bountyforge_analytics_contract.py -q`
 - `npm run build`
@@ -50,6 +52,8 @@ Host-side Quick reducer smoke benchmark, 30 traced executions per language, meas
 Browser artifact round-trip against the rebuilt local package used the real isolated iframe and module worker, with runtime-origin requests intercepted to the rebuilt package; it was not a production deployment. Results: C `success=true`, stdout `42`, 14 events, output line 2; C++ `success=true`, stdout `9`, 3 events, output line 2; Python `success=true`, stdout `2\n`, 9 events, output line 2; Java `success=true`, stdout `9\n`, 5 events, output line 2. All traces reported `evidence=runtime-trace` and `complete=true`. Preview inventory SHA-256: `a59b788e3a11152b880fe4bb4191bd6a57df1f118257937b8bb6974ed73bacaa`.
 
 Full Python opt-in browser smoke against the Python-only rebuilt package returned stdout `6\n`, 18 runtime events and `complete=true` with `evidence=runtime-trace`; the trace included variable writes at source line 2 and output at line 4. Headless Chromium reported approximately 2.57 seconds for this cold-ish Full round-trip. This is a functional evidence check, not a latency claim, and the package is not deployed.
+
+Algorithm Arena is lazy-loaded with the other independent visual layers. Its focused suite verifies source-derived sorting/array recognition, evidence rendering, bounded playback controls and the explicit no-fabrication state when a structure-specific runtime event is absent. No new compiler latency claim is made by this UI slice.
 
 ## Release blockers
 

@@ -73,6 +73,7 @@ import { recordBountyForgeEvidence } from "../services/bountyForgeEvidence";
 const RuntimeTheatre = lazy(() => import("../components/bountyforge/RuntimeTheatre"));
 const ParallelUniverse = lazy(() => import("../components/bountyforge/ParallelUniverse"));
 const LearningBridge = lazy(() => import("../components/bountyforge/LearningBridge"));
+const AlgorithmArena = lazy(() => import("../components/bountyforge/AlgorithmArena"));
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = {
@@ -1476,6 +1477,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                     <ParallelUniverse trace={visualTrace} />
                     <LearningBridge trace={visualTrace} authenticated={hasServerCompilerSession()} />
                     {runtimeVisualTrace && <RuntimeTheatre trace={runtimeVisualTrace} />}
+                    <AlgorithmArena source={code} trace={visualTrace} runtimeTrace={runtimeVisualTrace} />
                   </Suspense>
                 </div>
               </div>

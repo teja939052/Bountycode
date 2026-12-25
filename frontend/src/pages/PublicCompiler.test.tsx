@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import PublicCompiler from "./PublicCompiler";
@@ -107,11 +107,12 @@ describe("public compiler execution lifecycle", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open BountyForge visual lens" }));
     await act(async () => new Promise((resolve) => setTimeout(resolve, 5)));
     fireEvent.click(screen.getByRole("button", { name: "Capture actual runtime trace" }));
-    expect(await screen.findByText("Step 1 / 2")).toBeInTheDocument();
-    expect(screen.getByText("constant instruction")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Next runtime event" }));
-    expect(await screen.findByText("Step 2 / 2")).toBeInTheDocument();
-    expect(screen.getByText("Write value")).toBeInTheDocument();
+    const runtimeTheatre = await screen.findByRole("region", { name: "BountyForge runtime theatre" });
+    expect(within(runtimeTheatre).getByText("Step 1 / 2")).toBeInTheDocument();
+    expect(within(runtimeTheatre).getByText("constant instruction")).toBeInTheDocument();
+    fireEvent.click(within(runtimeTheatre).getByRole("button", { name: "Next runtime event" }));
+    expect(await within(runtimeTheatre).findByText("Step 2 / 2")).toBeInTheDocument();
+    expect(within(runtimeTheatre).getByText("Write value")).toBeInTheDocument();
   });
 
   it("requests an empty Python runtime on eligible editor visits and cancels on exit", () => {

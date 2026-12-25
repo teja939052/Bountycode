@@ -91,7 +91,7 @@ export default function RuntimeTheatre({ trace }: RuntimeTheatreProps) {
 
   if (!event) return null;
   return (
-    <div className="mt-5 border-t border-[#e3ece5] pt-4" aria-label="BountyForge runtime theatre">
+    <div className="mt-5 border-t border-[#e3ece5] pt-4" role="region" aria-label="BountyForge runtime theatre">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.18em] text-[#1f7a5c]">Actual runtime evidence · Memory Theatre</p>
