@@ -252,38 +252,47 @@ export function compileQuick(language,code) {
   return ops;
 }
 
-function execute(ops,language,stdin) {
+function execute(ops,language,stdin,trace=false) {
   need(typeof stdin==="string" && stdin.length<=50000);
   const stack=[], vars=new Map();
   const input = language==="python" ? stdin.split("\n") : stdin.split(/[ \t\n\r]+/).filter(Boolean);
-  let at=0, stdout="";
+  let at=0, stdout="", truncated=false;
+  const events=[];
+  const emit=(kind,label,payload={})=>{
+    if (!trace || truncated) return;
+    if (events.length >= 256) { truncated=true; return; }
+    events.push({id:`runtime-${events.length}`,kind,label,evidence:"runtime-trace",payload});
+  };
+  const summary=value=>Array.isArray(value)?`array(${value.length})`:typeof value === "string" ? value.slice(0,120) : value;
   const write = s => { need(stdout.length+s.length<=65536); stdout+=s; };
   const ascending=(a,b)=>a-b;
-  for (const [op,arg] of ops) {
+  for (let opIndex=0; opIndex<ops.length; opIndex++) {
+    const [op,arg]=ops[opIndex];
+    emit("operation",`${op} instruction`,{op_index:opIndex});
     switch (op) {
       case "constant": stack.push(arg); break;
       case "line": {
         need(at<input.length-1 || (at===input.length-1 && input[at]!==""));
         const line=input[at++].replace(/\r$/,"");
         need(!/[^\t -~]/.test(line));
-        stack.push(line); break;
+        stack.push(line); emit("memory-read","Read input line",{value:summary(line)}); break;
       }
       case "strip": stack.push(stack.pop().trim()); break;
       case "upper": stack.push(stack.pop().toUpperCase()); break;
       case "read": {
         const token=input[at++];
         need(token && /^[ \t]*[+-]?[0-9]{1,10}[ \t]*\r?$/.test(token));
-        stack.push(integer(Number(token))); break;
+        stack.push(integer(Number(token))); emit("memory-read","Read integer input",{value:Number(token)}); break;
       }
-      case "load": stack.push(vars.get(arg)); break;
-      case "store": vars.set(arg,stack.pop()); break;
+      case "load": stack.push(vars.get(arg)); emit("memory-read",`Read ${arg}`,{value:summary(vars.get(arg))}); break;
+      case "store": { const value=stack.pop(); vars.set(arg,value); emit("variable-write",`Write ${arg}`,{name:arg,value:summary(value)}); break; }
       case "neg": stack.push(integer(-stack.pop())); break;
-      case "array": stack.push(stack.splice(stack.length-arg,arg)); break;
-      case "sort": vars.get(arg).sort(ascending); break;
-      case "sortedList": write("["+stack.pop().slice().sort(ascending).join(", ")+"]"); break;
-      case "printEach": for (const n of stack.pop()) write(String(n)+arg); break;
-      case "print": write(String(stack.pop())); break;
-      case "text": write(arg); break;
+      case "array": { const value=stack.splice(stack.length-arg,arg); stack.push(value); emit("allocation","Create array",{length:value.length}); break; }
+      case "sort": vars.get(arg).sort(ascending); emit("operation",`Sort ${arg}`); break;
+      case "sortedList": { const value="["+stack.pop().slice().sort(ascending).join(", ")+"]"; write(value); emit("output","Write sorted output",{value}); break; }
+      case "printEach": for (const n of stack.pop()) { write(String(n)+arg); emit("output","Write value",{value:n}); } break;
+      case "print": { const value=String(stack.pop()); write(value); emit("output","Write value",{value}); break; }
+      case "text": write(arg); emit("output","Write text",{value:arg.slice(0,120)}); break;
       default: {
         const b=stack.pop(), a=stack.pop();
         if (op==="/" || op==="%") need(b!==0 && !(a===-2147483648 && b===-1));
@@ -294,14 +303,17 @@ function execute(ops,language,stdin) {
     }
   }
   need(stack.length===0);
-  return stdout;
+  return trace ? {stdout,events,truncated} : stdout;
 }
 
-export function quickResult(language,code,stdin) {
+export function quickResult(language,code,stdin,trace=false) {
   const start=performance.now();
   try {
-    const stdout=execute(compileQuick(language,code),language,stdin);
-    return {success:true, stdout, stderr:"", exit_code:0, execution_time:(performance.now()-start)/1000};
+    const tracing=trace === true;
+    const result=execute(compileQuick(language,code),language,stdin,tracing);
+    const stdout=tracing ? result.stdout : result;
+    return {success:true, stdout, stderr:"", exit_code:0, execution_time:(performance.now()-start)/1000,
+      ...(tracing ? {trace:{version:"bountyforge-runtime-v1",evidence:"runtime-trace",complete:!result.truncated,truncated:result.truncated,events:result.events,executionMs:performance.now()-start}} : {})};
   } catch (e) {
     if (e!==unsupported) throw e;
     return null;
@@ -310,7 +322,7 @@ export function quickResult(language,code,stdin) {
 
 if (typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope) {
   self.onmessage = ({data}) => {
-    try { self.postMessage(quickResult(data.language,data.code,data.stdin)); }
+    try { self.postMessage(quickResult(data.language,data.code,data.stdin,data.trace === true)); }
     catch { self.postMessage(null); }
   };
 }

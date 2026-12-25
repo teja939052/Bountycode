@@ -26,7 +26,7 @@ export function releaseQuickFrame() {
   if (!busy) { bridge?.remove(); bridge = undefined; }
 }
 
-export function runQuick(origin:string,language:string,code:string,stdin:string,signal?:AbortSignal):Promise<unknown> {
+export function runQuick(origin:string,language:string,code:string,stdin:string,signal?:AbortSignal,trace=false):Promise<unknown> {
   if (busy || code.length>8192 || signal?.aborted) return Promise.resolve(null);
   const frame=prepareQuickFrame(origin);
   const id=crypto.randomUUID();
@@ -59,7 +59,7 @@ export function runQuick(origin:string,language:string,code:string,stdin:string,
       if (sender!==origin || source!==frame.contentWindow || data?.protocol!==protocol) return;
       if (!sent && data.type==="ready") {
         sent=true;
-        post({type:"run",language,code,stdin});
+        post({type:"run",language,code,stdin,trace});
       } else if (sent && data.type==="complete" && data.id===id) finish(data.result);
     };
     const device=navigator as Navigator & {deviceMemory?:number};

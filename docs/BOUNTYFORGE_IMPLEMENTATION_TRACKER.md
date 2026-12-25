@@ -17,7 +17,7 @@ This tracker distinguishes implemented code from independently verified capabili
 | AST Explorer | Partial / verified | Syntax-map reducer tests | Bounded source map; not a complete parser |
 | Causal Error Intelligence | Partial / verified | Three-step boundary chain test | Static evidence only; proven vs suspected still needs full model |
 | Versioned artifact cache | Implemented / verified | `compilerVisualCache.test.ts` | IndexedDB with in-memory fallback; guest scope in public compiler |
-| Actual runtime tracing | Pending | No parity gate passed | Existing Python/AI routes are not promoted by this layer |
+| Actual runtime tracing | Partial / verified | `compiler.runtime-trace.test.mjs` | Bounded Quick runtime emits real events for C/C++/Python/Java; Full runtime and source-line mapping still pending |
 | Four-language AST parity | Pending | No parser parity suite | Capability adapters are not yet certified |
 | Parallel Universe | Pending | No synchronized trace contract | Requires actual or reviewed reference evidence |
 | Learning intelligence bridge | Pending | No evidence contract integration | Watching/applying correction must not award mastery |
@@ -30,9 +30,20 @@ This tracker distinguishes implemented code from independently verified capabili
 - `npx tsc --noEmit --pretty false`
 - `npm run build`
 
+## Measurements
+
+Host-side Quick reducer smoke benchmark, 30 traced executions per language, measured with Node `performance.now()`; this is not a browser-device benchmark and must not be used as the student latency claim.
+
+| Language | Trace events | p95 reducer time | Largest serialized trace |
+| --- | ---: | ---: | ---: |
+| C | 14 | 0.282 ms | 1,755 bytes |
+| C++ | 3 | 0.045 ms | 490 bytes |
+| Python | 9 | 0.082 ms | 1,177 bytes |
+| Java | 8 | 0.160 ms | 1,066 bytes |
+
 ## Release blockers
 
-1. Add language-specific runtime instrumentation with execution-parity tests before labeling any trace as `runtime-trace`.
+1. Add language-specific Full-runtime instrumentation and source mapping with execution-parity tests before expanding `runtime-trace` beyond the bounded Quick subset.
 2. Replace the bounded syntax map with independently tested parser adapters; unsupported constructs must remain explicit.
 3. Add sanitized telemetry for analysis latency, cache hits, worker failures, truncation and unsupported constructs.
 4. Connect evidence to the canonical repair/mastery services without allowing visual completion or assisted correction to award mastery.

@@ -53,6 +53,7 @@ import {
   prepareBrowserRuntime,
   precompileBrowserCode,
   runBrowserCode,
+  runBrowserVisualTrace,
   type RuntimeMetrics,
   type RuntimePhase,
   type RuntimeProfile,
@@ -67,6 +68,7 @@ import {
   type CompilerVisualTrace,
 } from "../services/compilerVisualization";
 import { getCachedVisualTrace, putCachedVisualTrace } from "../services/compilerVisualCache";
+import type { BrowserVisualRuntimeTrace } from "../services/browserCompiler";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = {
@@ -314,6 +316,9 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   );
   const [visualFrameIndex, setVisualFrameIndex] = useState(0);
   const [visualPlaying, setVisualPlaying] = useState(false);
+  const [runtimeVisualTrace, setRuntimeVisualTrace] = useState<BrowserVisualRuntimeTrace | null>(null);
+  const [runtimeTraceLoading, setRuntimeTraceLoading] = useState(false);
+  const [runtimeTraceError, setRuntimeTraceError] = useState("");
   const [fullscreen, setFullscreen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [editor, setEditor] = useState<any>(null);
@@ -324,6 +329,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const precompileRef = useRef<AbortController | null>(null);
   const javaSpeculativeRef = useRef<AbortController | null>(null);
   const visualControllerRef = useRef<AbortController | null>(null);
+  const runtimeTraceControllerRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
   const fileInput = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
@@ -345,6 +351,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       precompileRef.current?.abort("draft-edited");
     latestDraft.current = value;
     setCode(value);
+    setRuntimeVisualTrace(null);
+    setRuntimeTraceError("");
     clearTimeout(draftTimer.current);
     draftTimer.current = setTimeout(
       () => writeDraft(storageKey, latestDraft.current),
@@ -368,6 +376,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       precompileRef.current?.abort();
       javaSpeculativeRef.current?.abort();
       visualControllerRef.current?.abort();
+      runtimeTraceControllerRef.current?.abort();
     };
   }, [storageKey]);
   // BountyForge's visual lens is advisory and asynchronous. It has its own
@@ -681,6 +690,25 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
 
   const currentExample = useMemo(() => meta.examples[0], [meta.examples]);
   const activeVisualFrame = visualTrace?.frames[visualFrameIndex] ?? null;
+  const captureRuntimeTrace = async () => {
+    if (runtimeTraceLoading) return;
+    runtimeTraceControllerRef.current?.abort();
+    const controller = new AbortController();
+    runtimeTraceControllerRef.current = controller;
+    setRuntimeTraceLoading(true);
+    setRuntimeTraceError("");
+    try {
+      const trace = await runBrowserVisualTrace(language, code, stdin, controller.signal);
+      if (!controller.signal.aborted) setRuntimeVisualTrace(trace);
+    } catch (error) {
+      if (!controller.signal.aborted) setRuntimeTraceError(error instanceof Error ? error.message : "Runtime visual evidence is unavailable for this draft.");
+    } finally {
+      if (runtimeTraceControllerRef.current === controller) {
+        runtimeTraceControllerRef.current = null;
+        setRuntimeTraceLoading(false);
+      }
+    }
+  };
   const prepare = async () => {
     if (!allowPrepare || running || preparing || runtimePrepareRef.current)
       return;
@@ -1377,6 +1405,11 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             <div className="border-b border-[#e3ece5] bg-[#f7faf7] px-5 py-3 text-sm text-[#526158]">
               Run stays independent and fast. This lens is deterministic, bounded and advisory; it does not replace execution, hidden tests or server-authoritative grading.
             </div>
+            <div className="flex flex-wrap items-center gap-3 border-b border-[#e3ece5] px-5 py-3">
+              <button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !quickAvailable} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button>
+              <span className="text-xs text-[#718077]">Available for the bounded Quick language subset; complex drafts remain static-analysis only.</span>
+              {runtimeTraceError && <span role="alert" className="text-xs font-semibold text-[#a33a2b]">{runtimeTraceError}</span>}
+            </div>
             {visualizing && <div className="px-5 py-8 text-sm font-semibold text-[#526158]" role="status">Building a visual replay off the execution path…</div>}
             {!visualizing && visualTrace && activeVisualFrame && (
               <div className="grid gap-5 p-5 lg:grid-cols-[1.1fr_0.9fr]">
@@ -1412,6 +1445,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                   {activeVisualFrame.array ? <div className="mt-4 flex flex-wrap gap-2">{activeVisualFrame.array.values.map((value, index) => <div key={`${index}-${value}`} className={`min-w-14 rounded-xl border p-2 text-center ${activeVisualFrame.array?.activeIndex === index ? "border-[#d6a553] bg-[#fff8e8]" : "border-[#dbe9df] bg-white"}`}><div className="font-mono text-xs text-[#718077]">[{index}]</div><div className="mt-1 font-mono font-black">{value}</div></div>)}</div> : <p className="mt-4 rounded-xl border border-dashed border-[#dbe9df] p-5 text-sm text-[#718077]">No memory structure is supported by this lens yet.</p>}
                   {visualTrace.causalChain.length > 0 && <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">Causal error chain</p><div className="mt-3 space-y-3">{visualTrace.causalChain.map((cause, index) => <button key={cause.id} type="button" onClick={() => { const frameIndex = visualTrace.frames.findIndex((item) => item.line === cause.line); if (frameIndex >= 0) setVisualFrameIndex(frameIndex); }} className="block w-full rounded-xl border border-[#f1d5a4] bg-[#fffaf0] p-3 text-left"><span className="text-[11px] font-black text-[#8a5a22]">{index + 1}. {cause.title}</span><span className="mt-1 block text-xs leading-5 text-[#526158]">{cause.detail}</span>{cause.line && <span className="mt-1 block font-mono text-[10px] text-[#718077]">Source line {cause.line} · {cause.evidence}</span>}</button>)}</div></div>}
                   <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718077]">Evidence</p><p className="mt-1 text-sm font-bold text-[#1f7a5c]">{visualTrace.evidence}</p><p className="mt-1 text-xs text-[#718077]">Draft hash {visualTrace.codeHash} · no AI call · no grading state changed</p></div>
+                  {runtimeVisualTrace && <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-black uppercase tracking-[0.18em] text-[#1f7a5c]">Actual runtime evidence</p><p className="mt-1 text-xs text-[#526158]">{runtimeVisualTrace.events.length} bounded events · {runtimeVisualTrace.executionMs.toFixed(1)} ms · {runtimeVisualTrace.complete ? "complete" : "truncated"}</p><div className="mt-3 max-h-52 space-y-2 overflow-y-auto">{runtimeVisualTrace.events.slice(0, 24).map((item) => <div key={item.id} className="rounded-lg border border-[#dbe9df] bg-white px-3 py-2 text-xs"><span className="font-bold text-[#1f7a5c]">{item.kind}</span><span className="ml-2 text-[#526158]">{item.label}</span>{item.payload && <span className="ml-2 font-mono text-[#718077]">{Object.entries(item.payload).map(([key, value]) => `${key}=${value}`).join(" ")}</span>}</div>)}</div></div>}
                 </div>
               </div>
             )}

@@ -2,6 +2,7 @@ import { buildFunctionProgram, functionOutputMatches, parseFunctionContract, sup
 import type { FunctionContract } from "./browserFunctionHarness";
 import {prepareQuickFrame,releaseQuickFrame,runQuick} from "./quickPractice";
 import {normalizeBrowserObservation,normalizeRuntimePhase,runtimeProfile,canCompareObservation} from "../utils/runtimeEvidence.mjs";
+import type { CompilerRuntimeTrace } from "./compilerVisualization";
 // Practice-only execution. Never use this result as assessment evidence.
 export type BrowserLanguage = "c" | "cpp" | "python" | "java";
 export type PracticeResult = {
@@ -14,6 +15,7 @@ export type RuntimeProgress = { loaded: number; total: number; cached?: boolean 
 export type RuntimePhase = "connecting" | "downloading" | "verifying" | "initializing" | "compiling" | "executing" | "completed" | "cancelled" | "failed";
 export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initializationCount: number; primed?: boolean };
 export type RuntimeProfile = { language: BrowserLanguage; phases: Record<string, number> };
+export type BrowserVisualRuntimeTrace = CompilerRuntimeTrace & { language: BrowserLanguage };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
@@ -41,6 +43,15 @@ export function canBackgroundCompile() {
 }
 export function browserCompilerEnabled(language: string) {
   return supportsBrowserLanguage(language) && import.meta.env.VITE_BROWSER_COMPILER_ENABLED === "true";
+}
+export async function runBrowserVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
+  if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
+  if (import.meta.env.VITE_BOUNTYFORGE_QUICK !== "true") throw new Error("Runtime visual evidence is not enabled for this build.");
+  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const raw = await runQuick(origin, language, code, stdin, signal, true);
+  const trace = (raw as { trace?: CompilerRuntimeTrace } | null)?.trace;
+  if (!trace || trace.evidence !== "runtime-trace") throw new Error("This program is outside the bounded runtime-trace capability.");
+  return { ...trace, language };
 }
 // Conservative entrypoint check for LeetCode-style function-only templates.
 export function isStandaloneProgram(language: string, code: string): boolean {

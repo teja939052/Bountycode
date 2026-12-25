@@ -40,7 +40,7 @@ addEventListener("message",({source,origin,data:m})=>{
   active={id:m.id,origin,timer:setTimeout(()=>finish(null),1800)};
   try {
     prepare();
-    worker.postMessage({language:m.language,code:m.code,stdin:m.stdin});
+    worker.postMessage({language:m.language,code:m.code,stdin:m.stdin,trace:m.trace === true});
   } catch { finish(null); }
 });
 addEventListener("pagehide",drop);
