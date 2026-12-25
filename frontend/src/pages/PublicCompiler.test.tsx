@@ -107,8 +107,7 @@ describe("public compiler execution lifecycle", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open BountyForge visual lens" }));
     await act(async () => new Promise((resolve) => setTimeout(resolve, 5)));
     fireEvent.click(screen.getByRole("button", { name: "Capture actual runtime trace" }));
-    await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
-    expect(screen.getByText("Step 1 / 2")).toBeInTheDocument();
+    expect(await screen.findByText("Step 1 / 2")).toBeInTheDocument();
     expect(screen.getByText("constant instruction")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Next runtime event" }));
     expect(screen.getByText("Step 2 / 2")).toBeInTheDocument();
