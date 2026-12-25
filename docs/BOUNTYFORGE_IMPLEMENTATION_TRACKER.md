@@ -48,7 +48,7 @@ Browser artifact round-trip against the rebuilt local package used the real isol
 
 ## Release blockers
 
-1. Add language-specific Full-runtime instrumentation and source mapping with execution-parity tests before expanding `runtime-trace` beyond the bounded Quick subset.
+1. Add language-specific Full-runtime instrumentation and source mapping for the native C/C++ and Java engines, with execution-parity tests, before expanding `runtime-trace` beyond the bounded Quick subset.
 2. Replace the bounded syntax map with independently tested parser adapters; unsupported constructs must remain explicit.
 3. Verify the sanitized telemetry contract against the deployed database and add cache-hit, worker-failure and unsupported-construct aggregation.
 4. Connect evidence to the canonical repair/mastery services without allowing visual completion or assisted correction to award mastery.
