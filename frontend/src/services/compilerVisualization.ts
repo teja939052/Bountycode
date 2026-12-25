@@ -71,7 +71,7 @@ export type CompilerVisualRequest = {
 const MAX_SOURCE = 120_000;
 const MAX_FRAMES = 40;
 
-function hashSource(source: string): string {
+export function compilerVisualCodeHash(source: string): string {
   // Fast, deterministic cache key. This is an identity for the visual lens,
   // not a security or grading hash.
   let hash = 2166136261;
@@ -195,7 +195,7 @@ function buildArrayLoopTrace(request: CompilerVisualRequest, source: string, cod
 
 export function buildCompilerVisualTrace(request: CompilerVisualRequest): CompilerVisualTrace {
   const source = request.source.slice(0, MAX_SOURCE);
-  const codeHash = hashSource(source);
+  const codeHash = compilerVisualCodeHash(source);
   const runId = request.runId ?? `visual-${codeHash}`;
   const structuralIssue = detectUnbalancedBraces(source, request.language);
   const syntaxNodes = buildSyntaxMap(source, request.language);

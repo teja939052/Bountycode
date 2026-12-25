@@ -63,8 +63,10 @@ import { getAuthToken } from "../services/api/request";
 import { hasSupabaseSession } from "../services/auth/supabaseClient";
 import {
   analyzeCompilerVisualTrace,
+  compilerVisualCodeHash,
   type CompilerVisualTrace,
 } from "../services/compilerVisualization";
+import { getCachedVisualTrace, putCachedVisualTrace } from "../services/compilerVisualCache";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = {
@@ -376,15 +378,15 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     const controller = new AbortController();
     visualControllerRef.current = controller;
     setVisualizing(true);
-    void analyzeCompilerVisualTrace(
-      { language, source: code },
-      controller.signal,
-    )
+    const codeHash = compilerVisualCodeHash(code);
+    void getCachedVisualTrace("guest-public-compiler", language, codeHash)
+      .then((cached) => cached ?? analyzeCompilerVisualTrace({ language, source: code }, controller.signal))
       .then((trace) => {
         if (controller.signal.aborted) return;
         setVisualTrace(trace);
         setVisualFrameIndex(0);
         setVisualPlaying(false);
+        void putCachedVisualTrace("guest-public-compiler", trace);
       })
       .catch((analysisError) => {
         if (!controller.signal.aborted)
