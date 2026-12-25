@@ -6,15 +6,36 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from bountyops_execution import Limits
 from bountyops_sandbox import (
     BWRAP, CandidateSandbox, SandboxResult, SYSCALLS, _argv, _filter, _runtime,
+    _ENV_PROBE,
 )
 
 
 class SandboxPolicyTests(unittest.TestCase):
+    def test_probe_requires_sandbox_local_environment_values(self):
+        expected = dict(HOME="/work", TMPDIR="/work", PWD="/work",
+                        PATH="/usr/bin", LANG="C", LC_ALL="C")
+        for env in (expected, dict(expected, LC_CTYPE="C.UTF-8")):
+            exec(_ENV_PROBE, {"os": SimpleNamespace(environ=env)})
+        for env in (dict(expected, PWD="/home/secret"),
+                    dict(expected, RENDER_API_KEY="fake"),
+                    dict(expected, HOME="/root"),
+                    dict(expected, PATH="/host/bin"),
+                    dict(expected, LC_CTYPE="bad"),
+                    {key: value for key, value in expected.items() if key != "PWD"}):
+            with self.subTest(env=env), self.assertRaises(AssertionError):
+                exec(_ENV_PROBE, {"os": SimpleNamespace(environ=env)})
+
+    def test_bubblewrap_sets_pwd_to_sandbox_directory(self):
+        args = _argv(("/usr/bin/python3.12", "/usr/lib/python3.12"), 7, "pass", Limits())
+        env = {args[i+1]: args[i+2] for i, x in enumerate(args) if x == "--setenv"}
+        self.assertEqual(env["PWD"], "/work")
+
     def test_disabled_by_default_no_probe_or_execution(self):
         sandbox = CandidateSandbox()
         with patch.object(sandbox, "_execute") as execute:
@@ -87,7 +108,7 @@ class SandboxPolicyTests(unittest.TestCase):
                      "--die-with-parent", "--new-session", "--clearenv",
                      "--cap-drop", "--remount-ro", "--seccomp"):
             self.assertIn(flag, args)
-        for flag in ("--share-net", "--unshare-user-try", "--not-a-security-boundary",
+        for flag in ("--share-net", "--unshare-user-try", "--not-a-security-boundary", "--as-pid-1",
                      "--bind", "--dev-bind", "--proc", "--dev"):
             self.assertNotIn(flag, args)
 
@@ -109,8 +130,12 @@ class SandboxPolicyTests(unittest.TestCase):
     def test_syscall_policy_excludes_dangerous_operations(self):
         for call in ("socket", "socketpair", "clone", "clone3", "fork", "vfork",
                      "mount", "unshare", "setns", "ptrace", "bpf", "keyctl",
-                     "io_uring_setup", "process_vm_readv", "process_vm_writev"):
+                     "io_uring_setup", "process_vm_readv", "process_vm_writev",
+                     "kill", "tkill", "tgkill", "pidfd_send_signal"):
             self.assertNotIn(call, SYSCALLS)
+
+    def test_pid_namespace_reaper_can_wait(self):
+        self.assertIn("wait4", SYSCALLS)
 
     def test_missing_runtime_fails_closed(self):
         sandbox = CandidateSandbox(enabled=True)
@@ -162,6 +187,10 @@ except PermissionError: pass
 else:
     if pid==0: os._exit(1)
     raise AssertionError('fork allowed')
+try:
+    os.wait4(-1, 0)
+except ChildProcessError: pass
+else: raise AssertionError('unexpected child process')
 print(sum(range(10)))
 """
         result = subprocess.run([sys.executable, "-I", "-S", "-c", fixture,
@@ -222,6 +251,11 @@ print('blocked')
         sandbox = CandidateSandbox(enabled=True, limits=Limits(wall_seconds=.3))
         result = sandbox.run("import time; time.sleep(30)")
         self.assertEqual(result.status, "TIMED_OUT", result.stderr)
+
+    def test_reaper_propagates_candidate_exit_status(self):
+        result = self.sandbox.run("raise SystemExit(7)")
+        self.assertEqual(result.status, "FAILED", result.stderr)
+        self.assertEqual(result.returncode, 7)
 
     def test_candidate_output_limit(self):
         sandbox = CandidateSandbox(enabled=True, limits=Limits(output_bytes=64))

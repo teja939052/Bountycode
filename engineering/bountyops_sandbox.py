@@ -28,6 +28,10 @@ SCRATCH_BYTES = 8 * 1024 * 1024
 # Default-deny native x86_64 filter; no networking, process creation, ptrace,
 # mount, namespace, io_uring, BPF, keyring, or privilege-changing syscalls.
 # execve is required for Bubblewrap to start the interpreter.
+# Bubblewrap also applies this filter to its PID-namespace reaper.
+# glibc wait() uses wait4 on x86_64; permit reaping existing children,
+# not creating or signalling processes. The candidate's other restrictions
+# and the PID-1 reaper must remain in place.
 SYSCALLS = (
     "read", "write", "readv", "writev", "close", "openat", "newfstatat",
     "fstat", "stat", "lstat", "statx", "lseek", "pread64", "pwrite64",
@@ -43,8 +47,18 @@ SYSCALLS = (
     "poll", "ppoll", "select", "pselect6", "sched_yield", "sched_getaffinity",
     "mkdir", "mkdirat", "rmdir", "unlink", "unlinkat", "rename", "renameat",
     "renameat2", "ftruncate", "truncate", "fsync", "fdatasync", "umask",
-    "getrusage", "times", "execve", "exit", "exit_group",
+    "getrusage", "times", "wait4", "execve", "exit", "exit_group",
 )
+
+# Bubblewrap sets PWD inside the sandbox even with --clearenv. Bind it
+# to the sandbox directory, and require fixed values rather than only names.
+_ENV_PROBE = """
+expected_env = {'HOME': '/work', 'TMPDIR': '/work', 'PWD': '/work',
+                'PATH': '/usr/bin', 'LANG': 'C', 'LC_ALL': 'C'}
+assert set(os.environ) <= set(expected_env) | {'LC_CTYPE'}, 'unexpected environment key'
+assert all(os.environ.get(k) == v for k, v in expected_env.items()), 'unexpected environment value'
+assert os.environ.get('LC_CTYPE', 'C') in ('C', 'C.UTF-8', 'C.utf8'), 'unexpected locale'
+"""
 
 _PROBE = """
 import os, socket, errno, resource
@@ -58,7 +72,7 @@ for fd in range(3,32):
         assert e.errno == errno.EBADF
     else:
         raise AssertionError('unexpected inherited descriptor')
-assert set(os.environ) <= {'HOME','TMPDIR','PATH','LANG','LC_ALL','LC_CTYPE'}
+""" + _ENV_PROBE + """
 for p in ('/home', '/root', '/etc', '/proc', '/sys', '/run', '/workspace'):
     assert not os.path.exists(p), p
 assert sorted(os.listdir('/')) == ['lib','lib64','usr','work']
@@ -92,6 +106,12 @@ else:
     if pid == 0:
         os._exit(1)
     raise AssertionError('fork allowed')
+try:
+    os.wait4(-1, 0)
+except ChildProcessError:
+    pass
+else:
+    raise AssertionError('unexpected child process')
 print('BOUNTYOPS_ISOLATION_PROBE_OK')
 """
 # statvfs is needed by the trusted probe and harmless for mounted filesystems.
@@ -181,6 +201,7 @@ def _argv(runtime, filter_fd, source, limits):
         "--unshare-ipc", "--unshare-uts", "--disable-userns",
         "--die-with-parent", "--new-session", "--cap-drop", "ALL",
         "--clearenv", "--setenv", "HOME", "/work", "--setenv", "TMPDIR", "/work",
+        "--setenv", "PWD", "/work",
         "--setenv", "LANG", "C", "--setenv", "LC_ALL", "C",
         "--setenv", "PATH", "/usr/bin",
         "--ro-bind", binary, "/usr/bin/python3",
