@@ -14,7 +14,8 @@ from bountyops_repository import Candidate, sha
 from bountyops_sandbox import CandidateSandbox, SandboxResult
 from bountyops_workspace import CandidateWorkspace, WorkspaceError
 
-SCHEMA=1; VERSION="python-repository-functions-v1"
+SCHEMA=1; VERSION="python-repository-functions-v2"
+EXCEPTION_TYPES=frozenset({"ValueError","TypeError","KeyError","IndexError","ZeroDivisionError","RuntimeError","OverflowError"})
 MAX_MODULES=8; MAX_CASES=32; MAX_JSON=16384; MAX_WRAPPER=32768
 PATH=re.compile(r"[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\.py$")
 NAME=re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,63}$")
@@ -38,11 +39,14 @@ class RepositoryModule:
 @dataclass(frozen=True)
 class FunctionCase:
     module:str; function:str; args_json:bytes; expected_json:bytes
+    outcome_mode:str="return"
     def __post_init__(self):
         if type(self.module) is not str or not MODULE.fullmatch(self.module) or type(self.function) is not str or not NAME.fullmatch(self.function):
             raise ValueError("Invalid trusted function case")
         if type(_json(self.args_json)) is not list: raise ValueError("Function arguments must be a JSON array")
-        _json(self.expected_json)
+        expected=_json(self.expected_json)
+        if self.outcome_mode not in ("return","exception") or (self.outcome_mode=="exception" and (type(expected) is not str or expected not in EXCEPTION_TYPES)):
+            raise ValueError("Invalid trusted outcome contract")
 
 @dataclass(frozen=True)
 class RepositoryPythonPlan:
@@ -59,12 +63,29 @@ class RepositoryPythonPlan:
     def sha256(self):
         return digest(canonical({"schema":SCHEMA,"check_id":self.check_id,
             "modules":[{"module":x.module,"path":x.path} for x in self.modules],
-            "cases":[{"module":x.module,"function":x.function,"args_sha256":sha(x.args_json),"expected_sha256":sha(x.expected_json)} for x in self.cases]}))
+            "cases":[{"module":x.module,"function":x.function,"args_sha256":sha(x.args_json),"expected_sha256":sha(x.expected_json),**({"outcome_mode":x.outcome_mode} if x.outcome_mode!="return" else {})} for x in self.cases]}))
 
 def _wrapper(sources,case):
     payload={name:base64.b64encode(data).decode("ascii") for name,data in sources.items()}
     args=base64.b64encode(case.args_json).decode("ascii")
-    return """import base64,importlib.abc,importlib.util,json,sys\n_S=%r\nclass _F(importlib.abc.MetaPathFinder,importlib.abc.Loader):\n def find_spec(self,fullname,path=None,target=None): return importlib.util.spec_from_loader(fullname,self) if fullname in _S else None\n def create_module(self,spec): return None\n def exec_module(self,module):\n  raw=base64.b64decode(_S[module.__name__]); exec(compile(raw,module.__name__.replace('.','/')+'.py','exec'),module.__dict__)\nsys.meta_path.insert(0,_F())\n_a=json.loads(base64.b64decode(%r).decode('utf-8'))\n_m=__import__(%r,fromlist=['*']); _f=getattr(_m,%r); _r=_f(*_a)\nsys.stdout.write(json.dumps(_r,sort_keys=True,separators=(',',':'),ensure_ascii=True)+'\\n')\n"""%(payload,args,case.module,case.function)
+    prefix="""import base64,importlib.abc,importlib.util,json,sys\n_S=%r\nclass _F(importlib.abc.MetaPathFinder,importlib.abc.Loader):\n def find_spec(self,fullname,path=None,target=None): return importlib.util.spec_from_loader(fullname,self) if fullname in _S else None\n def create_module(self,spec): return None\n def exec_module(self,module):\n  raw=base64.b64decode(_S[module.__name__]); exec(compile(raw,module.__name__.replace('.','/')+'.py','exec'),module.__dict__)\nsys.meta_path.insert(0,_F())\n_a=json.loads(base64.b64decode(%r).decode('utf-8'))\n_m=__import__(%r,fromlist=['*']); _f=getattr(_m,%r)\n"""%(payload,args,case.module,case.function)
+    if case.outcome_mode=="return":return prefix+"_r=_f(*_a)\nsys.stdout.write(json.dumps(_r,sort_keys=True,separators=(',',':'),ensure_ascii=True)+'\\n')\n"
+    # Snapshot real builtin exception identities before loading candidate modules.
+    # No expected exception identity or value is included in the wrapper.
+    prefix=prefix.replace("import base64,importlib.abc,importlib.util,json,sys\n","import base64,importlib.abc,importlib.util,json,sys,builtins\n_E=Exception\n_T=type\n_types={getattr(builtins,n):n for n in "+repr(tuple(sorted(EXCEPTION_TYPES)))+"}\n")
+    return prefix+"""try:
+ _f(*_a)
+except _E as _e:
+ _r={'kind':'raised','type':_types.get(_T(_e),'other')}
+else:
+ _r={'kind':'returned'}
+sys.stdout.write(json.dumps(_r,sort_keys=True,separators=(',',':'),ensure_ascii=True)+'\\n')
+"""
+
+def _expected_stdout(case):
+    if case.outcome_mode=="return":return case.expected_json+b"\n"
+    return canonical({"kind":"raised","type":_json(case.expected_json)})+b"\n"
+
 
 class ReceiptBoundRepositoryPythonExecutor:
     def __init__(self,key,*,catalog=None,sandbox=None):
@@ -97,7 +118,7 @@ class ReceiptBoundRepositoryPythonExecutor:
                     detail=digest(canonical({"case":i,"sandbox_status":result.status,"returncode":result.returncode,"stdout_sha256":sha(result.stdout),"stderr_sha256":sha(result.stderr),"wrapper_sha256":sha(wrapped.encode())}))
                     cs="PASS"
                     if result.status in {"BLOCKED","UNAVAILABLE","TIMED_OUT","OUTPUT_LIMIT"}: cs="BLOCKED"
-                    elif result.status!="EXECUTED" or result.returncode!=0 or result.stderr or result.stdout!=case.expected_json+b"\n": cs="FAIL"
+                    elif result.status!="EXECUTED" or result.returncode!=0 or result.stderr or result.stdout!=_expected_stdout(case): cs="FAIL"
                     records.append({"index":i,"status":cs,"detail_sha256":detail})
                     if cs!="PASS": status="BLOCKED" if cs=="BLOCKED" else "FAIL"; reason="sandbox_execution_unavailable" if cs=="BLOCKED" else "trusted_function_case_failed"; break
             except (WorkspaceError,UnicodeError,ValueError,StopIteration): status,reason="BLOCKED","workspace_module_unavailable"

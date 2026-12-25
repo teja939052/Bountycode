@@ -52,18 +52,21 @@ def _validate_fixtures():
 _validate_fixtures()
 
 class FrozenRepairExecutor:
- def __init__(self,*,sandbox=None,max_candidates=16,max_attempts=4):
+ _suite_id="frozen.repair.046"
+ def __init__(self,*,sandbox=None,max_candidates=16,max_attempts=4,ordering="legacy-v1"):
   if sandbox is None:sandbox=CandidateSandbox(enabled=True)
   if type(sandbox) is not CandidateSandbox or type(max_candidates) is not int or not 1<=max_candidates<=32 or type(max_attempts) is not int or not 1<=max_attempts<=4:raise ValueError('Trusted execution configuration required')
   self.sandbox=sandbox;self.catalog=_catalog();self.executor=ReceiptBoundRepositoryPythonExecutor(KEYS['exec'],catalog=self.catalog,sandbox=sandbox)
   registry=TrustedAdapterRegistry(self.catalog);dispatcher=TrustedAdapterDispatcher(KEYS['dispatch'],registry=registry,capabilities=CapabilitySnapshot(('sandbox.python',)),repository_python_executor=self.executor)
-  self.chain=TrustedRepositoryVerificationChain(KEYS['chain'],dispatcher=dispatcher);self.diagnoser=TrustedFailureDiagnoser(KEYS['diagnosis'],chain=self.chain,executor=self.executor);self.proposer=BoundedRepairProposer(KEYS['proposal'],diagnoser=self.diagnoser);self.loop=AutonomousRepairLoop(KEYS['loop'],proposer=self.proposer,chain=self.chain,max_attempts=max_attempts);self.generator=DiagnosisBoundRepairGenerator(KEYS['generator'],diagnoser=self.diagnoser,max_candidates=max_candidates);self.generalization=RepairGeneralizationController(KEYS['report'],cases=CORPUS)
+  self.chain=TrustedRepositoryVerificationChain(KEYS['chain'],dispatcher=dispatcher);self.diagnoser=TrustedFailureDiagnoser(KEYS['diagnosis'],chain=self.chain,executor=self.executor);self.proposer=BoundedRepairProposer(KEYS['proposal'],diagnoser=self.diagnoser);self.loop=AutonomousRepairLoop(KEYS['loop'],proposer=self.proposer,chain=self.chain,max_attempts=max_attempts);self.generator=DiagnosisBoundRepairGenerator(KEYS['generator'],diagnoser=self.diagnoser,max_candidates=max_candidates,ordering=ordering);self.generalization=RepairGeneralizationController(KEYS['report'],cases=CORPUS)
  def _blocked_all(self,reason):return tuple(GeneralizationResult(x.case_id,'BLOCKED',False,False,False,False,0,reason) for x in CORPUS)
  def run(self,*,now=100):
   probe=self.sandbox.probe()
   if probe.status!='ISOLATION_PROBE_PASSED':
    results=self._blocked_all('ISOLATION_UNAVAILABLE');return results,self.generalization.report(results)
   results=tuple(self._run_case(f,now=now) for f in FIXTURES);return results,self.generalization.report(results)
+ def _plan(self,f):
+  modules=tuple(RepositoryModule(m,p) for m,p in sorted(f.modules));return RepositoryPythonPlan("behavior.python.tests",modules,(FunctionCase(f.module,f.function,f.args,f.expected),))
  def _run_case(self,f,*,now):
   reproduced=diagnosed=generated=verified=False;attempts=0
   try:
@@ -73,7 +76,7 @@ class FrozenRepairExecutor:
     subprocess.run(['git','-C',str(rp),'add','.'],check=True);subprocess.run(['git','-C',str(rp),'commit','-qm','frozen baseline'],check=True)
     repo=Repository(rp);commit=subprocess.check_output(['git','-C',str(rp),'rev-parse','HEAD'],text=True).strip();policy=FilePolicy(tuple(sorted(x[0] for x in f.files)));snap={x.path:x for x in repo.inspect(commit,policy).files}
     changes=[{'path':p,'before_sha256':snap[p].sha256,'replacement':text} for p,text in f.defective_changes];source=repo.create(commit,policy,canonical({'schema':1,'changes':changes}));parent=root/'work';parent.mkdir(mode=0o700)
-    modules=tuple(RepositoryModule(m,p) for m,p in sorted(f.modules));plan=RepositoryPythonPlan('behavior.python.tests',modules,(FunctionCase(f.module,f.function,f.args,f.expected),));suite=TrustedRepositorySuite('frozen.repair.046',(plan,))
+    plan=self._plan(f);suite=TrustedRepositorySuite(self._suite_id,(plan,))
     with CandidateWorkspace(repo,commit,policy,source,parent) as ws:
      failed=self.chain.execute(ws,source,suite,issued_at=now);fr=self.chain.inspect(ws,source,suite,failed,now=now)
      if fr is None:return GeneralizationResult(f.case_id,'BLOCKED',False,False,False,False,0,'UNTRUSTED_BASELINE_EVIDENCE')

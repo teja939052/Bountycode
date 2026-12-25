@@ -50,11 +50,51 @@ def _variants(node):
   for cls,label in ops:
    if not isinstance(node.ops[0],cls):yield label,lambda n,cls=cls:ast.Compare(left=n.left,ops=[cls()],comparators=n.comparators)
 
+def _fair_mutations(text,symbol):
+ """Round-robin mutation families; preserve AST preorder indices."""
+ nodes=[]
+ class Visitor(ast.NodeVisitor):
+  inside=False
+  def visit_FunctionDef(self,n):
+   old=self.inside;self.inside=old or n.name==symbol;self.generic_visit(n);self.inside=old
+  visit_AsyncFunctionDef=visit_FunctionDef
+  def generic_visit(self,n):
+   if self.inside and _Mutator._eligible(n):nodes.append(n)
+   super().generic_visit(n)
+ Visitor().visit(ast.parse(text))
+ # Boundary comparisons and literal perturbations precede broad operator search.
+ def priority(pair):
+  n=pair[1]
+  return 0 if isinstance(n,ast.Compare) else 1 if isinstance(n,ast.Constant) else 2
+ streams=[(i,iter(_variants(n))) for i,n in sorted(enumerate(nodes),key=priority)]
+ while streams:
+  remaining=[]
+  for i,it in streams:
+   item=next(it,None)
+   if item is None:continue
+   label,repl=item;t=ast.parse(text);m=_Mutator(symbol,i,repl);t=m.visit(t);ast.fix_missing_locations(t)
+   if m.changed:yield label,t
+   remaining.append((i,it))
+  streams=remaining
+ for sv in structural_variants(ast.parse(text),symbol):yield sv.label,sv.tree
+
+def _round_robin(streams):
+ streams=list(map(iter,streams))
+ while streams:
+  remaining=[]
+  for it in streams:
+   try:item=next(it)
+   except StopIteration:continue
+   yield item
+   remaining.append(it)
+  streams=remaining
+
 class DiagnosisBoundRepairGenerator:
- def __init__(self,key,*,diagnoser,max_candidates=8):
+ def __init__(self,key,*,diagnoser,max_candidates=8,ordering="fair-v2"):
   if type(key) is not bytes or len(key)<32 or type(diagnoser) is not TrustedFailureDiagnoser or type(max_candidates) is not int or not 1<=max_candidates<=32:raise ValueError('Trusted repair generator inputs required')
-  self._key=key;self._diagnoser=diagnoser;self.max_candidates=max_candidates
-  self.policy_sha256=digest(canonical({'schema':1,'version':'diagnosis-bound-generator-v1','diagnosis_policy':diagnoser._policy,'language':'python','operators':['integer','binary','compare','structural','exception-guard'],'max_candidates':max_candidates,'expected_outputs_visible':False,'verification':False,'acceptance':False,'release_authority':False}))
+  if ordering not in ("legacy-v1","fair-v2"):raise ValueError("Unknown repair ordering")
+  self._key=key;self._diagnoser=diagnoser;self.max_candidates=max_candidates;self.ordering=ordering
+  self.policy_sha256=digest(canonical({'schema':1,'version':'diagnosis-bound-generator-v1' if ordering=='legacy-v1' else 'diagnosis-bound-generator-v2','diagnosis_policy':diagnoser._policy,'language':'python','operators':['integer','binary','compare','structural','exception-guard'],'max_candidates':max_candidates,'expected_outputs_visible':False,'verification':False,'acceptance':False,'release_authority':False}))
  def generate(self,repository,workspace,source_candidate,suite,source_suite,diagnosis,*,now=None):
   stamp=int(time.time()) if now is None else now
   if type(repository) is not Repository or type(workspace) is not CandidateWorkspace or type(source_candidate) is not Candidate or type(suite) is not TrustedRepositorySuite or type(source_suite) is not RepositorySuiteBundle or type(diagnosis) is not DiagnosisBundle:raise ValueError('Trusted generation evidence required')
@@ -63,6 +103,21 @@ class DiagnosisBoundRepairGenerator:
   module_paths={m.module:m.path for p in suite.plans for m in p.modules};base={f.path:f for f in repository.inspect(workspace.receipt.commit,FilePolicy(tuple(sorted(set(module_paths.values()))))).files}
   out=[];seen=set()
   hypotheses=dr['hypotheses']
+  if self.ordering=="fair-v2":
+   def stream(h):
+    module,symbol=h['module'],h['symbol'];path=module_paths.get(module)
+    if symbol=='<module>' or path is None or path not in base:return
+    try:text=workspace.read_verified(path).decode('utf-8');ast.parse(text)
+    except (ValueError,UnicodeError,SyntaxError):return
+    for label,t in _fair_mutations(text,symbol):
+     replacement=ast.unparse(t)+'\n'
+     draft=canonical({'schema':1,'changes':[{'path':path,'before_sha256':base[path].sha256,'replacement':replacement}]})
+     yield GeneratedRepair(draft,hashlib.sha256(draft).hexdigest(),label,module,symbol,False)
+   for item in _round_robin(stream(h) for h in hypotheses):
+    if item.sha256 in seen:continue
+    seen.add(item.sha256);out.append(item)
+    if len(out)>=self.max_candidates:break
+   return tuple(out)
   per_hypothesis=max(1,self.max_candidates//max(1,len(hypotheses)))
   for h in hypotheses:
    hstart=len(out);module,symbol=h['module'],h['symbol'];path=module_paths.get(module)

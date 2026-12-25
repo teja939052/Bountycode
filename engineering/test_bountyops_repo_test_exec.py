@@ -35,6 +35,20 @@ class RepositoryPythonExecutionTests(unittest.TestCase):
  def test_complete_receipt_bound_plan_can_pass(self):
   with self.ws() as ws, patch.object(self.sandbox,'run',side_effect=[SandboxResult('EXECUTED',b'12\n',returncode=0),SandboxResult('EXECUTED',b'9\n',returncode=0)]):
    b=self.ex().execute(ws,self.candidate,self.plan,issued_at=100); self.assertEqual(b.status,'PASS'); self.assertEqual(self.ex().evaluate(ws,self.candidate,self.plan,b,now=100),'PASS')
+ def test_exception_contract_receipt_bound_and_distinct_from_return(self):
+  c=FunctionCase('app','calc',b'[3]',b'"ValueError"',"exception")
+  plan=RepositoryPythonPlan(self.plan.check_id,self.plan.modules,(c,))
+  returned=RepositoryPythonPlan(self.plan.check_id,self.plan.modules,(replace(c,outcome_mode="return"),))
+  with self.ws() as ws, patch.object(self.sandbox,'run',return_value=SandboxResult('EXECUTED',b'{"kind":"raised","type":"ValueError"}\n',returncode=0)):
+   ex=self.ex();b=ex.execute(ws,self.candidate,plan,issued_at=100)
+   self.assertEqual(ex.evaluate(ws,self.candidate,plan,b,now=100),'PASS')
+   self.assertEqual(ex.evaluate(ws,self.candidate,returned,b,now=100),'BLOCKED')
+ def test_exception_wrong_outcome_fails_closed(self):
+  c=FunctionCase('app','calc',b'[3]',b'"ValueError"',"exception")
+  plan=RepositoryPythonPlan(self.plan.check_id,self.plan.modules,(c,))
+  for raw in (b'{"kind":"returned"}\n',b'{"kind":"raised","type":"TypeError"}\n',b'"ValueError"\n'):
+   with self.subTest(raw=raw),self.ws() as ws,patch.object(self.sandbox,'run',return_value=SandboxResult('EXECUTED',raw,returncode=0)):
+    self.assertEqual(self.ex().execute(ws,self.candidate,plan,issued_at=100).status,'FAIL')
  def test_wrong_result_fails(self):
   with self.ws() as ws, patch.object(self.sandbox,'run',return_value=SandboxResult('EXECUTED',b'11\n',returncode=0)):
    self.assertEqual(self.ex().execute(ws,self.candidate,self.plan,issued_at=100).status,'FAIL')
