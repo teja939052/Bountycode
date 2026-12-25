@@ -201,7 +201,10 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       precompileTimerRef.current = undefined;
       if (abortRef.current || !canBackgroundCompile()) {
         precompileRef.current = null;
-        setPrepareMessage(abortRef.current ? "" : "Draft preparation deferred. Run code when ready.");
+        setPrepareMessage(abortRef.current ? "" :
+          runtimeReadyLanguage === language
+            ? meta.name + " runtime ready. Draft preparation is deferred on this device."
+            : "Draft preparation deferred. Run code when ready.");
         return;
       }
       void precompileBrowserCode(language, code, controller.signal, ({loaded,total}) => {
