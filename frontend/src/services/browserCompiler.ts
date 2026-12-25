@@ -5,7 +5,7 @@ import {normalizeBrowserObservation,normalizeRuntimePhase,runtimeProfile,canComp
 // Practice-only execution. Never use this result as assessment evidence.
 export type BrowserLanguage = "c" | "cpp" | "python" | "java";
 export type PracticeResult = {
-  engine?: "quick" | "full";
+  engine?: "quick" | "full" | "server";
   success: boolean; stdout: string; stderr: string; compile_error?: string;
   exit_code: number; execution_time: number; output_truncated?:boolean; source: "browser-practice"; verified: false;
 };

@@ -8,6 +8,7 @@ let chunkRuntimePromise;
 let runtimeCachePromise;
 let runtimeProgress;
 let pyodidePromise;
+let pythonRuns = 0;
 let browserCcPromise;
 let wasiPromise;
 const preparedNative = new Set();
@@ -235,7 +236,8 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       const primed = Boolean(pyodidePromise);
       const py = await initializePython();
       profile.phases.runtimeInitializationMs = Math.round(performance.now() - initStart);
-      send({type:"runtime-metrics", language, primed, reused:false, initializationCount:1});
+      const reused = primed || pythonRuns > 0;
+      send({type:"runtime-metrics", language, primed, reused, initializationCount:reused ? 0 : 1});
       const bytes = new TextEncoder().encode(stdin);
       let offset = 0;
       py.setStdin({read(buffer) {
@@ -252,12 +254,18 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       }
       running = true; send({type:"phase", phase:"executing"}); send({type:"running"});
       try {
-        // Compile explicitly, then execute in fresh Python globals.
+        // Compile explicitly, then execute in a fresh Python globals mapping.
+        // The Pyodide instance is retained, but student names are not stored
+        // in py.globals. A timeout or worker fault still destroys the worker.
         py.globals.set("__bf_source", code);
         const compiled = py.runPython("compile(__bf_source, '<student>', 'exec')");
         py.globals.set("__bf_compiled", compiled);
         try { await py.runPythonAsync("exec(__bf_compiled, {'__name__': '__main__'})"); }
-        finally { compiled.destroy(); }
+        finally {
+          compiled.destroy();
+          try { py.globals.delete("__bf_compiled"); py.globals.delete("__bf_source"); } catch { /* best effort */ }
+        }
+        pythonRuns += 1;
         append("stdout",out.decode()); append("stderr",err.decode()); result(0);
       } catch(error) {
         const message = String(error);

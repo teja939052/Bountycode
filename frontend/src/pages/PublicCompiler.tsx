@@ -10,6 +10,9 @@ import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, 
 import { canBackgroundCompile, warmQuickPractice } from "../services/browserCompiler";
 import { usePythonWarmup } from "../hooks/usePythonWarmup";
 import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
+import { compilerApi } from "../services/api/coding";
+import { getAuthToken } from "../services/api/request";
+import { hasSupabaseSession } from "../services/auth/supabaseClient";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = { title: string; description: string; code: string; stdin: string };
@@ -58,6 +61,11 @@ function setCanonical(href: string) {
 function readDraft(key: string, fallback: string) { try { const value = localStorage.getItem(key); return value === null ? fallback : value; } catch { return fallback; } }
 function writeDraft(key: string, value: string) { try { localStorage.setItem(key, value); } catch { /* private browsing and full storage are valid guest states */ } }
 function removeDraft(key: string) { try { localStorage.removeItem(key); } catch { /* best effort */ } }
+function hasServerCompilerSession() { return Boolean(getAuthToken()) || hasSupabaseSession(); }
+function isMeteredConnection() {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return connection?.saveData === true || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+}
 
 export default function PublicCompiler() {
   const rawLanguage = useMatch("/compiler/:language/*")?.params.language;
@@ -98,6 +106,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [editor, setEditor] = useState<any>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const browserRunAbortRef = useRef<AbortController | null>(null);
   const runtimePrepareRef = useRef<AbortController | null>(null);
   const javaPrepareRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
@@ -126,6 +135,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       flush();
       executionRef.current += 1;
       abortRef.current?.abort();
+      browserRunAbortRef.current?.abort();
       runtimePrepareRef.current?.abort();
       javaPrepareRef.current?.abort();
       precompileRef.current?.abort();
@@ -293,18 +303,66 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     }
     if (!runtimePrepareRef.current) setPrepareMessage("");
     const executionId = ++executionRef.current;
+    const runStarted = performance.now();
     const controller = new AbortController(); abortRef.current = controller;
+    const browserController = new AbortController();
+    browserRunAbortRef.current = browserController;
+    controller.signal.addEventListener("abort", () => browserController.abort(), {once:true});
     setPreparing(false); setRunning(true); setOutput(""); setError(""); setProgress(null); setRuntimeMetrics(null); setRuntimeProfile(null); setPhase("connecting");
     try {
       setLastEngine("");
-      const result = await runBrowserCode(language, code, stdin, controller.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); }, quick);
+      const browserRun = runBrowserCode(language, code, stdin, browserController.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); }, quick);
+      const useServerFallback = !quick && (language === "python" || language === "java") && hasServerCompilerSession();
+      let fallbackStarted = false;
+      let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+      const runServerFallback = async () => {
+        fallbackStarted = true;
+        browserController.abort();
+        setPhase("executing");
+        const started = performance.now();
+        const server = await compilerApi.executeCode({code, language, stdin, timeout: 10, signal: controller.signal});
+        return {
+          engine: "server" as const,
+          success: Boolean(server.success),
+          stdout: String(server.stdout ?? server.output ?? ""),
+          stderr: String(server.stderr ?? server.error ?? ""),
+          compile_error: server.success ? undefined : String(server.error ?? ""),
+          exit_code: server.success ? 0 : 1,
+          execution_time: Number(server.execution_time_ms ?? (performance.now() - started)),
+          source: "server-practice" as const,
+          verified: false as const,
+        };
+      };
+      let result;
+      if (useServerFallback) {
+        const fallback = new Promise<typeof result>((resolve, reject) => {
+          fallbackTimer = setTimeout(() => { void runServerFallback().then(resolve, reject); }, 1500);
+        });
+        try {
+          result = await Promise.race([browserRun, fallback]);
+        } catch (error) {
+          if (!fallbackStarted) result = await runServerFallback();
+          else throw error;
+        } finally {
+          if (fallbackTimer) clearTimeout(fallbackTimer);
+        }
+      } else {
+        result = await browserRun;
+      }
       if (controller.signal.aborted || executionId !== executionRef.current) return;
-      setLastEngine(result.engine==="quick" ? "Quick mode" : "Full compiler");
+      setLastEngine(result.engine === "server" ? "Server compiler" : result.engine === "quick" ? "Quick mode" : "Full compiler");
       setOutput(result.stdout || "(program completed with no output)");
       if (result.stderr || result.compile_error || result.exit_code !== 0) setError(result.compile_error || result.stderr || `Program exited with code ${result.exit_code}.`);
+      void compilerApi.recordTelemetry({
+        language, engine: result.engine === "server" ? "server" : result.engine === "quick" ? "quick" : "full",
+        duration_ms: performance.now() - runStarted, lesson_path: location.pathname,
+        success: result.success, quick_candidate: quick,
+        ...(result.engine === "server" ? {fallback_reason: "not_ready" as const} : {}),
+      }).catch(() => {});
     } catch (err) { if (!controller.signal.aborted && executionId === executionRef.current) { setPhase("failed"); setError(err instanceof Error ? err.message : "The browser runtime could not execute this program."); } }
     finally {
       if (abortRef.current === controller) abortRef.current = null;
+      if (browserRunAbortRef.current === browserController) browserRunAbortRef.current = null;
       if (!controller.signal.aborted && executionId === executionRef.current) {
         setRunning(false);
         setPrepareMessage("");
@@ -317,6 +375,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     abortRef.current?.abort(); abortRef.current = null;
+    browserRunAbortRef.current?.abort(); browserRunAbortRef.current = null;
     runtimePrepareRef.current?.abort(); runtimePrepareRef.current = null;
     javaPrepareRef.current?.abort(); javaPrepareRef.current = null;
     precompileRef.current?.abort(); precompileRef.current = null;
@@ -338,6 +397,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   }, [code, stdin, running, preparing, storageKey, quick]);
 
   return <div className="min-h-screen bg-[#f7faf7] text-[#17211b]">
+    {allowPrepare && isMeteredConnection() && <p role="status" className="mx-auto max-w-7xl px-4 py-2 text-xs font-semibold text-[#8a5a22]">Java’s browser runtime is about 31 MB. On metered data, signed-in runs use the server if local preparation exceeds 1.5 seconds.</p>}
     {(language === "c" || language === "cpp") && prepareMessage &&
       <p role="status" className="mx-auto max-w-7xl px-4 py-2 text-sm font-semibold text-[#1f7a5c]">
         {prepareMessage} {running && "Your run will start automatically."}

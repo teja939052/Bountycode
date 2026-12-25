@@ -51,6 +51,30 @@ test("uncertain semantics, errors and oversized programs always go to full tools
     ["cpp",cpp("std::vector<int> t{"+Array(150).fill(1).join(",")+'};for(int x:t)std::cout<<x<<"'+"x".repeat(450)+'";')],
   ]) assert.equal(quickResult(lang,source,input),null,lang+" "+source.slice(0,64));
 });
+test("generated integer differential corpus agrees with the independent reference oracle",()=>{
+  const cases = [];
+  for (let x = -5000; x <= 5000; x += 137) {
+    const nativeRemainder = x % 5;
+    const pythonRemainder = nativeRemainder < 0 ? nativeRemainder + 5 : nativeRemainder;
+    const nativeExpected = String(x * 7 - 13 + nativeRemainder) + "\n";
+    const pythonExpected = String(x * 7 - 13 + pythonRemainder) + "\n";
+    cases.push(["c",c('int x;scanf("%d",&x);printf("%d\\n",x*7-13+x%5);'),String(x),nativeExpected]);
+    cases.push(["cpp",cpp('int x;std::cin>>x;std::cout << x*7-13+x%5 << std::endl;'),String(x),nativeExpected]);
+    cases.push(["java",java('Scanner sc=new Scanner(System.in);System.out.println(sc.nextInt()*7-13+sc.nextInt()%5);'),`${x}\n${x}`,nativeExpected]);
+    cases.push(["python","x = int(input())\nprint(x*7-13+x%5)",String(x),pythonExpected]);
+  }
+  for (const [language,source,input,expected] of cases) {
+    const result = quickResult(language,source,input);
+    assert.ok(result, `${language} should stay in Quick for a generated safe integer program`);
+    assert.equal(result.stdout,expected,`${language} ${input}`);
+  }
+  for (const [language,source,input] of [
+    ["c",c('int x;scanf("%d",&x);printf("%d",x*2147483647);'),"2"],
+    ["cpp",cpp('int x;std::cin>>x;std::cout << x*2147483647;'),"2"],
+    ["java",java('Scanner sc=new Scanner(System.in);System.out.println(sc.nextInt()*2147483647);'),"2"],
+    ["python","x = int(input())\nprint(x*2147483647)","2"],
+  ]) assert.equal(quickResult(language,source,input),null,`${language} overflow must route to Full`);
+});
 if (process.env.BF_QUICK_FIXTURES) {
   const {writeFileSync}=await import("node:fs");
   writeFileSync(process.env.BF_QUICK_FIXTURES,JSON.stringify(cases));

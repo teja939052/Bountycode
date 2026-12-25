@@ -85,7 +85,7 @@ addEventListener("message", (event) => {
     return;
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "hello") {
-    send(event.origin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:true,pythonPrime:true});
+    send(event.origin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:false,pythonPersistent:true,pythonPrime:true});
     return;
   }
   // One empty interpreter per visible frame. Run may consume it while it
@@ -186,15 +186,17 @@ addEventListener("message", (event) => {
     if (finished) return;
     finished = true;
     clearTimeout(timer);
-    if (terminateWorker || m.language === "python") { worker?.terminate(); worker = undefined; }
+    // Keep the initialized Python worker between practice runs. worker.mjs
+    // executes each request in a fresh globals mapping; timeouts and faults
+    // still destroy it through terminateWorker.
+    if (terminateWorker) { worker?.terminate(); worker = undefined; }
     active = false;
     send(origin, {id:m.id, ...message});
     if (m.language === "python" && m.prepareNext === true && message.result &&
         message.result.exit_code !== 124) primePython();
   }
   try {
-    if (m.language === "python") {
-      worker?.terminate();
+    if (m.language === "python" && !worker) {
       clearTimeout(spareExpiry);
       worker = sparePython;
       sparePython = undefined;
@@ -226,4 +228,4 @@ addEventListener("message", (event) => {
 // The parent sends hello retries, so a missing ancestor-origin hint remains
 // recoverable without weakening the allowlist.
 const ancestorOrigin = globalThis.location?.ancestorOrigins?.[0] || "";
-if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:true,pythonPrime:true});
+if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc,pythonSingleUse:false,pythonPersistent:true,pythonPrime:true});
