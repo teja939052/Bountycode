@@ -38,6 +38,9 @@ import {
   X,
   Eye,
   Sparkles,
+  Pause,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   canBackgroundCompile,
@@ -308,6 +311,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     null,
   );
   const [visualFrameIndex, setVisualFrameIndex] = useState(0);
+  const [visualPlaying, setVisualPlaying] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [editor, setEditor] = useState<any>(null);
@@ -380,6 +384,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         if (controller.signal.aborted) return;
         setVisualTrace(trace);
         setVisualFrameIndex(0);
+        setVisualPlaying(false);
       })
       .catch((analysisError) => {
         if (!controller.signal.aborted)
@@ -393,6 +398,19 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       });
     return () => controller.abort();
   }, [code, language, visualOpen]);
+  useEffect(() => {
+    if (!visualPlaying || !visualTrace?.frames.length) return;
+    const timer = window.setInterval(() => {
+      setVisualFrameIndex((current) => {
+        if (current >= visualTrace.frames.length - 1) {
+          setVisualPlaying(false);
+          return current;
+        }
+        return current + 1;
+      });
+    }, 800); // 1.5x playback: 1200ms base / 1.5
+    return () => window.clearInterval(timer);
+  }, [visualPlaying, visualTrace]);
   // Keep runtime preparation alive while the student edits. The immutable
   // compiler assets are much more expensive to load than a draft compile.
   useEffect(() => {
@@ -1369,16 +1387,28 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                     <span className={`rounded-full px-3 py-1 text-[11px] font-bold ${activeVisualFrame.kind === "error" ? "bg-[#fff0ed] text-[#a33a2b]" : "bg-[#e7f4ea] text-[#1f7a5c]"}`}>{activeVisualFrame.kind}</span>
                   </div>
                   <p className="mt-2 text-sm leading-6 text-[#526158]">{activeVisualFrame.detail}</p>
+                  <div className="mt-4 flex items-center gap-2" aria-label="Execution Cinema controls">
+                    <button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.max(0, index - 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Previous visual frame"><ChevronLeft size={15} /></button>
+                    <button type="button" onClick={() => setVisualPlaying((playing) => !playing)} className="inline-flex items-center gap-2 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#185d46]" aria-label={visualPlaying ? "Pause visual replay" : "Play visual replay"}>{visualPlaying ? <Pause size={14} /> : <Play size={14} />} {visualPlaying ? "Pause" : "Play"} · 1.5×</button>
+                    <button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.min(visualTrace.frames.length - 1, index + 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Next visual frame"><ChevronRight size={15} /></button>
+                    <span className="text-xs text-[#718077]">Frame {visualFrameIndex + 1} / {visualTrace.frames.length}</span>
+                  </div>
                   {activeVisualFrame.line && <p className="mt-2 font-mono text-xs text-[#718077]">Source line {activeVisualFrame.line}</p>}
                   {visualTrace.diagnostics.length > 0 && <div className="mt-4 rounded-2xl border border-[#f1d5a4] bg-[#fffaf0] p-3 text-sm text-[#8a5a22]"><strong>Why this matters:</strong> {visualTrace.diagnostics.join(" ")}</div>}
                   {visualTrace.suggestion && <div className="mt-4 rounded-2xl border border-[#cfe2d4] bg-[#f7faf7] p-3"><p className="text-sm font-bold">{visualTrace.suggestion.title}</p><p className="mt-1 text-xs leading-5 text-[#526158]">{visualTrace.suggestion.detail} Applying it changes only your local draft.</p><button type="button" onClick={() => { updateCode(visualTrace.suggestion!.code); setVisualFrameIndex(0); }} className="mt-3 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#185d46]">Apply correction and replay</button></div>}
                   <div className="mt-5 flex flex-wrap gap-2" aria-label="Visual replay frames">
                     {visualTrace.frames.map((item, index) => <button key={item.id} type="button" onClick={() => setVisualFrameIndex(index)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${index === visualFrameIndex ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#dbe9df] text-[#526158] hover:border-[#1f7a5c]"}`}>{index + 1}. {item.title}</button>)}
                   </div>
+                  <div className="mt-5 rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
+                    <p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">AST Explorer · source map</p>
+                    <p className="mt-1 text-xs text-[#718077]">A bounded syntax map, not a claim of full language parsing.</p>
+                    <div className="mt-3 flex flex-wrap gap-2">{visualTrace.syntaxNodes.map((node) => <button key={node.id} type="button" onClick={() => { const frameIndex = visualTrace.frames.findIndex((item) => item.line === node.line); if (frameIndex >= 0) setVisualFrameIndex(frameIndex); }} className="rounded-lg border border-[#dbe9df] bg-white px-2.5 py-1.5 text-left text-xs hover:border-[#1f7a5c]"><span className="font-bold text-[#1f7a5c]">{node.kind}</span><span className="ml-1 text-[#526158]">L{node.line}</span><span className="ml-1 text-[#718077]">{node.label}</span></button>)}</div>
+                  </div>
                 </div>
                 <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
                   <p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">Memory landscape</p>
                   {activeVisualFrame.array ? <div className="mt-4 flex flex-wrap gap-2">{activeVisualFrame.array.values.map((value, index) => <div key={`${index}-${value}`} className={`min-w-14 rounded-xl border p-2 text-center ${activeVisualFrame.array?.activeIndex === index ? "border-[#d6a553] bg-[#fff8e8]" : "border-[#dbe9df] bg-white"}`}><div className="font-mono text-xs text-[#718077]">[{index}]</div><div className="mt-1 font-mono font-black">{value}</div></div>)}</div> : <p className="mt-4 rounded-xl border border-dashed border-[#dbe9df] p-5 text-sm text-[#718077]">No memory structure is supported by this lens yet.</p>}
+                  {visualTrace.causalChain.length > 0 && <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">Causal error chain</p><div className="mt-3 space-y-3">{visualTrace.causalChain.map((cause, index) => <button key={cause.id} type="button" onClick={() => { const frameIndex = visualTrace.frames.findIndex((item) => item.line === cause.line); if (frameIndex >= 0) setVisualFrameIndex(frameIndex); }} className="block w-full rounded-xl border border-[#f1d5a4] bg-[#fffaf0] p-3 text-left"><span className="text-[11px] font-black text-[#8a5a22]">{index + 1}. {cause.title}</span><span className="mt-1 block text-xs leading-5 text-[#526158]">{cause.detail}</span>{cause.line && <span className="mt-1 block font-mono text-[10px] text-[#718077]">Source line {cause.line} · {cause.evidence}</span>}</button>)}</div></div>}
                   <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718077]">Evidence</p><p className="mt-1 text-sm font-bold text-[#1f7a5c]">{visualTrace.evidence}</p><p className="mt-1 text-xs text-[#718077]">Draft hash {visualTrace.codeHash} · no AI call · no grading state changed</p></div>
                 </div>
               </div>

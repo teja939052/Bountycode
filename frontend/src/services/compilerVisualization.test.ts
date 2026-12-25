@@ -12,8 +12,15 @@ for (int i = 0; i <= n; i++) {
 
     expect(trace.evidence).toBe("static-analysis");
     expect(trace.complete).toBe(true);
+    expect(trace.events.map((item) => item.kind)).toContain("memory-read");
+    expect(trace.syntaxNodes.some((item) => item.kind === "loop" && item.line === 3)).toBe(true);
     expect(trace.diagnostics[0]).toContain("past the last valid index");
     expect(trace.frames.some((item) => item.kind === "error" && item.detail.includes("arr[5]"))).toBe(true);
+    expect(trace.causalChain.map((item) => item.title)).toEqual([
+      "The array has a fixed boundary",
+      "The loop admits the boundary value",
+      "The access consumes the invalid index",
+    ]);
     expect(trace.suggestion?.code).toContain("i < n");
   });
 
