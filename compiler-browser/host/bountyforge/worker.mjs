@@ -192,7 +192,7 @@ async function readNativeChunk(url, size, signal) {
 self.onmessage = async ({data:{type,language,code,stdin}}) => {
   if (type === "prefetch" && language === "python") {
     try { await initializePython(); send({type:"prefetch-ready", language}); }
-    catch { send({type:"prefetch-failed", language}); }
+    catch (error) { send({type:"prefetch-failed", language, error:String(error?.message || error)}); }
     return;
   }
   if (type === "prefetch" && (language === "c" || language === "cpp")) {
@@ -205,7 +205,7 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       send({type:"runtime-profile",language,phases});
       preparedNative.add(language);
       send({type:"prefetch-ready", language});
-    } catch { send({type:"prefetch-failed", language}); }
+    } catch (error) { send({type:"prefetch-failed", language, error:String(error?.message || error)}); }
     return;
   }
   if (active) return;

@@ -25,6 +25,9 @@ export function compilerOrigin(raw: string | undefined, appOrigin: string): stri
   }
   return url.origin;
 }
+function fullCompilerOrigin(appOrigin: string) {
+  return compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_FULL_ORIGIN || import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, appOrigin);
+}
 // Only speculative work uses this policy. Run and manual preparation always work.
 export function canBackgroundCompile() {
   const device = navigator as Navigator & {
@@ -178,7 +181,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
   if (language === "python" && !canBackgroundCompile() && !force) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   let origin: string;
-  try { origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin); }
+  try { origin = fullCompilerOrigin(location.origin); }
   catch (error) { return Promise.reject(error); }
   const key = origin + ":" + language;
   let task = warmups.get(key);
@@ -289,7 +292,7 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
   if ((language !== "c" && language !== "cpp") || !isStandaloneProgram(language, code)) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   if (code.length > 120000) return Promise.resolve();
-  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const origin = fullCompilerOrigin(location.origin);
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
   return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
@@ -366,11 +369,11 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
-  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
-  preconnectCompiler(origin);
+  const quickOrigin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  preconnectCompiler(quickOrigin);
   if (tryQuick && import.meta.env.VITE_BOUNTYFORGE_QUICK === "true") {
     onPhase?.("connecting");
-    const raw = await runQuick(origin,language,code,stdin,signal).catch(()=>null);
+    const raw = await runQuick(quickOrigin,language,code,stdin,signal).catch(()=>null);
     if (signal?.aborted) throw new Error("Run cancelled.");
     if (raw) {
       const result=normalizePracticeResult(raw);
@@ -381,6 +384,8 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     }
     onPhase?.("downloading");
   }
+  const origin = fullCompilerOrigin(location.origin);
+  preconnectCompiler(origin);
   const id = crypto.randomUUID();
   const lease = await acquireFrame(origin, language, language !== "java" || import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true", signal, false);
   const {frame} = lease;

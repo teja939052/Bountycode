@@ -24,4 +24,5 @@ interface Window {
 interface ImportMetaEnv {
   readonly VITE_BROWSER_COMPILER_ENABLED?: string;
   readonly VITE_BROWSER_COMPILER_ORIGIN?: string;
+  readonly VITE_BROWSER_COMPILER_FULL_ORIGIN?: string;
 }

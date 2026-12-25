@@ -100,14 +100,14 @@ addEventListener("message", (event) => {
     const origin = event.origin;
     active=true;
     let target,settled=false,timer;
-    const complete=ok=>{if(settled)return;settled=true;clearTimeout(timer);active=false;if(target){target.onmessage=null;target.onerror=target.onmessageerror=null;}if(!ok){if(splitCc)discardCcCompiler();else{worker?.terminate();worker=undefined;}}send(origin,{id:m.id,type:ok?"prefetch-ready":"prefetch-failed",language:m.language});};
+    const complete=(ok,error)=>{if(settled)return;settled=true;clearTimeout(timer);active=false;if(target){target.onmessage=null;target.onerror=target.onmessageerror=null;}if(!ok){if(splitCc)discardCcCompiler();else{worker?.terminate();worker=undefined;}}send(origin,{id:m.id,type:ok?"prefetch-ready":"prefetch-failed",language:m.language,...(error?{error}: {})});};
     try {
       if (splitCc) ccCompiler = acquireCcCompiler(m.language);
       else worker??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
       target=splitCc?ccCompiler:worker;
       timer=setTimeout(()=>complete(false),240000);
       target.onmessage = ({data}) => {
-        if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") complete(data.type==="prefetch-ready");
+        if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") complete(data.type==="prefetch-ready",data.error);
         else if (["runtime-progress","runtime-stage","runtime-profile"].includes(data?.type)) send(origin, {id:m.id, ...data});
       };
       target.onerror=target.onmessageerror=()=>complete(false);
