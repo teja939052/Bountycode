@@ -46,8 +46,8 @@ export function scheduleCompilerBackgroundWarmup() {
       });
     };
     const idle = (window as Window & { requestIdleCallback?: (cb: () => void, options?: {timeout:number}) => number }).requestIdleCallback;
-    if (idle) idle(begin, {timeout: 2_000});
-    else resumeTimer = window.setTimeout(begin, 1_500);
+    if (idle) idle(begin, {timeout: 750});
+    else resumeTimer = window.setTimeout(begin, 750);
   };
 
   const pauseForInteraction = () => {

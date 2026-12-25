@@ -74,8 +74,12 @@ async function bootstrap() {
       // must never wait for compiler downloads or WASM initialization.
       scheduleCompilerBackgroundWarmup();
     };
-    if (document.readyState === "complete") scheduleWarmup();
-    else window.addEventListener("load", scheduleWarmup, {once: true, passive: true});
+    const afterFirstPaint = () => window.setTimeout(scheduleWarmup, 0);
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", afterFirstPaint, {once: true, passive: true});
+    } else {
+      afterFirstPaint();
+    }
   } catch (error) {
     console.error("Service worker registration failed:", error);
   }
