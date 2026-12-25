@@ -1,5 +1,6 @@
 import {conservativeNativeSchedule} from "./native-schedule.mjs";
 import {verifiedNativeResponse} from "./native-stream.mjs";
+import {terminalRuntimeTrace} from "./runtime-trace.mjs";
 const CAP = 65536;
 const send = self.postMessage.bind(self);
 let active = false;
@@ -415,10 +416,14 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
       running = true; send({type:"phase", phase:"executing"}); send({type:"running"});
       const status = wasi.start(instance);
       append("stdout",out.decode()); append("stderr",err.decode());
-      result(typeof status==="number"?status:0);
+      const exitCode=typeof status==="number"?status:0;
+      result(exitCode, undefined, trace === true ? terminalRuntimeTrace({language,stdout,stderr,exitCode,executionMs:performance.now()-start}) : null);
     } else { active = false; send({type:"unavailable"}); }
   } catch(error) {
-    if (running) { stderr=(stderr+"\n"+String(error)).slice(0,CAP); result(1); }
+    if (running) {
+      stderr=(stderr+"\n"+String(error)).slice(0,CAP);
+      result(1, undefined, trace === true ? terminalRuntimeTrace({language,stdout,stderr,exitCode:1,executionMs:performance.now()-start}) : null);
+    }
     else if (type==="compile-only") {active=false;send({type:"unavailable"});}
     else if (language === "c" || language === "cpp") result(1,String(error));
     else { active = false; send({type:"unavailable"}); }

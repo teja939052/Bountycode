@@ -1,5 +1,6 @@
 import { allowedParents, allowedParentSuffixes, splitCc } from "./config.mjs";
 import {createProgramCache,validProgram} from "./cc-program-cache.mjs";
+import {terminalRuntimeTrace} from "./runtime-trace.mjs";
 const protocol = "bountyforge-v1";
 let active = false;
 let worker;
@@ -137,8 +138,12 @@ addEventListener("message", (event) => {
       if(message.result)message.result.execution_time=(performance.now()-started)/1000;
       send(origin,{id:m.id,...message});
     };
-    const timeout=(execution)=>end({type:"result",result:{success:false,stdout:"",stderr:execution?"Time Limit: execution exceeded 10 seconds":"Time Limit: compiler preparation exceeded its deadline",exit_code:124,execution_time:0,cc_guest_timeout:execution}},!execution);
-    const runGuest=(bytes,key)=>{
+    const timeout=(execution)=>{
+      const stderr=execution?"Time Limit: execution exceeded 10 seconds":"Time Limit: compiler preparation exceeded its deadline";
+      end({type:"result",result:{success:false,stdout:"",stderr,exit_code:124,execution_time:(performance.now()-started)/1000,cc_guest_timeout:execution,
+        ...(m.trace===true?{trace:terminalRuntimeTrace({language:m.language,stderr,exitCode:124,executionMs:performance.now()-started})}: {})}},!execution);
+    };
+    const runGuest=(bytes,key,trace=false)=>{
       if(finished)return;
       try{
         if(!validProgram(bytes))throw Error("Invalid compiler output");
@@ -150,8 +155,8 @@ addEventListener("message", (event) => {
           if(data?.type==="running"&&!guestStarted){guestStarted=true;clearTimeout(timer);timer=setTimeout(()=>timeout(true),10000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
           else if(data?.type==="result")end(guestStarted?data:{type:"unavailable"});
         };
-        if(moduleCache.hit) moduleCache.promise.then(module=>{if(!finished)ccGuest?.postMessage({module,stdin:m.stdin});}).catch(()=>{if(!finished){const copy=bytes.slice();ccGuest?.postMessage({bytes:copy,stdin:m.stdin},[copy.buffer]);}});
-        else {const copy=bytes.slice();ccGuest.postMessage({bytes:copy,stdin:m.stdin},[copy.buffer]);}
+        if(moduleCache.hit) moduleCache.promise.then(module=>{if(!finished)ccGuest?.postMessage({module,stdin:m.stdin,language:m.language,trace});}).catch(()=>{if(!finished){const copy=bytes.slice();ccGuest?.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace},[copy.buffer]);}});
+        else {const copy=bytes.slice();ccGuest.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace},[copy.buffer]);}
       }catch{end({type:"unavailable"});}
     };
     try{
@@ -161,7 +166,7 @@ addEventListener("message", (event) => {
       if(cached){
         profile={programCacheHit:1,runtimePreparationMs:0};
         if (precompile) { end({type:"precompiled",language:m.language}); return; }
-        runGuest(cached,guestModuleKey(m.language,m.code));return;
+        runGuest(cached,guestModuleKey(m.language,m.code),m.trace===true);return;
       }
       ccCompiler = acquireCcCompiler(m.language);
       ccCompiler.onerror=ccCompiler.onmessageerror=()=>end({type:"unavailable"},true);
@@ -172,7 +177,7 @@ addEventListener("message", (event) => {
           if(!validProgram(data.bytes)){end({type:"unavailable"},true);return;}
           programs.put(m.language,m.code,data.bytes);ccCompiler.onmessage=null;
           if (precompile) { end({type:"precompiled",language:m.language}); return; }
-          runGuest(data.bytes,guestModuleKey(m.language,m.code));return;
+          runGuest(data.bytes,guestModuleKey(m.language,m.code),m.trace===true);return;
         }
         if(data?.type==="result"){if(data.result?.success)end({type:"unavailable"},true);else end(data);return;}
         if(data?.type==="unavailable"){end(data,true);return;}

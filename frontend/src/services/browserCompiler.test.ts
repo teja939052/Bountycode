@@ -131,6 +131,13 @@ describe("browser compiler trust boundary", () => {
       success: true, stdout: "2", stderr: "", exit_code: 0, execution_time: 0.2,
       trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: true, truncated: false, executionMs: 2, events: [{id: "bad", kind: "operation", line: 0, label: "bad", evidence: "runtime-trace"}]},
     })).not.toHaveProperty("trace");
+    const terminal = normalizePracticeResult({
+      success: true, stdout: "42", stderr: "", exit_code: 0, execution_time: 0.2,
+      trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: true, truncated: false, executionMs: 2,
+        events: [{id: "output", kind: "output", label: "Program produced stdout", evidence: "runtime-trace", payload: {value: "42"}}, {id: "done", kind: "complete", label: "Execution completed", evidence: "runtime-trace"}]},
+    });
+    expect(terminal.trace?.events).toHaveLength(2);
+    expect(terminal.trace?.events[0]).not.toHaveProperty("line");
   });
   it("rejects hidden cases and excessive workloads", () => {
     expect(() => visiblePracticeCases([{input:"",expected:"",isHidden:true}])).toThrow();

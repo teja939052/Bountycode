@@ -17,7 +17,7 @@ This tracker distinguishes implemented code from independently verified capabili
 | AST Explorer | Partial / verified | Syntax-map reducer tests | Bounded source map; not a complete parser |
 | Causal Error Intelligence | Partial / verified | Boundary-chain tests + division/loop/null causal tests + `RuntimeTheatre.test.tsx` | Deterministic static risks and observed Quick/runtime diagnostic events are source-linked; full native runtime causal parity is still pending |
 | Versioned artifact cache | Implemented / verified | `compilerVisualCache.test.ts` | IndexedDB with in-memory fallback, guest/account-scoped keys, and bounded eviction (32 memory / 64 IndexedDB records) |
-| Actual runtime tracing | Partial / verified | `compiler.runtime-trace.test.mjs` + `full-python-trace-smoke.mjs` + browser round-trips | Bounded Quick runtime emits real events with source lines for C/C++/Python/Java, including C++ range-loop iterations and source-linked Quick runtime diagnostics; the isolated Full Python worker now emits bounded variable/operation/output evidence; Full C/C++/Java remains pending |
+| Actual runtime tracing | Partial / verified | `compiler.runtime-trace.test.mjs` + `runtime-trace.test.mjs` + `full-python-trace-smoke.mjs` + browser round-trips | Bounded Quick runtime emits real events with source lines for C/C++/Python/Java, including C++ range-loop iterations and source-linked Quick runtime diagnostics; Full Python emits bounded variable/operation/output evidence; Full C/C++/Java now preserve actual bounded terminal output, runtime diagnostics and completion events without inventing variables or source lines; language-level Full instrumentation remains pending |
 | Rebuilt runtime artifact | Partial / verified | `.runtime-runtime-trace-preview` and `.runtime-python-full-trace-preview` + package verifiers + browser round-trips | Quick preview has 112 verified hashes; the Python-only Full-trace preview has 80 verified hashes and a live-origin browser smoke; neither artifact is deployed |
 | Four-language AST parity | Pending | No parser parity suite | Capability adapters are not yet certified |
 | Parallel Universe | Partial / verified | `ParallelUniverse.test.tsx` + focused UI suite | Synchronized incorrect-versus-suggested static replay is source-derived and explicitly labeled assisted correction; independent corrected runtime evidence remains pending |
@@ -60,7 +60,7 @@ Algorithm Arena is lazy-loaded with the other independent visual layers. Its foc
 
 ## Release blockers
 
-1. Add language-specific Full-runtime instrumentation and source mapping for the native C/C++ and Java engines, with execution-parity tests; Full Python is opt-in and bounded, not yet a four-language parity claim.
+1. Add language-specific Full-runtime variable/stack/heap instrumentation and source mapping for the native C/C++ and Java engines, with execution-parity tests; terminal evidence is now available across all four languages, but this is not a four-language variable-trace parity claim.
 2. Replace the bounded syntax map with independently tested parser adapters; unsupported constructs must remain explicit.
 3. Verify the sanitized telemetry contract and event-key dedupe against the deployed database, then add cache-hit, worker-failure and unsupported-construct aggregation.
 4. Connect evidence to the canonical repair/mastery services without allowing visual completion or assisted correction to award mastery.

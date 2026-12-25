@@ -1435,8 +1435,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               Run stays independent and fast. This lens is deterministic, bounded and advisory; it does not replace execution, hidden tests or server-authoritative grading.
             </div>
             <div className="flex flex-wrap items-center gap-3 border-b border-[#e3ece5] px-5 py-3">
-              <button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !quickAvailable} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button>
-              <span className="text-xs text-[#718077]">Quick evidence covers the bounded subset; complex Python drafts may use the isolated Full trace. Other complex drafts stay static-analysis only.</span>
+              <button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !browserCompilerEnabled(language)} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button>
+              <span className="text-xs text-[#718077]">Quick evidence covers the bounded subset; Full runs can expose bounded terminal evidence for C, C++, Python and Java. Variable and source-line tracing remains engine-specific.</span>
               {runtimeTraceError && <span role="alert" className="text-xs font-semibold text-[#a33a2b]">{runtimeTraceError}</span>}
             </div>
             {visualizing && <div className="px-5 py-8 text-sm font-semibold text-[#526158]" role="status">Building a visual replay off the execution path…</div>}

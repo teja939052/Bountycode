@@ -59,12 +59,13 @@ export async function runBrowserVisualTrace(language: string, code: string, stdi
       quickError = error;
     }
   }
-  if (language === "python") return runBrowserFullVisualTrace(language, code, stdin, signal);
-  if (quickError instanceof Error) throw quickError;
-  throw new Error("This program is outside the bounded runtime-trace capability.");
+  return runBrowserFullVisualTrace(language, code, stdin, signal).catch((error) => {
+    if (quickError instanceof Error && language !== "c" && language !== "cpp" && language !== "java") throw quickError;
+    throw error;
+  });
 }
 export async function runBrowserFullVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
-  if (language !== "python") throw new Error("Full runtime tracing is currently available only for Python.");
+  if (!supportsBrowserLanguage(language)) throw new Error("Full runtime tracing is unavailable for this language.");
   const result = await runBrowserCode(language, code, stdin, signal, undefined, undefined, undefined, undefined, false, true);
   const trace = result.trace;
   if (!trace || trace.evidence !== "runtime-trace" || !trace.events.length) throw new Error("The Full runtime could not produce bounded trace evidence.");
@@ -389,12 +390,17 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return result;
   const source = candidate as Record<string, unknown>;
   if (source.version !== "bountyforge-runtime-v1" || source.evidence !== "runtime-trace" || typeof source.complete !== "boolean" || typeof source.truncated !== "boolean" || typeof source.executionMs !== "number" || !Number.isFinite(source.executionMs) || !Array.isArray(source.events)) return result;
-  const events = source.events.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item) && typeof (item as Record<string, unknown>).id === "string" && typeof (item as Record<string, unknown>).kind === "string" && typeof (item as Record<string, unknown>).label === "string" && (item as Record<string, unknown>).evidence === "runtime-trace" && Number.isInteger((item as Record<string, unknown>).line) && Number((item as Record<string, unknown>).line) >= 1).slice(0, 256).map((item) => ({
+  const events = source.events.filter((item): item is Record<string, unknown> => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+    const candidate = item as Record<string, unknown>;
+    const lineIsValid = candidate.line === undefined || (Number.isInteger(candidate.line) && Number(candidate.line) >= 1);
+    return typeof candidate.id === "string" && typeof candidate.kind === "string" && typeof candidate.label === "string" && candidate.evidence === "runtime-trace" && lineIsValid;
+  }).slice(0, 256).map((item) => ({
     id: String(item.id).slice(0, 120),
     kind: item.kind as CompilerRuntimeTrace["events"][number]["kind"],
-    line: Number(item.line),
     label: String(item.label).slice(0, 180),
     evidence: "runtime-trace" as const,
+    ...(item.line !== undefined ? {line: Number(item.line)} : {}),
     ...(item.payload && typeof item.payload === "object" && !Array.isArray(item.payload) ? {payload: item.payload as Record<string, string | number>} : {}),
   }));
   if (!events.length) return result;

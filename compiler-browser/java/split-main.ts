@@ -1,6 +1,7 @@
 import { loadRuntime } from "../shared/runtime";
 import { loadWorker } from "../shared/worker-client";
 import type { Event, Request } from "../shared/protocol";
+import { terminalRuntimeTrace } from "./runtime-trace.mjs";
 
 const allowedParents: string[] = __BOUNTYFORGE_PARENTS__;
 const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
@@ -127,7 +128,11 @@ addEventListener("message", async (event: MessageEvent) => {
     idle=setTimeout(()=>{discardCompiler();discardExecutionWorker();retained=undefined;immutableModules.clear();clearClassCache();},60000);
     send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:profile});
     if(prefetch) send(origin,{type:type==="result"&&exit===0?"prefetch-ready":"prefetch-failed",id:m.id});
-    else send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes}});
+    else {
+      const executionMs=performance.now()-started;
+      send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:executionMs/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes,
+        ...(m.trace===true&&!diagnostic?{trace:terminalRuntimeTrace({language:"java",stdout,stderr,exitCode:exit,executionMs})}: {})}});
+    }
   }
   function deadline(ms: number, preparation=true) {
     clearTimeout(timer);
