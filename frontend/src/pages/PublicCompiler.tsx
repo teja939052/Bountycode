@@ -305,12 +305,9 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     setPreparing(false); setRunning(true); setOutput(""); setError(""); setProgress(null); setRuntimeMetrics(null); setRuntimeProfile(null); setPhase("connecting");
     try {
       setLastEngine("");
-      const browserRun = runBrowserCode(language, code, stdin, browserController.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); }, quick);
-      const useServerFallback = !quick && hasServerCompilerSession();
-      let fallbackStarted = false;
-      let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+      const useServerFirst = !quick && hasServerCompilerSession();
+      const startBrowserRun = () => runBrowserCode(language, code, stdin, browserController.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); }, quick);
       const runServerFallback = async () => {
-        fallbackStarted = true;
         browserController.abort();
         setPhase("executing");
         const started = performance.now();
@@ -328,20 +325,15 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
         };
       };
       let result;
-      if (useServerFallback) {
-        const fallback = new Promise<typeof result>((resolve, reject) => {
-          fallbackTimer = setTimeout(() => { void runServerFallback().then(resolve, reject); }, 1500);
-        });
+      if (useServerFirst) {
         try {
-          result = await Promise.race([browserRun, fallback]);
+          result = await runServerFallback();
         } catch (error) {
-          if (!fallbackStarted) result = await runServerFallback();
-          else throw error;
-        } finally {
-          if (fallbackTimer) clearTimeout(fallbackTimer);
+          if (controller.signal.aborted) throw error;
+          result = await startBrowserRun();
         }
       } else {
-        result = await browserRun;
+        result = await startBrowserRun();
       }
       if (controller.signal.aborted || executionId !== executionRef.current) return;
       setLastEngine(result.engine === "server" ? "Server compiler" : result.engine === "quick" ? "Quick mode" : "Full compiler");
