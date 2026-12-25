@@ -1,5 +1,12 @@
 """Regression tests for the metrics-only BountyForge telemetry contract."""
 
+import pytest
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
+
+from app.database import get_session
+from app.middleware.auth import optional_get_current_user
+from app.routes import analytics
 from app.routes.analytics import _safe_properties
 
 
@@ -30,3 +37,38 @@ def test_visual_evidence_keeps_safe_boolean_and_drops_unknown_objects():
     })
 
     assert safe == {"complete": True, "truncated": False}
+
+
+@pytest.mark.asyncio
+async def test_track_route_returns_accepted_and_persists_only_safe_evidence():
+    app = FastAPI()
+    app.include_router(analytics.router)
+
+    class FakeSession:
+        def __init__(self):
+            self.added = []
+
+        def add(self, item):
+            self.added.append(item)
+
+    session = FakeSession()
+
+    async def session_override():
+        yield session
+
+    async def user_override():
+        return {"id": "00000000-0000-0000-0000-000000000001"}
+
+    app.dependency_overrides[get_session] = session_override
+    app.dependency_overrides[optional_get_current_user] = user_override
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.post("/api/v1/analytics/track", json={
+            "event": "compiler_visual_evidence",
+            "properties": {"language": "c", "event_count": 14, "source": "secret", "stdout": "42"},
+        })
+
+    assert response.status_code == 202
+    assert response.json() == {"accepted": True}
+    assert len(session.added) == 1
+    assert session.added[0].event_type == "compiler_visual_evidence"
+    assert session.added[0].properties == {"language": "c", "event_count": 14}
