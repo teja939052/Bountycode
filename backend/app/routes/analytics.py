@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select, text
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
 from app.services.founder_analytics import clean_page, record_page
@@ -131,4 +132,14 @@ async def track_page_view(
         event_type=body.event,
         properties=safe_properties,
     ))
+    # The unique index in migration 004 closes the concurrent retry race that
+    # a read-before-insert check cannot close by itself. Flush here so the
+    # endpoint can acknowledge a duplicate without waiting for dependency
+    # teardown to commit and surface an IntegrityError.
+    if body.event == "compiler_visual_evidence" and isinstance(event_id, str) and hasattr(session, "flush"):
+        try:
+            await session.flush()
+        except IntegrityError:
+            await session.rollback()
+            return {"accepted": True, "deduplicated": True}
     return {"accepted": True}

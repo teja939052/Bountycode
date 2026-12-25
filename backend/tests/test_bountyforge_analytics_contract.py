@@ -1,6 +1,7 @@
 """Regression tests for the metrics-only BountyForge telemetry contract."""
 
 import pytest
+from pathlib import Path
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 
@@ -115,3 +116,16 @@ async def test_visual_evidence_event_id_is_idempotent_for_reconnect_retries():
     assert response.json() == {"accepted": True, "deduplicated": True}
     assert session.queries == 1
     assert session.added == []
+
+
+def test_visual_evidence_migration_uses_a_unique_event_key():
+    migration = (
+        Path(__file__).parents[1]
+        / "alembic"
+        / "versions"
+        / "004_add_visual_evidence_idempotency.py"
+    ).read_text()
+    assert "CREATE UNIQUE INDEX uq_analytics_visual_evidence_event_key" in migration
+    assert "COALESCE(user_id" in migration
+    assert "properties->>'event_id'" in migration
+    assert "properties ? 'event_id'" in migration
