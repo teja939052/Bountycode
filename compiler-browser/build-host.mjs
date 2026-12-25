@@ -424,6 +424,13 @@ try {
       writeFileSync(languagesPath,fullLanguages);
     }
     cpSync(join(web,"dist"),join(out,"ristretto"),{recursive:true});
+    const javaEntry = join(out,"ristretto/bountyforge/index.html");
+    if (existsSync(javaEntry)) {
+      const html = readFileSync(javaEntry,"utf8");
+      if (!html.includes("/runtime-register.mjs")) {
+        writeFileSync(javaEntry, html.replace("<meta charset=", '<script type="module" src="/runtime-register.mjs"></script>\n<meta charset='));
+      }
+    }
     if(staticCandidate)installCertifiedCompiler(staticCandidate,join(out,"ristretto/bountyforge"),join(root,"alternatives/teavm-compile-worker.mjs"));
     cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
     required.push("ristretto/bountyforge/index.html");
