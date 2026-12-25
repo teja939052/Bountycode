@@ -198,7 +198,10 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     precompileRef.current = null;
-    if (abortRef.current || preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || runtimeReadyLanguage !== language || !isStandaloneProgram(language, code)) return;
+    // Keep Quick mode isolated from speculative full compiler work. Full
+    // draft precompilation is valuable for complex code, but competing with a
+    // Quick run on a constrained device makes the fast path less predictable.
+    if (abortRef.current || preparing || quick || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || runtimeReadyLanguage !== language || !isStandaloneProgram(language, code)) return;
     const controller = new AbortController();
     precompileRef.current = controller;
     const executionId = executionRef.current;
@@ -225,7 +228,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     }, 1200);
     precompileTimerRef.current = timer;
     return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
-  }, [code, language, preparing, runtimeReadyLanguage]);
+  }, [code, language, preparing, quick, runtimeReadyLanguage]);
   // Java's split runtime already retains a verified class cache. Once the
   // user pauses on a complex draft, use that existing isolated runtime to
   // compile and execute the exact draft speculatively. A matching Run then
