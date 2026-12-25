@@ -16,6 +16,16 @@ test("bounded Quick execution emits actual runtime evidence for all four languag
     assert.equal(result.trace.evidence, "runtime-trace", language);
     assert.equal(result.trace.complete, true, language);
     assert.ok(result.trace.events.some((event) => event.evidence === "runtime-trace"), language);
+    assert.ok(result.trace.events.every((event) => Number.isInteger(event.line) && event.line >= 1), language);
+  }
+});
+
+test("runtime evidence maps observable output back to the original source line", () => {
+  for (const [language, [source, stdin]] of Object.entries(cases)) {
+    const result = quickResult(language, source, stdin, true);
+    const outputEvents = result.trace.events.filter((event) => event.kind === "output");
+    assert.ok(outputEvents.length > 0, language);
+    assert.ok(outputEvents.every((event) => event.line === (language === "python" ? 2 : language === "java" ? 2 : 2)), language);
   }
 });
 

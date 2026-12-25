@@ -17,8 +17,8 @@ This tracker distinguishes implemented code from independently verified capabili
 | AST Explorer | Partial / verified | Syntax-map reducer tests | Bounded source map; not a complete parser |
 | Causal Error Intelligence | Partial / verified | Boundary-chain tests + division/loop/null causal tests | Deterministic static risks are source-linked; runtime-aware causal parity is still pending |
 | Versioned artifact cache | Implemented / verified | `compilerVisualCache.test.ts` | IndexedDB with in-memory fallback; guest scope in public compiler |
-| Actual runtime tracing | Partial / verified | `compiler.runtime-trace.test.mjs` + local iframe round-trip | Bounded Quick runtime emits real events for C/C++/Python/Java; Full runtime and source-line mapping still pending |
-| Rebuilt runtime artifact | Partial / verified | `.runtime-runtime-trace-preview` + package verifier + browser round-trip | Rebuilt Quick bridge/compiler into a verified local package; 112 hashes passed; not deployed |
+| Actual runtime tracing | Partial / verified | `compiler.runtime-trace.test.mjs` + local iframe round-trip | Bounded Quick runtime emits real events with source lines for C/C++/Python/Java; Full runtime instrumentation remains pending |
+| Rebuilt runtime artifact | Partial / verified | `.runtime-runtime-trace-preview` + package verifier + browser round-trip | Rebuilt Quick bridge/compiler into a verified local package; 112 hashes passed; source-line round-trip verified; not deployed |
 | Four-language AST parity | Pending | No parser parity suite | Capability adapters are not yet certified |
 | Parallel Universe | Pending | No synchronized trace contract | Requires actual or reviewed reference evidence |
 | Learning intelligence bridge | Partial / verified | `bountyForgeEvidence.test.ts` + PublicCompiler integration | Metrics-only evidence queues offline and never awards mastery; canonical repair/mastery consumption remains pending |
@@ -39,12 +39,12 @@ Host-side Quick reducer smoke benchmark, 30 traced executions per language, meas
 
 | Language | Trace events | p95 reducer time | Largest serialized trace |
 | --- | ---: | ---: | ---: |
-| C | 14 | 0.282 ms | 1,755 bytes |
-| C++ | 3 | 0.045 ms | 490 bytes |
-| Python | 9 | 0.082 ms | 1,177 bytes |
-| Java | 8 | 0.160 ms | 1,066 bytes |
+| C | 14 | 0.532 ms | 1,881 bytes |
+| C++ | 3 | 0.028 ms | 517 bytes |
+| Python | 9 | 0.190 ms | 1,258 bytes |
+| Java | 8 | 0.078 ms | 1,138 bytes |
 
-Browser artifact round-trip against the rebuilt local package used the real isolated iframe and module worker, with runtime-origin requests intercepted to the rebuilt package; it was not a production deployment. Results: C `success=true`, stdout `42`, 14 events; C++ `success=true`, stdout `9`, 3 events; Python `success=true`, stdout `2\n`, 9 events; Java `success=true`, stdout `9\n`, 5 events. All traces reported `evidence=runtime-trace` and `complete=true`. Preview inventory SHA-256: `f9cb52cb68d8d0be3fc824794a7d581629f1f407779433a9f2dc3116e1f7a891`.
+Browser artifact round-trip against the rebuilt local package used the real isolated iframe and module worker, with runtime-origin requests intercepted to the rebuilt package; it was not a production deployment. Results: C `success=true`, stdout `42`, 14 events, output line 2; C++ `success=true`, stdout `9`, 3 events, output line 2; Python `success=true`, stdout `2\n`, 9 events, output line 2; Java `success=true`, stdout `9\n`, 5 events, output line 2. All traces reported `evidence=runtime-trace` and `complete=true`. Preview inventory SHA-256: `a59b788e3a11152b880fe4bb4191bd6a57df1f118257937b8bb6974ed73bacaa`.
 
 ## Release blockers
 

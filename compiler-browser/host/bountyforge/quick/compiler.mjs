@@ -21,26 +21,29 @@ function integer(n) {
   need(Number.isSafeInteger(n) && n >= -2147483648 && n <= 2147483647);
   return n;
 }
-function tokenize(source,python) {
+function tokenize(source,python,lineOffset=0) {
   const scan = /[ \t]+|\n|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|"(?:[^"\\\n]|\\[nt"\\])*"|'(?:[^'\\\n]|\\[nt'\\])*'|<<|>>|::|[-+*/%=();.,<>{}&:[\]]/y;
   const tokens = [];
-  let pos = 0, start = true;
+  const lines = [];
+  let pos = 0, line = 1 + lineOffset, start = true;
   while (pos < source.length) {
     const token = scan.exec(source)?.[0];
     need(token && tokens.length < 1024);
     pos += token.length;
     if (token === "\n") {
-      if (python && !start) tokens.push("\n");
+      if (python && !start) { tokens.push("\n"); lines.push(line); }
+      line++;
       start = true;
     } else if (/^[ \t]/.test(token)) {
       need(!python || !start);
     } else {
       tokens.push(token);
+      lines.push(line);
       start = false;
     }
   }
-  if (python && !start) tokens.push("\n");
-  return tokens;
+  if (python && !start) { tokens.push("\n"); lines.push(line); }
+  return {tokens,lines};
 }
 
 export function compileQuick(language,code) {
@@ -48,6 +51,7 @@ export function compileQuick(language,code) {
   need(typeof code === "string" && code.length <= 8192 && !/[^\t\n\r -~]/.test(code));
   const py = language === "python", cpp = language === "cpp", java = language === "java";
   let source = code.replaceAll("\r\n","\n").trimEnd();
+  let sourceLineOffset = 0;
   if (py) need(!source.includes("//") && !source.includes("**"));
   need(!source.includes("\r"));
   const includes = new Set();
@@ -57,6 +61,7 @@ export function compileQuick(language,code) {
     while ((header = /^[ \t\n]*#[ \t]*include[ \t]*<([a-z.]+)>[ \t]*\n/.exec(source))) {
       need(allowed.includes(header[1]));
       includes.add(header[1]);
+      sourceLineOffset += (header[0].match(/\n/g) || []).length;
       source = source.slice(header[0].length);
     }
     need(includes.has(allowed[0]));
@@ -64,14 +69,14 @@ export function compileQuick(language,code) {
     need(!/(\+\+|--|\/\*|\/\/|<:|:>|<%|%>|%:|\?\?)/.test(source));
   }
   if (java) need(!/(\+\+|--|\/\*|\/\/)/.test(source));
-  const tokens = tokenize(source,py);
+  const tokenized = tokenize(source,py,sourceLineOffset), tokens = tokenized.tokens, tokenLines = tokenized.lines;
   const ops = [], symbols = new Map();
   let cursor = 0, scanner, imported = false;
   const peek = () => tokens[cursor];
   const pop = () => { need(cursor < tokens.length); return tokens[cursor++]; };
   const eat = t => { if (peek() !== t) return false; cursor++; return true; };
   const expect = (...ts) => { for (const t of ts) need(eat(t)); };
-  const emit = (op,arg) => ops.push([op,arg]);
+  const emit = (op,arg) => ops.push([op,arg,tokenLines[Math.max(0,cursor-1)] ?? 1]);
   const name = () => {
     const s = pop();
     need(id.test(s) && (!reserved.has(s) || (!py && s==="in")) && !s.includes("__") && s !== scanner);
@@ -258,41 +263,41 @@ function execute(ops,language,stdin,trace=false) {
   const input = language==="python" ? stdin.split("\n") : stdin.split(/[ \t\n\r]+/).filter(Boolean);
   let at=0, stdout="", truncated=false;
   const events=[];
-  const emit=(kind,label,payload={})=>{
+  const emit=(kind,label,payload={},lineNumber)=>{
     if (!trace || truncated) return;
     if (events.length >= 256) { truncated=true; return; }
-    events.push({id:`runtime-${events.length}`,kind,label,evidence:"runtime-trace",payload});
+    events.push({id:`runtime-${events.length}`,kind,line:lineNumber,label,evidence:"runtime-trace",payload});
   };
   const summary=value=>Array.isArray(value)?`array(${value.length})`:typeof value === "string" ? value.slice(0,120) : value;
   const write = s => { need(stdout.length+s.length<=65536); stdout+=s; };
   const ascending=(a,b)=>a-b;
   for (let opIndex=0; opIndex<ops.length; opIndex++) {
-    const [op,arg]=ops[opIndex];
-    emit("operation",`${op} instruction`,{op_index:opIndex});
+    const [op,arg,line]=ops[opIndex];
+    emit("operation",`${op} instruction`,{op_index:opIndex},line);
     switch (op) {
       case "constant": stack.push(arg); break;
       case "line": {
         need(at<input.length-1 || (at===input.length-1 && input[at]!==""));
-        const line=input[at++].replace(/\r$/,"");
-        need(!/[^\t -~]/.test(line));
-        stack.push(line); emit("memory-read","Read input line",{value:summary(line)}); break;
+        const inputLine=input[at++].replace(/\r$/,"");
+        need(!/[^\t -~]/.test(inputLine));
+        stack.push(inputLine); emit("memory-read","Read input line",{value:summary(inputLine)},line); break;
       }
       case "strip": stack.push(stack.pop().trim()); break;
       case "upper": stack.push(stack.pop().toUpperCase()); break;
       case "read": {
         const token=input[at++];
         need(token && /^[ \t]*[+-]?[0-9]{1,10}[ \t]*\r?$/.test(token));
-        stack.push(integer(Number(token))); emit("memory-read","Read integer input",{value:Number(token)}); break;
+        stack.push(integer(Number(token))); emit("memory-read","Read integer input",{value:Number(token)},line); break;
       }
-      case "load": stack.push(vars.get(arg)); emit("memory-read",`Read ${arg}`,{value:summary(vars.get(arg))}); break;
-      case "store": { const value=stack.pop(); vars.set(arg,value); emit("variable-write",`Write ${arg}`,{name:arg,value:summary(value)}); break; }
+      case "load": stack.push(vars.get(arg)); emit("memory-read",`Read ${arg}`,{value:summary(vars.get(arg))},line); break;
+      case "store": { const value=stack.pop(); vars.set(arg,value); emit("variable-write",`Write ${arg}`,{name:arg,value:summary(value)},line); break; }
       case "neg": stack.push(integer(-stack.pop())); break;
-      case "array": { const value=stack.splice(stack.length-arg,arg); stack.push(value); emit("allocation","Create array",{length:value.length}); break; }
-      case "sort": vars.get(arg).sort(ascending); emit("operation",`Sort ${arg}`); break;
-      case "sortedList": { const value="["+stack.pop().slice().sort(ascending).join(", ")+"]"; write(value); emit("output","Write sorted output",{value}); break; }
-      case "printEach": for (const n of stack.pop()) { write(String(n)+arg); emit("output","Write value",{value:n}); } break;
-      case "print": { const value=String(stack.pop()); write(value); emit("output","Write value",{value}); break; }
-      case "text": write(arg); emit("output","Write text",{value:arg.slice(0,120)}); break;
+      case "array": { const value=stack.splice(stack.length-arg,arg); stack.push(value); emit("allocation","Create array",{length:value.length},line); break; }
+      case "sort": vars.get(arg).sort(ascending); emit("operation",`Sort ${arg}`,{},line); break;
+      case "sortedList": { const value="["+stack.pop().slice().sort(ascending).join(", ")+"]"; write(value); emit("output","Write sorted output",{value},line); break; }
+      case "printEach": for (const n of stack.pop()) { write(String(n)+arg); emit("output","Write value",{value:n},line); } break;
+      case "print": { const value=String(stack.pop()); write(value); emit("output","Write value",{value},line); break; }
+      case "text": write(arg); emit("output","Write text",{value:arg.slice(0,120)},line); break;
       default: {
         const b=stack.pop(), a=stack.pop();
         if (op==="/" || op==="%") need(b!==0 && !(a===-2147483648 && b===-1));
