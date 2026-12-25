@@ -7,7 +7,7 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { warmQuickPractice } from "../services/browserCompiler";
+import { canBackgroundCompile, warmQuickPractice } from "../services/browserCompiler";
 import { usePythonWarmup } from "../hooks/usePythonWarmup";
 import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 
@@ -145,8 +145,12 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     // can reuse this isolated frame instead of starting a cold download at
     // the first Run click. The explicit compiler page is user intent, so this
     // applies on constrained devices too.
-    const canAutoPrepare = language === "c" || language === "cpp" || language === "python" ||
-      (language === "java" && javaRuntimeConfigured);
+    // On a constrained device, protect the isolated Quick lane while the
+    // starter remains Quick-compatible. As soon as the draft becomes complex
+    // this expression flips and the full runtime starts before Run.
+    const protectQuick = quick && !canBackgroundCompile();
+    const canAutoPrepare = !protectQuick && (language === "c" || language === "cpp" || language === "python" ||
+      (language === "java" && javaRuntimeConfigured));
     if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
     // Keep this preparation alive when source changes from Quick-compatible
     // syntax to a complex program. It is the same visible compiler page and
@@ -189,7 +193,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
         }
       });
     return () => { controller.abort(); };
-  }, [language, meta.name]);
+  }, [language, meta.name, quick]);
 
   // Compile a draft only after the runtime is ready. A code edit now cancels
   // just this short compile and retains the prepared runtime frame.
