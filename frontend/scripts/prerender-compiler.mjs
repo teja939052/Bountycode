@@ -66,7 +66,7 @@ function page(route, language, examples = false) {
   // Load only the small sandbox, in parallel with the editor. No program,
   // input, credentials or full runtime is sent during navigation.
   const bridge = !examples && runtime
-    ? `<iframe hidden data-bf-quick title="Isolated quick practice" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="${runtime}/bountyforge/quick/"></iframe>`
+    ? `<iframe hidden data-bf-quick title="Isolated quick practice" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="${runtime}/bountyforge/quick/"></iframe><iframe hidden data-bf-runtime="${language}" title="Isolated full compiler warmup" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="${runtime}${language === "java" ? "/ristretto/bountyforge/" : "/bountyforge/"}"></iframe>`
     : "";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head><body>${bridge}${staticBody(language, examples)}${scriptTags}</body></html>`;
 }

@@ -91,7 +91,22 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
   }
   const key = compilerPoolKey(origin, language);
   let entry = framePool.get(key);
-  if (!entry) { entry = {busy: false, waiters: []}; framePool.set(key, entry); }
+  if (!entry) {
+    // The public compiler HTML can seed the full runtime before React mounts.
+    // Adopt only a same-origin, language-matched frame; never trust an
+    // arbitrary iframe already present in the document.
+    const expectedPath = language === "java" ? "/ristretto/bountyforge/" : "/bountyforge/";
+    const seeded = Array.from(document.querySelectorAll<HTMLIFrameElement>("iframe[data-bf-runtime]"))
+      .find(candidate => {
+        if (candidate.dataset.bfRuntime !== language) return false;
+        try {
+          const url = new URL(candidate.src, document.baseURI);
+          return url.origin === origin && url.pathname === expectedPath;
+        } catch { return false; }
+      });
+    entry = {busy: false, waiters: [], frame: seeded};
+    framePool.set(key, entry);
+  }
   return new Promise((resolve, reject) => {
     const advance = () => {
       const next = entry!.waiters.shift();
