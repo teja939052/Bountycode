@@ -27,7 +27,10 @@ export function scheduleCompilerBackgroundWarmup() {
       if (finished || document.hidden || active) return;
       active = new AbortController();
       const controller = active;
-      const stopAt = window.setTimeout(() => controller.abort(), 20_000);
+      // Twenty seconds is the readiness target, not a reason to throw away a
+      // partially downloaded verified toolchain. Keep filling the immutable
+      // cache for a bounded idle window; interaction still aborts immediately.
+      const stopAt = window.setTimeout(() => controller.abort(), 120_000);
       void import("./browserCompiler").then(async ({browserCompilerEnabled, prepareBrowserRuntime}) => {
         // The four runtimes are isolated in separate workers. Start their
         // immutable asset downloads together so the 20s budget is a wall-clock
