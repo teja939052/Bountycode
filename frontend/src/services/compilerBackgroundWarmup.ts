@@ -26,14 +26,14 @@ export function scheduleCompilerBackgroundWarmup() {
       const controller = active;
       const stopAt = window.setTimeout(() => controller.abort(), 20_000);
       void import("./browserCompiler").then(async ({browserCompilerEnabled, prepareBrowserRuntime}) => {
-        // Python is the default low-friction lane; warm the native lanes next.
-        // Each lane is isolated and sequential so the landing page remains
-        // responsive instead of competing for all low-end CPU cores at once.
-        for (const language of ["python", "c", "cpp", "java"] as const) {
-          if (controller.signal.aborted || !browserCompilerEnabled(language)) break;
-          try { await prepareBrowserRuntime(language, controller.signal, undefined, true); }
-          catch { if (controller.signal.aborted) break; }
-        }
+        // The four runtimes are isolated in separate workers. Start their
+        // immutable asset downloads together so the 20s budget is a wall-clock
+        // budget for the set, rather than four serial budgets. Execution is
+        // still paused as soon as the student interacts with the page.
+        const languages = ["python", "c", "cpp", "java"] as const;
+        await Promise.allSettled(languages
+          .filter(language => browserCompilerEnabled(language))
+          .map(language => prepareBrowserRuntime(language, controller.signal, undefined, true)));
       }).catch(() => {}).finally(() => {
         window.clearTimeout(stopAt);
         if (active === controller) active = undefined;
