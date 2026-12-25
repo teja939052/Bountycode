@@ -101,6 +101,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const runtimePrepareRef = useRef<AbortController | null>(null);
   const javaPrepareRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
+  const javaSpeculativeRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
   const fileInput = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
@@ -128,6 +129,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       runtimePrepareRef.current?.abort();
       javaPrepareRef.current?.abort();
       precompileRef.current?.abort();
+      javaSpeculativeRef.current?.abort();
     };
   }, [storageKey]);
   // Keep runtime preparation alive while the student edits. The immutable
@@ -224,6 +226,28 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     precompileTimerRef.current = timer;
     return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
   }, [code, language, preparing, runtimeReadyLanguage]);
+  // Java's split runtime already retains a verified class cache. Once the
+  // user pauses on a complex draft, use that existing isolated runtime to
+  // compile and execute the exact draft speculatively. A matching Run then
+  // becomes a class-cache hit instead of paying javac plus VM startup after
+  // the click. This is practice-only and never feeds official grading.
+  useEffect(() => {
+    javaSpeculativeRef.current?.abort();
+    javaSpeculativeRef.current = null;
+    if (language !== "java" || quick || preparing || running || !browserCompilerEnabled("java") ||
+        !isStandaloneProgram("java", code) || code.length > 120000 || stdin.length > 50000) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      if (controller.signal.aborted || abortRef.current || runtimePrepareRef.current) return;
+      javaSpeculativeRef.current = controller;
+      void runBrowserCode("java", code, stdin, controller.signal, undefined, undefined, undefined, undefined, false)
+        .catch(() => {})
+        .finally(() => {
+          if (javaSpeculativeRef.current === controller) javaSpeculativeRef.current = null;
+        });
+    }, 1200);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [code, stdin, language, quick, preparing, running]);
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
     const title = hasLanguage ? `${meta.name} Online Compiler${suffix} | BountyCode` : `Free Online Compiler | BountyCode`;
@@ -286,6 +310,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     runtimePrepareRef.current?.abort(); runtimePrepareRef.current = null;
     javaPrepareRef.current?.abort(); javaPrepareRef.current = null;
     precompileRef.current?.abort(); precompileRef.current = null;
+    javaSpeculativeRef.current?.abort(); javaSpeculativeRef.current = null;
     setRuntimeReadyLanguage(null);
     setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setRuntimeMetrics(null); setRuntimeProfile(null); setPhase("cancelled");
   };
