@@ -1,0 +1,2369 @@
+{
+  "schema": 1,
+  "source_blob": "61a34966443cb18f6654ef22741a846a9cd0c81d",
+  "source_batch": 180,
+  "family": "parametric:pseudo-reverse-digits",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "321",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "123"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "123"
+              },
+              {
+                "label": "digit",
+                "value": "3"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "3"
+              },
+              {
+                "label": "new n",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "12"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "3"
+              },
+              {
+                "label": "rev",
+                "value": "32"
+              },
+              {
+                "label": "new n",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "1"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "32"
+              },
+              {
+                "label": "rev",
+                "value": "321"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "321"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "431",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "134"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "134"
+              },
+              {
+                "label": "digit",
+                "value": "4"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "4"
+              },
+              {
+                "label": "new n",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "13"
+              },
+              {
+                "label": "digit",
+                "value": "3"
+              },
+              {
+                "label": "old rev",
+                "value": "4"
+              },
+              {
+                "label": "rev",
+                "value": "43"
+              },
+              {
+                "label": "new n",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "1"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "43"
+              },
+              {
+                "label": "rev",
+                "value": "431"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "431"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "541",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "145"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "145"
+              },
+              {
+                "label": "digit",
+                "value": "5"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "5"
+              },
+              {
+                "label": "new n",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "14"
+              },
+              {
+                "label": "digit",
+                "value": "4"
+              },
+              {
+                "label": "old rev",
+                "value": "5"
+              },
+              {
+                "label": "rev",
+                "value": "54"
+              },
+              {
+                "label": "new n",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "1"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "54"
+              },
+              {
+                "label": "rev",
+                "value": "541"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "541"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "651",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "156"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "156"
+              },
+              {
+                "label": "digit",
+                "value": "6"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "6"
+              },
+              {
+                "label": "new n",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "15"
+              },
+              {
+                "label": "digit",
+                "value": "5"
+              },
+              {
+                "label": "old rev",
+                "value": "6"
+              },
+              {
+                "label": "rev",
+                "value": "65"
+              },
+              {
+                "label": "new n",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "1"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "65"
+              },
+              {
+                "label": "rev",
+                "value": "651"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "651"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "761",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "167"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "167"
+              },
+              {
+                "label": "digit",
+                "value": "7"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "7"
+              },
+              {
+                "label": "new n",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "16"
+              },
+              {
+                "label": "digit",
+                "value": "6"
+              },
+              {
+                "label": "old rev",
+                "value": "7"
+              },
+              {
+                "label": "rev",
+                "value": "76"
+              },
+              {
+                "label": "new n",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "1"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "76"
+              },
+              {
+                "label": "rev",
+                "value": "761"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "761"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "871",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "178"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "178"
+              },
+              {
+                "label": "digit",
+                "value": "8"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "8"
+              },
+              {
+                "label": "new n",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "17"
+              },
+              {
+                "label": "digit",
+                "value": "7"
+              },
+              {
+                "label": "old rev",
+                "value": "8"
+              },
+              {
+                "label": "rev",
+                "value": "87"
+              },
+              {
+                "label": "new n",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "1"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "87"
+              },
+              {
+                "label": "rev",
+                "value": "871"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "871"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "981",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "189"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "189"
+              },
+              {
+                "label": "digit",
+                "value": "9"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "9"
+              },
+              {
+                "label": "new n",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "18"
+              },
+              {
+                "label": "digit",
+                "value": "8"
+              },
+              {
+                "label": "old rev",
+                "value": "9"
+              },
+              {
+                "label": "rev",
+                "value": "98"
+              },
+              {
+                "label": "new n",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "1"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "98"
+              },
+              {
+                "label": "rev",
+                "value": "981"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "981"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "200"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "200"
+              },
+              {
+                "label": "digit",
+                "value": "0"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "0"
+              },
+              {
+                "label": "new n",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "20"
+              },
+              {
+                "label": "digit",
+                "value": "0"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "0"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "2"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "112",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "211"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "211"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "1"
+              },
+              {
+                "label": "new n",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "21"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "1"
+              },
+              {
+                "label": "rev",
+                "value": "11"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "11"
+              },
+              {
+                "label": "rev",
+                "value": "112"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "112"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "222",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "222"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "222"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "2"
+              },
+              {
+                "label": "new n",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "22"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "2"
+              },
+              {
+                "label": "rev",
+                "value": "22"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "22"
+              },
+              {
+                "label": "rev",
+                "value": "222"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "222"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "332",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "233"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "233"
+              },
+              {
+                "label": "digit",
+                "value": "3"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "3"
+              },
+              {
+                "label": "new n",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "23"
+              },
+              {
+                "label": "digit",
+                "value": "3"
+              },
+              {
+                "label": "old rev",
+                "value": "3"
+              },
+              {
+                "label": "rev",
+                "value": "33"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "33"
+              },
+              {
+                "label": "rev",
+                "value": "332"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "332"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "442",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "244"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "244"
+              },
+              {
+                "label": "digit",
+                "value": "4"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "4"
+              },
+              {
+                "label": "new n",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "24"
+              },
+              {
+                "label": "digit",
+                "value": "4"
+              },
+              {
+                "label": "old rev",
+                "value": "4"
+              },
+              {
+                "label": "rev",
+                "value": "44"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "44"
+              },
+              {
+                "label": "rev",
+                "value": "442"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "442"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "552",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "255"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "255"
+              },
+              {
+                "label": "digit",
+                "value": "5"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "5"
+              },
+              {
+                "label": "new n",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "25"
+              },
+              {
+                "label": "digit",
+                "value": "5"
+              },
+              {
+                "label": "old rev",
+                "value": "5"
+              },
+              {
+                "label": "rev",
+                "value": "55"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "55"
+              },
+              {
+                "label": "rev",
+                "value": "552"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "552"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "662",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "266"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "266"
+              },
+              {
+                "label": "digit",
+                "value": "6"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "6"
+              },
+              {
+                "label": "new n",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "26"
+              },
+              {
+                "label": "digit",
+                "value": "6"
+              },
+              {
+                "label": "old rev",
+                "value": "6"
+              },
+              {
+                "label": "rev",
+                "value": "66"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "66"
+              },
+              {
+                "label": "rev",
+                "value": "662"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "662"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "772",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "277"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "277"
+              },
+              {
+                "label": "digit",
+                "value": "7"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "7"
+              },
+              {
+                "label": "new n",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "27"
+              },
+              {
+                "label": "digit",
+                "value": "7"
+              },
+              {
+                "label": "old rev",
+                "value": "7"
+              },
+              {
+                "label": "rev",
+                "value": "77"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "77"
+              },
+              {
+                "label": "rev",
+                "value": "772"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "772"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "882",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "288"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "288"
+              },
+              {
+                "label": "digit",
+                "value": "8"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "8"
+              },
+              {
+                "label": "new n",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "28"
+              },
+              {
+                "label": "digit",
+                "value": "8"
+              },
+              {
+                "label": "old rev",
+                "value": "8"
+              },
+              {
+                "label": "rev",
+                "value": "88"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "88"
+              },
+              {
+                "label": "rev",
+                "value": "882"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "882"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "992",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "299"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "299"
+              },
+              {
+                "label": "digit",
+                "value": "9"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "9"
+              },
+              {
+                "label": "new n",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "29"
+              },
+              {
+                "label": "digit",
+                "value": "9"
+              },
+              {
+                "label": "old rev",
+                "value": "9"
+              },
+              {
+                "label": "rev",
+                "value": "99"
+              },
+              {
+                "label": "new n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "2"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "99"
+              },
+              {
+                "label": "rev",
+                "value": "992"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "992"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "310"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "310"
+              },
+              {
+                "label": "digit",
+                "value": "0"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "0"
+              },
+              {
+                "label": "new n",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "31"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "1"
+              },
+              {
+                "label": "new n",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "3"
+              },
+              {
+                "label": "digit",
+                "value": "3"
+              },
+              {
+                "label": "old rev",
+                "value": "1"
+              },
+              {
+                "label": "rev",
+                "value": "13"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "123",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "321"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "321"
+              },
+              {
+                "label": "digit",
+                "value": "1"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "1"
+              },
+              {
+                "label": "new n",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "32"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "1"
+              },
+              {
+                "label": "rev",
+                "value": "12"
+              },
+              {
+                "label": "new n",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "3"
+              },
+              {
+                "label": "digit",
+                "value": "3"
+              },
+              {
+                "label": "old rev",
+                "value": "12"
+              },
+              {
+                "label": "rev",
+                "value": "123"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "123"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-reverse-digits-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo reverse digits",
+        "answer": "233",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Input",
+                "value": "332"
+              },
+              {
+                "label": "Rule",
+                "value": "rev=rev×10+n%10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "332"
+              },
+              {
+                "label": "digit",
+                "value": "2"
+              },
+              {
+                "label": "old rev",
+                "value": "0"
+              },
+              {
+                "label": "rev",
+                "value": "2"
+              },
+              {
+                "label": "new n",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "33"
+              },
+              {
+                "label": "digit",
+                "value": "3"
+              },
+              {
+                "label": "old rev",
+                "value": "2"
+              },
+              {
+                "label": "rev",
+                "value": "23"
+              },
+              {
+                "label": "new n",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Extract the units digit, append it to rev, then remove it from n.",
+            "cells": [
+              {
+                "label": "old n",
+                "value": "3"
+              },
+              {
+                "label": "digit",
+                "value": "3"
+              },
+              {
+                "label": "old rev",
+                "value": "23"
+              },
+              {
+                "label": "rev",
+                "value": "233"
+              },
+              {
+                "label": "new n",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Integer reversal drops leading zeros in the result.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "233"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(d)",
+          "space": "O(1)",
+          "assumptions": "d decimal digits; bounded integer arithmetic."
+        }
+      }
+    }
+  ]
+}

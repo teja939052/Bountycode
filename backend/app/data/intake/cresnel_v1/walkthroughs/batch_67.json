@@ -1,0 +1,2701 @@
+{
+  "schema": 1,
+  "source_blob": "8878a60c44663cc7d357d97d794b3547c1e8669f",
+  "source_batch": 67,
+  "family": "parametric:mutex-serialized-increment",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "0"
+              },
+              {
+                "label": "Threads",
+                "value": "2"
+              },
+              {
+                "label": "Increment",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increment",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increment",
+                "value": "1"
+              },
+              {
+                "label": "after",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "3"
+              },
+              {
+                "label": "Threads",
+                "value": "3"
+              },
+              {
+                "label": "Increment",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increment",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "5"
+              },
+              {
+                "label": "increment",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "7"
+              },
+              {
+                "label": "increment",
+                "value": "2"
+              },
+              {
+                "label": "after",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "6"
+              },
+              {
+                "label": "Threads",
+                "value": "4"
+              },
+              {
+                "label": "Increment",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increment",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "increment",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "12"
+              },
+              {
+                "label": "increment",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increment",
+                "value": "3"
+              },
+              {
+                "label": "after",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "9"
+              },
+              {
+                "label": "Threads",
+                "value": "5"
+              },
+              {
+                "label": "Increment",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "9"
+              },
+              {
+                "label": "increment",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "13"
+              },
+              {
+                "label": "increment",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "17"
+              },
+              {
+                "label": "increment",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increment",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "25"
+              },
+              {
+                "label": "increment",
+                "value": "4"
+              },
+              {
+                "label": "after",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "42",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "12"
+              },
+              {
+                "label": "Threads",
+                "value": "6"
+              },
+              {
+                "label": "Increment",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "12"
+              },
+              {
+                "label": "increment",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "17"
+              },
+              {
+                "label": "increment",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "22"
+              },
+              {
+                "label": "increment",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "27"
+              },
+              {
+                "label": "increment",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "32"
+              },
+              {
+                "label": "increment",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "37"
+              },
+              {
+                "label": "increment",
+                "value": "5"
+              },
+              {
+                "label": "after",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "57",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "15"
+              },
+              {
+                "label": "Threads",
+                "value": "7"
+              },
+              {
+                "label": "Increment",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increment",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increment",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "27"
+              },
+              {
+                "label": "increment",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "33"
+              },
+              {
+                "label": "increment",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "39"
+              },
+              {
+                "label": "increment",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increment",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "51"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "51"
+              },
+              {
+                "label": "increment",
+                "value": "6"
+              },
+              {
+                "label": "after",
+                "value": "57"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "57"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "18"
+              },
+              {
+                "label": "Threads",
+                "value": "2"
+              },
+              {
+                "label": "Increment",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "18"
+              },
+              {
+                "label": "increment",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "25"
+              },
+              {
+                "label": "increment",
+                "value": "7"
+              },
+              {
+                "label": "after",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "21"
+              },
+              {
+                "label": "Threads",
+                "value": "3"
+              },
+              {
+                "label": "Increment",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increment",
+                "value": "8"
+              },
+              {
+                "label": "after",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "29"
+              },
+              {
+                "label": "increment",
+                "value": "8"
+              },
+              {
+                "label": "after",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "37"
+              },
+              {
+                "label": "increment",
+                "value": "8"
+              },
+              {
+                "label": "after",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "60",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "24"
+              },
+              {
+                "label": "Threads",
+                "value": "4"
+              },
+              {
+                "label": "Increment",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "24"
+              },
+              {
+                "label": "increment",
+                "value": "9"
+              },
+              {
+                "label": "after",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "33"
+              },
+              {
+                "label": "increment",
+                "value": "9"
+              },
+              {
+                "label": "after",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "42"
+              },
+              {
+                "label": "increment",
+                "value": "9"
+              },
+              {
+                "label": "after",
+                "value": "51"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "51"
+              },
+              {
+                "label": "increment",
+                "value": "9"
+              },
+              {
+                "label": "after",
+                "value": "60"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "60"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "77",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "27"
+              },
+              {
+                "label": "Threads",
+                "value": "5"
+              },
+              {
+                "label": "Increment",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "27"
+              },
+              {
+                "label": "increment",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "37"
+              },
+              {
+                "label": "increment",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "47"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "47"
+              },
+              {
+                "label": "increment",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "57"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "57"
+              },
+              {
+                "label": "increment",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "67"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "67"
+              },
+              {
+                "label": "increment",
+                "value": "10"
+              },
+              {
+                "label": "after",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "77"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "96",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "30"
+              },
+              {
+                "label": "Threads",
+                "value": "6"
+              },
+              {
+                "label": "Increment",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "30"
+              },
+              {
+                "label": "increment",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "41"
+              },
+              {
+                "label": "increment",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "52"
+              },
+              {
+                "label": "increment",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "63"
+              },
+              {
+                "label": "increment",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "74"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "74"
+              },
+              {
+                "label": "increment",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "85"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "85"
+              },
+              {
+                "label": "increment",
+                "value": "11"
+              },
+              {
+                "label": "after",
+                "value": "96"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "96"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "117",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "33"
+              },
+              {
+                "label": "Threads",
+                "value": "7"
+              },
+              {
+                "label": "Increment",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "33"
+              },
+              {
+                "label": "increment",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increment",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "57"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "57"
+              },
+              {
+                "label": "increment",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "69"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "69"
+              },
+              {
+                "label": "increment",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "81"
+              },
+              {
+                "label": "increment",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "93"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "93"
+              },
+              {
+                "label": "increment",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increment",
+                "value": "12"
+              },
+              {
+                "label": "after",
+                "value": "117"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "117"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "62",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "36"
+              },
+              {
+                "label": "Threads",
+                "value": "2"
+              },
+              {
+                "label": "Increment",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increment",
+                "value": "13"
+              },
+              {
+                "label": "after",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "49"
+              },
+              {
+                "label": "increment",
+                "value": "13"
+              },
+              {
+                "label": "after",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "62"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "81",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "39"
+              },
+              {
+                "label": "Threads",
+                "value": "3"
+              },
+              {
+                "label": "Increment",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "39"
+              },
+              {
+                "label": "increment",
+                "value": "14"
+              },
+              {
+                "label": "after",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "53"
+              },
+              {
+                "label": "increment",
+                "value": "14"
+              },
+              {
+                "label": "after",
+                "value": "67"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "67"
+              },
+              {
+                "label": "increment",
+                "value": "14"
+              },
+              {
+                "label": "after",
+                "value": "81"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "81"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "102",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "42"
+              },
+              {
+                "label": "Threads",
+                "value": "4"
+              },
+              {
+                "label": "Increment",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "42"
+              },
+              {
+                "label": "increment",
+                "value": "15"
+              },
+              {
+                "label": "after",
+                "value": "57"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "57"
+              },
+              {
+                "label": "increment",
+                "value": "15"
+              },
+              {
+                "label": "after",
+                "value": "72"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "72"
+              },
+              {
+                "label": "increment",
+                "value": "15"
+              },
+              {
+                "label": "after",
+                "value": "87"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "87"
+              },
+              {
+                "label": "increment",
+                "value": "15"
+              },
+              {
+                "label": "after",
+                "value": "102"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "102"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "125",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "45"
+              },
+              {
+                "label": "Threads",
+                "value": "5"
+              },
+              {
+                "label": "Increment",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increment",
+                "value": "16"
+              },
+              {
+                "label": "after",
+                "value": "61"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "61"
+              },
+              {
+                "label": "increment",
+                "value": "16"
+              },
+              {
+                "label": "after",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "77"
+              },
+              {
+                "label": "increment",
+                "value": "16"
+              },
+              {
+                "label": "after",
+                "value": "93"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "93"
+              },
+              {
+                "label": "increment",
+                "value": "16"
+              },
+              {
+                "label": "after",
+                "value": "109"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "109"
+              },
+              {
+                "label": "increment",
+                "value": "16"
+              },
+              {
+                "label": "after",
+                "value": "125"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "125"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "150",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "48"
+              },
+              {
+                "label": "Threads",
+                "value": "6"
+              },
+              {
+                "label": "Increment",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "48"
+              },
+              {
+                "label": "increment",
+                "value": "17"
+              },
+              {
+                "label": "after",
+                "value": "65"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "65"
+              },
+              {
+                "label": "increment",
+                "value": "17"
+              },
+              {
+                "label": "after",
+                "value": "82"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "82"
+              },
+              {
+                "label": "increment",
+                "value": "17"
+              },
+              {
+                "label": "after",
+                "value": "99"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "99"
+              },
+              {
+                "label": "increment",
+                "value": "17"
+              },
+              {
+                "label": "after",
+                "value": "116"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "116"
+              },
+              {
+                "label": "increment",
+                "value": "17"
+              },
+              {
+                "label": "after",
+                "value": "133"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "133"
+              },
+              {
+                "label": "increment",
+                "value": "17"
+              },
+              {
+                "label": "after",
+                "value": "150"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "150"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "177",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "51"
+              },
+              {
+                "label": "Threads",
+                "value": "7"
+              },
+              {
+                "label": "Increment",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "51"
+              },
+              {
+                "label": "increment",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "69"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "69"
+              },
+              {
+                "label": "increment",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "87"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "87"
+              },
+              {
+                "label": "increment",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increment",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "123"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "123"
+              },
+              {
+                "label": "increment",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "141"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "141"
+              },
+              {
+                "label": "increment",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "159"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "159"
+              },
+              {
+                "label": "increment",
+                "value": "18"
+              },
+              {
+                "label": "after",
+                "value": "177"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "177"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "92",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "54"
+              },
+              {
+                "label": "Threads",
+                "value": "2"
+              },
+              {
+                "label": "Increment",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "54"
+              },
+              {
+                "label": "increment",
+                "value": "19"
+              },
+              {
+                "label": "after",
+                "value": "73"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "73"
+              },
+              {
+                "label": "increment",
+                "value": "19"
+              },
+              {
+                "label": "after",
+                "value": "92"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "92"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through mutex serialized increment",
+        "answer": "117",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "57"
+              },
+              {
+                "label": "Threads",
+                "value": "3"
+              },
+              {
+                "label": "Increment",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "57"
+              },
+              {
+                "label": "increment",
+                "value": "20"
+              },
+              {
+                "label": "after",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "77"
+              },
+              {
+                "label": "increment",
+                "value": "20"
+              },
+              {
+                "label": "after",
+                "value": "97"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "One thread holds the mutex for read, add and write, then releases it.",
+            "cells": [
+              {
+                "label": "thread",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "97"
+              },
+              {
+                "label": "increment",
+                "value": "20"
+              },
+              {
+                "label": "after",
+                "value": "117"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Protecting only the write does not prevent a lost update in the full read-modify-write.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "117"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

@@ -149,12 +149,12 @@ describe("getStarterProblemType", () => {
 
 describe("CodeCache", () => {
   beforeEach(() => {
-    localStorage.clear();
+    localStorage.clear();CodeCache.remove("p1","python");
   });
 
   it("getKey generates correct key", () => {
-    expect(CodeCache.getKey("p1", "python")).toBe("pp_code_p1_python");
-    expect(CodeCache.getKey(undefined, "js")).toBe("pp_code_default_js");
+    expect(CodeCache.getKey("p1", "python")).toBe('bc:code-draft:v2:[null,"p1","python"]');
+    expect(CodeCache.getKey(undefined, "js")).toBe('bc:code-draft:v2:[null,null,"js"]');
   });
 
   it("save and load round-trip", () => {
@@ -173,7 +173,7 @@ describe("CodeCache", () => {
     expect(CodeCache.load("p1", "python")).toBeNull();
   });
 
-  it("load returns null for expired cache", () => {
+  it("ignores unscoped legacy cache", () => {
     const expired = JSON.stringify({ code: "old", ts: Date.now() - 8 * 86400000 });
     localStorage.setItem("pp_code_p1_python", expired);
     expect(CodeCache.load("p1", "python")).toBeNull();

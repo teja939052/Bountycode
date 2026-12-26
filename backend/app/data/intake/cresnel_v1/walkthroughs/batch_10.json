@@ -1,0 +1,1689 @@
+{
+  "schema": 1,
+  "source_blob": "7f756bb91f8558c0620053d13110b9b162cb9aa2",
+  "source_batch": 10,
+  "family": "parametric:successive-percent",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-successive-percent-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "990",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "1000"
+              },
+              {
+                "label": "Increase",
+                "value": "10%"
+              },
+              {
+                "label": "Decrease",
+                "value": "10%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "1000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "increase",
+                "value": "100"
+              },
+              {
+                "label": "newPrice",
+                "value": "1100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "1100"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "decrease",
+                "value": "110"
+              },
+              {
+                "label": "final",
+                "value": "990"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "990"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "1955",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "2000"
+              },
+              {
+                "label": "Increase",
+                "value": "15%"
+              },
+              {
+                "label": "Decrease",
+                "value": "15%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "2000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "increase",
+                "value": "300"
+              },
+              {
+                "label": "newPrice",
+                "value": "2300"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "2300"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "decrease",
+                "value": "345"
+              },
+              {
+                "label": "final",
+                "value": "1955"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1955"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "2880",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "3000"
+              },
+              {
+                "label": "Increase",
+                "value": "20%"
+              },
+              {
+                "label": "Decrease",
+                "value": "20%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "3000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "increase",
+                "value": "600"
+              },
+              {
+                "label": "newPrice",
+                "value": "3600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "3600"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "decrease",
+                "value": "720"
+              },
+              {
+                "label": "final",
+                "value": "2880"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2880"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "3300",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "4000"
+              },
+              {
+                "label": "Increase",
+                "value": "10%"
+              },
+              {
+                "label": "Decrease",
+                "value": "25%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "4000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "increase",
+                "value": "400"
+              },
+              {
+                "label": "newPrice",
+                "value": "4400"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "4400"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "decrease",
+                "value": "1100"
+              },
+              {
+                "label": "final",
+                "value": "3300"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3300"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "5175",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "5000"
+              },
+              {
+                "label": "Increase",
+                "value": "15%"
+              },
+              {
+                "label": "Decrease",
+                "value": "10%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "5000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "increase",
+                "value": "750"
+              },
+              {
+                "label": "newPrice",
+                "value": "5750"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "5750"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "decrease",
+                "value": "575"
+              },
+              {
+                "label": "final",
+                "value": "5175"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5175"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "6120",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "6000"
+              },
+              {
+                "label": "Increase",
+                "value": "20%"
+              },
+              {
+                "label": "Decrease",
+                "value": "15%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "6000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "increase",
+                "value": "1200"
+              },
+              {
+                "label": "newPrice",
+                "value": "7200"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "7200"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "decrease",
+                "value": "1080"
+              },
+              {
+                "label": "final",
+                "value": "6120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6120"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "6160",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "7000"
+              },
+              {
+                "label": "Increase",
+                "value": "10%"
+              },
+              {
+                "label": "Decrease",
+                "value": "20%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "7000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "increase",
+                "value": "700"
+              },
+              {
+                "label": "newPrice",
+                "value": "7700"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "7700"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "decrease",
+                "value": "1540"
+              },
+              {
+                "label": "final",
+                "value": "6160"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6160"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "6900",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "8000"
+              },
+              {
+                "label": "Increase",
+                "value": "15%"
+              },
+              {
+                "label": "Decrease",
+                "value": "25%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "8000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "increase",
+                "value": "1200"
+              },
+              {
+                "label": "newPrice",
+                "value": "9200"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "9200"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "decrease",
+                "value": "2300"
+              },
+              {
+                "label": "final",
+                "value": "6900"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6900"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "9720",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "9000"
+              },
+              {
+                "label": "Increase",
+                "value": "20%"
+              },
+              {
+                "label": "Decrease",
+                "value": "10%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "9000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "increase",
+                "value": "1800"
+              },
+              {
+                "label": "newPrice",
+                "value": "10800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "10800"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "decrease",
+                "value": "1080"
+              },
+              {
+                "label": "final",
+                "value": "9720"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9720"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "9350",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "10000"
+              },
+              {
+                "label": "Increase",
+                "value": "10%"
+              },
+              {
+                "label": "Decrease",
+                "value": "15%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "10000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "increase",
+                "value": "1000"
+              },
+              {
+                "label": "newPrice",
+                "value": "11000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "11000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "decrease",
+                "value": "1650"
+              },
+              {
+                "label": "final",
+                "value": "9350"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9350"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "10120",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "11000"
+              },
+              {
+                "label": "Increase",
+                "value": "15%"
+              },
+              {
+                "label": "Decrease",
+                "value": "20%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "11000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "increase",
+                "value": "1650"
+              },
+              {
+                "label": "newPrice",
+                "value": "12650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "12650"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "decrease",
+                "value": "2530"
+              },
+              {
+                "label": "final",
+                "value": "10120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10120"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "10800",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "12000"
+              },
+              {
+                "label": "Increase",
+                "value": "20%"
+              },
+              {
+                "label": "Decrease",
+                "value": "25%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "12000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "increase",
+                "value": "2400"
+              },
+              {
+                "label": "newPrice",
+                "value": "14400"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "14400"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "decrease",
+                "value": "3600"
+              },
+              {
+                "label": "final",
+                "value": "10800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10800"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "12870",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "13000"
+              },
+              {
+                "label": "Increase",
+                "value": "10%"
+              },
+              {
+                "label": "Decrease",
+                "value": "10%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "13000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "increase",
+                "value": "1300"
+              },
+              {
+                "label": "newPrice",
+                "value": "14300"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "14300"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "decrease",
+                "value": "1430"
+              },
+              {
+                "label": "final",
+                "value": "12870"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12870"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "13685",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "14000"
+              },
+              {
+                "label": "Increase",
+                "value": "15%"
+              },
+              {
+                "label": "Decrease",
+                "value": "15%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "14000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "increase",
+                "value": "2100"
+              },
+              {
+                "label": "newPrice",
+                "value": "16100"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "16100"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "decrease",
+                "value": "2415"
+              },
+              {
+                "label": "final",
+                "value": "13685"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13685"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "14400",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "15000"
+              },
+              {
+                "label": "Increase",
+                "value": "20%"
+              },
+              {
+                "label": "Decrease",
+                "value": "20%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "15000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "increase",
+                "value": "3000"
+              },
+              {
+                "label": "newPrice",
+                "value": "18000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "18000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "decrease",
+                "value": "3600"
+              },
+              {
+                "label": "final",
+                "value": "14400"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14400"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "13200",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "16000"
+              },
+              {
+                "label": "Increase",
+                "value": "10%"
+              },
+              {
+                "label": "Decrease",
+                "value": "25%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "16000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "increase",
+                "value": "1600"
+              },
+              {
+                "label": "newPrice",
+                "value": "17600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "17600"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "decrease",
+                "value": "4400"
+              },
+              {
+                "label": "final",
+                "value": "13200"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13200"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "17595",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "17000"
+              },
+              {
+                "label": "Increase",
+                "value": "15%"
+              },
+              {
+                "label": "Decrease",
+                "value": "10%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "17000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "increase",
+                "value": "2550"
+              },
+              {
+                "label": "newPrice",
+                "value": "19550"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "19550"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "decrease",
+                "value": "1955"
+              },
+              {
+                "label": "final",
+                "value": "17595"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17595"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "18360",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "18000"
+              },
+              {
+                "label": "Increase",
+                "value": "20%"
+              },
+              {
+                "label": "Decrease",
+                "value": "15%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "18000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "increase",
+                "value": "3600"
+              },
+              {
+                "label": "newPrice",
+                "value": "21600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "21600"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "decrease",
+                "value": "3240"
+              },
+              {
+                "label": "final",
+                "value": "18360"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18360"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "16720",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "19000"
+              },
+              {
+                "label": "Increase",
+                "value": "10%"
+              },
+              {
+                "label": "Decrease",
+                "value": "20%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "19000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "increase",
+                "value": "1900"
+              },
+              {
+                "label": "newPrice",
+                "value": "20900"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "20900"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "decrease",
+                "value": "4180"
+              },
+              {
+                "label": "final",
+                "value": "16720"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16720"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-successive-percent-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through successive percent",
+        "answer": "17250",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Original",
+                "value": "20000"
+              },
+              {
+                "label": "Increase",
+                "value": "15%"
+              },
+              {
+                "label": "Decrease",
+                "value": "25%"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the increase using the original price.",
+            "cells": [
+              {
+                "label": "original",
+                "value": "20000"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "increase",
+                "value": "3000"
+              },
+              {
+                "label": "newPrice",
+                "value": "23000"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The decrease uses the increased price, not the original.",
+            "cells": [
+              {
+                "label": "base",
+                "value": "23000"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "decrease",
+                "value": "5750"
+              },
+              {
+                "label": "final",
+                "value": "17250"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Equal positive rise and fall percentages do not cancel because the bases differ.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17250"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

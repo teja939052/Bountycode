@@ -1,0 +1,650 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.dsa.sorting.bubble.01.v1",
+      "base_lesson_id": "dsa.sorting.bubble.01",
+      "base_content_version": 2,
+      "base_blob_sha": "6e22014052eef0772b4c484e637a986abad91537",
+      "skill_id": "dsa.sorting",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Move the largest to the boundary",
+      "objective": "Trace adjacent comparisons and stable swaps.",
+      "example": {
+        "language": "conceptual",
+        "expected": "1, 3, 4",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine three parcels labeled 4, 1, 3."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Compare neighbors and swap only when the left value is greater."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "After the first full pass, where is the largest value?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Swap 4 and 1, then 4 and 3. The array is [1, 3, 4]."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Swapping equal keys unnecessarily can destroy stability."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Try [3, 2, 1] for just one pass."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Each full pass fixes the largest remaining value; shrink the unsorted range."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is [4, 1, 3] after one left-to-right bubble pass?",
+        "options": [
+          "[1, 3, 4]",
+          "[1, 4, 3]",
+          "[3, 1, 4]"
+        ],
+        "correct_index": 0,
+        "explanation": "The two comparisons move 4 to the final position.",
+        "hints": [
+          "Compare one neighboring pair at a time.",
+          "Compare the current state with the choices."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "misread_state",
+          "trigger": "Swapping equal keys",
+          "repair": "Use labeled equal keys to compare stable order."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "One pass over [3, 2, 1].",
+        "expected": "[2, 1, 3]",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.graph.dfs.01.v1",
+      "base_lesson_id": "dsa.graph.dfs.01",
+      "base_content_version": 1,
+      "base_blob_sha": "94d7e6f94e2610f996c77eecca1b49e83707329e",
+      "skill_id": "dsa.graph",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Follow a branch before returning",
+      "objective": "Trace depth-first traversal with a visited set.",
+      "example": {
+        "language": "conceptual",
+        "expected": "A B D C",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine exploring corridors from room A."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Mark a room visited before following its neighbors. Use alphabetical order here."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "From A, visit B before C; B leads to D."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The visits are A, B, D, C. Return to A after finishing B's branch."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Without visited tracking, an undirected edge can send you back forever."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Start at C in the same undirected graph."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "DFS explores reachable vertices, not necessarily by shortest distance."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "With edges A-B, A-C, B-D and alphabetical neighbor order, what is DFS from A?",
+        "options": [
+          "A B C D",
+          "A B D C",
+          "A C B D"
+        ],
+        "correct_index": 1,
+        "explanation": "B's branch reaches D before returning to visit C.",
+        "hints": [
+          "Finish the current branch before visiting the next.",
+          "Compare the current state with the choices."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "misread_state",
+          "trigger": "Confusing DFS with BFS",
+          "repair": "Trace the call stack and visited set separately."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Start at C in the same graph.",
+        "expected": "C A B D",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.backtracking.01.v1",
+      "base_lesson_id": "dsa.backtracking.01",
+      "base_content_version": 1,
+      "base_blob_sha": "f0d09f8377f7eb7e4447effae00904efb6949b97",
+      "skill_id": "dsa.foundations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Place, test, undo",
+      "objective": "Use conflict checks and undo decisions in a four-queen search.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Column 3",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine placing one queen in each row of a chessboard."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A new queen must avoid used columns and diagonals."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "A queen at row 0 column 1 occupies that column and attacks adjacent columns in row 1. Which remaining column can we try?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Try column 3 in row 1; it avoids both the column and diagonals of the first queen."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "If a later row has no legal position, remove the previous choice and try another."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Check placement [1,3,0,2] using zero-based columns."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Backtracking explores alternatives while preserving validity of each partial placement."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Queen at (0,1): which column in row 1 is safe?",
+        "options": [
+          "0",
+          "1",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "Columns 0 and 2 are diagonal attacks; 1 is vertical.",
+        "hints": [
+          "Compare column and absolute row/column differences.",
+          "Compare the current state with the choices."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "misread_state",
+          "trigger": "Forgetting diagonal conflicts",
+          "repair": "Check |row difference| = |column difference|."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Check [1,3,0,2].",
+        "expected": "Valid four-queen placement",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.sql.normalization.01.v1",
+      "base_lesson_id": "sql.normalization.01",
+      "base_content_version": 1,
+      "base_blob_sha": "cb1104b7dd7f99d94370ad7cced83aaeb3c0cf1a",
+      "skill_id": "sql.foundations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Store a customer once",
+      "objective": "Recognize a transitive dependency and separate customer details.",
+      "example": {
+        "language": "conceptual",
+        "expected": "One customer row",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine two orders that repeat the same customer name."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Assume order_id determines customer_id and customer_id determines customer_name."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "If a customer changes name, how many repeated order rows need editing?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Split Orders(order_id, customer_id) and Customers(customer_id, customer_name)."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Keeping two contradictory names for one customer creates an update anomaly."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Three orders refer to one customer; count customer rows after decomposition."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Under these dependencies, removing the transitive dependency addresses this 3NF violation."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Two orders for customer 7 repeat their name. How many name copies remain in Customers after decomposition?",
+        "options": [
+          "2",
+          "1",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "The Customers relation stores one row per customer.",
+        "hints": [
+          "Identify what determines each non-key attribute.",
+          "Compare the current state with the choices."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "misread_state",
+          "trigger": "Confusing decomposition with deleting orders",
+          "repair": "Keep each order and reference the customer key."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Three orders for one customer.",
+        "expected": "One customer row",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.sql.indexes.01.v1",
+      "base_lesson_id": "sql.indexes.01",
+      "base_content_version": 1,
+      "base_blob_sha": "899e73bd5d58801c1e2b729526339cad450032c4",
+      "skill_id": "sql.foundations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Find the key without scanning every row",
+      "objective": "Compare a linear scan and an illustrative sorted-key lookup.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Search the upper half",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine finding a name in an unordered register."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "An index stores searchable keys with references to rows."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "In sorted keys [2,4,6,8,10,12,14], the middle key is 8."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Compare the target with the middle key and narrow the remaining interval."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "An index has storage and maintenance costs; an optimizer may prefer a scan."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Find 14 in the same sorted keys using midpoint search."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "A sorted-array lookup is a teaching analogy, not a database query-plan measurement."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "In a sorted-key lookup for 12, after comparing with 8, which half remains?",
+        "options": [
+          "Keys below 8",
+          "Keys above 8",
+          "All keys"
+        ],
+        "correct_index": 1,
+        "explanation": "12 is greater than 8.",
+        "hints": [
+          "Compare the target and discard the impossible half.",
+          "Compare the current state with the choices."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "misread_state",
+          "trigger": "Assuming indexes always speed up queries",
+          "repair": "Consider selectivity, access patterns and update cost."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Find 14 using midpoint comparisons.",
+        "expected": "3 comparisons (8,12,14)",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.averages.01.v1",
+      "base_lesson_id": "aptitude.averages.01",
+      "base_content_version": 1,
+      "base_blob_sha": "9e1b8d5b1c7b0b97bea958dd165ddd91c7a7c159",
+      "skill_id": "aptitude.foundations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Balance the total equally",
+      "objective": "Calculate a mean and recover a changed total.",
+      "example": {
+        "language": "conceptual",
+        "expected": "8",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine sharing 6, 8 and 10 coins equally."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Arithmetic mean is total divided by count."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "The total is 24 and there are three groups."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Redistribute equally: 8 per group."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Do not average group averages without accounting for group sizes."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Add a fourth group of 16 coins."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Mean times count recovers the original total."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Mean of 6, 8 and 10?",
+        "options": [
+          "6",
+          "8",
+          "24"
+        ],
+        "correct_index": 1,
+        "explanation": "24 divided by 3 equals 8.",
+        "hints": [
+          "Calculate the total first.",
+          "Compare the current state with the choices."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "misread_state",
+          "trigger": "Dividing by the wrong count",
+          "repair": "Count every value including the added one."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Add a fourth value 16.",
+        "expected": "10",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.reasoning.blood_relations.01.v1",
+      "base_lesson_id": "reasoning.blood_relations.01",
+      "base_content_version": 2,
+      "base_blob_sha": "56f5f6635c07cc9a74aa1ebebca260bba4d95e1e",
+      "skill_id": "reasoning.blood_relations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Follow named family links",
+      "objective": "Derive a relationship from explicit parent links without assuming gender.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Paternal grandmother",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a family diagram rather than memorized phrases."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A parent link connects a child to their parent."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Mira is the mother of Dev; Dev is the father of Tara."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Follow Tara to Dev and then to Mira. Mira is Tara's paternal grandmother."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Do not reverse the relationship or infer a person's gender from a name alone."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Reverse the question: how is Tara related to Mira?"
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Follow links in the requested direction and use only stated gender information."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Mira is Dev's mother. Dev is Tara's father. How is Mira related to Tara?",
+        "options": [
+          "Paternal grandmother",
+          "Maternal grandmother",
+          "Sister"
+        ],
+        "correct_index": 0,
+        "explanation": "Dev is the father, so his mother is the paternal grandmother.",
+        "hints": [
+          "Draw the links and follow two generations.",
+          "Compare the current state with the choices."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "misread_state",
+          "trigger": "Reversing the relation",
+          "repair": "Start from the person specified by the question."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "How is Tara related to Mira?",
+        "expected": "Grandchild",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}

@@ -1,0 +1,1629 @@
+{
+  "schema": 1,
+  "source_blob": "d23557c78159c709e9edfd0d7dd47b59196d8ad3",
+  "source_batch": 218,
+  "family": "parametric:pseudo-recursive-stride-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "5"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "5"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 5, 3, 1; the next nonpositive argument returns 0. Sum = 9.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "5, 3, 1"
+              },
+              {
+                "label": "Return",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "6"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 6, 3; the next nonpositive argument returns 0. Sum = 9.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "7"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "7"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 7, 3; the next nonpositive argument returns 0. Sum = 10.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "7, 3"
+              },
+              {
+                "label": "Return",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "8"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "8"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 8, 6, 4, 2; the next nonpositive argument returns 0. Sum = 20.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "8, 6, 4, 2"
+              },
+              {
+                "label": "Return",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "9"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "9"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 9, 6, 3; the next nonpositive argument returns 0. Sum = 18.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "9, 6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "10"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "10"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 10, 6, 2; the next nonpositive argument returns 0. Sum = 18.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "10, 6, 2"
+              },
+              {
+                "label": "Return",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "11"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "11"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 11, 9, 7, 5, 3, 1; the next nonpositive argument returns 0. Sum = 36.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "11, 9, 7, 5, 3, 1"
+              },
+              {
+                "label": "Return",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "12"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "12"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 12, 9, 6, 3; the next nonpositive argument returns 0. Sum = 30.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "12, 9, 6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "13"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "13"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 13, 9, 5, 1; the next nonpositive argument returns 0. Sum = 28.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "13, 9, 5, 1"
+              },
+              {
+                "label": "Return",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "56",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "14"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "14"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 14, 12, 10, 8, 6, 4, 2; the next nonpositive argument returns 0. Sum = 56.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "14, 12, 10, 8, 6, 4, 2"
+              },
+              {
+                "label": "Return",
+                "value": "56"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "15"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "15"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 15, 12, 9, 6, 3; the next nonpositive argument returns 0. Sum = 45.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "15, 12, 9, 6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "40",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "16"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "16"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 16, 12, 8, 4; the next nonpositive argument returns 0. Sum = 40.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "16, 12, 8, 4"
+              },
+              {
+                "label": "Return",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "81",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "17"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "17"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 17, 15, 13, 11, 9, 7, 5, 3, 1; the next nonpositive argument returns 0. Sum = 81.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "17, 15, 13, 11, 9, 7, 5, 3, 1"
+              },
+              {
+                "label": "Return",
+                "value": "81"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "63",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "18"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "18"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 18, 15, 12, 9, 6, 3; the next nonpositive argument returns 0. Sum = 63.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "18, 15, 12, 9, 6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "63"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "19"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "19"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 19, 15, 11, 7, 3; the next nonpositive argument returns 0. Sum = 55.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "19, 15, 11, 7, 3"
+              },
+              {
+                "label": "Return",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "110",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "20"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "20"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 20, 18, 16, 14, 12, 10, 8, 6, 4, 2; the next nonpositive argument returns 0. Sum = 110.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "20, 18, 16, 14, 12, 10, 8, 6, 4, 2"
+              },
+              {
+                "label": "Return",
+                "value": "110"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "84",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "21"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "21"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 21, 18, 15, 12, 9, 6, 3; the next nonpositive argument returns 0. Sum = 84.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "21, 18, 15, 12, 9, 6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "84"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "72",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "22"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "22"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 22, 18, 14, 10, 6, 2; the next nonpositive argument returns 0. Sum = 72.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "22, 18, 14, 10, 6, 2"
+              },
+              {
+                "label": "Return",
+                "value": "72"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "144",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "23"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "23"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 23, 21, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1; the next nonpositive argument returns 0. Sum = 144.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "23, 21, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1"
+              },
+              {
+                "label": "Return",
+                "value": "144"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "108",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "24"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "24"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 24, 21, 18, 15, 12, 9, 6, 3; the next nonpositive argument returns 0. Sum = 108.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "24, 21, 18, 15, 12, 9, 6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "108"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "91",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "25"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "25"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 25, 21, 17, 13, 9, 5, 1; the next nonpositive argument returns 0. Sum = 91.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "25, 21, 17, 13, 9, 5, 1"
+              },
+              {
+                "label": "Return",
+                "value": "91"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "182",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "26"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "26"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2; the next nonpositive argument returns 0. Sum = 182.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2"
+              },
+              {
+                "label": "Return",
+                "value": "182"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "135",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "27"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "27"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 27, 24, 21, 18, 15, 12, 9, 6, 3; the next nonpositive argument returns 0. Sum = 135.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "27, 24, 21, 18, 15, 12, 9, 6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "135"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "112",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "28"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "28"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 28, 24, 20, 16, 12, 8, 4; the next nonpositive argument returns 0. Sum = 112.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "28, 24, 20, 16, 12, 8, 4"
+              },
+              {
+                "label": "Return",
+                "value": "112"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "225",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "29"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "29"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 29, 27, 25, 23, 21, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1; the next nonpositive argument returns 0. Sum = 225.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "29, 27, 25, 23, 21, 19, 17, 15, 13, 11, 9, 7, 5, 3, 1"
+              },
+              {
+                "label": "Return",
+                "value": "225"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "165",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "30"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "30"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 30, 27, 24, 21, 18, 15, 12, 9, 6, 3; the next nonpositive argument returns 0. Sum = 165.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "30, 27, 24, 21, 18, 15, 12, 9, 6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "165"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "136",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "31"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "31"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 31, 27, 23, 19, 15, 11, 7, 3; the next nonpositive argument returns 0. Sum = 136.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "31, 27, 23, 19, 15, 11, 7, 3"
+              },
+              {
+                "label": "Return",
+                "value": "136"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "272",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "32"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "32"
+              },
+              {
+                "label": "Step",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 32, 30, 28, 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2; the next nonpositive argument returns 0. Sum = 272.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "32, 30, 28, 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2"
+              },
+              {
+                "label": "Return",
+                "value": "272"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "198",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "33"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "33"
+              },
+              {
+                "label": "Step",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 33, 30, 27, 24, 21, 18, 15, 12, 9, 6, 3; the next nonpositive argument returns 0. Sum = 198.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "33, 30, 27, 24, 21, 18, 15, 12, 9, 6, 3"
+              },
+              {
+                "label": "Return",
+                "value": "198"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-recursive-stride-sum-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Recursive sum with stride",
+        "answer": "162",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "34"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Write the arguments until the base case, then sum the positive arguments.",
+            "cells": [
+              {
+                "label": "Initial n",
+                "value": "34"
+              },
+              {
+                "label": "Step",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The contributing calls use 34, 30, 26, 22, 18, 14, 10, 6, 2; the next nonpositive argument returns 0. Sum = 162.",
+            "cells": [
+              {
+                "label": "Positive calls",
+                "value": "34, 30, 26, 22, 18, 14, 10, 6, 2"
+              },
+              {
+                "label": "Return",
+                "value": "162"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

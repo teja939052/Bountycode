@@ -1,0 +1,4923 @@
+{
+  "schema": 1,
+  "source_blob": "f419664f7d118e2b339b5d1ee70be3d1e6e19190",
+  "source_batch": 9,
+  "family": "parametric:round-robin",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-round-robin-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "3"
+              },
+              {
+                "label": "B burst",
+                "value": "1"
+              },
+              {
+                "label": "C burst",
+                "value": "2"
+              },
+              {
+                "label": "Quantum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 1, 2"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "6, 2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "6"
+              },
+              {
+                "label": "B completion",
+                "value": "2"
+              },
+              {
+                "label": "C completion",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "4"
+              },
+              {
+                "label": "B burst",
+                "value": "1"
+              },
+              {
+                "label": "C burst",
+                "value": "3"
+              },
+              {
+                "label": "Quantum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 1, 3"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 3, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 3, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C"
+              },
+              {
+                "label": "finished",
+                "value": "7, 3, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "7, 3, 8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "7"
+              },
+              {
+                "label": "B completion",
+                "value": "3"
+              },
+              {
+                "label": "C completion",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "5"
+              },
+              {
+                "label": "B burst",
+                "value": "1"
+              },
+              {
+                "label": "C burst",
+                "value": "4"
+              },
+              {
+                "label": "Quantum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 1, 4"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 4"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 4, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 4, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C"
+              },
+              {
+                "label": "finished",
+                "value": "9, 4, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "9, 4, 10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "9"
+              },
+              {
+                "label": "B completion",
+                "value": "4"
+              },
+              {
+                "label": "C completion",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "6"
+              },
+              {
+                "label": "B burst",
+                "value": "1"
+              },
+              {
+                "label": "C burst",
+                "value": "5"
+              },
+              {
+                "label": "Quantum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 1, 5"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 0, 5"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 0, 4"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 0, 4"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 0, 3"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 2, 11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "12, 2, 11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "12"
+              },
+              {
+                "label": "B completion",
+                "value": "2"
+              },
+              {
+                "label": "C completion",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "7"
+              },
+              {
+                "label": "B burst",
+                "value": "1"
+              },
+              {
+                "label": "C burst",
+                "value": "2"
+              },
+              {
+                "label": "Quantum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 1, 2"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 3, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 3, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 3, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 3, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "10, 3, 5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "10"
+              },
+              {
+                "label": "B completion",
+                "value": "3"
+              },
+              {
+                "label": "C completion",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "3"
+              },
+              {
+                "label": "B burst",
+                "value": "2"
+              },
+              {
+                "label": "C burst",
+                "value": "3"
+              },
+              {
+                "label": "Quantum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 3 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 2, 3"
+              },
+              {
+                "label": "queue",
+                "value": "B, C"
+              },
+              {
+                "label": "finished",
+                "value": "3, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C"
+              },
+              {
+                "label": "finished",
+                "value": "3, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 3 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "3, 5, 8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "3"
+              },
+              {
+                "label": "B completion",
+                "value": "5"
+              },
+              {
+                "label": "C completion",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "4"
+              },
+              {
+                "label": "B burst",
+                "value": "2"
+              },
+              {
+                "label": "C burst",
+                "value": "4"
+              },
+              {
+                "label": "Quantum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 2, 4"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 1, 4"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 1, 3"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 1, 3"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C"
+              },
+              {
+                "label": "finished",
+                "value": "9, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "9, 5, 10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "9"
+              },
+              {
+                "label": "B completion",
+                "value": "5"
+              },
+              {
+                "label": "C completion",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "5"
+              },
+              {
+                "label": "B burst",
+                "value": "2"
+              },
+              {
+                "label": "C burst",
+                "value": "5"
+              },
+              {
+                "label": "Quantum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 2, 5"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 5"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 4, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 3"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 4, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 4, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 4, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C"
+              },
+              {
+                "label": "finished",
+                "value": "11, 4, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "11, 4, 12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "11"
+              },
+              {
+                "label": "B completion",
+                "value": "4"
+              },
+              {
+                "label": "C completion",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "6"
+              },
+              {
+                "label": "B burst",
+                "value": "2"
+              },
+              {
+                "label": "C burst",
+                "value": "2"
+              },
+              {
+                "label": "Quantum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 2, 2"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, 7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 3 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "10, 5, 7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "10"
+              },
+              {
+                "label": "B completion",
+                "value": "5"
+              },
+              {
+                "label": "C completion",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "7"
+              },
+              {
+                "label": "B burst",
+                "value": "2"
+              },
+              {
+                "label": "C burst",
+                "value": "3"
+              },
+              {
+                "label": "Quantum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "6, 2, 3"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "6, 1, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "6, 1, 2"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 1, 2"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, 8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, 8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, 8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 5, 8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "12, 5, 8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "12"
+              },
+              {
+                "label": "B completion",
+                "value": "5"
+              },
+              {
+                "label": "C completion",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "3"
+              },
+              {
+                "label": "B burst",
+                "value": "3"
+              },
+              {
+                "label": "C burst",
+                "value": "4"
+              },
+              {
+                "label": "Quantum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 3, 4"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 1, 4"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 1, 2"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 1, 2"
+              },
+              {
+                "label": "queue",
+                "value": "B, C"
+              },
+              {
+                "label": "finished",
+                "value": "7, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C"
+              },
+              {
+                "label": "finished",
+                "value": "7, 8, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "7, 8, 10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "7"
+              },
+              {
+                "label": "B completion",
+                "value": "8"
+              },
+              {
+                "label": "C completion",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "4"
+              },
+              {
+                "label": "B burst",
+                "value": "3"
+              },
+              {
+                "label": "C burst",
+                "value": "5"
+              },
+              {
+                "label": "Quantum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 3, 5"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 3 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 5"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 6, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 6, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C"
+              },
+              {
+                "label": "finished",
+                "value": "10, 6, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "10, 6, 12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "10"
+              },
+              {
+                "label": "B completion",
+                "value": "6"
+              },
+              {
+                "label": "C completion",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "5"
+              },
+              {
+                "label": "B burst",
+                "value": "3"
+              },
+              {
+                "label": "C burst",
+                "value": "2"
+              },
+              {
+                "label": "Quantum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 3, 2"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 2, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 2, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 2, 1"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 1, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 1, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 1, 0"
+              },
+              {
+                "label": "queue",
+                "value": "B, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 8, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 8, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "10, 8, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "10"
+              },
+              {
+                "label": "B completion",
+                "value": "8"
+              },
+              {
+                "label": "C completion",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "6"
+              },
+              {
+                "label": "B burst",
+                "value": "3"
+              },
+              {
+                "label": "C burst",
+                "value": "3"
+              },
+              {
+                "label": "Quantum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 3, 3"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 1, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 1, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 1, 1"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 9, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 9, 10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "12, 9, 10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "12"
+              },
+              {
+                "label": "B completion",
+                "value": "9"
+              },
+              {
+                "label": "C completion",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "7"
+              },
+              {
+                "label": "B burst",
+                "value": "3"
+              },
+              {
+                "label": "C burst",
+                "value": "4"
+              },
+              {
+                "label": "Quantum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 3, 4"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 3 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 0, 4"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 6, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 6, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 6, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 6, 13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "14, 6, 13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "14"
+              },
+              {
+                "label": "B completion",
+                "value": "6"
+              },
+              {
+                "label": "C completion",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "3"
+              },
+              {
+                "label": "B burst",
+                "value": "4"
+              },
+              {
+                "label": "C burst",
+                "value": "5"
+              },
+              {
+                "label": "Quantum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 4, 5"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 3, 5"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 3, 4"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 3, 4"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 2, 4"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 2, 3"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 2, 3"
+              },
+              {
+                "label": "queue",
+                "value": "B, C"
+              },
+              {
+                "label": "finished",
+                "value": "7, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 1, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, B"
+              },
+              {
+                "label": "finished",
+                "value": "7, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 1, 2"
+              },
+              {
+                "label": "queue",
+                "value": "B, C"
+              },
+              {
+                "label": "finished",
+                "value": "7, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C"
+              },
+              {
+                "label": "finished",
+                "value": "7, 10, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C"
+              },
+              {
+                "label": "finished",
+                "value": "7, 10, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "7, 10, 12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "7"
+              },
+              {
+                "label": "B completion",
+                "value": "10"
+              },
+              {
+                "label": "C completion",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "4"
+              },
+              {
+                "label": "B burst",
+                "value": "4"
+              },
+              {
+                "label": "C burst",
+                "value": "2"
+              },
+              {
+                "label": "Quantum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 4, 2"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 2, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 2, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 2, 0"
+              },
+              {
+                "label": "queue",
+                "value": "B"
+              },
+              {
+                "label": "finished",
+                "value": "8, —, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "8, 10, 6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "8"
+              },
+              {
+                "label": "B completion",
+                "value": "10"
+              },
+              {
+                "label": "C completion",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "5"
+              },
+              {
+                "label": "B burst",
+                "value": "4"
+              },
+              {
+                "label": "C burst",
+                "value": "3"
+              },
+              {
+                "label": "Quantum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 4, 3"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 3 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 1, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 3 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 1, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, 9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 1, 0"
+              },
+              {
+                "label": "queue",
+                "value": "B"
+              },
+              {
+                "label": "finished",
+                "value": "11, —, 9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "11, 12, 9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "11"
+              },
+              {
+                "label": "B completion",
+                "value": "12"
+              },
+              {
+                "label": "C completion",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "6"
+              },
+              {
+                "label": "B burst",
+                "value": "4"
+              },
+              {
+                "label": "C burst",
+                "value": "4"
+              },
+              {
+                "label": "Quantum",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "1"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 4, 4"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 3, 4"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "3"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 3, 3"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 3, 3"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "5"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 2, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "4, 2, 2"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "7"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 2, 2"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 1, 2"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "9"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 1, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 1, 1"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "11"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 11, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "2, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 11, 12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "13"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 11, 12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "14, 11, 12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "14"
+              },
+              {
+                "label": "B completion",
+                "value": "11"
+              },
+              {
+                "label": "C completion",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-round-robin-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through round robin",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "A burst",
+                "value": "7"
+              },
+              {
+                "label": "B burst",
+                "value": "4"
+              },
+              {
+                "label": "C burst",
+                "value": "5"
+              },
+              {
+                "label": "Quantum",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "2"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 4, 5"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "4"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 2, 5"
+              },
+              {
+                "label": "queue",
+                "value": "C, A, B"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "6"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "5, 2, 3"
+              },
+              {
+                "label": "queue",
+                "value": "A, B, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "8"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 2, 3"
+              },
+              {
+                "label": "queue",
+                "value": "B, C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, —, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run B for 2 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "10"
+              },
+              {
+                "label": "running",
+                "value": "B"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 3"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 10, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "12"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "3, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "A, C"
+              },
+              {
+                "label": "finished",
+                "value": "—, 10, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 2 unit(s). Requeue it.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "14"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 1"
+              },
+              {
+                "label": "queue",
+                "value": "C, A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 10, —"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run C for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "15"
+              },
+              {
+                "label": "running",
+                "value": "C"
+              },
+              {
+                "label": "remaining",
+                "value": "1, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "A"
+              },
+              {
+                "label": "finished",
+                "value": "—, 10, 15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Run A for 1 unit(s). It finishes.",
+            "cells": [
+              {
+                "label": "time",
+                "value": "16"
+              },
+              {
+                "label": "running",
+                "value": "A"
+              },
+              {
+                "label": "remaining",
+                "value": "0, 0, 0"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "finished",
+                "value": "16, 10, 15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Read A's recorded completion in the model.",
+            "cells": [
+              {
+                "label": "A completion",
+                "value": "16"
+              },
+              {
+                "label": "B completion",
+                "value": "10"
+              },
+              {
+                "label": "C completion",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,1849 @@
+{
+  "schema": 1,
+  "source_blob": "c3e70f431618f51c9ecd37bf7037f74b8239aaed",
+  "source_batch": 6,
+  "family": "parametric:binary-interval",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-binary-interval-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "0..2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "6"
+              },
+              {
+                "label": "target",
+                "value": "2"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "target",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "2"
+              },
+              {
+                "label": "interval",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0..2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "12"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "18"
+              },
+              {
+                "label": "target",
+                "value": "26"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "target",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "0..2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "15"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "2"
+              },
+              {
+                "label": "interval",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0..2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "21"
+              },
+              {
+                "label": "target",
+                "value": "27"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "target",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "27"
+              },
+              {
+                "label": "target",
+                "value": "35"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "27"
+              },
+              {
+                "label": "target",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "0..2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "24"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "2"
+              },
+              {
+                "label": "interval",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0..2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "30"
+              },
+              {
+                "label": "target",
+                "value": "36"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "30"
+              },
+              {
+                "label": "target",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "36"
+              },
+              {
+                "label": "target",
+                "value": "44"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "36"
+              },
+              {
+                "label": "target",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "0..2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "33"
+              },
+              {
+                "label": "target",
+                "value": "29"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "33"
+              },
+              {
+                "label": "target",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "2"
+              },
+              {
+                "label": "interval",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0..2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "39"
+              },
+              {
+                "label": "target",
+                "value": "45"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "39"
+              },
+              {
+                "label": "target",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "45"
+              },
+              {
+                "label": "target",
+                "value": "53"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "45"
+              },
+              {
+                "label": "target",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "0..2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "42"
+              },
+              {
+                "label": "target",
+                "value": "38"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "42"
+              },
+              {
+                "label": "target",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "2"
+              },
+              {
+                "label": "interval",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0..2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "48"
+              },
+              {
+                "label": "target",
+                "value": "54"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "48"
+              },
+              {
+                "label": "target",
+                "value": "54"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "54"
+              },
+              {
+                "label": "target",
+                "value": "62"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "54"
+              },
+              {
+                "label": "target",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "0..2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "51"
+              },
+              {
+                "label": "target",
+                "value": "47"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "51"
+              },
+              {
+                "label": "target",
+                "value": "47"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "2"
+              },
+              {
+                "label": "interval",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0..2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "57"
+              },
+              {
+                "label": "target",
+                "value": "63"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "57"
+              },
+              {
+                "label": "target",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "63"
+              },
+              {
+                "label": "target",
+                "value": "71"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "63"
+              },
+              {
+                "label": "target",
+                "value": "71"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "0..2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "60"
+              },
+              {
+                "label": "target",
+                "value": "56"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "60"
+              },
+              {
+                "label": "target",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "2"
+              },
+              {
+                "label": "interval",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "0..2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-binary-interval-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through binary interval",
+        "answer": "4..6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "mid value",
+                "value": "66"
+              },
+              {
+                "label": "target",
+                "value": "72"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the middle value with the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "0"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "mid",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "66"
+              },
+              {
+                "label": "target",
+                "value": "72"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Discard the half that cannot contain the target.",
+            "cells": [
+              {
+                "label": "lo",
+                "value": "4"
+              },
+              {
+                "label": "hi",
+                "value": "6"
+              },
+              {
+                "label": "interval",
+                "value": "4..6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: If the middle value equals the target, stop instead of discarding either half.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4..6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per comparison; O(log n) full search",
+          "space": "O(1)",
+          "assumptions": "Inclusive bounds and sorted input."
+        }
+      }
+    }
+  ]
+}

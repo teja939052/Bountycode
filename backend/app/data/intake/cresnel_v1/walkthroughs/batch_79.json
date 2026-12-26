@@ -1,0 +1,3609 @@
+{
+  "schema": 1,
+  "source_blob": "3b3f02f80e34ba2bb6fca258f03bab5925914de1",
+  "source_batch": 79,
+  "family": "parametric:dfs-branch-order",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-dfs-branch-order-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "10, 11, 13, 14, 12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "10"
+              },
+              {
+                "label": "Edges",
+                "value": "10-11, 10-12, 11-13, 13-14, 12-14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 10 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 11 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "10, 11"
+              },
+              {
+                "label": "visited",
+                "value": "10, 11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 13 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "10, 11, 13"
+              },
+              {
+                "label": "visited",
+                "value": "10, 11, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 14 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "10, 11, 13, 14"
+              },
+              {
+                "label": "visited",
+                "value": "10, 11, 13, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 12 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "10, 11, 13, 14, 12"
+              },
+              {
+                "label": "visited",
+                "value": "10, 11, 13, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 12 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "10, 11, 13, 14"
+              },
+              {
+                "label": "visited",
+                "value": "10, 11, 13, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 14 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "10, 11, 13"
+              },
+              {
+                "label": "visited",
+                "value": "10, 11, 13, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 13 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "10, 11"
+              },
+              {
+                "label": "visited",
+                "value": "10, 11, 13, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 11 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "10"
+              },
+              {
+                "label": "visited",
+                "value": "10, 11, 13, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 10 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "10, 11, 13, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "10, 11, 13, 14, 12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "11, 12, 14, 15, 13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "11"
+              },
+              {
+                "label": "Edges",
+                "value": "11-12, 11-13, 12-14, 14-15, 13-15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 11 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "11"
+              },
+              {
+                "label": "visited",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 12 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "11, 12"
+              },
+              {
+                "label": "visited",
+                "value": "11, 12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 14 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "11, 12, 14"
+              },
+              {
+                "label": "visited",
+                "value": "11, 12, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 15 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "11, 12, 14, 15"
+              },
+              {
+                "label": "visited",
+                "value": "11, 12, 14, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 13 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "11, 12, 14, 15, 13"
+              },
+              {
+                "label": "visited",
+                "value": "11, 12, 14, 15, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 13 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "11, 12, 14, 15"
+              },
+              {
+                "label": "visited",
+                "value": "11, 12, 14, 15, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 15 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "11, 12, 14"
+              },
+              {
+                "label": "visited",
+                "value": "11, 12, 14, 15, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 14 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "11, 12"
+              },
+              {
+                "label": "visited",
+                "value": "11, 12, 14, 15, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 12 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "11"
+              },
+              {
+                "label": "visited",
+                "value": "11, 12, 14, 15, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 11 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "11, 12, 14, 15, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "11, 12, 14, 15, 13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "12, 13, 15, 16, 14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "12"
+              },
+              {
+                "label": "Edges",
+                "value": "12-13, 12-14, 13-15, 15-16, 14-16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 12 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "12"
+              },
+              {
+                "label": "visited",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 13 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "12, 13"
+              },
+              {
+                "label": "visited",
+                "value": "12, 13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 15 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "12, 13, 15"
+              },
+              {
+                "label": "visited",
+                "value": "12, 13, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 16 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "12, 13, 15, 16"
+              },
+              {
+                "label": "visited",
+                "value": "12, 13, 15, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 14 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "12, 13, 15, 16, 14"
+              },
+              {
+                "label": "visited",
+                "value": "12, 13, 15, 16, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 14 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "12, 13, 15, 16"
+              },
+              {
+                "label": "visited",
+                "value": "12, 13, 15, 16, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 16 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "12, 13, 15"
+              },
+              {
+                "label": "visited",
+                "value": "12, 13, 15, 16, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 15 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "12, 13"
+              },
+              {
+                "label": "visited",
+                "value": "12, 13, 15, 16, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 13 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "12"
+              },
+              {
+                "label": "visited",
+                "value": "12, 13, 15, 16, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 12 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "12, 13, 15, 16, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "12, 13, 15, 16, 14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "13, 14, 16, 17, 15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "13"
+              },
+              {
+                "label": "Edges",
+                "value": "13-14, 13-15, 14-16, 16-17, 15-17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 13 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "13"
+              },
+              {
+                "label": "visited",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 14 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "13, 14"
+              },
+              {
+                "label": "visited",
+                "value": "13, 14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 16 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "13, 14, 16"
+              },
+              {
+                "label": "visited",
+                "value": "13, 14, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 17 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "13, 14, 16, 17"
+              },
+              {
+                "label": "visited",
+                "value": "13, 14, 16, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 15 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "13, 14, 16, 17, 15"
+              },
+              {
+                "label": "visited",
+                "value": "13, 14, 16, 17, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 15 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "13, 14, 16, 17"
+              },
+              {
+                "label": "visited",
+                "value": "13, 14, 16, 17, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 17 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "13, 14, 16"
+              },
+              {
+                "label": "visited",
+                "value": "13, 14, 16, 17, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 16 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "13, 14"
+              },
+              {
+                "label": "visited",
+                "value": "13, 14, 16, 17, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 14 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "13"
+              },
+              {
+                "label": "visited",
+                "value": "13, 14, 16, 17, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 13 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "13, 14, 16, 17, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "13, 14, 16, 17, 15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "14, 15, 17, 18, 16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "14"
+              },
+              {
+                "label": "Edges",
+                "value": "14-15, 14-16, 15-17, 17-18, 16-18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 14 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "14"
+              },
+              {
+                "label": "visited",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 15 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "14, 15"
+              },
+              {
+                "label": "visited",
+                "value": "14, 15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 17 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "14, 15, 17"
+              },
+              {
+                "label": "visited",
+                "value": "14, 15, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 18 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "14, 15, 17, 18"
+              },
+              {
+                "label": "visited",
+                "value": "14, 15, 17, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 16 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "14, 15, 17, 18, 16"
+              },
+              {
+                "label": "visited",
+                "value": "14, 15, 17, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 16 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "14, 15, 17, 18"
+              },
+              {
+                "label": "visited",
+                "value": "14, 15, 17, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 18 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "14, 15, 17"
+              },
+              {
+                "label": "visited",
+                "value": "14, 15, 17, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 17 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "14, 15"
+              },
+              {
+                "label": "visited",
+                "value": "14, 15, 17, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 15 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "14"
+              },
+              {
+                "label": "visited",
+                "value": "14, 15, 17, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 14 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "14, 15, 17, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "14, 15, 17, 18, 16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "15, 16, 18, 19, 17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "15"
+              },
+              {
+                "label": "Edges",
+                "value": "15-16, 15-17, 16-18, 18-19, 17-19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 15 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "15"
+              },
+              {
+                "label": "visited",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 16 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "15, 16"
+              },
+              {
+                "label": "visited",
+                "value": "15, 16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 18 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "15, 16, 18"
+              },
+              {
+                "label": "visited",
+                "value": "15, 16, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 19 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "15, 16, 18, 19"
+              },
+              {
+                "label": "visited",
+                "value": "15, 16, 18, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 17 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "15, 16, 18, 19, 17"
+              },
+              {
+                "label": "visited",
+                "value": "15, 16, 18, 19, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 17 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "15, 16, 18, 19"
+              },
+              {
+                "label": "visited",
+                "value": "15, 16, 18, 19, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 19 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "15, 16, 18"
+              },
+              {
+                "label": "visited",
+                "value": "15, 16, 18, 19, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 18 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "15, 16"
+              },
+              {
+                "label": "visited",
+                "value": "15, 16, 18, 19, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 16 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "15"
+              },
+              {
+                "label": "visited",
+                "value": "15, 16, 18, 19, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 15 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "15, 16, 18, 19, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "15, 16, 18, 19, 17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "16, 17, 19, 20, 18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "16"
+              },
+              {
+                "label": "Edges",
+                "value": "16-17, 16-18, 17-19, 19-20, 18-20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 16 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "16"
+              },
+              {
+                "label": "visited",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 17 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "16, 17"
+              },
+              {
+                "label": "visited",
+                "value": "16, 17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 19 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "16, 17, 19"
+              },
+              {
+                "label": "visited",
+                "value": "16, 17, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 20 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "16, 17, 19, 20"
+              },
+              {
+                "label": "visited",
+                "value": "16, 17, 19, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 18 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "16, 17, 19, 20, 18"
+              },
+              {
+                "label": "visited",
+                "value": "16, 17, 19, 20, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 18 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "16, 17, 19, 20"
+              },
+              {
+                "label": "visited",
+                "value": "16, 17, 19, 20, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 20 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "16, 17, 19"
+              },
+              {
+                "label": "visited",
+                "value": "16, 17, 19, 20, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 19 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "16, 17"
+              },
+              {
+                "label": "visited",
+                "value": "16, 17, 19, 20, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 17 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "16"
+              },
+              {
+                "label": "visited",
+                "value": "16, 17, 19, 20, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 16 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "16, 17, 19, 20, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "16, 17, 19, 20, 18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "17, 18, 20, 21, 19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "17"
+              },
+              {
+                "label": "Edges",
+                "value": "17-18, 17-19, 18-20, 20-21, 19-21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 17 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "17"
+              },
+              {
+                "label": "visited",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 18 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "17, 18"
+              },
+              {
+                "label": "visited",
+                "value": "17, 18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 20 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "17, 18, 20"
+              },
+              {
+                "label": "visited",
+                "value": "17, 18, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 21 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "17, 18, 20, 21"
+              },
+              {
+                "label": "visited",
+                "value": "17, 18, 20, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 19 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "17, 18, 20, 21, 19"
+              },
+              {
+                "label": "visited",
+                "value": "17, 18, 20, 21, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 19 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "17, 18, 20, 21"
+              },
+              {
+                "label": "visited",
+                "value": "17, 18, 20, 21, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 21 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "17, 18, 20"
+              },
+              {
+                "label": "visited",
+                "value": "17, 18, 20, 21, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 20 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "17, 18"
+              },
+              {
+                "label": "visited",
+                "value": "17, 18, 20, 21, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 18 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "17"
+              },
+              {
+                "label": "visited",
+                "value": "17, 18, 20, 21, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 17 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "17, 18, 20, 21, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "17, 18, 20, 21, 19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "18, 19, 21, 22, 20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "18"
+              },
+              {
+                "label": "Edges",
+                "value": "18-19, 18-20, 19-21, 21-22, 20-22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 18 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "18"
+              },
+              {
+                "label": "visited",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 19 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "18, 19"
+              },
+              {
+                "label": "visited",
+                "value": "18, 19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 21 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "18, 19, 21"
+              },
+              {
+                "label": "visited",
+                "value": "18, 19, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 22 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "18, 19, 21, 22"
+              },
+              {
+                "label": "visited",
+                "value": "18, 19, 21, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 20 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "18, 19, 21, 22, 20"
+              },
+              {
+                "label": "visited",
+                "value": "18, 19, 21, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 20 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "18, 19, 21, 22"
+              },
+              {
+                "label": "visited",
+                "value": "18, 19, 21, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 22 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "18, 19, 21"
+              },
+              {
+                "label": "visited",
+                "value": "18, 19, 21, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 21 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "18, 19"
+              },
+              {
+                "label": "visited",
+                "value": "18, 19, 21, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 19 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "18"
+              },
+              {
+                "label": "visited",
+                "value": "18, 19, 21, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 18 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "18, 19, 21, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "18, 19, 21, 22, 20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "19, 20, 22, 23, 21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "19"
+              },
+              {
+                "label": "Edges",
+                "value": "19-20, 19-21, 20-22, 22-23, 21-23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 19 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "19"
+              },
+              {
+                "label": "visited",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 20 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "19, 20"
+              },
+              {
+                "label": "visited",
+                "value": "19, 20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 22 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "19, 20, 22"
+              },
+              {
+                "label": "visited",
+                "value": "19, 20, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 23 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "19, 20, 22, 23"
+              },
+              {
+                "label": "visited",
+                "value": "19, 20, 22, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 21 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "19, 20, 22, 23, 21"
+              },
+              {
+                "label": "visited",
+                "value": "19, 20, 22, 23, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 21 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "19, 20, 22, 23"
+              },
+              {
+                "label": "visited",
+                "value": "19, 20, 22, 23, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 23 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "19, 20, 22"
+              },
+              {
+                "label": "visited",
+                "value": "19, 20, 22, 23, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 22 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "19, 20"
+              },
+              {
+                "label": "visited",
+                "value": "19, 20, 22, 23, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 20 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "19"
+              },
+              {
+                "label": "visited",
+                "value": "19, 20, 22, 23, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 19 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "19, 20, 22, 23, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "19, 20, 22, 23, 21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "20, 21, 23, 24, 22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "20"
+              },
+              {
+                "label": "Edges",
+                "value": "20-21, 20-22, 21-23, 23-24, 22-24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 20 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "20"
+              },
+              {
+                "label": "visited",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 21 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "20, 21"
+              },
+              {
+                "label": "visited",
+                "value": "20, 21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 23 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "20, 21, 23"
+              },
+              {
+                "label": "visited",
+                "value": "20, 21, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 24 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "20, 21, 23, 24"
+              },
+              {
+                "label": "visited",
+                "value": "20, 21, 23, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 22 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "20, 21, 23, 24, 22"
+              },
+              {
+                "label": "visited",
+                "value": "20, 21, 23, 24, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 22 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "20, 21, 23, 24"
+              },
+              {
+                "label": "visited",
+                "value": "20, 21, 23, 24, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 24 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "20, 21, 23"
+              },
+              {
+                "label": "visited",
+                "value": "20, 21, 23, 24, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 23 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "20, 21"
+              },
+              {
+                "label": "visited",
+                "value": "20, 21, 23, 24, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 21 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "20"
+              },
+              {
+                "label": "visited",
+                "value": "20, 21, 23, 24, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 20 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "20, 21, 23, 24, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "20, 21, 23, 24, 22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "21, 22, 24, 25, 23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "21"
+              },
+              {
+                "label": "Edges",
+                "value": "21-22, 21-23, 22-24, 24-25, 23-25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 21 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "21"
+              },
+              {
+                "label": "visited",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 22 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "21, 22"
+              },
+              {
+                "label": "visited",
+                "value": "21, 22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 24 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "21, 22, 24"
+              },
+              {
+                "label": "visited",
+                "value": "21, 22, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 25 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "21, 22, 24, 25"
+              },
+              {
+                "label": "visited",
+                "value": "21, 22, 24, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 23 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "21, 22, 24, 25, 23"
+              },
+              {
+                "label": "visited",
+                "value": "21, 22, 24, 25, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 23 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "21, 22, 24, 25"
+              },
+              {
+                "label": "visited",
+                "value": "21, 22, 24, 25, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 25 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "21, 22, 24"
+              },
+              {
+                "label": "visited",
+                "value": "21, 22, 24, 25, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 24 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "21, 22"
+              },
+              {
+                "label": "visited",
+                "value": "21, 22, 24, 25, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 22 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "21"
+              },
+              {
+                "label": "visited",
+                "value": "21, 22, 24, 25, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 21 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "21, 22, 24, 25, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "21, 22, 24, 25, 23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "22, 23, 25, 26, 24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "22"
+              },
+              {
+                "label": "Edges",
+                "value": "22-23, 22-24, 23-25, 25-26, 24-26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 22 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "22"
+              },
+              {
+                "label": "visited",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 23 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "22, 23"
+              },
+              {
+                "label": "visited",
+                "value": "22, 23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 25 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "22, 23, 25"
+              },
+              {
+                "label": "visited",
+                "value": "22, 23, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 26 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "22, 23, 25, 26"
+              },
+              {
+                "label": "visited",
+                "value": "22, 23, 25, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 24 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "22, 23, 25, 26, 24"
+              },
+              {
+                "label": "visited",
+                "value": "22, 23, 25, 26, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 24 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "22, 23, 25, 26"
+              },
+              {
+                "label": "visited",
+                "value": "22, 23, 25, 26, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 26 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "22, 23, 25"
+              },
+              {
+                "label": "visited",
+                "value": "22, 23, 25, 26, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 25 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "22, 23"
+              },
+              {
+                "label": "visited",
+                "value": "22, 23, 25, 26, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 23 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "22"
+              },
+              {
+                "label": "visited",
+                "value": "22, 23, 25, 26, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 22 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "22, 23, 25, 26, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "22, 23, 25, 26, 24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "23, 24, 26, 27, 25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "23"
+              },
+              {
+                "label": "Edges",
+                "value": "23-24, 23-25, 24-26, 26-27, 25-27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 23 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "23"
+              },
+              {
+                "label": "visited",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 24 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "23, 24"
+              },
+              {
+                "label": "visited",
+                "value": "23, 24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 26 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "23, 24, 26"
+              },
+              {
+                "label": "visited",
+                "value": "23, 24, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 27 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "23, 24, 26, 27"
+              },
+              {
+                "label": "visited",
+                "value": "23, 24, 26, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 25 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "23, 24, 26, 27, 25"
+              },
+              {
+                "label": "visited",
+                "value": "23, 24, 26, 27, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 25 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "23, 24, 26, 27"
+              },
+              {
+                "label": "visited",
+                "value": "23, 24, 26, 27, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 27 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "23, 24, 26"
+              },
+              {
+                "label": "visited",
+                "value": "23, 24, 26, 27, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 26 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "23, 24"
+              },
+              {
+                "label": "visited",
+                "value": "23, 24, 26, 27, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 24 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "23"
+              },
+              {
+                "label": "visited",
+                "value": "23, 24, 26, 27, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 23 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "23, 24, 26, 27, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "23, 24, 26, 27, 25"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "24, 25, 27, 28, 26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "24"
+              },
+              {
+                "label": "Edges",
+                "value": "24-25, 24-26, 25-27, 27-28, 26-28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 24 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "24"
+              },
+              {
+                "label": "visited",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 25 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "24, 25"
+              },
+              {
+                "label": "visited",
+                "value": "24, 25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 27 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "24, 25, 27"
+              },
+              {
+                "label": "visited",
+                "value": "24, 25, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 28 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "24, 25, 27, 28"
+              },
+              {
+                "label": "visited",
+                "value": "24, 25, 27, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 26 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "24, 25, 27, 28, 26"
+              },
+              {
+                "label": "visited",
+                "value": "24, 25, 27, 28, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 26 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "24, 25, 27, 28"
+              },
+              {
+                "label": "visited",
+                "value": "24, 25, 27, 28, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 28 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "24, 25, 27"
+              },
+              {
+                "label": "visited",
+                "value": "24, 25, 27, 28, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 27 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "24, 25"
+              },
+              {
+                "label": "visited",
+                "value": "24, 25, 27, 28, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 25 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "24"
+              },
+              {
+                "label": "visited",
+                "value": "24, 25, 27, 28, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 24 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "24, 25, 27, 28, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "24, 25, 27, 28, 26"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "25, 26, 28, 29, 27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "25"
+              },
+              {
+                "label": "Edges",
+                "value": "25-26, 25-27, 26-28, 28-29, 27-29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 25 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "25"
+              },
+              {
+                "label": "visited",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 26 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "25, 26"
+              },
+              {
+                "label": "visited",
+                "value": "25, 26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 28 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "25, 26, 28"
+              },
+              {
+                "label": "visited",
+                "value": "25, 26, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 29 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "25, 26, 28, 29"
+              },
+              {
+                "label": "visited",
+                "value": "25, 26, 28, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 27 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "25, 26, 28, 29, 27"
+              },
+              {
+                "label": "visited",
+                "value": "25, 26, 28, 29, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 27 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "25, 26, 28, 29"
+              },
+              {
+                "label": "visited",
+                "value": "25, 26, 28, 29, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 29 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "25, 26, 28"
+              },
+              {
+                "label": "visited",
+                "value": "25, 26, 28, 29, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 28 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "25, 26"
+              },
+              {
+                "label": "visited",
+                "value": "25, 26, 28, 29, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 26 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "25"
+              },
+              {
+                "label": "visited",
+                "value": "25, 26, 28, 29, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 25 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "25, 26, 28, 29, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "25, 26, 28, 29, 27"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "26, 27, 29, 30, 28",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "26"
+              },
+              {
+                "label": "Edges",
+                "value": "26-27, 26-28, 27-29, 29-30, 28-30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 26 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "26"
+              },
+              {
+                "label": "visited",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 27 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "26, 27"
+              },
+              {
+                "label": "visited",
+                "value": "26, 27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 29 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "26, 27, 29"
+              },
+              {
+                "label": "visited",
+                "value": "26, 27, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 30 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "26, 27, 29, 30"
+              },
+              {
+                "label": "visited",
+                "value": "26, 27, 29, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 28 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "26, 27, 29, 30, 28"
+              },
+              {
+                "label": "visited",
+                "value": "26, 27, 29, 30, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 28 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "26, 27, 29, 30"
+              },
+              {
+                "label": "visited",
+                "value": "26, 27, 29, 30, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 30 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "26, 27, 29"
+              },
+              {
+                "label": "visited",
+                "value": "26, 27, 29, 30, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 29 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "26, 27"
+              },
+              {
+                "label": "visited",
+                "value": "26, 27, 29, 30, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 27 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "26"
+              },
+              {
+                "label": "visited",
+                "value": "26, 27, 29, 30, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 26 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "26, 27, 29, 30, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "26, 27, 29, 30, 28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "27, 28, 30, 31, 29",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "27"
+              },
+              {
+                "label": "Edges",
+                "value": "27-28, 27-29, 28-30, 30-31, 29-31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 27 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "27"
+              },
+              {
+                "label": "visited",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 28 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "27, 28"
+              },
+              {
+                "label": "visited",
+                "value": "27, 28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 30 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "27, 28, 30"
+              },
+              {
+                "label": "visited",
+                "value": "27, 28, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 31 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "27, 28, 30, 31"
+              },
+              {
+                "label": "visited",
+                "value": "27, 28, 30, 31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 29 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "27, 28, 30, 31, 29"
+              },
+              {
+                "label": "visited",
+                "value": "27, 28, 30, 31, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 29 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "27, 28, 30, 31"
+              },
+              {
+                "label": "visited",
+                "value": "27, 28, 30, 31, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 31 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "27, 28, 30"
+              },
+              {
+                "label": "visited",
+                "value": "27, 28, 30, 31, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 30 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "27, 28"
+              },
+              {
+                "label": "visited",
+                "value": "27, 28, 30, 31, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 28 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "27"
+              },
+              {
+                "label": "visited",
+                "value": "27, 28, 30, 31, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 27 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "27, 28, 30, 31, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "27, 28, 30, 31, 29"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "28, 29, 31, 32, 30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "28"
+              },
+              {
+                "label": "Edges",
+                "value": "28-29, 28-30, 29-31, 31-32, 30-32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 28 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "28"
+              },
+              {
+                "label": "visited",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 29 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "28, 29"
+              },
+              {
+                "label": "visited",
+                "value": "28, 29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 31 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "28, 29, 31"
+              },
+              {
+                "label": "visited",
+                "value": "28, 29, 31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 32 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "28, 29, 31, 32"
+              },
+              {
+                "label": "visited",
+                "value": "28, 29, 31, 32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 30 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "28, 29, 31, 32, 30"
+              },
+              {
+                "label": "visited",
+                "value": "28, 29, 31, 32, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 30 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "28, 29, 31, 32"
+              },
+              {
+                "label": "visited",
+                "value": "28, 29, 31, 32, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 32 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "28, 29, 31"
+              },
+              {
+                "label": "visited",
+                "value": "28, 29, 31, 32, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 31 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "28, 29"
+              },
+              {
+                "label": "visited",
+                "value": "28, 29, 31, 32, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 29 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "28"
+              },
+              {
+                "label": "visited",
+                "value": "28, 29, 31, 32, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 28 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "28, 29, 31, 32, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "28, 29, 31, 32, 30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-dfs-branch-order-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through dfs branch order",
+        "answer": "29, 30, 32, 33, 31",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "29"
+              },
+              {
+                "label": "Edges",
+                "value": "29-30, 29-31, 30-32, 32-33, 31-33"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 29 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "29"
+              },
+              {
+                "label": "visited",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 30 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "29, 30"
+              },
+              {
+                "label": "visited",
+                "value": "29, 30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 32 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "29, 30, 32"
+              },
+              {
+                "label": "visited",
+                "value": "29, 30, 32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 33 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "29, 30, 32, 33"
+              },
+              {
+                "label": "visited",
+                "value": "29, 30, 32, 33"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Mark 31 on entry and inspect neighbors in ascending order.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "29, 30, 32, 33, 31"
+              },
+              {
+                "label": "visited",
+                "value": "29, 30, 32, 33, 31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 31 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "29, 30, 32, 33"
+              },
+              {
+                "label": "visited",
+                "value": "29, 30, 32, 33, 31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 33 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "29, 30, 32"
+              },
+              {
+                "label": "visited",
+                "value": "29, 30, 32, 33, 31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 32 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "29, 30"
+              },
+              {
+                "label": "visited",
+                "value": "29, 30, 32, 33, 31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 30 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "29"
+              },
+              {
+                "label": "visited",
+                "value": "29, 30, 32, 33, 31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Return from 29 after its branch finishes.",
+            "cells": [
+              {
+                "label": "stack",
+                "value": "empty"
+              },
+              {
+                "label": "visited",
+                "value": "29, 30, 32, 33, 31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the first-visit order.",
+            "cells": [
+              {
+                "label": "order",
+                "value": "29, 30, 32, 33, 31"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "For an adjacency-list DFS with visited set and recursion; the small teaching model scans its edge list."
+        }
+      }
+    }
+  ]
+}

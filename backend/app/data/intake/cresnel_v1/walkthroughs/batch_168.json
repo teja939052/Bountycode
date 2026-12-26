@@ -1,0 +1,4869 @@
+{
+  "schema": 1,
+  "source_blob": "423fb17ba7b37e88cc6e6cc89265d8321b5d6361",
+  "source_batch": 168,
+  "family": "parametric:recursion-binary-tree-call-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "63",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "63"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "127",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "127"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "255",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "255"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "511",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "511"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "1023",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1023"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "2047",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2047"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "4095",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4095"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "8191",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "12"
+              },
+              {
+                "label": "calls",
+                "value": "4096"
+              },
+              {
+                "label": "total",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8191"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "16383",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "12"
+              },
+              {
+                "label": "calls",
+                "value": "4096"
+              },
+              {
+                "label": "total",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "13"
+              },
+              {
+                "label": "calls",
+                "value": "8192"
+              },
+              {
+                "label": "total",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16383"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "32767",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "12"
+              },
+              {
+                "label": "calls",
+                "value": "4096"
+              },
+              {
+                "label": "total",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "13"
+              },
+              {
+                "label": "calls",
+                "value": "8192"
+              },
+              {
+                "label": "total",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "14"
+              },
+              {
+                "label": "calls",
+                "value": "16384"
+              },
+              {
+                "label": "total",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32767"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "65535",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "12"
+              },
+              {
+                "label": "calls",
+                "value": "4096"
+              },
+              {
+                "label": "total",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "13"
+              },
+              {
+                "label": "calls",
+                "value": "8192"
+              },
+              {
+                "label": "total",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "14"
+              },
+              {
+                "label": "calls",
+                "value": "16384"
+              },
+              {
+                "label": "total",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "15"
+              },
+              {
+                "label": "calls",
+                "value": "32768"
+              },
+              {
+                "label": "total",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "65535"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "131071",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "12"
+              },
+              {
+                "label": "calls",
+                "value": "4096"
+              },
+              {
+                "label": "total",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "13"
+              },
+              {
+                "label": "calls",
+                "value": "8192"
+              },
+              {
+                "label": "total",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "14"
+              },
+              {
+                "label": "calls",
+                "value": "16384"
+              },
+              {
+                "label": "total",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "15"
+              },
+              {
+                "label": "calls",
+                "value": "32768"
+              },
+              {
+                "label": "total",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "16"
+              },
+              {
+                "label": "calls",
+                "value": "65536"
+              },
+              {
+                "label": "total",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "131071"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "262143",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "12"
+              },
+              {
+                "label": "calls",
+                "value": "4096"
+              },
+              {
+                "label": "total",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "13"
+              },
+              {
+                "label": "calls",
+                "value": "8192"
+              },
+              {
+                "label": "total",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "14"
+              },
+              {
+                "label": "calls",
+                "value": "16384"
+              },
+              {
+                "label": "total",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "15"
+              },
+              {
+                "label": "calls",
+                "value": "32768"
+              },
+              {
+                "label": "total",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "16"
+              },
+              {
+                "label": "calls",
+                "value": "65536"
+              },
+              {
+                "label": "total",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "17"
+              },
+              {
+                "label": "calls",
+                "value": "131072"
+              },
+              {
+                "label": "total",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "262143"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "524287",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "12"
+              },
+              {
+                "label": "calls",
+                "value": "4096"
+              },
+              {
+                "label": "total",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "13"
+              },
+              {
+                "label": "calls",
+                "value": "8192"
+              },
+              {
+                "label": "total",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "14"
+              },
+              {
+                "label": "calls",
+                "value": "16384"
+              },
+              {
+                "label": "total",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "15"
+              },
+              {
+                "label": "calls",
+                "value": "32768"
+              },
+              {
+                "label": "total",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "16"
+              },
+              {
+                "label": "calls",
+                "value": "65536"
+              },
+              {
+                "label": "total",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "17"
+              },
+              {
+                "label": "calls",
+                "value": "131072"
+              },
+              {
+                "label": "total",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "18"
+              },
+              {
+                "label": "calls",
+                "value": "262144"
+              },
+              {
+                "label": "total",
+                "value": "524287"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "524287"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "1048575",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "12"
+              },
+              {
+                "label": "calls",
+                "value": "4096"
+              },
+              {
+                "label": "total",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "13"
+              },
+              {
+                "label": "calls",
+                "value": "8192"
+              },
+              {
+                "label": "total",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "14"
+              },
+              {
+                "label": "calls",
+                "value": "16384"
+              },
+              {
+                "label": "total",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "15"
+              },
+              {
+                "label": "calls",
+                "value": "32768"
+              },
+              {
+                "label": "total",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "16"
+              },
+              {
+                "label": "calls",
+                "value": "65536"
+              },
+              {
+                "label": "total",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "17"
+              },
+              {
+                "label": "calls",
+                "value": "131072"
+              },
+              {
+                "label": "total",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "18"
+              },
+              {
+                "label": "calls",
+                "value": "262144"
+              },
+              {
+                "label": "total",
+                "value": "524287"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "19"
+              },
+              {
+                "label": "calls",
+                "value": "524288"
+              },
+              {
+                "label": "total",
+                "value": "1048575"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1048575"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursion-binary-tree-call-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursion binary tree call count",
+        "answer": "2097151",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Depth",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "0"
+              },
+              {
+                "label": "calls",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "1"
+              },
+              {
+                "label": "calls",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "2"
+              },
+              {
+                "label": "calls",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "3"
+              },
+              {
+                "label": "calls",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "4"
+              },
+              {
+                "label": "calls",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "5"
+              },
+              {
+                "label": "calls",
+                "value": "32"
+              },
+              {
+                "label": "total",
+                "value": "63"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "6"
+              },
+              {
+                "label": "calls",
+                "value": "64"
+              },
+              {
+                "label": "total",
+                "value": "127"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "7"
+              },
+              {
+                "label": "calls",
+                "value": "128"
+              },
+              {
+                "label": "total",
+                "value": "255"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "8"
+              },
+              {
+                "label": "calls",
+                "value": "256"
+              },
+              {
+                "label": "total",
+                "value": "511"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "9"
+              },
+              {
+                "label": "calls",
+                "value": "512"
+              },
+              {
+                "label": "total",
+                "value": "1023"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "10"
+              },
+              {
+                "label": "calls",
+                "value": "1024"
+              },
+              {
+                "label": "total",
+                "value": "2047"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "11"
+              },
+              {
+                "label": "calls",
+                "value": "2048"
+              },
+              {
+                "label": "total",
+                "value": "4095"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "12"
+              },
+              {
+                "label": "calls",
+                "value": "4096"
+              },
+              {
+                "label": "total",
+                "value": "8191"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "13"
+              },
+              {
+                "label": "calls",
+                "value": "8192"
+              },
+              {
+                "label": "total",
+                "value": "16383"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "14"
+              },
+              {
+                "label": "calls",
+                "value": "16384"
+              },
+              {
+                "label": "total",
+                "value": "32767"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "15"
+              },
+              {
+                "label": "calls",
+                "value": "32768"
+              },
+              {
+                "label": "total",
+                "value": "65535"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "16"
+              },
+              {
+                "label": "calls",
+                "value": "65536"
+              },
+              {
+                "label": "total",
+                "value": "131071"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "17"
+              },
+              {
+                "label": "calls",
+                "value": "131072"
+              },
+              {
+                "label": "total",
+                "value": "262143"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "18"
+              },
+              {
+                "label": "calls",
+                "value": "262144"
+              },
+              {
+                "label": "total",
+                "value": "524287"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "19"
+              },
+              {
+                "label": "calls",
+                "value": "524288"
+              },
+              {
+                "label": "total",
+                "value": "1048575"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each non-base call creates two child calls.",
+            "cells": [
+              {
+                "label": "depth",
+                "value": "20"
+              },
+              {
+                "label": "calls",
+                "value": "1048576"
+              },
+              {
+                "label": "total",
+                "value": "2097151"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Include both the root call and every base call.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2097151"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(2^n) actual calls; O(n) trace",
+          "space": "O(n)",
+          "assumptions": "Depth-first recursive execution; level counts summarized."
+        }
+      }
+    }
+  ]
+}

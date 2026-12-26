@@ -1,0 +1,3519 @@
+{
+  "schema": 1,
+  "source_blob": "dcb4ef30515f097d7cda0cd6e30a2ee2a5af8b0e",
+  "source_batch": 184,
+  "family": "parametric:pseudo-euclid-remainder-iterations",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "54"
+              },
+              {
+                "label": "Initial b",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "54"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              },
+              {
+                "label": "remainder",
+                "value": "14"
+              },
+              {
+                "label": "new a",
+                "value": "20"
+              },
+              {
+                "label": "new b",
+                "value": "14"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "remainder",
+                "value": "6"
+              },
+              {
+                "label": "new a",
+                "value": "14"
+              },
+              {
+                "label": "new b",
+                "value": "6"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "6"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "61"
+              },
+              {
+                "label": "Initial b",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "61"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "remainder",
+                "value": "19"
+              },
+              {
+                "label": "new a",
+                "value": "21"
+              },
+              {
+                "label": "new b",
+                "value": "19"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "19"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "2"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "68"
+              },
+              {
+                "label": "Initial b",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "68"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "22"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "75"
+              },
+              {
+                "label": "Initial b",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "75"
+              },
+              {
+                "label": "b",
+                "value": "23"
+              },
+              {
+                "label": "remainder",
+                "value": "6"
+              },
+              {
+                "label": "new a",
+                "value": "23"
+              },
+              {
+                "label": "new b",
+                "value": "6"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "23"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              },
+              {
+                "label": "remainder",
+                "value": "5"
+              },
+              {
+                "label": "new a",
+                "value": "6"
+              },
+              {
+                "label": "new b",
+                "value": "5"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "5"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "5"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "82"
+              },
+              {
+                "label": "Initial b",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "82"
+              },
+              {
+                "label": "b",
+                "value": "24"
+              },
+              {
+                "label": "remainder",
+                "value": "10"
+              },
+              {
+                "label": "new a",
+                "value": "24"
+              },
+              {
+                "label": "new b",
+                "value": "10"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "remainder",
+                "value": "4"
+              },
+              {
+                "label": "new a",
+                "value": "10"
+              },
+              {
+                "label": "new b",
+                "value": "4"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "4"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "4"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "89"
+              },
+              {
+                "label": "Initial b",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "89"
+              },
+              {
+                "label": "b",
+                "value": "25"
+              },
+              {
+                "label": "remainder",
+                "value": "14"
+              },
+              {
+                "label": "new a",
+                "value": "25"
+              },
+              {
+                "label": "new b",
+                "value": "14"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "25"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "remainder",
+                "value": "11"
+              },
+              {
+                "label": "new a",
+                "value": "14"
+              },
+              {
+                "label": "new b",
+                "value": "11"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              },
+              {
+                "label": "remainder",
+                "value": "3"
+              },
+              {
+                "label": "new a",
+                "value": "11"
+              },
+              {
+                "label": "new b",
+                "value": "3"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "3"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "3"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "2"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "96"
+              },
+              {
+                "label": "Initial b",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "96"
+              },
+              {
+                "label": "b",
+                "value": "26"
+              },
+              {
+                "label": "remainder",
+                "value": "18"
+              },
+              {
+                "label": "new a",
+                "value": "26"
+              },
+              {
+                "label": "new b",
+                "value": "18"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "26"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              },
+              {
+                "label": "remainder",
+                "value": "8"
+              },
+              {
+                "label": "new a",
+                "value": "18"
+              },
+              {
+                "label": "new b",
+                "value": "8"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "8"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "103"
+              },
+              {
+                "label": "Initial b",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "103"
+              },
+              {
+                "label": "b",
+                "value": "27"
+              },
+              {
+                "label": "remainder",
+                "value": "22"
+              },
+              {
+                "label": "new a",
+                "value": "27"
+              },
+              {
+                "label": "new b",
+                "value": "22"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "27"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              },
+              {
+                "label": "remainder",
+                "value": "5"
+              },
+              {
+                "label": "new a",
+                "value": "22"
+              },
+              {
+                "label": "new b",
+                "value": "5"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "5"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "5"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "2"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "110"
+              },
+              {
+                "label": "Initial b",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "110"
+              },
+              {
+                "label": "b",
+                "value": "28"
+              },
+              {
+                "label": "remainder",
+                "value": "26"
+              },
+              {
+                "label": "new a",
+                "value": "28"
+              },
+              {
+                "label": "new b",
+                "value": "26"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "26"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "26"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "26"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "117"
+              },
+              {
+                "label": "Initial b",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "117"
+              },
+              {
+                "label": "b",
+                "value": "29"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "29"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "29"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "124"
+              },
+              {
+                "label": "Initial b",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "124"
+              },
+              {
+                "label": "b",
+                "value": "30"
+              },
+              {
+                "label": "remainder",
+                "value": "4"
+              },
+              {
+                "label": "new a",
+                "value": "30"
+              },
+              {
+                "label": "new b",
+                "value": "4"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "30"
+              },
+              {
+                "label": "b",
+                "value": "4"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "4"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "131"
+              },
+              {
+                "label": "Initial b",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "131"
+              },
+              {
+                "label": "b",
+                "value": "31"
+              },
+              {
+                "label": "remainder",
+                "value": "7"
+              },
+              {
+                "label": "new a",
+                "value": "31"
+              },
+              {
+                "label": "new b",
+                "value": "7"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "31"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              },
+              {
+                "label": "remainder",
+                "value": "3"
+              },
+              {
+                "label": "new a",
+                "value": "7"
+              },
+              {
+                "label": "new b",
+                "value": "3"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "3"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "3"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "138"
+              },
+              {
+                "label": "Initial b",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "138"
+              },
+              {
+                "label": "b",
+                "value": "32"
+              },
+              {
+                "label": "remainder",
+                "value": "10"
+              },
+              {
+                "label": "new a",
+                "value": "32"
+              },
+              {
+                "label": "new b",
+                "value": "10"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "32"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "10"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "145"
+              },
+              {
+                "label": "Initial b",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "145"
+              },
+              {
+                "label": "b",
+                "value": "33"
+              },
+              {
+                "label": "remainder",
+                "value": "13"
+              },
+              {
+                "label": "new a",
+                "value": "33"
+              },
+              {
+                "label": "new b",
+                "value": "13"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "33"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              },
+              {
+                "label": "remainder",
+                "value": "7"
+              },
+              {
+                "label": "new a",
+                "value": "13"
+              },
+              {
+                "label": "new b",
+                "value": "7"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              },
+              {
+                "label": "remainder",
+                "value": "6"
+              },
+              {
+                "label": "new a",
+                "value": "7"
+              },
+              {
+                "label": "new b",
+                "value": "6"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "6"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "152"
+              },
+              {
+                "label": "Initial b",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "152"
+              },
+              {
+                "label": "b",
+                "value": "34"
+              },
+              {
+                "label": "remainder",
+                "value": "16"
+              },
+              {
+                "label": "new a",
+                "value": "34"
+              },
+              {
+                "label": "new b",
+                "value": "16"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "34"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "16"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "159"
+              },
+              {
+                "label": "Initial b",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "159"
+              },
+              {
+                "label": "b",
+                "value": "35"
+              },
+              {
+                "label": "remainder",
+                "value": "19"
+              },
+              {
+                "label": "new a",
+                "value": "35"
+              },
+              {
+                "label": "new b",
+                "value": "19"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "35"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              },
+              {
+                "label": "remainder",
+                "value": "16"
+              },
+              {
+                "label": "new a",
+                "value": "19"
+              },
+              {
+                "label": "new b",
+                "value": "16"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              },
+              {
+                "label": "remainder",
+                "value": "3"
+              },
+              {
+                "label": "new a",
+                "value": "16"
+              },
+              {
+                "label": "new b",
+                "value": "3"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "3"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "3"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "166"
+              },
+              {
+                "label": "Initial b",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "166"
+              },
+              {
+                "label": "b",
+                "value": "36"
+              },
+              {
+                "label": "remainder",
+                "value": "22"
+              },
+              {
+                "label": "new a",
+                "value": "36"
+              },
+              {
+                "label": "new b",
+                "value": "22"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "36"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              },
+              {
+                "label": "remainder",
+                "value": "14"
+              },
+              {
+                "label": "new a",
+                "value": "22"
+              },
+              {
+                "label": "new b",
+                "value": "14"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "remainder",
+                "value": "8"
+              },
+              {
+                "label": "new a",
+                "value": "14"
+              },
+              {
+                "label": "new b",
+                "value": "8"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              },
+              {
+                "label": "remainder",
+                "value": "6"
+              },
+              {
+                "label": "new a",
+                "value": "8"
+              },
+              {
+                "label": "new b",
+                "value": "6"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "6"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "173"
+              },
+              {
+                "label": "Initial b",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "173"
+              },
+              {
+                "label": "b",
+                "value": "37"
+              },
+              {
+                "label": "remainder",
+                "value": "25"
+              },
+              {
+                "label": "new a",
+                "value": "37"
+              },
+              {
+                "label": "new b",
+                "value": "25"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "37"
+              },
+              {
+                "label": "b",
+                "value": "25"
+              },
+              {
+                "label": "remainder",
+                "value": "12"
+              },
+              {
+                "label": "new a",
+                "value": "25"
+              },
+              {
+                "label": "new b",
+                "value": "12"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "25"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "12"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "180"
+              },
+              {
+                "label": "Initial b",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "180"
+              },
+              {
+                "label": "b",
+                "value": "38"
+              },
+              {
+                "label": "remainder",
+                "value": "28"
+              },
+              {
+                "label": "new a",
+                "value": "38"
+              },
+              {
+                "label": "new b",
+                "value": "28"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "38"
+              },
+              {
+                "label": "b",
+                "value": "28"
+              },
+              {
+                "label": "remainder",
+                "value": "10"
+              },
+              {
+                "label": "new a",
+                "value": "28"
+              },
+              {
+                "label": "new b",
+                "value": "10"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "remainder",
+                "value": "8"
+              },
+              {
+                "label": "new a",
+                "value": "10"
+              },
+              {
+                "label": "new b",
+                "value": "8"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              },
+              {
+                "label": "remainder",
+                "value": "2"
+              },
+              {
+                "label": "new a",
+                "value": "8"
+              },
+              {
+                "label": "new b",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "2"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo euclid remainder iterations",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "187"
+              },
+              {
+                "label": "Initial b",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "187"
+              },
+              {
+                "label": "b",
+                "value": "39"
+              },
+              {
+                "label": "remainder",
+                "value": "31"
+              },
+              {
+                "label": "new a",
+                "value": "39"
+              },
+              {
+                "label": "new b",
+                "value": "31"
+              },
+              {
+                "label": "steps",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "39"
+              },
+              {
+                "label": "b",
+                "value": "31"
+              },
+              {
+                "label": "remainder",
+                "value": "8"
+              },
+              {
+                "label": "new a",
+                "value": "31"
+              },
+              {
+                "label": "new b",
+                "value": "8"
+              },
+              {
+                "label": "steps",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "31"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              },
+              {
+                "label": "remainder",
+                "value": "7"
+              },
+              {
+                "label": "new a",
+                "value": "8"
+              },
+              {
+                "label": "new b",
+                "value": "7"
+              },
+              {
+                "label": "steps",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              },
+              {
+                "label": "remainder",
+                "value": "1"
+              },
+              {
+                "label": "new a",
+                "value": "7"
+              },
+              {
+                "label": "new b",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Compute the remainder and shift the pair.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              },
+              {
+                "label": "remainder",
+                "value": "0"
+              },
+              {
+                "label": "new a",
+                "value": "1"
+              },
+              {
+                "label": "new b",
+                "value": "0"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "b is zero. Read the step count, not the GCD.",
+            "cells": [
+              {
+                "label": "gcd",
+                "value": "1"
+              },
+              {
+                "label": "steps",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Count the iteration producing zero remainder.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(log min(a,b))",
+          "space": "O(1)",
+          "assumptions": "Positive integers; unit-cost arithmetic."
+        }
+      }
+    }
+  ]
+}

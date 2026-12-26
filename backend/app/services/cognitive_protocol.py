@@ -5,6 +5,7 @@ can enter this protocol. Diagnosis is a candidate, not a calibrated probability.
 """
 from .cognitive_evidence import mapping_snapshot
 from .cognitive_lab import validate_lab
+from .repair_route_matching import remaining_route
 
 PROTOCOL_VERSION="cognitive-repair-v1"
 
@@ -93,20 +94,24 @@ def select_item(items, history, seen_ids, seen_families, *, preferred=None):
         if m and q["id"] not in seen_ids and m["family"] not in seen_families:
             available.append((q,m))
     options=[(q,m) for q,m in available if m["role"]==role and (target is None or target==m["discriminator"])]
-    if role=="diagnostic":
-        # Require a complete remaining pathway. Never consume a diagnostic
-        # when no corresponding reviewed intervention or fresh retest exists.
-        viable=set()
-        for d in {m["discriminator"] for _,m in options}-screened:
-            groups={k:set() for k in ("diagnostic","intervention","retest")}
-            for _,m in available:
-                if m["discriminator"]==d:
-                    groups[m["role"]].add(m["family"])
-            required=1 if d in pending else 2
-            if (len(groups["diagnostic"])>=required and len(groups["intervention"])>=1 and len(groups["retest"])>=2
-                and sum(map(len,groups.values()))==len(set.union(*groups.values()))):
-                viable.add(d)
-        options=[(q,m) for q,m in options if m["discriminator"] in viable]
+    # Reserve only a candidate that leaves enough distinct families to finish
+    # the currently required route if subsequent responses support it.
+    if role == "diagnostic":
+        options = [(q,m) for q,m in options
+                   if m["discriminator"] not in screened
+                   and remaining_route(available, m["discriminator"],
+                       {"diagnostic": 0 if m["discriminator"] in pending else 1,
+                        "intervention": 1, "retest": 2}, m["family"])]
+    elif role == "intervention":
+        options = [(q,m) for q,m in options if remaining_route(
+            available, target, {"retest": 2}, m["family"])]
+    elif role == "retest":
+        # Count only successful independent checks after the latest intervention.
+        last_review = max(i for i,h in enumerate(history) if h["role"] == "intervention" and h["correct"])
+        passed = {h["family"] for h in history[last_review+1:]
+                  if h["role"] == "retest" and h["correct"] and h.get("attempt_id")}
+        options = [(q,m) for q,m in options if remaining_route(
+            available, target, {"retest": max(0, 1-len(passed))}, m["family"])]
     # A server-observed distractor may prioritize an initial hypothesis; it is
     # never sufficient to establish diagnosis or reduce the two-probe gate.
     return min(options,key=lambda pair:(pair[1]["discriminator"]!=preferred,
@@ -115,23 +120,33 @@ def select_item(items, history, seen_ids, seen_families, *, preferred=None):
 def validate_history(history):
     """Validate every recorded transition, not merely the final two successes."""
     from datetime import datetime
+    if not isinstance(history, list) or len(history) > 32:
+        return False
     used_items,used_families,used_encounters,used_operations=set(),set(),set(),set()
+    used_attempts=set()
     prefix=[]
     previous=None
     for h in history:
+        if not isinstance(h, dict):
+            return False
         role,target=next_stage(prefix)
         if role not in {"diagnostic","intervention","retest"} or h.get("role")!=role:
             return False
         if target is not None and h.get("discriminator")!=target:
             return False
-        if role=="diagnostic" and h.get("discriminator") in diagnostic_state(prefix)[1]:
-            return False
         if not all(isinstance(h.get(k),str) and h[k] for k in
                    ("item","family","encounter","operation_id","version","discriminator","at")) or type(h.get("correct")) is not bool:
             return False
+        if role=="diagnostic" and h["discriminator"] in diagnostic_state(prefix)[1]:
+            return False
         if h.get("signal") is not None and (role!="diagnostic" or h["correct"] or h["signal"]!=h["discriminator"]):
             return False
-        if (role=="retest")!=bool(h.get("attempt_id")):
+        attempt = h.get("attempt_id")
+        if role == "retest":
+            if not isinstance(attempt, str) or not attempt or attempt in used_attempts:
+                return False
+            used_attempts.add(attempt)
+        elif attempt is not None:
             return False
         try:
             timestamp=datetime.fromisoformat(h["at"])

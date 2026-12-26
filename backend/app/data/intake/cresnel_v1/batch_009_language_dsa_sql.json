@@ -1,0 +1,1292 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.java.strings.immutable.01.v1",
+      "base_lesson_id": "java.strings.immutable.01",
+      "base_content_version": 1,
+      "base_blob_sha": "129f7c2423f9079b79de7dcfc38bc543323891bb",
+      "skill_id": "java.classes_objects_java",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "A string cannot change in place",
+      "objective": "Explain why String methods return new values.",
+      "example": {
+        "language": "java",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    String s = \"cat\";\n    s.toUpperCase();\n    System.out.println(s);\n  }\n}\n",
+        "expected_stdout": "cat\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a printed label that cannot be erased. A different label must be made to show new text."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Java String objects are immutable. toUpperCase returns a String; it does not rewrite the original object."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "The returned value is ignored. Predict the printed text."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Trace s → \"cat\". The uppercase result is not assigned to s."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Do not confuse a variable changing its reference with a String object changing its contents."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Assign s = s.toUpperCase() before printing. What changes?"
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Store the returned value when you intend to use the transformed String."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "cat",
+          "CAT",
+          "null"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check whether the return value of toUpperCase is assigned to s."
+        ],
+        "explanation": "The reference s still points to the original text.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Assign s = s.toUpperCase() before printing. What changes?",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    String s = \"cat\";\n    s = s.toUpperCase();\n    System.out.println(s);\n  }\n}\n",
+        "stdout": "CAT\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.java.strings.stringbuilder.01.v1",
+      "base_lesson_id": "java.strings.stringbuilder.01",
+      "base_content_version": 1,
+      "base_blob_sha": "c2c7f47cc41abc958c7ee00a5d9d7e746bc6ed8e",
+      "skill_id": "java.classes_objects_java",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Edit text with a builder",
+      "objective": "Trace mutable StringBuilder operations.",
+      "example": {
+        "language": "java",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    StringBuilder b = new StringBuilder(\"ab\");\n    b.append(\"c\");\n    b.deleteCharAt(0);\n    System.out.println(b);\n  }\n}\n",
+        "expected_stdout": "bc\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Think of a whiteboard where letters can be added or erased."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "StringBuilder stores a mutable character sequence. append and deleteCharAt update that builder."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "After appending c and deleting index 0, what remains?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Follow ab → abc → bc. Index 0 names the first character."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Deleting index length is out of bounds. The last valid index is length minus one."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Replace deleteCharAt(0) with deleteCharAt(1) and predict the text."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Use StringBuilder when many incremental text edits are needed; convert with toString when a String is required."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "abc",
+          "bc",
+          "ac"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Write indices above the string after the insertion, then remove the selected character."
+        ],
+        "explanation": "append adds c, then index 0 removes a.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Replace deleteCharAt(0) with deleteCharAt(1) and predict the text.",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    StringBuilder b = new StringBuilder(\"ab\");\n    b.append(\"c\");\n    b.deleteCharAt(1);\n    System.out.println(b);\n  }\n}\n",
+        "stdout": "ac\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.java.collections.hashmap.01.v1",
+      "base_lesson_id": "java.collections.hashmap.01",
+      "base_content_version": 1,
+      "base_blob_sha": "daf434e4c4db6288cc903701d8ddab0d368cd9c5",
+      "skill_id": "java.collections_framework",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "One value per map key",
+      "objective": "Trace replacement and absent-key lookup.",
+      "example": {
+        "language": "java",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    java.util.HashMap<String,Integer> m = new java.util.HashMap<>();\n    m.put(\"tea\", 2);\n    m.put(\"tea\", 5);\n    System.out.println(m.get(\"tea\"));\n  }\n}\n",
+        "expected_stdout": "5\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a price board with a single entry for each product."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "A HashMap maps keys to values. put on an existing key replaces its previous value."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What value is associated with tea after two puts?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Trace the mapping {tea:2} → {tea:5}; the number of keys stays one."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "HashMap does not promise sorted iteration order; a missing key differs from an explicitly stored zero."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Print m.getOrDefault(\"coffee\", 0) instead."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "A map is useful when a key identifies exactly one current value."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "2",
+          "5",
+          "7"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track one cell for each distinct map key."
+        ],
+        "explanation": "The second put replaces the first mapping.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Print m.getOrDefault(\"coffee\", 0) instead.",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    java.util.HashMap<String,Integer> m = new java.util.HashMap<>();\n    m.put(\"tea\", 2);\n    m.put(\"tea\", 5);\n    System.out.println(m.getOrDefault(\"coffee\", 0));\n  }\n}\n",
+        "stdout": "0\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.java.exceptions.try_catch.01.v1",
+      "base_lesson_id": "java.exceptions.try_catch.01",
+      "base_content_version": 1,
+      "base_blob_sha": "b06d6b18c75c8ee1cc1802bcd1119e049924e6d5",
+      "skill_id": "java.exception_handling_java",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Follow the exception path",
+      "objective": "Predict control flow through try, catch and finally.",
+      "example": {
+        "language": "java",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    int divisor = 0;\n    try { System.out.print(12 / divisor); }\n    catch (ArithmeticException e) { System.out.print(\"error\"); }\n    finally { System.out.print(\"!\"); }\n  }\n}\n",
+        "expected_stdout": "error!",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A normal route may be interrupted by a problem, but cleanup still matters."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Integer division by zero throws ArithmeticException. A matching catch handles it; finally runs as execution leaves this try statement."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which characters are printed when divisor is zero?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The division throws before print; catch prints error; finally prints !."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A finally block is not a substitute for handling the exception, and an unrelated catch will not catch it."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Set divisor to 3 and trace the normal route."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Use specific exception handling, then cleanup where needed; normal and exceptional paths must both make sense."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "12!",
+          "error!",
+          "error"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Determine which statement throws before considering the cleanup block."
+        ],
+        "explanation": "The matching handler executes, followed by finally.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Set divisor to 3 and trace the normal route.",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    int divisor = 3;\n    try { System.out.print(12 / divisor); }\n    catch (ArithmeticException e) { System.out.print(\"error\"); }\n    finally { System.out.print(\"!\"); }\n  }\n}\n",
+        "stdout": "4!",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.python.collections.lists.slicing.01.v1",
+      "base_lesson_id": "python.collections.lists.slicing.01",
+      "base_content_version": 1,
+      "base_blob_sha": "b12d85acccd53e814a97524830490fa313f338cb",
+      "skill_id": "coding.lists",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Slice without counting the stop",
+      "objective": "Trace half-open slicing and step.",
+      "example": {
+        "language": "python",
+        "code": "a = [10, 20, 30, 40, 50]\nprint(a[1:4:2])",
+        "expected_stdout": "[20, 40]\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine choosing books from shelf positions 1 through 3."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "In a[start:stop:step], start is included and stop excluded. Here the step is two."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which values are visited at indices 1 and 3?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Draw indices 0–4 above the values. Move from 1 to 3, then stop before 4."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "The stop is an index boundary, not the number of items to take."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Predict a[0:5:2] on the same list."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Translate a slice to selected indices before deciding its values."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "[20, 30, 40]",
+          "[20, 40]",
+          "[10, 30, 50]"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "List the indices starting at 1 with a step of 2; exclude the stop."
+        ],
+        "explanation": "The selected indices are 1 and 3.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Predict a[0:5:2] on the same list.",
+        "code": "a = [10, 20, 30, 40, 50]\nprint(a[0:5:2])",
+        "stdout": "[10, 30, 50]\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.python.functions.default_args.01.v1",
+      "base_lesson_id": "python.functions.default_args.01",
+      "base_content_version": 1,
+      "base_blob_sha": "7d59554341988bd60ee6e0288cf0b2e386e60199",
+      "skill_id": "coding.parameters",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Defaults are evaluated once",
+      "objective": "Recognize shared mutable defaults and create fresh lists.",
+      "example": {
+        "language": "python",
+        "code": "def add(x, seen=[]):\n    seen.append(x)\n    return seen\nprint(add(1))\nprint(add(2))",
+        "expected_stdout": "[1]\n[1, 2]\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine every customer accidentally sharing the same shopping basket."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Python evaluates default argument expressions when the function is defined. The same list is reused when that argument is omitted."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict the second printed list."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The first call appends 1 to the default list; the second appends 2 to that same list."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A list default is not a fresh list on every call. Use None as a sentinel when fresh state is intended."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the default to None and allocate a list inside the function."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Choose defaults deliberately; mutable defaults persist unless you explicitly create new state."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is the second printed list?",
+        "options": [
+          "[2]",
+          "[1, 2]",
+          "[]"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Ask whether the omitted list argument is recreated or reused on the second call."
+        ],
+        "explanation": "Both calls omit the list argument and share the same default.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Change the default to None and allocate a list inside the function.",
+        "code": "def add(x, seen=None):\n    if seen is None:\n        seen = []\n    seen.append(x)\n    return seen\nprint(add(1))\nprint(add(2))",
+        "stdout": "[1]\n[2]\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.python.collections.sets.01.v1",
+      "base_lesson_id": "python.collections.sets.01",
+      "base_content_version": 1,
+      "base_blob_sha": "63811c5f61a5dc7f1890164e61ab6bbf56f27ce3",
+      "skill_id": "coding.sets",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Keep unique values",
+      "objective": "Explain membership, union and intersection without relying on order.",
+      "example": {
+        "language": "python",
+        "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(sorted(a & b))",
+        "expected_stdout": "[2, 3]\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Two clubs want to find members who belong to both."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "A set represents distinct elements. The intersection operator & keeps elements present in both operands."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which elements appear in both a and b?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Compare membership of 1, 2, 3, 4. Only 2 and 3 satisfy both tests."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Do not rely on set iteration order; sort for deterministic display."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Replace & with | to find all members."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Select intersection for both, union for either, difference for only the left set."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "[1, 4]",
+          "[2, 3]",
+          "[1, 2, 3, 4]"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Test membership in both sets for each distinct value."
+        ],
+        "explanation": "Only 2 and 3 belong to both.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Replace & with | to find all members.",
+        "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(sorted(a | b))",
+        "stdout": "[1, 2, 3, 4]\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.python.loops.break_continue.01.v1",
+      "base_lesson_id": "python.loops.break_continue.01",
+      "base_content_version": 1,
+      "base_blob_sha": "59253006cf746544e44d2cd2e4b37f10a58acb5d",
+      "skill_id": "coding.while",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Skip or stop a loop",
+      "objective": "Distinguish continue from break while tracing iterations.",
+      "example": {
+        "language": "python",
+        "code": "for n in range(1, 6):\n    if n == 2:\n        continue\n    if n == 4:\n        break\n    print(n)",
+        "expected_stdout": "1\n3\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine checking tickets: skip an invalid ticket, or close the gate entirely."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "continue skips the rest of the current iteration. break exits the nearest loop."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which numbers reach print?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "1 prints; 2 skips; 3 prints; 4 exits; 5 is never visited."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A continue is not a break. It does not end the loop."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Remove break and predict the numbers printed."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Track each iteration's control-flow destination, not only the counter."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which numbers are printed, in order?",
+        "options": [
+          "1, 3",
+          "1, 3, 5",
+          "1, 2, 3"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Mark the loop iteration where execution skips printing, then the iteration where it exits."
+        ],
+        "explanation": "2 skips printing and 4 ends the loop.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Remove break and predict the numbers printed.",
+        "code": "for n in range(1, 6):\n    if n == 2:\n        continue\n    print(n)",
+        "stdout": "1\n3\n4\n5\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.c.arrays.bounds.01.v1",
+      "base_lesson_id": "c.arrays.bounds.01",
+      "base_content_version": 1,
+      "base_blob_sha": "6724f8d3ef441814bd1f271efdbf6fff21a96025",
+      "skill_id": "c.arrays_c",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Stay within array bounds",
+      "objective": "Use valid zero-based indices and avoid undefined behavior.",
+      "example": {
+        "language": "c",
+        "code": "#include <stdio.h>\nint main(void) { int a[4] = {3, 5, 7, 9}; printf(\"%d\\n\", a[3]); return 0; }",
+        "expected_stdout": "9\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Four numbered lockers start at label 0, not 1."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "An array with length 4 has valid element indices 0 through 3."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which value is at the last valid index?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Write the index row 0,1,2,3 over 3,5,7,9; read index 3."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Reading a[4] is outside this array; C does not guarantee an exception or meaningful value."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Use index 0 to read the first element."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "For length n, the bound condition for a valid index is 0 <= i and i < n."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "7",
+          "9",
+          "undefined"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Write zero-based indices above the four elements."
+        ],
+        "explanation": "Index 3 is within bounds and stores 9.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Use index 0 to read the first element.",
+        "code": "#include <stdio.h>\nint main(void) { int a[4] = {3, 5, 7, 9}; printf(\"%d\\n\", a[0]); return 0; }",
+        "stdout": "3\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.cpp.copy_constructor.01.v1",
+      "base_lesson_id": "cpp.copy_constructor.01",
+      "base_content_version": 1,
+      "base_blob_sha": "a1ff01476d63af2e239b9d254c1c05dd45768b24",
+      "skill_id": "cpp.classes_objects",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Copy objects without sharing mutable state",
+      "objective": "Contrast value-member copying with copying a pointer value.",
+      "example": {
+        "language": "cpp",
+        "code": "#include <iostream>\nstruct Box { int value; };\nint main() { Box a{7}; Box b = a; b.value = 9; std::cout << a.value << '\\n'; }",
+        "expected_stdout": "7\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Two records may contain the same number but be separate records."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "The implicit copy constructor copies each value member. For a raw pointer member, copying copies the address, not its pointed-to object."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Changing b.value to 9: what is a.value?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Box a and Box b have separate int members; update only b.value."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A raw owning pointer needs careful ownership design. Prefer value members or RAII types rather than blindly copying ownership."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Print b.value instead."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Ask whether copying a member copies the resource or just a reference to it."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "7",
+          "9",
+          "0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify which object receives the assignment."
+        ],
+        "explanation": "The int member is copied by value.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Print b.value instead.",
+        "code": "#include <iostream>\nstruct Box { int value; };\nint main() { Box a{7}; Box b = a; b.value = 9; std::cout << b.value << '\\n'; }",
+        "stdout": "9\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.cpp.stl.set.01.v1",
+      "base_lesson_id": "cpp.stl.set.01",
+      "base_content_version": 1,
+      "base_blob_sha": "b2b19f5aa2f73eb324fecc637f78a958cec2ea11",
+      "skill_id": "cpp.stl_containers",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Keep sorted distinct keys",
+      "objective": "Trace std::set insert, count and ordered iteration.",
+      "example": {
+        "language": "cpp",
+        "code": "#include <iostream>\n#include <set>\nint main() { std::set<int> s{4, 1, 4}; s.insert(2); std::cout << s.size() << ' ' << *s.begin() << '\\n'; }",
+        "expected_stdout": "3 1\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a sorted attendance register that permits each ID once."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "std::set stores unique keys ordered by its comparator. With the default comparator for int, begin gives the smallest key."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What are the size and first key after inserting 2?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The initial keys are 1,4. Insert 2 to obtain 1,2,4."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "A repeated insertion of an existing key does not increase size. Do not dereference begin of an empty set."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Insert 1 again and predict the size."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Use a set when distinct ordered keys and membership are needed."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What two integers are printed, in order?",
+        "options": [
+          "4 4",
+          "3 1",
+          "3 4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Remove duplicate keys and consider the default ascending comparator."
+        ],
+        "explanation": "The distinct keys are 1,2,4 in ascending order.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Insert 1 again and predict the size.",
+        "code": "#include <iostream>\n#include <set>\nint main() { std::set<int> s{4, 1, 4}; s.insert(2); s.insert(1); std::cout << s.size() << '\\n'; }",
+        "stdout": "3\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.binary_search_boundary.01.v1",
+      "base_lesson_id": "dsa.binary_search_boundary.01",
+      "base_content_version": 1,
+      "base_blob_sha": "3c71e6468a099aefb842eb736e2f4c15aab35bc3",
+      "skill_id": "dsa.boundary_search",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Find the first valid position",
+      "objective": "Trace lower_bound using a half-open search interval.",
+      "example": {
+        "language": "python",
+        "code": "a = [1, 3, 3, 3, 8]\ntarget = 3\nlo, hi = 0, len(a)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo)",
+        "expected_stdout": "1\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Find the first seat numbered at least your ticket number, even if several seats share that label."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Maintain a half-open interval [lo, hi). If a[mid] < target, discard mid and everything left; otherwise keep mid as a possible boundary."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict the first index whose value is at least 3."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The interval changes [0,5) → [0,2) → [0,1) → [1,1). Return 1."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Finding any equal value is not sufficient when duplicates exist. If every value is smaller, return len(a)."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the target to 9 and trace the insertion position."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "For a sorted list, lower_bound returns the first index where a[i] >= target, or n."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Seek the first index satisfying the predicate, not just any equal item."
+        ],
+        "explanation": "The first 3 is at index 1.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Change the target to 9 and trace the insertion position.",
+        "code": "a = [1, 3, 3, 3, 8]\ntarget = 9\nlo, hi = 0, len(a)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo)",
+        "stdout": "5\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.monotonic_stack.01.v1",
+      "base_lesson_id": "dsa.monotonic_stack.01",
+      "base_content_version": 1,
+      "base_blob_sha": "4c595a314e54d47d3381b36358795d3de099f3bb",
+      "skill_id": "dsa.monotonic_stack",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Find the next strictly greater value",
+      "objective": "Trace unresolved indices in a decreasing stack.",
+      "example": {
+        "language": "python",
+        "code": "a = [2, 1, 3, 2]\nans = [-1] * len(a)\ns = []\nfor i, x in enumerate(a):\n    while s and a[s[-1]] < x:\n        ans[s.pop()] = x\n    s.append(i)\nprint(ans)",
+        "expected_stdout": "[3, 3, -1, -1]\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine people waiting for the next taller person to their right."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Keep indices whose next greater value is unresolved. Pop while the current value is strictly greater."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which answers become known when value 3 arrives?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Push indices 0 and 1. At index 2, pop both and assign 3. Later 2 cannot resolve index 2."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Equal values do not satisfy strictly greater. Every index is pushed once and popped at most once."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Use [3,3,4] and trace the equality case."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "A monotonic stack resolves waiting indices in O(n) time and O(n) auxiliary space."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Predict the output of the worked example (line breaks shown as commas where applicable).",
+        "options": [
+          "[3, 3, -1, -1]",
+          "[1, 3, 2, -1]",
+          "[3, 3, 2, -1]"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "At each new value, resolve only earlier indices with a strictly smaller value."
+        ],
+        "explanation": "Both 2 and 1 first see a greater value of 3.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Use [3,3,4] and trace the equality case.",
+        "code": "a = [3, 3, 4]\nans = [-1] * len(a)\ns = []\nfor i, x in enumerate(a):\n    while s and a[s[-1]] < x:\n        ans[s.pop()] = x\n    s.append(i)\nprint(ans)",
+        "stdout": "[4, 4, -1]\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.sql.order_by.01.v1",
+      "base_lesson_id": "sql.order_by.01",
+      "base_content_version": 1,
+      "base_blob_sha": "da3ee15c930e0aa6bb18671572af7f702069e7b5",
+      "skill_id": "sql.order_by_sorting",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Sort with a stable tie-breaker",
+      "objective": "Predict ordering using multiple ORDER BY expressions.",
+      "example": {
+        "language": "conceptual",
+        "expected": "B, C, A",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A leaderboard ranks by score, then by name for equal scores."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Given rows (A,70), (C,90), (B,90), ORDER BY score DESC, name ASC first sorts score descending and then resolves ties by name."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What name sequence is returned?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Place B and C in the score-90 group, then A. The name criterion orders B before C."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "Without a tie-breaker, equal-score rows have no guaranteed relative order. Without ORDER BY, result order is not guaranteed."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the second criterion to name DESC."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Order keys are evaluated from left to right; use a unique final key when a fully deterministic order is needed."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What name sequence is returned?",
+        "options": [
+          "B, C, A",
+          "A, B, C",
+          "C, B, A"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Group equal scores before applying the name ordering."
+        ],
+        "explanation": "B and C tie on score, so ascending name puts B first.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Change the second criterion to name DESC.",
+        "expected": "C, B, A",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.sql.exists.01.v1",
+      "base_lesson_id": "sql.exists.01",
+      "base_content_version": 1,
+      "base_blob_sha": "d9b99ff6b9aafb86d1bb3c9e3a271ee6f1a66f3d",
+      "skill_id": "sql.exists_clause",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Test existence, not row count",
+      "objective": "Explain correlated EXISTS without duplicating outer rows.",
+      "example": {
+        "language": "conceptual",
+        "expected": "1, 3",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A shop wants customer IDs who have at least one order."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Customers have IDs 1,2,3. Orders have customer IDs 1,1,3. A correlated EXISTS checks whether at least one matching order exists for each customer."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which customer IDs pass WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id)?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Customer 1 has matches, 2 has none, 3 has one. With ORDER BY c.id the result is 1,3."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "concept",
+          "narration": "EXISTS is a Boolean test, so two orders do not duplicate customer 1. It is not a join that outputs a row per match."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change EXISTS to NOT EXISTS and identify the customer without orders."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Use EXISTS for existence; use a join when matching row details are needed."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which customer IDs pass WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id)?",
+        "options": [
+          "1, 1, 3",
+          "1, 3",
+          "2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "For each customer, ask whether at least one order matches; do not count the matching rows."
+        ],
+        "explanation": "Each outer customer is returned once if a match exists.",
+        "scored": false
+      },
+      "formative_transfer": {
+        "prompt": "Change EXISTS to NOT EXISTS and identify the customer without orders.",
+        "expected": "2",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}

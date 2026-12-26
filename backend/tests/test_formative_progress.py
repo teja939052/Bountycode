@@ -36,3 +36,19 @@ def test_accepted_guided_attempt_is_not_mastery_even_when_wrong():
         [record("p","practice")],day=DAY)
     assert h["practiced_skills"]=={"coding.variables"}
     assert not h["taught_skills"]
+
+
+def test_duplicate_history_is_accounted_once_and_naive_timestamps_are_ignored():
+    h=project_history([row(),row(),row(completed_at=datetime(2026,12,7,10))],
+                      [record("vars")],day=DAY)
+    assert len(h["existing"])==1
+    assert h["existing"][0].accounted_minutes==15
+
+
+def test_unavailable_or_ambiguous_catalogue_cannot_unlock_guided_progress():
+    from dataclasses import replace
+    good=record("vars")
+    for records in ([replace(good,available=False)],[replace(good,trust="UNVERIFIED")],
+                    [replace(good,publication="UNPUBLISHED")],[good,good]):
+        h=project_history([row()],records,day=DAY)
+        assert not h["taught_skills"] and not h["completed_content"] and not h["existing"]

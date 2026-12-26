@@ -256,7 +256,12 @@ def answer(item_id,language=""):
             if lang in LANGS and isinstance(value,dict) and isinstance(value.get("source"),str):
                 implementations[lang]=value["source"]
     # Source answer letters are preserved, not silently regraded.
-    return {"id":item_id,"answer":plain(first_present(raw,"correct_answer","answer_text","answer","reference_solution","solution")),
+    # Analyse only the explicitly identified Python reference; never run code.
+    analysis = {}
+    if "python" in implementations and language in ("", "python"):
+        from app.services.static_code_analysis import analyze_python_structure
+        analysis["python"] = analyze_python_structure(implementations["python"])
+    return {"id":item_id,"version":revision_version(item_id),"reference_analysis":analysis,"answer":plain(first_present(raw,"correct_answer","answer_text","answer","reference_solution","solution")),
             "answer_key":plain(first_present(raw,"correct_option_id","answer_key","correct_index")),
             "explanation":plain(raw.get("explanation") or raw.get("solution") or raw.get("reference_solution")),
             "reference_implementations":{k:v for k,v in implementations.items() if not language or k==language},

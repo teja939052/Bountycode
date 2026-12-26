@@ -1,0 +1,2289 @@
+{
+  "schema": 1,
+  "source_blob": "206c0c8422d93218b4a63dce34c409f13a9dde5d",
+  "source_batch": 88,
+  "family": "parametric:sql-having-threshold",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-sql-having-threshold-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "2, 4, 6"
+              },
+              {
+                "label": "Threshold",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "2"
+              },
+              {
+                "label": "threshold",
+                "value": "2"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "2"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "6"
+              },
+              {
+                "label": "threshold",
+                "value": "2"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "3, 5, 7"
+              },
+              {
+                "label": "Threshold",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "3"
+              },
+              {
+                "label": "threshold",
+                "value": "5"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "5"
+              },
+              {
+                "label": "threshold",
+                "value": "5"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "7"
+              },
+              {
+                "label": "threshold",
+                "value": "5"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "4, 6, 8"
+              },
+              {
+                "label": "Threshold",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "4"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "6"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "5, 7, 9"
+              },
+              {
+                "label": "Threshold",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "5"
+              },
+              {
+                "label": "threshold",
+                "value": "5"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "7"
+              },
+              {
+                "label": "threshold",
+                "value": "5"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "9"
+              },
+              {
+                "label": "threshold",
+                "value": "5"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "6, 8, 10"
+              },
+              {
+                "label": "Threshold",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "6"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "10"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "7, 9, 11"
+              },
+              {
+                "label": "Threshold",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "7"
+              },
+              {
+                "label": "threshold",
+                "value": "11"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "9"
+              },
+              {
+                "label": "threshold",
+                "value": "11"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "11"
+              },
+              {
+                "label": "threshold",
+                "value": "11"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "8, 10, 12"
+              },
+              {
+                "label": "Threshold",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "8"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "10"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "12"
+              },
+              {
+                "label": "threshold",
+                "value": "8"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "9, 11, 13"
+              },
+              {
+                "label": "Threshold",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "9"
+              },
+              {
+                "label": "threshold",
+                "value": "11"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "11"
+              },
+              {
+                "label": "threshold",
+                "value": "11"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "13"
+              },
+              {
+                "label": "threshold",
+                "value": "11"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "10, 12, 14"
+              },
+              {
+                "label": "Threshold",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "10"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "12"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "14"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "11, 13, 15"
+              },
+              {
+                "label": "Threshold",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "11"
+              },
+              {
+                "label": "threshold",
+                "value": "11"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "13"
+              },
+              {
+                "label": "threshold",
+                "value": "11"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "15"
+              },
+              {
+                "label": "threshold",
+                "value": "11"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "12, 14, 16"
+              },
+              {
+                "label": "Threshold",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "12"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "14"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "13, 15, 17"
+              },
+              {
+                "label": "Threshold",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "13"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "15"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "17"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "14, 16, 18"
+              },
+              {
+                "label": "Threshold",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "14"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "18"
+              },
+              {
+                "label": "threshold",
+                "value": "14"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "15, 17, 19"
+              },
+              {
+                "label": "Threshold",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "15"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "17"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "19"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "16, 18, 20"
+              },
+              {
+                "label": "Threshold",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "16"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "18"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "20"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "17, 19, 21"
+              },
+              {
+                "label": "Threshold",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "17"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "19"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "21"
+              },
+              {
+                "label": "threshold",
+                "value": "17"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "18, 20, 22"
+              },
+              {
+                "label": "Threshold",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "18"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "20"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "22"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "19, 21, 23"
+              },
+              {
+                "label": "Threshold",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "19"
+              },
+              {
+                "label": "threshold",
+                "value": "23"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "21"
+              },
+              {
+                "label": "threshold",
+                "value": "23"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "23"
+              },
+              {
+                "label": "threshold",
+                "value": "23"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "20, 22, 24"
+              },
+              {
+                "label": "Threshold",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "20"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "22"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "24"
+              },
+              {
+                "label": "threshold",
+                "value": "20"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql having threshold",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "21, 23, 25"
+              },
+              {
+                "label": "Threshold",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group A.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "A"
+              },
+              {
+                "label": "rows",
+                "value": "21"
+              },
+              {
+                "label": "threshold",
+                "value": "23"
+              },
+              {
+                "label": "decision",
+                "value": "discard"
+              },
+              {
+                "label": "retained",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group B.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "B"
+              },
+              {
+                "label": "rows",
+                "value": "23"
+              },
+              {
+                "label": "threshold",
+                "value": "23"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Apply HAVING to group C.",
+            "cells": [
+              {
+                "label": "group",
+                "value": "C"
+              },
+              {
+                "label": "rows",
+                "value": "25"
+              },
+              {
+                "label": "threshold",
+                "value": "23"
+              },
+              {
+                "label": "decision",
+                "value": "keep"
+              },
+              {
+                "label": "retained",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Count the retained groups.",
+            "cells": [
+              {
+                "label": "groups returned",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

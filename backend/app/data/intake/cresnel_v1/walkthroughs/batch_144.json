@@ -1,0 +1,3569 @@
+{
+  "schema": 1,
+  "source_blob": "930ac66c6a4b9b72012eda1c4cbb4c28b44dc17b",
+  "source_batch": 144,
+  "family": "parametric:array-maximum-circular-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, -3, 2, -4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "1"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "3"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "-1"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "2"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "4"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "1"
+              },
+              {
+                "label": "ordinary",
+                "value": "4"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, -3, 2, -4, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "2"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "4"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "0"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "3"
+              },
+              {
+                "label": "minEnding",
+                "value": "-2"
+              },
+              {
+                "label": "best",
+                "value": "5"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "3"
+              },
+              {
+                "label": "ordinary",
+                "value": "5"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, -3, 2, -4, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "3"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "5"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "1"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "5"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "6"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "5"
+              },
+              {
+                "label": "ordinary",
+                "value": "6"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, -3, 2, -4, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "4"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "6"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "2"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "maxEnding",
+                "value": "7"
+              },
+              {
+                "label": "minEnding",
+                "value": "0"
+              },
+              {
+                "label": "best",
+                "value": "7"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "7"
+              },
+              {
+                "label": "ordinary",
+                "value": "7"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, -3, 2, -4, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "5"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "7"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "3"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "8"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "maxEnding",
+                "value": "9"
+              },
+              {
+                "label": "minEnding",
+                "value": "1"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "9"
+              },
+              {
+                "label": "ordinary",
+                "value": "9"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, -3, 2, -4, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "6"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "8"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "4"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "9"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "maxEnding",
+                "value": "11"
+              },
+              {
+                "label": "minEnding",
+                "value": "2"
+              },
+              {
+                "label": "best",
+                "value": "11"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "11"
+              },
+              {
+                "label": "ordinary",
+                "value": "11"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, -3, 2, -4, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "7"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "9"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "5"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "10"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "maxEnding",
+                "value": "13"
+              },
+              {
+                "label": "minEnding",
+                "value": "3"
+              },
+              {
+                "label": "best",
+                "value": "13"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "13"
+              },
+              {
+                "label": "ordinary",
+                "value": "13"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, -3, 2, -4, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "8"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "11"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "10"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "11"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "6"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "11"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "maxEnding",
+                "value": "15"
+              },
+              {
+                "label": "minEnding",
+                "value": "4"
+              },
+              {
+                "label": "best",
+                "value": "15"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "15"
+              },
+              {
+                "label": "ordinary",
+                "value": "15"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, -3, 2, -4, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "9"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "12"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "11"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "12"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "7"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "12"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "maxEnding",
+                "value": "17"
+              },
+              {
+                "label": "minEnding",
+                "value": "5"
+              },
+              {
+                "label": "best",
+                "value": "17"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "17"
+              },
+              {
+                "label": "ordinary",
+                "value": "17"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, -3, 2, -4, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "10"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "13"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "12"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "13"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "8"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "13"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "maxEnding",
+                "value": "19"
+              },
+              {
+                "label": "minEnding",
+                "value": "6"
+              },
+              {
+                "label": "best",
+                "value": "19"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "19"
+              },
+              {
+                "label": "ordinary",
+                "value": "19"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, -3, 2, -4, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "11"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "14"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "13"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "14"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "9"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "14"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "maxEnding",
+                "value": "21"
+              },
+              {
+                "label": "minEnding",
+                "value": "7"
+              },
+              {
+                "label": "best",
+                "value": "21"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "21"
+              },
+              {
+                "label": "ordinary",
+                "value": "21"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, -3, 2, -4, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "12"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "15"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "14"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "15"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "10"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "15"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "maxEnding",
+                "value": "23"
+              },
+              {
+                "label": "minEnding",
+                "value": "8"
+              },
+              {
+                "label": "best",
+                "value": "23"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "23"
+              },
+              {
+                "label": "ordinary",
+                "value": "23"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, -3, 2, -4, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "13"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "16"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "15"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "16"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "11"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "16"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "maxEnding",
+                "value": "25"
+              },
+              {
+                "label": "minEnding",
+                "value": "9"
+              },
+              {
+                "label": "best",
+                "value": "25"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "25"
+              },
+              {
+                "label": "ordinary",
+                "value": "25"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, -3, 2, -4, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "14"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "17"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "16"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "17"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "12"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "17"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "maxEnding",
+                "value": "27"
+              },
+              {
+                "label": "minEnding",
+                "value": "10"
+              },
+              {
+                "label": "best",
+                "value": "27"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "27"
+              },
+              {
+                "label": "ordinary",
+                "value": "27"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, -3, 2, -4, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "15"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "18"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "17"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "18"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "13"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "18"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "maxEnding",
+                "value": "29"
+              },
+              {
+                "label": "minEnding",
+                "value": "11"
+              },
+              {
+                "label": "best",
+                "value": "29"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "29"
+              },
+              {
+                "label": "ordinary",
+                "value": "29"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, -3, 2, -4, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "16"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "19"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "18"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "19"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "14"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "19"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "maxEnding",
+                "value": "31"
+              },
+              {
+                "label": "minEnding",
+                "value": "12"
+              },
+              {
+                "label": "best",
+                "value": "31"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "31"
+              },
+              {
+                "label": "ordinary",
+                "value": "31"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, -3, 2, -4, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "17"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "20"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "19"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "20"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "15"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "20"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "maxEnding",
+                "value": "33"
+              },
+              {
+                "label": "minEnding",
+                "value": "13"
+              },
+              {
+                "label": "best",
+                "value": "33"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "33"
+              },
+              {
+                "label": "ordinary",
+                "value": "33"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "40",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "21, -3, 2, -4, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "18"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "21"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "20"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "21"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "16"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "21"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "maxEnding",
+                "value": "35"
+              },
+              {
+                "label": "minEnding",
+                "value": "14"
+              },
+              {
+                "label": "best",
+                "value": "35"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "35"
+              },
+              {
+                "label": "ordinary",
+                "value": "35"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "42",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "22, -3, 2, -4, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "19"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "22"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "21"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "22"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "17"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "22"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "maxEnding",
+                "value": "37"
+              },
+              {
+                "label": "minEnding",
+                "value": "15"
+              },
+              {
+                "label": "best",
+                "value": "37"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "37"
+              },
+              {
+                "label": "ordinary",
+                "value": "37"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-maximum-circular-sum-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array maximum circular sum",
+        "answer": "44",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "23, -3, 2, -4, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "maxEnding",
+                "value": "20"
+              },
+              {
+                "label": "minEnding",
+                "value": "-3"
+              },
+              {
+                "label": "best",
+                "value": "23"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "maxEnding",
+                "value": "22"
+              },
+              {
+                "label": "minEnding",
+                "value": "-1"
+              },
+              {
+                "label": "best",
+                "value": "23"
+              },
+              {
+                "label": "worst",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "maxEnding",
+                "value": "18"
+              },
+              {
+                "label": "minEnding",
+                "value": "-5"
+              },
+              {
+                "label": "best",
+                "value": "23"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Update maximum and minimum ending sums.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "maxEnding",
+                "value": "39"
+              },
+              {
+                "label": "minEnding",
+                "value": "16"
+              },
+              {
+                "label": "best",
+                "value": "39"
+              },
+              {
+                "label": "worst",
+                "value": "-5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Compare the ordinary maximum and the valid wrapped maximum.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "39"
+              },
+              {
+                "label": "ordinary",
+                "value": "39"
+              },
+              {
+                "label": "excluded",
+                "value": "-5"
+              },
+              {
+                "label": "answer",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: For all-negative input, do not select an empty wrapped segment.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "44"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Nonempty circular segment."
+        }
+      }
+    }
+  ]
+}
