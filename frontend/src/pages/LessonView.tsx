@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link, useParams } from "react-router-dom";
@@ -16,6 +16,8 @@ import { Button } from "../design-system/Button";
 import { PageShell } from "../design-system/PageShell";
 import Markdown from "../components/learning/Markdown";
 import CodingWorkspace from "../components/practice-universal/CodingWorkspace";
+
+const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 
 interface QuizContent {
   question: string;
@@ -292,6 +294,9 @@ export default function LessonView() {
   if(lab) {
     add("watch","Demonstration","Watch the idea come alive",<ConceptLab key={lesson.id+"-watch"} kind={lab} mode="watch"/>);
     add("try","Experiment","Now you control it",<ConceptLab key={lesson.id+"-try"} kind={lab} mode="try"/>);
+  }
+  if(languageId === "java" && lesson.id === "java-05-loops") {
+    add("visual-preview","Interactive trace","See the loop boundary move",<Suspense fallback={<p role="status">Loading the loop trace…</p>}><FoundationLabSlot lessonSlug={lesson.id} preferredLanguage={languageId}/></Suspense>);
   }
   if(content.code_example?.code) add("example","Implementation","Translate the idea into code",<div><CodeBlock code={content.code_example.code}/>{content.code_example.annotations?.map((note,i)=><p key={i} className="mb-2"><span className="font-mono text-xs">Line {note.line} · </span>{note.text}</p>)}</div>);
   (content.common_mistakes||[]).forEach((mistake,i)=>add("mistake-"+i,"Contrast","Recognize a common mistake",<div className="space-y-3">{mistake.mistake&&<p className="font-medium text-red-700">{mistake.mistake}</p>}<CodeBlock code={mistake.code}/>{mistake.fix&&<p>{mistake.fix}</p>}<CodeBlock code={mistake.fixed_code}/></div>));
