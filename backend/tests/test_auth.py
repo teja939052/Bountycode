@@ -8,14 +8,13 @@ API. These tests exercise the current FastAPI routes against PostgreSQL when
 import os
 from uuid import uuid4
 
+import asyncpg
 import pytest
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy import delete
 
-from app.database import get_session_factory
+from app.database import _build_database_url
 from app.main import app
 from app.middleware.rate_limiter import clear_login_attempts
-from app.models.identity import User
 
 
 pytestmark = pytest.mark.skipif(
@@ -39,9 +38,21 @@ async def email_for_test():
 
     yield make
     clear_login_attempts(make("user"))
-    async with get_session_factory()() as session:
-        await session.execute(delete(User).where(User.email.like(f"{marker}-%")))
-        await session.commit()
+    # Use an independent connection for teardown.  The application routes own
+    # their SQLAlchemy sessions; reusing the shared session factory here can
+    # race a request's final asyncpg operation and surface
+    # ``another operation is in progress`` instead of the route result.
+    database_url = _build_database_url().replace(
+        "postgresql+asyncpg://", "postgresql://", 1
+    )
+    connection = await asyncpg.connect(database_url)
+    try:
+        await connection.execute(
+            "DELETE FROM users WHERE email LIKE $1",
+            f"{marker}-%",
+        )
+    finally:
+        await connection.close()
 
 
 async def register(client: AsyncClient, email: str, name: str = "Test User"):
