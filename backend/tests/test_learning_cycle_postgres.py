@@ -125,7 +125,8 @@ async def test_failure_retest_mastery_and_revision_are_persisted(release_pg, mon
                 "grading_version": "fixture-v1",
                 "server_graded": True,
                 "submitted_answer": "correct",
-                "source": "cognitive_repair_retest",
+                "source": "released_assessment",
+                "repair_mission_id": str(failed["repair_id"]),
                 "idempotency_key": "pg-cycle-retest-v1",
                 "hints_used": 0,
                 "attempt_number": 1,
@@ -133,6 +134,18 @@ async def test_failure_retest_mastery_and_revision_are_persisted(release_pg, mon
         )
         assert passed["passed"] is True
         assert passed["bkt_updated"] is True
+        assert passed["repair_resolved"] is True
+
+        mission = (
+            await session.execute(
+                select(RepairMission).where(
+                    RepairMission.id == failed["repair_id"],
+                    RepairMission.user_id == user_id,
+                )
+            )
+        ).scalar_one()
+        assert mission.status == "completed"
+        assert mission.completed_at is not None
 
         attempts = (
             await session.execute(
@@ -147,6 +160,10 @@ async def test_failure_retest_mastery_and_revision_are_persisted(release_pg, mon
             (attempt.attempt_metadata or {}).get("server_graded") is True
             for attempt in attempts
         )
+        assert (await session.execute(select(LearningEvidence).where(
+            LearningEvidence.user_id == user_id,
+            LearningEvidence.attempt_id == attempts[1].id,
+        ))).scalar_one().evidence_data["repair_id"] == str(failed["repair_id"])
 
         state = (
             await session.execute(

@@ -185,6 +185,7 @@ class PostgresLearningService:
         language = activity_data.get("language", "python")
         submitted_answer = activity_data.get("submitted_answer", "")
         source = activity_data.get("source", "postgres_learning_engine")
+        repair_mission_id = activity_data.get("repair_mission_id")
         role = activity_data.get("role")
         company = activity_data.get("company")
         hints_used = int(activity_data.get("hints_used", 0))
@@ -451,6 +452,29 @@ class PostgresLearningService:
             # A caller-provided trust label is not a release authorization.
             eligible = False
             context_check = None
+            repair_mission = None
+            if repair_mission_id is not None:
+                if source != "released_assessment" or activity_type != "assessment":
+                    raise HTTPException(422, "Repair retests must use the released assessment route")
+                try:
+                    repair_uuid = UUID(str(repair_mission_id))
+                except (TypeError, ValueError) as exc:
+                    raise HTTPException(422, "Invalid repair mission") from exc
+                repair_mission = (
+                    await session.execute(
+                        select(RepairMission)
+                        .where(
+                            RepairMission.id == repair_uuid,
+                            RepairMission.user_id == user_id,
+                            RepairMission.status.in_(["open", "in_progress"]),
+                        )
+                        .with_for_update()
+                    )
+                ).scalar_one_or_none()
+                if repair_mission is None:
+                    raise HTTPException(409, "Repair mission is no longer open")
+                if skill_uuid is not None and repair_mission.skill_id != skill_uuid:
+                    raise HTTPException(409, "Repair mission does not match the assessed skill")
             if skill_exists and activity_data.get("_bound_encounter") is True and activity_data.get("server_graded") is True:
                 from app.services.question_store import get_grading_question
                 released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment", allow_protocol=source == "cognitive_repair_retest" and activity_type == "assessment", allow_cognitive_check=source == "released_assessment" and activity_type == "assessment")
@@ -539,6 +563,7 @@ class PostgresLearningService:
                     "encounter_id": str(encounter_id_obj)
                     if encounter_id_obj
                     else None,
+                    "repair_mission_id": str(repair_mission.id) if repair_mission else None,
                 },
             })
 
@@ -684,20 +709,30 @@ class PostgresLearningService:
                             "estimated_minutes": 15,
                         })
                         repair_id = mission.id
-                        # Update evidence with repair_id
-                        await session.execute(
-                            update(LearningEvidence)
-                            .where(LearningEvidence.id == evidence.id)
-                            .values(evidence_data={
-                                **evidence.evidence_data,
-                                "repair_id": str(repair_id),
-                            })
-                        )
+                    # Link every failed independent attempt to the owned
+                    # mission, including failures against an existing mission.
+                    await session.execute(
+                        update(LearningEvidence)
+                        .where(LearningEvidence.id == evidence.id)
+                        .values(evidence_data={
+                            **evidence.evidence_data,
+                            "repair_id": str(repair_id),
+                        })
+                    )
                 except Exception as exc:
                     logger.exception("Repair write failed for %s", user_id)
                     raise
 
-            # Repair closure requires close_cognitive_repair; never a caller-supplied flag.
+            # A normal released-assessment repair follow-up is server-owned by
+            # the mission ID carried in the session state. Only a fresh,
+            # server-graded independent pass may close it. Cognitive repair
+            # protocol missions still use close_cognitive_repair(), which has
+            # its own stronger multi-step proof.
+            repair_resolved = False
+            if repair_mission is not None and independent and passed:
+                repair_mission.status = "completed"
+                repair_mission.completed_at = datetime.now(timezone.utc)
+                repair_resolved = True
 
             # 8. Gamification / XP — shares this session, never commits independently
             diamonds = 0
@@ -744,6 +779,7 @@ class PostgresLearningService:
             "mastery_after": mastery_after,
             "diagnosis_codes": diagnosis_codes,
             "repair_id": str(repair_id) if repair_id else None,
+            "repair_resolved": repair_resolved,
             "event_id": str(attempt.id),
             "fingerprint": fingerprint,
             "encounter_id": str(encounter_id_obj) if encounter_id_obj else None,

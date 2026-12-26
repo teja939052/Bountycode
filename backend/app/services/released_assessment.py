@@ -90,8 +90,12 @@ def _valid(q, skill):
         and ("cognitive_check" not in q or check_mapping(q) is not None))
 
 def _repair_context(row):
-    mission_id = row.simulation_states.get("repair_mission_id")
-    return {"repair_mission_id": mission_id, "repair_resolution_verified": False} if mission_id else {}
+    state = row.simulation_states or {}
+    mission_id = state.get("repair_mission_id")
+    return {
+        "repair_mission_id": mission_id,
+        "repair_resolution_verified": state.get("repair_resolution_verified") is True,
+    } if mission_id else {}
 
 
 def _check_context(row):
@@ -207,17 +211,23 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
         activity_data={"skill_id":q["skill_id"],"question_id":q["id"],
             "content_version":version,"grading_version":"reserved-mcq-v1",
             "server_graded":True,"submitted_answer":option_id,"source":"released_assessment",
-            "idempotency_key":"assessment:"+str(row.id),"hints_used":0,"attempt_number":1},
+            "idempotency_key":"assessment:"+str(row.id),"hints_used":0,"attempt_number":1,
+            **({"repair_mission_id": row.simulation_states.get("repair_mission_id")}
+               if row.simulation_states.get("repair_mission_id") else {})},
         award_reward=verdict["correct"],assessment_session_id=row.id,encounter_id=UUID(row.simulation_states["encounter_id"]))
     if not result.get("bkt_updated"):
         raise HTTPException(409,"Independent evidence was not accepted")
     outcome = {"status":"accepted","correct":verdict["correct"],"can_retry":False,
         "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"],"xp_awarded":int(result.get("xp_awarded",0) or 0),
-        "new_repair_mission_id":result.get("repair_id") if not verdict["correct"] else None}
+        "new_repair_mission_id":result.get("repair_id") if not verdict["correct"] else None,
+        "repair_resolution_verified": bool(result.get("repair_resolved"))}
     if "cognitive_check" in q:
         outcome["check_kind"] = q["cognitive_check"]["kind"]
         outcome["context_check_verified"] = True
-    row.simulation_states = record_exposure(row.simulation_states, q)
+    row.simulation_states = {
+        **record_exposure(row.simulation_states, q),
+        **({"repair_resolution_verified": True} if result.get("repair_resolved") else {}),
+    }
     row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome}
     row.completed = True
     row.completed_at = datetime.now(timezone.utc)
