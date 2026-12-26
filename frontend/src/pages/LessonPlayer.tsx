@@ -186,6 +186,7 @@ export default function LessonPlayer() {
   const lessonStartedAt = useRef<number>(Date.now());
   const progressLoaded = useRef(false);
   const [resumedFromStep, setResumedFromStep] = useState(false);
+  const [resumeWarning, setResumeWarning] = useState("");
   useEffect(() => {
     let cancelled = false;
     progressLoaded.current = false;
@@ -195,6 +196,7 @@ export default function LessonPlayer() {
     lessonStartedAt.current = Date.now();
     setCurrentStep(0);
     setResumedFromStep(false);
+    setResumeWarning("");
     setPhase("learn");
     setAssessmentAnswers({});
     setAssessmentResult(null);
@@ -219,20 +221,27 @@ export default function LessonPlayer() {
       }
     }).catch(() => {});
 
-    api.lessons.get(lessonSlug)
-      .then((lessonResponse: any) => {
+    Promise.allSettled([api.lessons.get(lessonSlug), api.lessons.progressFor(lessonSlug)])
+      .then(([lessonResult, progressResult]) => {
         if (cancelled) return;
+        if (lessonResult.status === "rejected") throw lessonResult.reason;
+        const lessonResponse: any = lessonResult.value;
+        const progressResponse: any = progressResult.status === "fulfilled" ? progressResult.value : null;
+        if (progressResult.status === "rejected") {
+          setResumeWarning("Your lesson opened, but the saved position could not be checked. You are starting at the first step; try refreshing when you are back online.");
+        }
         const payload = lessonResponse?.data ?? lessonResponse;
         if (!payload || !Array.isArray(payload.steps) || payload.steps.length === 0) throw new Error("Invalid lesson response");
         const steps = payload.steps;
-        // Overall progress uses module UUIDs, not lesson slugs. Do not restore an unrelated lesson.
-        const savedStep = 0;
+        const savedStep = Number.isInteger(progressResponse?.current_step)
+          ? Math.max(0, progressResponse.current_step - 1)
+          : 0;
         const restoredStep = Number.isInteger(savedStep)
           ? Math.max(0, Math.min(savedStep, Math.max(steps.length - 1, 0)))
           : 0;
         setLesson(payload);
         setCurrentStep(restoredStep);
-        setResumedFromStep(false);
+        setResumedFromStep(restoredStep > 0 && progressResponse?.completed !== true);
         progressLoaded.current = true;
       })
       .catch(() => {
@@ -277,6 +286,13 @@ export default function LessonPlayer() {
         const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(index)});
         const result = response?.data ?? response;
         if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The answer could not be graded.");
+        if (result.correct) {
+          const checkpoint = await api.lessons.checkpoint({
+            lesson_id: lessonSlug,
+            step_id: step.step_id ?? String(currentStep),
+          });
+          if (!checkpoint.checkpoint_saved) throw new Error("Your answer was checked, but your position was not saved. Please retry.");
+        }
         setAttemptedCount((count) => count + 1);
         if (result.correct) setCorrectCount((count) => count + 1);
         setAnswerResult({
@@ -307,6 +323,13 @@ export default function LessonPlayer() {
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(textAnswer)} );
       const result = response?.data ?? response;
       if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The answer could not be graded.");
+      if (result.correct) {
+        const checkpoint = await api.lessons.checkpoint({
+          lesson_id: lessonSlug,
+          step_id: step.step_id ?? String(currentStep),
+        });
+        if (!checkpoint.checkpoint_saved) throw new Error("Your answer was checked, but your position was not saved. Please retry.");
+      }
       setAttemptedCount((count) => count + 1);
       if (result.correct) setCorrectCount((count) => count + 1);
       const explanation = [result.feedback, result.explanation].filter(Boolean).join("\n\n");
@@ -338,6 +361,13 @@ export default function LessonPlayer() {
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(sequenceOrder)} );
       const result = response?.data ?? response;
       if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The sequence could not be graded.");
+      if (result.correct) {
+        const checkpoint = await api.lessons.checkpoint({
+          lesson_id: lessonSlug,
+          step_id: step.step_id ?? String(currentStep),
+        });
+        if (!checkpoint.checkpoint_saved) throw new Error("Your answer was checked, but your position was not saved. Please retry.");
+      }
       setAttemptedCount((count) => count + 1);
       if (result.correct) setCorrectCount((count) => count + 1);
       setAnswerResult({
@@ -416,7 +446,7 @@ export default function LessonPlayer() {
     }
   }, [lesson, currentStep]);
 
-  const goNext = useCallback(() => {
+  const goNext = useCallback(async () => {
     if (!lesson) return;
     const step = lesson.steps[currentStep];
     const mustAttempt = ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "code_lab", "sql_lab", "debug_choice", "api_scenario"].includes(step.step_type);
@@ -435,6 +465,22 @@ export default function LessonPlayer() {
       );
       return;
     }
+    setSaving(true);
+    setStepError("");
+    try {
+      const checkpoint = await api.lessons.checkpoint({
+        lesson_id: lessonSlug,
+        step_id: step.step_id ?? String(currentStep),
+      });
+      if (!checkpoint.checkpoint_saved) {
+        throw new Error("Your position was not saved. Please retry before continuing.");
+      }
+    } catch (error: any) {
+      setStepError(error?.message || "Your position could not be saved. Check your connection and retry.");
+      return;
+    } finally {
+      setSaving(false);
+    }
     if (currentStep < lesson.steps.length - 1) {
       setCurrentStep((s) => s + 1);
       setSelectedAnswer(null);
@@ -444,7 +490,7 @@ export default function LessonPlayer() {
       setPhase("assessment");
       setAssessmentError("");
     }
-  }, [lesson, currentStep, answerResult, codeLabResult]);
+  }, [lesson, lessonSlug, currentStep, answerResult, codeLabResult, saving]);
 
   const goBack = useCallback(() => {
     if (phase === "assessment") {
@@ -726,6 +772,11 @@ export default function LessonPlayer() {
         {resumedFromStep && (
           <p className="mb-3 rounded-lg border border-brand-sky/20 bg-brand-sky/5 px-3 py-2 text-xs text-brand-sky">
             Welcome back — your last position has been restored.
+          </p>
+        )}
+        {resumeWarning && (
+          <p role="status" className="mb-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-900">
+            {resumeWarning}
           </p>
         )}
         <div className="flex items-center justify-between mb-2">
@@ -1355,7 +1406,7 @@ export default function LessonPlayer() {
             </div>
 
             <button
-              onClick={goNext}
+              onClick={() => void goNext()}
               disabled={saving || (
                 ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "debug_choice", "api_scenario"].includes(step.step_type)
                 && !answerResult?.correct
