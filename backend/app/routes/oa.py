@@ -1029,9 +1029,9 @@ async def _run_diagnosis_and_repair(
             missions.append({
                 "skill": weakness,
                 "mission_title": mission.title,
-                "recommended_lessons": mission.recommended_lessons,
-                "recommended_exercises": mission.recommended_exercises,
-                "recommended_quizzes": mission.recommended_quizzes,
+                "recommended_lessons": [weakness],
+                "recommended_exercises": [],
+                "recommended_quizzes": retest_ids,
                 "retest_verified_ids": retest_ids,
             })
         except Exception:
