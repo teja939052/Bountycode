@@ -73,11 +73,18 @@ async def get_company_roadmap(
     user=Depends(get_current_user),
 ):
     """Generate a personalized company-first roadmap."""
-    from app.services.readiness_engine import compute_readiness
+    from app.services.skill_assessment import get_user_skills
 
-    readiness = await compute_readiness(user["id"], company=company)
+    skills = await get_user_skills(user["id"])
+    categories: dict[str, list[float]] = {}
+    for skill in skills:
+        domain = str(skill.get("domain") or skill.get("topic") or "").lower().replace(" ", "_")
+        categories.setdefault(domain, []).append(float(skill.get("score") or 0))
     skill_graph = {
-        "categories": readiness.get("category_scores") or readiness.get("categories") or {},
+        "categories": {
+            domain: round(sum(scores) / len(scores), 1)
+            for domain, scores in categories.items()
+        },
     }
     roadmap = generate_roadmap(
         target_company=company,
