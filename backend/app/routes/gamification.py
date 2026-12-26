@@ -5,6 +5,7 @@ from app.database import get_session
 from sqlalchemy import select
 from uuid import UUID
 from app.models.gamification import Badge, GamificationProfile
+from app.models.identity import User
 from app.services.gamification_core import normalize_badge_ids
 
 router = APIRouter(prefix="/api/v1/gamification", tags=["gamification"])
@@ -21,9 +22,28 @@ async def get_gamification_profile(user=Depends(get_current_user), session=Depen
 
 
 @router.get("/leaderboard")
-async def get_leaderboard(user=Depends(get_current_user)):
-    """Get gamification leaderboard."""
-    return {"leaderboard": []}
+async def get_leaderboard(user=Depends(get_current_user), session=Depends(get_session)):
+    """Read the server-authoritative XP leaderboard without exposing PII."""
+    rows = (
+        await session.execute(
+            select(GamificationProfile, User.name)
+            .join(User, User.id == GamificationProfile.user_id)
+            .order_by(GamificationProfile.xp.desc(), GamificationProfile.updated_at.asc())
+            .limit(50)
+        )
+    ).all()
+    leaderboard = [
+        {
+            "rank": index,
+            "user_id": str(profile.user_id),
+            "name": name or "Learner",
+            "xp": profile.xp,
+            "level": profile.level,
+            "streak": profile.streak,
+        }
+        for index, (profile, name) in enumerate(rows, start=1)
+    ]
+    return {"leaderboard": leaderboard, "total": len(leaderboard)}
 
 @router.get("/badges")
 async def get_badges(user=Depends(get_current_user), session=Depends(get_session)):
