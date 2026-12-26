@@ -95,6 +95,7 @@ function usePageTracking() {
   const lastTrackedPath = useRef<string | null>(null);
   useEffect(() => {
     const location = window.location;
+    if (window.localStorage.getItem("cookie_consent") !== "accepted") return;
     if (lastTrackedPath.current === location.pathname) return;
     lastTrackedPath.current = location.pathname;
 
@@ -104,7 +105,7 @@ function usePageTracking() {
     fetch("/api/v1/analytics/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ event: "page_view", path: location.pathname }),
+      body: JSON.stringify({ event: "page_view", path: location.pathname, analytics_consent: "granted" }),
     }).catch(() => {});
   });
 }

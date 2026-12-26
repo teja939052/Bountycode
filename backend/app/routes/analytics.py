@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
+from typing import Literal
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
@@ -48,6 +49,7 @@ class PageViewEvent(BaseModel):
     path: str = Field(default="", max_length=255)
     properties: dict = Field(default_factory=dict)
     timestamp: str | None = None
+    analytics_consent: Literal["granted"] | None = None
 
 
 @router.post("/track", status_code=202)
@@ -59,6 +61,10 @@ async def track_page_view(
 ):
     """Count privacy-minimal page views; never trust user identity from event JSON."""
     if request.headers.get("Sec-GPC") == "1" or request.headers.get("DNT") == "1":
+        return {"accepted": False}
+    # Analytics is optional.  No event enters the founder aggregate unless the
+    # browser has explicitly granted analytics consent.
+    if body.analytics_consent != "granted":
         return {"accepted": False}
     user_id = UUID(user["id"]) if user else None
     properties = dict(body.properties or {})
