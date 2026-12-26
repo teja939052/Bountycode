@@ -18,6 +18,10 @@ from app.services.postgres_assessments import PostgresAssessmentService
 from app.services.postgres_gamification import record_practice as pg_record_practice
 from app.services.structured_logging import get_logger, log_context, request_id_var
 from app.models.assessments import AssessmentAttempt
+from app.data.aptitude_question_bank import (
+    get_question_by_id,
+    PLACEMENT_APTITUDE_QUESTION_BANK,
+)
 
 router = APIRouter(prefix="/api/v1/aptitude-tests", tags=["aptitude-tests"])
 logger = get_logger(__name__)
@@ -86,6 +90,45 @@ CATEGORIES = {
     },
 }
 
+# The student-facing category picker contains fine-grained labels while the
+# trusted file-backed bank is grouped into four canonical pools. Keep that
+# mapping here so every aptitude attempt uses the same bank and grading key.
+CATEGORY_ALIASES = {
+    "quant-shortcuts": "quantitative",
+    "syllogisms": "logical",
+    "blood-relations": "logical",
+    "direction-sense": "logical",
+    "coding-decoding": "logical",
+    "series-completion": "logical",
+    "analogies": "logical",
+    "puzzles": "logical",
+    "reading-comprehension": "verbal",
+    "para-jumbles": "verbal",
+    "sentence-correction": "verbal",
+    "vocabulary": "verbal",
+    "fill-in-blanks": "verbal",
+    "critical-reasoning": "verbal",
+    "data-interpretation": "quantitative",
+}
+
+
+def _canonical_category(category: str) -> str:
+    normalized = (category or "mixed").strip().lower()
+    return CATEGORY_ALIASES.get(normalized, normalized)
+
+
+def _available_questions(category: str, difficulty: Optional[str] = None) -> list[dict]:
+    canonical = _canonical_category(category)
+    pools = (
+        list(PLACEMENT_APTITUDE_QUESTION_BANK.values())
+        if canonical == "mixed"
+        else [PLACEMENT_APTITUDE_QUESTION_BANK.get(canonical, [])]
+    )
+    questions = [dict(q) for pool in pools for q in pool]
+    if difficulty:
+        questions = [q for q in questions if q.get("difficulty") == difficulty]
+    return questions
+
 
 @router.get("/categories")
 async def get_categories():
@@ -113,28 +156,11 @@ async def start_aptitude_test(
 
     test_config = TEST_CONFIGS[config]
 
-    # Load questions from the aptitude problems module
-    from scripts.aptitude_problems import APTITUDE_PROBLEMS
-    from scripts.aptitude_batch2 import APTITUDE_BATCH2
-    from scripts.aptitude_batch3 import APTITUDE_BATCH3
-    from scripts.aptitude_batch4 import APTITUDE_BATCH4
-    from scripts.aptitude_final import APTITUDE_FINAL
-    from scripts.aptitude_extra import APTITUDE_EXTRA
-    from scripts.aptitude_final_batch import APTITUDE_FINAL_BATCH
-    from scripts.aptitude_ultra import APTITUDE_ULTRA
-    from scripts.aptitude_ultimate import APTITUDE_ULTIMATE
-
-    # Filter questions
-    available = (APTITUDE_PROBLEMS.copy() + APTITUDE_BATCH2.copy() + APTITUDE_BATCH3.copy()
-                 + APTITUDE_BATCH4.copy() + APTITUDE_FINAL.copy() + APTITUDE_EXTRA.copy()
-                 + APTITUDE_FINAL_BATCH.copy() + APTITUDE_ULTRA.copy() + APTITUDE_ULTIMATE.copy())
-    if category != "mixed":
-        available = [q for q in available if q.get("category") == category
-                     or q.get("sub_category", "").lower()
-                     in CATEGORIES.get(category, {}).get("sub_categories", [])]
-
-    if difficulty:
-        available = [q for q in available if q.get("difficulty") == difficulty]
+    # Use the canonical file-backed bank. Never load question content from the
+    # database and never depend on an undeployed generator module.
+    available = _available_questions(category, difficulty)
+    if not available:
+        raise HTTPException(status_code=400, detail=f"No released questions found for category: {category}")
 
     # Select questions randomly
     import random
@@ -150,8 +176,8 @@ async def start_aptitude_test(
             "id": q["id"],
             "question": q["question"],
             "options": q["options"],
-            "category": q.get("category", "quantitative"),
-            "sub_category": q.get("sub_category", ""),
+            "category": _canonical_category(category),
+            "sub_category": q.get("topic", ""),
             "difficulty": q.get("difficulty", "medium"),
             "time_limit": q.get("time_limit", 60),
         })
@@ -178,6 +204,7 @@ async def start_aptitude_test(
         "answers": [],
         "total_questions": len(selected),
         "time_limit_minutes": test_config["time_minutes"],
+        "ends_at": ends_at.isoformat(),
         "xp_earned": 0,
     }
 
@@ -251,38 +278,43 @@ async def submit_answer(
             await assessment_service.attempt_repo.complete(attempt_id, None)
             raise HTTPException(status_code=400, detail="Time is up!")
 
-    # Load full question data to check answer
-    from scripts.aptitude_problems import APTITUDE_PROBLEMS
-    from scripts.aptitude_batch2 import APTITUDE_BATCH2
-    from scripts.aptitude_batch3 import APTITUDE_BATCH3
-    from scripts.aptitude_batch4 import APTITUDE_BATCH4
-    from scripts.aptitude_final import APTITUDE_FINAL
-    from scripts.aptitude_extra import APTITUDE_EXTRA
-    from scripts.aptitude_final_batch import APTITUDE_FINAL_BATCH
-    from scripts.aptitude_ultra import APTITUDE_ULTRA
-    from scripts.aptitude_ultimate import APTITUDE_ULTIMATE
-    all_questions = (APTITUDE_PROBLEMS + APTITUDE_BATCH2 + APTITUDE_BATCH3 + APTITUDE_BATCH4
-                     + APTITUDE_FINAL + APTITUDE_EXTRA + APTITUDE_FINAL_BATCH
-                     + APTITUDE_ULTRA + APTITUDE_ULTIMATE)
     question_ids = metadata.get("question_ids", [])
-    if question_index >= len(question_ids):
+    if question_index < 0 or question_index >= len(question_ids):
         raise HTTPException(status_code=400, detail="Invalid question index")
     question_id = question_ids[question_index]
-    full_question = next((q for q in all_questions if q["id"] == question_id), None)
+    full_question = get_question_by_id(question_id)
 
     if not full_question:
         raise HTTPException(status_code=404, detail="Question not found")
 
-    # Check answer
-    correct_answer = full_question["correct_answer"]
-    is_correct = answer.strip().lower() == correct_answer.strip().lower()
+    # The client submits an option index for the rendered question. Accept the
+    # option text as a compatibility fallback, but always compare against the
+    # server-owned correct_index.
+    options = full_question.get("options", [])
+    correct_index = full_question.get("correct_index")
+    submitted = str(answer).strip()
+    try:
+        selected_index = int(submitted)
+    except (TypeError, ValueError):
+        selected_index = next(
+            (index for index, option in enumerate(options)
+             if str(option).strip().lower() == submitted.lower()),
+            None,
+        )
+    is_correct = selected_index == correct_index
+    correct_answer = str(options[correct_index]) if isinstance(correct_index, int) and 0 <= correct_index < len(options) else ""
 
     # Record answer in metadata
-    answers = metadata.get("answers", [])
+    answers = [
+        row for row in metadata.get("answers", [])
+        if row.get("question_index") != question_index
+    ]
     answer_doc = {
         "question_index": question_index,
         "question_id": question_id,
         "answer": answer,
+        "selected_index": selected_index,
+        "correct_index": correct_index,
         "correct_answer": correct_answer,
         "is_correct": is_correct,
         "explanation": full_question.get("explanation", ""),
@@ -389,25 +421,14 @@ async def complete_test(
     await pg_record_practice(session, user["id"], "aptitude", score,
                              role=user.get("role") or user.get("target_role") or "sde")
 
-    # Analyze weak areas
-    from scripts.aptitude_problems import APTITUDE_PROBLEMS
-    from scripts.aptitude_batch2 import APTITUDE_BATCH2
-    from scripts.aptitude_batch3 import APTITUDE_BATCH3
-    from scripts.aptitude_batch4 import APTITUDE_BATCH4
-    from scripts.aptitude_final import APTITUDE_FINAL
-    from scripts.aptitude_extra import APTITUDE_EXTRA
-    from scripts.aptitude_final_batch import APTITUDE_FINAL_BATCH
-    from scripts.aptitude_ultra import APTITUDE_ULTRA
-    from scripts.aptitude_ultimate import APTITUDE_ULTIMATE
-    all_q = (APTITUDE_PROBLEMS + APTITUDE_BATCH2 + APTITUDE_BATCH3 + APTITUDE_BATCH4
-             + APTITUDE_FINAL + APTITUDE_EXTRA + APTITUDE_FINAL_BATCH
-             + APTITUDE_ULTRA + APTITUDE_ULTIMATE)
+    # Analyze weak areas using the same canonical file-backed bank used for
+    # selection and grading.
     category_stats = {}
     for answer in answers:
         qid = answer.get("question_id")
-        full_q = next((q for q in all_q if q["id"] == qid), None)
+        full_q = get_question_by_id(qid)
         if full_q:
-            cat = full_q.get("sub_category", "Unknown")
+            cat = full_q.get("topic", "Unknown")
             if cat not in category_stats:
                 category_stats[cat] = {"correct": 0, "total": 0}
             category_stats[cat]["total"] += 1

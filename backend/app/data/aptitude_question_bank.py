@@ -323,7 +323,9 @@ LOGICAL_QUESTIONS: List[Dict[str, Any]] = [
     {
         "id": "LQ-010",
         "question": "In a certain code language, 'SELDOM' is written as 'MODLES'. How will 'FRONTIER' be written?",
-        "options": "Reversed the word: MODLES ← SELDOM. So FRONTIER → RETINORF.",
+        "options": ["REITNORF", "RETINORF", "FRONTIER", "REITNOFR"],
+        "correct_index": 0,
+        "explanation": "The word is written in reverse order: FRONTIER becomes REITNORF.",
         "difficulty": "medium",
         "topic": "coding_decoding",
         "companies": ["tcs", "infosys", "wipro"],
