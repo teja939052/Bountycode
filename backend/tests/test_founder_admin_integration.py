@@ -8,7 +8,7 @@ from httpx import ASGITransport, AsyncClient
 from app.database import get_session_no_commit
 from app.middleware.auth import get_current_user
 from app.routes import analytics_admin
-from app.services.founder_analytics import clean_page
+from app.services.founder_analytics import clean_page, _ratio
 
 
 def test_page_view_allowlist_strips_parameters_and_blocks_private_routes():
@@ -17,6 +17,12 @@ def test_page_view_allowlist_strips_parameters_and_blocks_private_routes():
     assert clean_page("/admin") is None
     assert clean_page("/reset-password/secret") is None
     assert clean_page("//untrusted.example") is None
+
+
+def test_founder_metric_ratios_are_null_when_the_denominator_is_missing():
+    assert _ratio(3, 10) == 0.3
+    assert _ratio(3, 0) is None
+    assert _ratio(None, 10) is None
 
 
 @pytest.mark.asyncio

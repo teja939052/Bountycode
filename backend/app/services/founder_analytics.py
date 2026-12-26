@@ -21,6 +21,13 @@ DEVICES = frozenset({"desktop", "mobile", "tablet", "unknown"})
 SOURCES = frozenset({"direct", "search", "social", "referral", "internal", "unknown"})
 
 
+def _ratio(numerator: int | None, denominator: int | None) -> float | None:
+    """Return a bounded ratio only when both real counts support it."""
+    if numerator is None or denominator is None or denominator == 0:
+        return None
+    return round(float(numerator) / float(denominator), 4)
+
+
 def clean_page(path: str, area: str = "") -> str | None:
     if not path.startswith("/") or path.startswith("//"):
         return None
@@ -104,6 +111,9 @@ async def founder_overview(db: AsyncSession, days: int) -> dict:
                 from analytics_events where {event} = 'page_view' and {stamp} >= :start
                 and {stamp} <= :now
                 and {meta}->>'analytics_consent' = 'granted'"""
+    all_events = f"""select user_id, {stamp} as ts, {event} as event_type, {meta} as props
+                    from analytics_events where {stamp} >= :start and {stamp} <= :now
+                    and {meta}->>'analytics_consent' = 'granted'"""
     async def rows(sql: str) -> list[dict]:
         return [dict(r) for r in (await db.execute(text(sql), params)).mappings()]
     users = (await rows("""select count(*) as registered_users,
@@ -121,6 +131,103 @@ async def founder_overview(db: AsyncSession, days: int) -> dict:
     learning = (await rows("""select count(*) as learning_attempts,
         count(distinct user_id) as active_learners
         from learning_attempts where created_at >= :start and created_at <= :now"""))[0]
+    lesson_metrics = (await rows("""select count(*) as lesson_starts,
+        count(*) filter(where completed is true) as lesson_completions,
+        count(distinct user_id) as lesson_users
+        from learning_sessions where created_at >= :start and created_at <= :now"""))[0]
+    independent_metrics = (await rows("""select
+        count(*) filter(where evidence_type = 'independent'
+            and attempt_metadata->>'server_graded' = 'true') as independent_attempts,
+        count(*) filter(where evidence_type = 'independent' and passed is true
+            and attempt_metadata->>'server_graded' = 'true') as independent_passes
+        from learning_attempts where created_at >= :start and created_at <= :now"""))[0]
+    mastery_metrics = (await rows("""select count(*) as independent_mastery_pairs
+        from (
+          select distinct state.user_id, state.skill_id
+          from learner_skill_state state
+          join learning_attempts attempt on attempt.user_id = state.user_id
+            and attempt.skill_id = state.skill_id
+          where state.score >= 80
+            and attempt.evidence_type = 'independent'
+            and attempt.passed is true
+            and attempt.attempt_metadata->>'server_graded' = 'true'
+            and attempt.created_at >= :start and attempt.created_at <= :now
+        ) mastered"""))[0]
+    repair_metrics = (await rows("""select
+        count(*) as retests,
+        count(*) filter(where resolved is true) as resolved_retests
+        from retest_attempts where created_at >= :start and created_at <= :now"""))[0]
+    error_metrics = (await rows(f"""with e as ({all_events})
+        select count(*) filter(where lower(coalesce(event_type, '')) in
+            ('error','client_error','request_error')) as consented_errors
+        from e"""))[0]
+    payments = (await rows("""select status as label, count(*) as count
+        from billing_records group by status order by status"""))
+    content = (await rows("""select trust_status as label, serving_status,
+        count(*) as count from question_metadata group by trust_status, serving_status
+        order by trust_status, serving_status"""))
+    cohort_retention = (await rows(f"""with signups as (
+          select id, created_at::date as cohort_day from users
+          where created_at >= :start and created_at <= :now
+        ), activity as (
+          select distinct user_id, (ts at time zone 'UTC')::date as active_day
+          from ({events}) consented
+          where user_id is not null
+        ) select
+          count(*) as signup_cohort,
+          count(*) filter(where exists(select 1 from activity a
+            where a.user_id = signups.id and a.active_day = signups.cohort_day + 1)) as d1,
+          count(*) filter(where exists(select 1 from activity a
+            where a.user_id = signups.id and a.active_day = signups.cohort_day + 7)) as d7
+        from signups"""))[0]
+    launch_metrics = {
+        "activation": {
+            "lesson_activated_users": int(lesson_metrics["lesson_users"] or 0),
+            "definition": "unique users with a durable learning session started in the selected window",
+        },
+        "retention": {
+            "signup_cohort": int(cohort_retention["signup_cohort"] or 0),
+            "d1": int(cohort_retention["d1"] or 0),
+            "d7": int(cohort_retention["d7"] or 0),
+            "d1_rate": _ratio(cohort_retention["d1"], cohort_retention["signup_cohort"]),
+            "d7_rate": _ratio(cohort_retention["d7"], cohort_retention["signup_cohort"]),
+            "definition": "consented authenticated page-view activity on cohort day plus one/seven days",
+        },
+        "lessons": {
+            "starts": int(lesson_metrics["lesson_starts"] or 0),
+            "completions": int(lesson_metrics["lesson_completions"] or 0),
+            "completion_rate": _ratio(lesson_metrics["lesson_completions"], lesson_metrics["lesson_starts"]),
+            "definition": "durable learning_sessions created and completed in the selected window",
+        },
+        "independent_mastery": {
+            "attempts": int(independent_metrics["independent_attempts"] or 0),
+            "passes": int(independent_metrics["independent_passes"] or 0),
+            "mastery_pairs": int(mastery_metrics["independent_mastery_pairs"] or 0),
+            "definition": "server-graded independent attempts; mastery pair means learner_skill_state score >= 80 with a passed independent attempt",
+        },
+        "repair_effectiveness": {
+            "retests": int(repair_metrics["retests"] or 0),
+            "resolved_retests": int(repair_metrics["resolved_retests"] or 0),
+            "resolved_rate": _ratio(repair_metrics["resolved_retests"], repair_metrics["retests"]),
+            "definition": "resolved server-owned retest_attempts divided by retests in the selected window",
+        },
+        "errors": {
+            "consented_client_errors": int(error_metrics["consented_errors"] or 0),
+            "definition": "allowlisted error event types in consented page-view telemetry; not a complete server error count",
+        },
+        "payments": {
+            "by_status": [{"status": row["label"], "count": int(row["count"] or 0)} for row in payments],
+            "definition": "billing_records grouped by processor-backed status; no revenue inferred",
+        },
+        "content_approval": {
+            "by_trust_and_serving_status": [
+                {"trust_status": row["label"], "serving_status": row["serving_status"], "count": int(row["count"] or 0)}
+                for row in content
+            ],
+            "definition": "question_metadata trust and serving states; content counts are not learner quality claims",
+        },
+        "latency": {"available": False, "value": None, "reason": "No persisted request-latency source is available in the canonical schema."},
+    }
     daily = await rows(f"""with e as ({events}), d as (
       select generate_series(cast(:start as timestamptz),cast(:today as timestamptz),interval '1 day') as day
     ), v as (
@@ -159,6 +266,7 @@ async def founder_overview(db: AsyncSession, days: int) -> dict:
     activities = await rows("""select activity_type as label,count(*) as count from learning_attempts
          where created_at >= :start and created_at <= :now group by 1 order by 2 desc limit 12""")
     return {"as_of":now.isoformat(),"days":days,"timezone":"UTC","metrics":{**users,**traffic,**learning},
+            "launch_metrics":launch_metrics,
             "daily":daily,**breakdowns,"hourly":hourly,"plans":plans,"activities":activities,
             "coverage":"Page views are best-effort events, not unique anonymous visitors. Country is approximate; historical coverage may be incomplete.",
             "privacy":{"analytics_consent_required":True,
