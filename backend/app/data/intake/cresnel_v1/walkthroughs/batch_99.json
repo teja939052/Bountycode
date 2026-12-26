@@ -1,0 +1,2503 @@
+{
+  "schema": 1,
+  "source_blob": "c0addfeec5ba5af70494636af4279cd71814a0bb",
+  "source_batch": 99,
+  "family": "parametric:array-kadane-ending",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-array-kadane-ending-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "-1",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 1, -2, 4, -1"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "-2"
+              },
+              {
+                "label": "ending",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "1"
+              },
+              {
+                "label": "extended",
+                "value": "-1"
+              },
+              {
+                "label": "ending",
+                "value": "-1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 2, -2, 4, -2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "-1"
+              },
+              {
+                "label": "ending",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "2"
+              },
+              {
+                "label": "extended",
+                "value": "0"
+              },
+              {
+                "label": "ending",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "0"
+              },
+              {
+                "label": "extended",
+                "value": "4"
+              },
+              {
+                "label": "ending",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 3, -2, 4, -3"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "0"
+              },
+              {
+                "label": "ending",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "3"
+              },
+              {
+                "label": "extended",
+                "value": "1"
+              },
+              {
+                "label": "ending",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "1"
+              },
+              {
+                "label": "extended",
+                "value": "5"
+              },
+              {
+                "label": "ending",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "previous",
+                "value": "5"
+              },
+              {
+                "label": "extended",
+                "value": "2"
+              },
+              {
+                "label": "ending",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 4, -2, 4, -4"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "1"
+              },
+              {
+                "label": "ending",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "4"
+              },
+              {
+                "label": "extended",
+                "value": "2"
+              },
+              {
+                "label": "ending",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 5, -2, 4, -5"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "2"
+              },
+              {
+                "label": "ending",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "5"
+              },
+              {
+                "label": "extended",
+                "value": "3"
+              },
+              {
+                "label": "ending",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "3"
+              },
+              {
+                "label": "extended",
+                "value": "7"
+              },
+              {
+                "label": "ending",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 6, -2, 4, -1"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "3"
+              },
+              {
+                "label": "ending",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "6"
+              },
+              {
+                "label": "extended",
+                "value": "4"
+              },
+              {
+                "label": "ending",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "4"
+              },
+              {
+                "label": "extended",
+                "value": "8"
+              },
+              {
+                "label": "ending",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "-1"
+              },
+              {
+                "label": "previous",
+                "value": "8"
+              },
+              {
+                "label": "extended",
+                "value": "7"
+              },
+              {
+                "label": "ending",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 7, -2, 4, -2"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "4"
+              },
+              {
+                "label": "ending",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "7"
+              },
+              {
+                "label": "extended",
+                "value": "5"
+              },
+              {
+                "label": "ending",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 8, -2, 4, -3"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "5"
+              },
+              {
+                "label": "ending",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "8"
+              },
+              {
+                "label": "extended",
+                "value": "6"
+              },
+              {
+                "label": "ending",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "6"
+              },
+              {
+                "label": "extended",
+                "value": "10"
+              },
+              {
+                "label": "ending",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 9, -2, 4, -4"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "6"
+              },
+              {
+                "label": "ending",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "9"
+              },
+              {
+                "label": "extended",
+                "value": "7"
+              },
+              {
+                "label": "ending",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "7"
+              },
+              {
+                "label": "extended",
+                "value": "11"
+              },
+              {
+                "label": "ending",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "previous",
+                "value": "11"
+              },
+              {
+                "label": "extended",
+                "value": "7"
+              },
+              {
+                "label": "ending",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 10, -2, 4, -5"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "7"
+              },
+              {
+                "label": "ending",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "10"
+              },
+              {
+                "label": "extended",
+                "value": "8"
+              },
+              {
+                "label": "ending",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 11, -2, 4, -1"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "8"
+              },
+              {
+                "label": "ending",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "11"
+              },
+              {
+                "label": "extended",
+                "value": "9"
+              },
+              {
+                "label": "ending",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "9"
+              },
+              {
+                "label": "extended",
+                "value": "13"
+              },
+              {
+                "label": "ending",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 12, -2, 4, -2"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "9"
+              },
+              {
+                "label": "ending",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "12"
+              },
+              {
+                "label": "extended",
+                "value": "10"
+              },
+              {
+                "label": "ending",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "10"
+              },
+              {
+                "label": "extended",
+                "value": "14"
+              },
+              {
+                "label": "ending",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "14"
+              },
+              {
+                "label": "extended",
+                "value": "12"
+              },
+              {
+                "label": "ending",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 13, -2, 4, -3"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "10"
+              },
+              {
+                "label": "ending",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "13"
+              },
+              {
+                "label": "extended",
+                "value": "11"
+              },
+              {
+                "label": "ending",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 14, -2, 4, -4"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "11"
+              },
+              {
+                "label": "ending",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "14"
+              },
+              {
+                "label": "extended",
+                "value": "12"
+              },
+              {
+                "label": "ending",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "12"
+              },
+              {
+                "label": "extended",
+                "value": "16"
+              },
+              {
+                "label": "ending",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 15, -2, 4, -5"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "12"
+              },
+              {
+                "label": "ending",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "15"
+              },
+              {
+                "label": "extended",
+                "value": "13"
+              },
+              {
+                "label": "ending",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "13"
+              },
+              {
+                "label": "extended",
+                "value": "17"
+              },
+              {
+                "label": "ending",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "-5"
+              },
+              {
+                "label": "previous",
+                "value": "17"
+              },
+              {
+                "label": "extended",
+                "value": "12"
+              },
+              {
+                "label": "ending",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 16, -2, 4, -1"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "13"
+              },
+              {
+                "label": "ending",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "16"
+              },
+              {
+                "label": "extended",
+                "value": "14"
+              },
+              {
+                "label": "ending",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 17, -2, 4, -2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "14"
+              },
+              {
+                "label": "ending",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "17"
+              },
+              {
+                "label": "extended",
+                "value": "15"
+              },
+              {
+                "label": "ending",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "15"
+              },
+              {
+                "label": "extended",
+                "value": "19"
+              },
+              {
+                "label": "ending",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 18, -2, 4, -3"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "15"
+              },
+              {
+                "label": "ending",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "18"
+              },
+              {
+                "label": "extended",
+                "value": "16"
+              },
+              {
+                "label": "ending",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "16"
+              },
+              {
+                "label": "extended",
+                "value": "20"
+              },
+              {
+                "label": "ending",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "previous",
+                "value": "20"
+              },
+              {
+                "label": "extended",
+                "value": "17"
+              },
+              {
+                "label": "ending",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 19, -2, 4, -4"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "16"
+              },
+              {
+                "label": "ending",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "19"
+              },
+              {
+                "label": "extended",
+                "value": "17"
+              },
+              {
+                "label": "ending",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-kadane-ending-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through array kadane ending",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 20, -2, 4, -5"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Initialize the nonempty subarray at the first position.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "ending",
+                "value": "-3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Start a new nonempty subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "previous",
+                "value": "-3"
+              },
+              {
+                "label": "extended",
+                "value": "17"
+              },
+              {
+                "label": "ending",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "previous",
+                "value": "20"
+              },
+              {
+                "label": "extended",
+                "value": "18"
+              },
+              {
+                "label": "ending",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prior ending subarray.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "previous",
+                "value": "18"
+              },
+              {
+                "label": "extended",
+                "value": "22"
+              },
+              {
+                "label": "ending",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Scan through the requested endpoint; n is the number of visited elements."
+        }
+      }
+    }
+  ]
+}

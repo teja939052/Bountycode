@@ -1,0 +1,1449 @@
+{
+  "schema": 1,
+  "source_blob": "4af214bfc23c517a2c55d776e20814d0b3295e8d",
+  "source_batch": 15,
+  "family": "parametric:network-subnet",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-network-subnet-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "126",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "25"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "hostBits",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "128"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "126"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "126"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "62",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "26"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "26"
+              },
+              {
+                "label": "hostBits",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "64"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "62"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "27"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "27"
+              },
+              {
+                "label": "hostBits",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "32"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "28"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "28"
+              },
+              {
+                "label": "hostBits",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "16"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "29"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "29"
+              },
+              {
+                "label": "hostBits",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "8"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "126",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "25"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "hostBits",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "128"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "126"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "126"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "62",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "26"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "26"
+              },
+              {
+                "label": "hostBits",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "64"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "62"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "27"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "27"
+              },
+              {
+                "label": "hostBits",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "32"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "28"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "28"
+              },
+              {
+                "label": "hostBits",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "16"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "29"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "29"
+              },
+              {
+                "label": "hostBits",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "8"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "126",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "25"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "hostBits",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "128"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "126"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "126"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "62",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "26"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "26"
+              },
+              {
+                "label": "hostBits",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "64"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "62"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "27"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "27"
+              },
+              {
+                "label": "hostBits",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "32"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "28"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "28"
+              },
+              {
+                "label": "hostBits",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "16"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "29"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "29"
+              },
+              {
+                "label": "hostBits",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "8"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "126",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "25"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "25"
+              },
+              {
+                "label": "hostBits",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "128"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "126"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "126"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "62",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "26"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "26"
+              },
+              {
+                "label": "hostBits",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "64"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "62"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "27"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "27"
+              },
+              {
+                "label": "hostBits",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "32"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "28"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "28"
+              },
+              {
+                "label": "hostBits",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "16"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-network-subnet-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through network subnet",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Prefix",
+                "value": "29"
+              },
+              {
+                "label": "Total bits",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract the prefix length to obtain host bits.",
+            "cells": [
+              {
+                "label": "addressBits",
+                "value": "32"
+              },
+              {
+                "label": "prefix",
+                "value": "29"
+              },
+              {
+                "label": "hostBits",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Reserve the network and broadcast addresses under the stated ordinary subnet rule.",
+            "cells": [
+              {
+                "label": "addresses",
+                "value": "8"
+              },
+              {
+                "label": "reserved",
+                "value": "2"
+              },
+              {
+                "label": "usable",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: The ordinary minus-two rule does not describe IPv4 /31 point-to-point links or /32 host routes.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

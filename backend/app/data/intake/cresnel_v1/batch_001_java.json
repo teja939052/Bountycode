@@ -1,0 +1,596 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.java.jvm.architecture.01.v1",
+      "base_lesson_id": "java.jvm.architecture.01",
+      "base_content_version": 1,
+      "base_blob_sha": "38f4fff451383ad17dfc4413d95b95126ad30cf5",
+      "skill_id": "java.jvm_architecture",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "From a message to a running program",
+      "objective": "Distinguish Java source, bytecode, JVM execution and output.",
+      "example": {
+        "language": "java",
+        "standard": "java17",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Hello, Java!\");\n  }\n}",
+        "expected_stdout": "Hello, Java!\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine sending an instruction to a friend. A computer needs instructions in a form it can execute.",
+          "prompt": "What is the instruction asking?",
+          "visual_direction": "Read the print statement."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "The Java source contains println. This instruction asks Java to display the text inside its quotation marks.",
+          "prompt": "Find the message.",
+          "visual_direction": "Highlight line 3."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Before running it, what will appear in the console?",
+          "prompt": "Choose the output.",
+          "visual_direction": "The quoted text is the message."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "javac translates valid source into bytecode. A compatible JVM executes that bytecode.",
+          "prompt": "Follow the path from source to JVM.",
+          "visual_direction": "Advance the translation and execution model."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Bytecode is not the same as the original source. Different systems can use their own compatible JVM implementations.",
+          "prompt": "Does bytecode need a compatible runtime?",
+          "visual_direction": "Compare the source and the bytecode roles."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "The JVM runs the print instruction. Change the quoted message and predict the new output.",
+          "prompt": "Try a different message.",
+          "visual_direction": "Modify the teaching example only."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "You write source, the compiler produces bytecode, and the JVM executes it.",
+          "prompt": "Explain the three jobs.",
+          "visual_direction": "Recall without reading the story."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What appears in the console?",
+        "options": [
+          "Main.java",
+          "Hello, Java!",
+          "Bytecode"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look at the quotation marks.",
+          "println displays its argument."
+        ],
+        "explanation": "println displays Hello, Java! and ends the line.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "source_equals_bytecode",
+          "trigger": "learner identifies source text as bytecode",
+          "repair": "Show the two artifacts side by side, then ask which artifact the compiler produces."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the message to Welcome, Java! and predict its output.",
+        "code": "public class Main { public static void main(String[] args) { System.out.println(\"Welcome, Java!\"); }}",
+        "stdout": "Welcome, Java!\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "independent_assessment": {
+        "activity_id": "assess",
+        "assessment_ref": "java.jvm.architecture.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.coding.variables.intro.01.v1",
+      "base_lesson_id": "coding.variables.intro.01",
+      "base_content_version": 1,
+      "base_blob_sha": "e6ac174a690b5b7a44f629ba261163dd638d1553",
+      "skill_id": "coding.variables",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "A name that remembers a value",
+      "objective": "Trace assignment and distinguish reading from writing.",
+      "example": {
+        "language": "java",
+        "standard": "java17",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    int marks = 70;\n    marks = 82;\n    System.out.println(marks);\n  }\n}",
+        "expected_stdout": "82\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a labeled box called marks. The box helps you remember a student's score.",
+          "prompt": "Which name describes the value?",
+          "visual_direction": "Connect marks to its value."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "int tells Java which values are compatible, marks is the name, and 70 is the starting value.",
+          "prompt": "Point to the type, name and value.",
+          "visual_direction": "Highlight line 3."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "The next line assigns 82. Does the box keep 70, add the two numbers, or hold 82?",
+          "prompt": "Predict the new value.",
+          "visual_direction": "Assignment replaces the stored value."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Watch the value change from 70 to 82. The name remains marks.",
+          "prompt": "Assign a new value.",
+          "visual_direction": "Animate a single replacement, not a second box."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A prepared slider value is not stored until assignment occurs.",
+          "prompt": "Change the draft without assigning.",
+          "visual_direction": "Compare the selected value with stored marks."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Printing reads marks without emptying it. Try a different assignment before printing.",
+          "prompt": "Modify the assigned number.",
+          "visual_direction": "Observe the updated console."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "A variable has a name and type. Assignment changes its value, while reading retrieves it.",
+          "prompt": "Explain the difference between reading and writing.",
+          "visual_direction": "Recall the model without looking."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does marks store after marks = 82;",
+        "options": [
+          "70",
+          "152",
+          "82"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The line contains =, not +.",
+          "The right-hand value replaces the old one."
+        ],
+        "explanation": "The assignment stores 82. It does not add 82 to 70.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "assignment_adds",
+          "trigger": "prediction option 152",
+          "repair": "Show the old value leaving the same labeled cell and the new value entering."
+        },
+        {
+          "id": "read_erases",
+          "trigger": "learner predicts the variable becomes empty after printing",
+          "repair": "Trace the print instruction while leaving the memory cell unchanged."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Assign 91 instead of 82, then print marks.",
+        "code": "public class Main { public static void main(String[] args) { int marks = 70; marks = 91; System.out.println(marks); }}",
+        "stdout": "91\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "independent_assessment": {
+        "activity_id": "assess",
+        "assessment_ref": "coding.variables.intro.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.java.types_objects.01.v1",
+      "base_lesson_id": "java.types_objects.01",
+      "base_content_version": 2,
+      "base_blob_sha": "c7a7020ccb96b57f3a33fe66db8a8b687315a38f",
+      "skill_id": "java.classes_objects_java",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "A value and a reference are different",
+      "objective": "Distinguish copying a primitive value from copying an object reference.",
+      "example": {
+        "language": "java",
+        "standard": "java17",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 7;\n    int b = a;\n    b = 9;\n    String s = \"hi\";\n    String t = s;\n    System.out.println(a);\n    System.out.println(t);\n  }\n}",
+        "expected_stdout": "7\nhi\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A number written on a slip of paper and a label that points to a shared object are different ways to hold information.",
+          "prompt": "Compare a value with a reference.",
+          "visual_direction": "Introduce two visual models."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Copying a into b copies the integer value. Changing b does not change a.",
+          "prompt": "Trace the integer assignments.",
+          "visual_direction": "Highlight lines 3–5."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "If b becomes 9, what happens to a?",
+          "prompt": "Predict a.",
+          "visual_direction": "Each primitive variable has its own value."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "String variables hold references to String objects. Assigning t = s copies the reference, not the object itself.",
+          "prompt": "Connect two references to the same object.",
+          "visual_direction": "Show one conceptual String object."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Copying a reference does not automatically construct a new object. String objects are immutable.",
+          "prompt": "Compare copying a value and copying a reference.",
+          "visual_direction": "Keep this example separate from mutation."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change b to 12 and predict whether a changes.",
+          "prompt": "Modify the primitive assignment.",
+          "visual_direction": "Run the worked example."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Primitive assignment copies a value; reference assignment copies a reference.",
+          "prompt": "Explain both models.",
+          "visual_direction": "Recall without the diagram."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is a after b = 9?",
+        "options": [
+          "7",
+          "9",
+          "0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "b received a copy of the integer value.",
+          "Only b is assigned on the next line."
+        ],
+        "explanation": "a remains 7 because assigning b does not change a.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "primitive_alias",
+          "trigger": "prediction option 9",
+          "repair": "Animate two separate primitive cells."
+        },
+        {
+          "id": "reference_creates_object",
+          "trigger": "learner predicts t = s creates a second String object",
+          "repair": "Show two reference arrows ending at the same object; clarify that this is a conceptual model."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change b to 12 and predict both printed lines.",
+        "code": "public class Main { public static void main(String[] args) { int a=7; int b=a; b=12; String s=\"hi\"; String t=s; System.out.println(a); System.out.println(t); }}",
+        "stdout": "7\nhi\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "independent_assessment": {
+        "activity_id": "apply",
+        "assessment_ref": "java.types_objects.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.java.arrays.declaration.01.v1",
+      "base_lesson_id": "java.arrays.declaration.01",
+      "base_content_version": 1,
+      "base_blob_sha": "a6a0a9aa9d05da79f25ef5b39f77b06f658d913a",
+      "skill_id": "coding.arrays",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "One name, several numbered slots",
+      "objective": "Identify array elements using zero-based indices.",
+      "example": {
+        "language": "java",
+        "standard": "java17",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    int[] scores = {12, 18, 25};\n    System.out.println(scores[1]);\n  }\n}",
+        "expected_stdout": "18\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Instead of naming each score separately, place the scores in one ordered row.",
+          "prompt": "What makes a row useful?",
+          "visual_direction": "Show three ordered values."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "int[] declares a reference to an array of integers. The initializer creates three elements.",
+          "prompt": "Count the elements.",
+          "visual_direction": "Highlight line 3."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Java starts counting array positions at zero. Which number belongs to index 1?",
+          "prompt": "Predict scores[1].",
+          "visual_direction": "Point to the zero-based labels."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The index selects one element. Index 0 is 12, index 1 is 18, and index 2 is 25.",
+          "prompt": "Select each index.",
+          "visual_direction": "Highlight the selected cell and its value."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "An array of length three has valid indices 0, 1 and 2. Index 3 is outside the array.",
+          "prompt": "Try a boundary index in the conceptual model.",
+          "visual_direction": "Show an out-of-bounds state without accessing invalid memory."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Select index 2 instead of index 1.",
+          "prompt": "Predict the new printed value.",
+          "visual_direction": "Run the teaching example."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "An array stores an ordered group of elements. Its indices run from zero through length minus one.",
+          "prompt": "Explain the first and last indices.",
+          "visual_direction": "Recall without the labels."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is scores[1]?",
+        "options": [
+          "12",
+          "18",
+          "25"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The first element is index 0.",
+          "Move one position from index 0."
+        ],
+        "explanation": "Index 1 selects the second element, 18.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "one_based_index",
+          "trigger": "prediction option 12",
+          "repair": "Reveal index 0 directly under the first cell, then trace one position right."
+        },
+        {
+          "id": "length_is_last_index",
+          "trigger": "learner selects index 3",
+          "repair": "Count the three cells and compare length with the last legal index."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Print scores[2] instead.",
+        "code": "public class Main { public static void main(String[] args) { int[] scores={12,18,25}; System.out.println(scores[2]); }}",
+        "stdout": "25\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "independent_assessment": {
+        "activity_id": "construct",
+        "assessment_ref": "java.arrays.declaration.01.construct.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.java.methods.01.v1",
+      "base_lesson_id": "java.methods.01",
+      "base_content_version": 1,
+      "base_blob_sha": "e578f5ec53028660d65855b4852ba9a06db36846",
+      "skill_id": "java.classes_objects_java",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Send a request, get a result",
+      "objective": "Trace an argument into a parameter and return a value to a caller.",
+      "example": {
+        "language": "java",
+        "standard": "java17",
+        "code": "public class Main {\n  static int twice(int n) {\n    return n * 2;\n  }\n  public static void main(String[] args) {\n    int result = twice(4);\n    System.out.println(result);\n  }\n}",
+        "expected_stdout": "8\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine asking a helper to double a number. You supply the number; the helper sends back a result.",
+          "prompt": "What does the helper need?",
+          "visual_direction": "Connect an input to an output."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "twice is a method. Its parameter n receives the argument from the call.",
+          "prompt": "Find the call and parameter.",
+          "visual_direction": "Highlight lines 2 and 6."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "When twice(4) is called, n becomes 4 inside the method. What will it return?",
+          "prompt": "Predict the returned value.",
+          "visual_direction": "Read n * 2."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The method calculates 8 and returns it to the calling expression. result receives 8.",
+          "prompt": "Trace the argument and return.",
+          "visual_direction": "Animate call → parameter → expression → result."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Returning a value is not the same as printing it. The return statement sends the value back to the caller.",
+          "prompt": "Which statement prints the result?",
+          "visual_direction": "Highlight return and println separately."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Call twice with 6 instead of 4.",
+          "prompt": "Predict the new returned value.",
+          "visual_direction": "Run the teaching example."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Arguments enter a method through parameters. A return value comes back to the caller.",
+          "prompt": "Explain the direction of each flow.",
+          "visual_direction": "Recall without the diagram."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does twice(4) return?",
+        "options": [
+          "4",
+          "6",
+          "8"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "n receives 4.",
+          "Multiply n by 2."
+        ],
+        "explanation": "The method evaluates 4 * 2 and returns 8.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "argument_is_return",
+          "trigger": "prediction option 4",
+          "repair": "Trace the argument into the parameter and show the multiplication before return."
+        },
+        {
+          "id": "return_prints",
+          "trigger": "learner identifies return as the output statement",
+          "repair": "Contrast the call result with the later println instruction."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Call twice(6) and print the returned value.",
+        "code": "public class Main { static int twice(int n){return n*2;} public static void main(String[] args){int result=twice(6);System.out.println(result);}}",
+        "stdout": "12\n",
+        "scored": false,
+        "verification": "PENDING_EXECUTION"
+      },
+      "independent_assessment": {
+        "activity_id": "assess",
+        "assessment_ref": "java.methods.01.assess",
+        "verification": "REFERENCE_ONLY_NOT_RESOLVED"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}

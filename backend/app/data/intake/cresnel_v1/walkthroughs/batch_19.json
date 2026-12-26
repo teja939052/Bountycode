@@ -1,0 +1,1529 @@
+{
+  "schema": 1,
+  "source_blob": "343b4b7e811d7110364dca3840c821e372afe7ab",
+  "source_batch": 19,
+  "family": "parametric:simple-interest",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-simple-interest-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "50",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "1000"
+              },
+              {
+                "label": "Rate",
+                "value": "5%"
+              },
+              {
+                "label": "Years",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "1000"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "annual",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "50"
+              },
+              {
+                "label": "years",
+                "value": "1"
+              },
+              {
+                "label": "interest",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "50"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "240",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "2000"
+              },
+              {
+                "label": "Rate",
+                "value": "6%"
+              },
+              {
+                "label": "Years",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "2000"
+              },
+              {
+                "label": "rate",
+                "value": "6"
+              },
+              {
+                "label": "annual",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "120"
+              },
+              {
+                "label": "years",
+                "value": "2"
+              },
+              {
+                "label": "interest",
+                "value": "240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "240"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "630",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "3000"
+              },
+              {
+                "label": "Rate",
+                "value": "7%"
+              },
+              {
+                "label": "Years",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "3000"
+              },
+              {
+                "label": "rate",
+                "value": "7"
+              },
+              {
+                "label": "annual",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "210"
+              },
+              {
+                "label": "years",
+                "value": "3"
+              },
+              {
+                "label": "interest",
+                "value": "630"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "630"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "1280",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "4000"
+              },
+              {
+                "label": "Rate",
+                "value": "8%"
+              },
+              {
+                "label": "Years",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "4000"
+              },
+              {
+                "label": "rate",
+                "value": "8"
+              },
+              {
+                "label": "annual",
+                "value": "320"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "320"
+              },
+              {
+                "label": "years",
+                "value": "4"
+              },
+              {
+                "label": "interest",
+                "value": "1280"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1280"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "450",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "5000"
+              },
+              {
+                "label": "Rate",
+                "value": "9%"
+              },
+              {
+                "label": "Years",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "5000"
+              },
+              {
+                "label": "rate",
+                "value": "9"
+              },
+              {
+                "label": "annual",
+                "value": "450"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "450"
+              },
+              {
+                "label": "years",
+                "value": "1"
+              },
+              {
+                "label": "interest",
+                "value": "450"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "450"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "600",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "6000"
+              },
+              {
+                "label": "Rate",
+                "value": "5%"
+              },
+              {
+                "label": "Years",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "6000"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "annual",
+                "value": "300"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "300"
+              },
+              {
+                "label": "years",
+                "value": "2"
+              },
+              {
+                "label": "interest",
+                "value": "600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "600"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "1260",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "7000"
+              },
+              {
+                "label": "Rate",
+                "value": "6%"
+              },
+              {
+                "label": "Years",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "7000"
+              },
+              {
+                "label": "rate",
+                "value": "6"
+              },
+              {
+                "label": "annual",
+                "value": "420"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "420"
+              },
+              {
+                "label": "years",
+                "value": "3"
+              },
+              {
+                "label": "interest",
+                "value": "1260"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1260"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "2240",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "8000"
+              },
+              {
+                "label": "Rate",
+                "value": "7%"
+              },
+              {
+                "label": "Years",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "8000"
+              },
+              {
+                "label": "rate",
+                "value": "7"
+              },
+              {
+                "label": "annual",
+                "value": "560"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "560"
+              },
+              {
+                "label": "years",
+                "value": "4"
+              },
+              {
+                "label": "interest",
+                "value": "2240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2240"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "720",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "9000"
+              },
+              {
+                "label": "Rate",
+                "value": "8%"
+              },
+              {
+                "label": "Years",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "9000"
+              },
+              {
+                "label": "rate",
+                "value": "8"
+              },
+              {
+                "label": "annual",
+                "value": "720"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "720"
+              },
+              {
+                "label": "years",
+                "value": "1"
+              },
+              {
+                "label": "interest",
+                "value": "720"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "720"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "1800",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "10000"
+              },
+              {
+                "label": "Rate",
+                "value": "9%"
+              },
+              {
+                "label": "Years",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "10000"
+              },
+              {
+                "label": "rate",
+                "value": "9"
+              },
+              {
+                "label": "annual",
+                "value": "900"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "900"
+              },
+              {
+                "label": "years",
+                "value": "2"
+              },
+              {
+                "label": "interest",
+                "value": "1800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1800"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "1650",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "11000"
+              },
+              {
+                "label": "Rate",
+                "value": "5%"
+              },
+              {
+                "label": "Years",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "11000"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "annual",
+                "value": "550"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "550"
+              },
+              {
+                "label": "years",
+                "value": "3"
+              },
+              {
+                "label": "interest",
+                "value": "1650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1650"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "2880",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "12000"
+              },
+              {
+                "label": "Rate",
+                "value": "6%"
+              },
+              {
+                "label": "Years",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "12000"
+              },
+              {
+                "label": "rate",
+                "value": "6"
+              },
+              {
+                "label": "annual",
+                "value": "720"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "720"
+              },
+              {
+                "label": "years",
+                "value": "4"
+              },
+              {
+                "label": "interest",
+                "value": "2880"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2880"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "910",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "13000"
+              },
+              {
+                "label": "Rate",
+                "value": "7%"
+              },
+              {
+                "label": "Years",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "13000"
+              },
+              {
+                "label": "rate",
+                "value": "7"
+              },
+              {
+                "label": "annual",
+                "value": "910"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "910"
+              },
+              {
+                "label": "years",
+                "value": "1"
+              },
+              {
+                "label": "interest",
+                "value": "910"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "910"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "2240",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "14000"
+              },
+              {
+                "label": "Rate",
+                "value": "8%"
+              },
+              {
+                "label": "Years",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "14000"
+              },
+              {
+                "label": "rate",
+                "value": "8"
+              },
+              {
+                "label": "annual",
+                "value": "1120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "1120"
+              },
+              {
+                "label": "years",
+                "value": "2"
+              },
+              {
+                "label": "interest",
+                "value": "2240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2240"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "4050",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "15000"
+              },
+              {
+                "label": "Rate",
+                "value": "9%"
+              },
+              {
+                "label": "Years",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "15000"
+              },
+              {
+                "label": "rate",
+                "value": "9"
+              },
+              {
+                "label": "annual",
+                "value": "1350"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "1350"
+              },
+              {
+                "label": "years",
+                "value": "3"
+              },
+              {
+                "label": "interest",
+                "value": "4050"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4050"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "3200",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "16000"
+              },
+              {
+                "label": "Rate",
+                "value": "5%"
+              },
+              {
+                "label": "Years",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "16000"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "annual",
+                "value": "800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "800"
+              },
+              {
+                "label": "years",
+                "value": "4"
+              },
+              {
+                "label": "interest",
+                "value": "3200"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3200"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "1020",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "17000"
+              },
+              {
+                "label": "Rate",
+                "value": "6%"
+              },
+              {
+                "label": "Years",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "17000"
+              },
+              {
+                "label": "rate",
+                "value": "6"
+              },
+              {
+                "label": "annual",
+                "value": "1020"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "1020"
+              },
+              {
+                "label": "years",
+                "value": "1"
+              },
+              {
+                "label": "interest",
+                "value": "1020"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1020"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "2520",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "18000"
+              },
+              {
+                "label": "Rate",
+                "value": "7%"
+              },
+              {
+                "label": "Years",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "18000"
+              },
+              {
+                "label": "rate",
+                "value": "7"
+              },
+              {
+                "label": "annual",
+                "value": "1260"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "1260"
+              },
+              {
+                "label": "years",
+                "value": "2"
+              },
+              {
+                "label": "interest",
+                "value": "2520"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2520"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "4560",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "19000"
+              },
+              {
+                "label": "Rate",
+                "value": "8%"
+              },
+              {
+                "label": "Years",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "19000"
+              },
+              {
+                "label": "rate",
+                "value": "8"
+              },
+              {
+                "label": "annual",
+                "value": "1520"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "1520"
+              },
+              {
+                "label": "years",
+                "value": "3"
+              },
+              {
+                "label": "interest",
+                "value": "4560"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4560"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-simple-interest-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through simple interest",
+        "answer": "7200",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Principal",
+                "value": "20000"
+              },
+              {
+                "label": "Rate",
+                "value": "9%"
+              },
+              {
+                "label": "Years",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Compute one year's interest on the original principal.",
+            "cells": [
+              {
+                "label": "principal",
+                "value": "20000"
+              },
+              {
+                "label": "rate",
+                "value": "9"
+              },
+              {
+                "label": "annual",
+                "value": "1800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Multiply by the number of years; exclude principal.",
+            "cells": [
+              {
+                "label": "annual",
+                "value": "1800"
+              },
+              {
+                "label": "years",
+                "value": "4"
+              },
+              {
+                "label": "interest",
+                "value": "7200"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: For simple interest the principal remains the calculation base each year.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7200"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,1249 @@
+{
+  "schema": 1,
+  "source_blob": "55be2325113af7e6538e87e00cadb6d2da613a07",
+  "source_batch": 191,
+  "family": "parametric:python-mutable-default-explicit",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[1, 41]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "1"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[100]"
+              },
+              {
+                "label": "Final append",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "1"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[100]"
+              },
+              {
+                "label": "Final append",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [1, 41].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[1, 41]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[100, 21]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[2, 42]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "2"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[101]"
+              },
+              {
+                "label": "Final append",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "2"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[101]"
+              },
+              {
+                "label": "Final append",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [2, 42].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[2, 42]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[101, 22]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[3, 43]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "3"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[102]"
+              },
+              {
+                "label": "Final append",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "3"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[102]"
+              },
+              {
+                "label": "Final append",
+                "value": "43"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [3, 43].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[3, 43]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[102, 23]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[4, 44]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "4"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[103]"
+              },
+              {
+                "label": "Final append",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "4"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[103]"
+              },
+              {
+                "label": "Final append",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [4, 44].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[4, 44]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[103, 24]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[5, 45]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "5"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[104]"
+              },
+              {
+                "label": "Final append",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "5"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[104]"
+              },
+              {
+                "label": "Final append",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [5, 45].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[5, 45]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[104, 25]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[6, 46]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "6"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[105]"
+              },
+              {
+                "label": "Final append",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "6"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[105]"
+              },
+              {
+                "label": "Final append",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [6, 46].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[6, 46]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[105, 26]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[7, 47]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "7"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[106]"
+              },
+              {
+                "label": "Final append",
+                "value": "47"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "7"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[106]"
+              },
+              {
+                "label": "Final append",
+                "value": "47"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [7, 47].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[7, 47]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[106, 27]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[8, 48]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "8"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[107]"
+              },
+              {
+                "label": "Final append",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "8"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[107]"
+              },
+              {
+                "label": "Final append",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [8, 48].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[8, 48]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[107, 28]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[9, 49]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "9"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[108]"
+              },
+              {
+                "label": "Final append",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "9"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[108]"
+              },
+              {
+                "label": "Final append",
+                "value": "49"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [9, 49].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[9, 49]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[108, 29]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[10, 50]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "10"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[109]"
+              },
+              {
+                "label": "Final append",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "10"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[109]"
+              },
+              {
+                "label": "Final append",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [10, 50].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[10, 50]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[109, 30]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[11, 51]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "11"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[110]"
+              },
+              {
+                "label": "Final append",
+                "value": "51"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "11"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[110]"
+              },
+              {
+                "label": "Final append",
+                "value": "51"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [11, 51].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[11, 51]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[110, 31]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[12, 52]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "12"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[111]"
+              },
+              {
+                "label": "Final append",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "12"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[111]"
+              },
+              {
+                "label": "Final append",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [12, 52].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[12, 52]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[111, 32]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[13, 53]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "13"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[112]"
+              },
+              {
+                "label": "Final append",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "13"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[112]"
+              },
+              {
+                "label": "Final append",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [13, 53].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[13, 53]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[112, 33]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[14, 54]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "14"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[113]"
+              },
+              {
+                "label": "Final append",
+                "value": "54"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "14"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[113]"
+              },
+              {
+                "label": "Final append",
+                "value": "54"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [14, 54].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[14, 54]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[113, 34]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[15, 55]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "15"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[114]"
+              },
+              {
+                "label": "Final append",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "15"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[114]"
+              },
+              {
+                "label": "Final append",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [15, 55].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[15, 55]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[114, 35]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[16, 56]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "16"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[115]"
+              },
+              {
+                "label": "Final append",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "16"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[115]"
+              },
+              {
+                "label": "Final append",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [16, 56].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[16, 56]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[115, 36]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[17, 57]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "17"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[116]"
+              },
+              {
+                "label": "Final append",
+                "value": "57"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "17"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[116]"
+              },
+              {
+                "label": "Final append",
+                "value": "57"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [17, 57].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[17, 57]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[116, 37]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[18, 58]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "18"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[117]"
+              },
+              {
+                "label": "Final append",
+                "value": "58"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "18"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[117]"
+              },
+              {
+                "label": "Final append",
+                "value": "58"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [18, 58].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[18, 58]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[117, 38]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[19, 59]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "19"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[118]"
+              },
+              {
+                "label": "Final append",
+                "value": "59"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "19"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[118]"
+              },
+              {
+                "label": "Final append",
+                "value": "59"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [19, 59].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[19, 59]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[118, 39]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-python-mutable-default-explicit-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Default list and explicit argument",
+        "answer": "[20, 60]",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the initial state",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "20"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[119]"
+              },
+              {
+                "label": "Final append",
+                "value": "60"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The explicit list is separate from the default list.",
+            "cells": [
+              {
+                "label": "Default append",
+                "value": "20"
+              },
+              {
+                "label": "Explicit list",
+                "value": "[119]"
+              },
+              {
+                "label": "Final append",
+                "value": "60"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first and third calls use the shared default. The second uses a different list. The default becomes [20, 60].",
+            "cells": [
+              {
+                "label": "Default list",
+                "value": "[20, 60]"
+              },
+              {
+                "label": "Explicit list after call",
+                "value": "[119, 40]"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

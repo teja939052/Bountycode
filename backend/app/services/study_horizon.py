@@ -114,15 +114,14 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
 def scope_skills(preferences):
     from app.services.skill_taxonomy import all_canonical_ids
     from app.services.prerequisite_graph import SKILL_PREREQUISITES
-    from app.data.company_blueprints import get_blueprint
-    from app.services.company_lens import role_weights
+    from app.services.learner_briefing import target_context
     language = preferences.get("language", "python")
+    if language not in LANGUAGES:
+        language = "python"
     selected = set()
     goal = preferences.get("preparation_goal", "placements")
-    for target in ((preferences.get("targets") or []) if goal == "placements" else []):
-        bp = get_blueprint(target["company_id"])
-        if bp:
-            selected.update(s for s, weight in role_weights(bp, target["role_id"], target["company_id"]).items() if weight > 0)
+    for target in target_context(preferences.get("targets") if goal == "placements" else [], language):
+        selected.update(s for s, weight in target["weights"].items() if weight > 0)
     canonical = set(all_canonical_ids())
     if not selected:
         domains = {"computational_thinking", "pseudocode", "coding", "programming", "c", "cpp", "python", "java", "dsa"}

@@ -1,0 +1,42 @@
+from app.content.cresnel_catalogue import load_candidates
+from app.content.lesson_release import approved_projection, lesson_digest
+from app.content.lesson_public import public_lesson_content
+
+
+def test_golden_catalogue_uses_existing_ids_and_private_formative_keys():
+    candidates = load_candidates()
+    assert len(candidates) == 20
+    for slug, raw in candidates.items():
+        assert raw["lesson_id"] == slug
+        assert raw["trust_status"] == "UNVERIFIED"
+        assert raw["publication_status"] == "UNPUBLISHED"
+        assert len(raw["steps"]) == 7
+        assert len(raw["assessment"]["questions"]) == 1
+        public = public_lesson_content(raw)
+        assert "correct_index" not in str(public)
+        assert "assessment_ref" not in str(public)
+        assert raw["assessment"]["questions"][0]["correct_index"] in (0, 1, 2)
+
+
+def test_cresnel_approval_requires_release_and_assessment_evidence_and_exact_source():
+    raw = load_candidates()["dsa.binary_search.01"]
+    slug = raw["lesson_id"]
+    approval = dict(lesson_id=slug, decision="APPROVED", release_kind="cresnel-canonical-v1",
+                    version=raw["content_version"], skill_id=raw["skill_id"],
+                    source_revision=raw["source_revision"], source_sha256=lesson_digest(raw),
+                    reviewer="test-only", review_evidence="fixture", reviewed_at="fixture",
+                    assessment_evidence="fixture", runtime_evidence="fixture")
+    assert approved_projection(raw, slug, None) is raw
+    assert approved_projection(raw, slug, {**approval, "assessment_evidence": ""}) is raw
+    assert approved_projection(raw, slug, {**approval, "source_revision": "wrong"}) is raw
+    assert approved_projection({**raw, "title": "Changed"}, slug, approval)["trust_status"] == "UNVERIFIED"
+    assert approved_projection(raw, slug, approval)["trust_status"] == "TRUSTED"
+    assert raw["trust_status"] == "UNVERIFIED"
+
+
+def test_preserves_authored_prerequisites_and_reviewable_skill_correction():
+    candidates = load_candidates()
+    assert candidates["cpp.stl.vector.01"]["skill_id"] == "cpp.stl_containers"
+    assert candidates["cpp.stl.vector.01"]["source_skill_id"] == "cpp.fundamentals"
+    assert "cpp.vectors" in candidates["cpp.stl.vector.01"]["prerequisites"]
+    assert "java.classes.objects.02" in candidates["java.methods.01"]["prerequisites"]

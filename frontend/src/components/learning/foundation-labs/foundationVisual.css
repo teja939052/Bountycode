@@ -1,0 +1,18 @@
+.foundation-visual{--fv-paper:var(--cr-paper,#fffaf3);--fv-ink:var(--cr-ink,#273d35);--fv-accent:var(--cr-accent,#68517b);--fv-tint:var(--cr-tint,#eee5f3);--fv-line:var(--cr-line,#c9bbd4);background:var(--fv-paper);color:var(--fv-ink);border:1px solid var(--fv-line);border-radius:12px}
+.foundation-state{--fv-paper:var(--cr-paper,#fffaf3);--fv-ink:var(--cr-ink,#273d35);--fv-accent:var(--cr-accent,#68517b);--fv-tint:var(--cr-tint,#eee5f3);--fv-line:var(--cr-line,#c9bbd4);color:var(--fv-ink);background:var(--fv-tint);border:1px solid var(--fv-line);border-radius:8px}
+.foundation-cells{display:flex;align-items:stretch;flex-wrap:wrap}
+.foundation-cell{flex:1 1 76px;min-width:0;border:1px solid var(--fv-line);background:var(--fv-paper);border-radius:6px;text-align:center}
+.foundation-cell[data-status=active],.foundation-cell[data-status=match]{border:2px solid var(--fv-accent);background:var(--fv-tint)}
+.foundation-cell[data-status=checked]{border-style:dashed}
+.foundation-state[data-layout=flow] .foundation-cell{flex:1 1 120px;border-top:4px solid var(--fv-accent)}
+.foundation-state[data-layout=relation] .foundation-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+.foundation-state[data-layout=timeline] .foundation-cell{border-bottom:4px solid var(--fv-accent)}
+.foundation-state[data-layout=passage] .foundation-cells{display:grid}.foundation-state[data-layout=passage] .foundation-cell{text-align:left}.foundation-state[data-layout=passage] .foundation-cell[data-status=active]{border-left:5px solid var(--fv-accent)}
+.foundation-output,.foundation-narration{background:var(--fv-paper);border-left:4px solid var(--fv-accent);overflow-wrap:anywhere}
+.foundation-visual button:focus-visible,.foundation-visual input:focus-visible{outline:3px solid var(--fv-accent);outline-offset:2px}
+.foundation-visual button{min-height:36px}
+
+.foundation-cell{overflow-wrap:anywhere}
+.foundation-state[data-layout=passage] .foundation-cells{grid-template-columns:minmax(0,1fr)}
+.foundation-state[data-layout=flow] .foundation-cell{position:relative}
+@media(min-width:640px){.foundation-state[data-layout=flow] .foundation-cells{flex-wrap:nowrap;gap:16px}.foundation-state[data-layout=flow] .foundation-cell:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--fv-accent);font-weight:700}}

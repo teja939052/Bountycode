@@ -1,0 +1,1269 @@
+{
+  "schema": 1,
+  "source_blob": "b4bac635779aeeed73a014402083e2d9429624fb",
+  "source_batch": 225,
+  "family": "parametric:dag-topological-valid-order",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "A, B, C, D, E",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "A→C, B→C, C→D, D→E"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "A→C, B→C, C→D, D→E"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In A, B, C, D, E, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "A, B, C, D, E"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "B, C, D, E, F",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "B→D, C→D, D→E, E→F"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "B→D, C→D, D→E, E→F"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In B, C, D, E, F, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "B, C, D, E, F"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "C, D, E, F, G",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "C→E, D→E, E→F, F→G"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "C→E, D→E, E→F, F→G"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In C, D, E, F, G, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "C, D, E, F, G"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "D, E, F, G, H",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "D→F, E→F, F→G, G→H"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "D→F, E→F, F→G, G→H"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In D, E, F, G, H, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "D, E, F, G, H"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "E, F, G, H, I",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "E→G, F→G, G→H, H→I"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "E→G, F→G, G→H, H→I"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In E, F, G, H, I, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "E, F, G, H, I"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "F, G, H, I, J",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "F→H, G→H, H→I, I→J"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "F→H, G→H, H→I, I→J"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In F, G, H, I, J, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "F, G, H, I, J"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "G, H, I, J, K",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "G→I, H→I, I→J, J→K"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "G→I, H→I, I→J, J→K"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In G, H, I, J, K, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "G, H, I, J, K"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "H, I, J, K, L",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "H→J, I→J, J→K, K→L"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "H→J, I→J, J→K, K→L"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In H, I, J, K, L, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "H, I, J, K, L"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "I, J, K, L, M",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "I→K, J→K, K→L, L→M"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "I→K, J→K, K→L, L→M"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In I, J, K, L, M, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "I, J, K, L, M"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "J, K, L, M, N",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "J→L, K→L, L→M, M→N"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "J→L, K→L, L→M, M→N"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In J, K, L, M, N, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "J, K, L, M, N"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "K, L, M, N, O",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "K→M, L→M, M→N, N→O"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "K→M, L→M, M→N, N→O"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In K, L, M, N, O, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "K, L, M, N, O"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "L, M, N, O, P",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "L→N, M→N, N→O, O→P"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "L→N, M→N, N→O, O→P"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In L, M, N, O, P, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "L, M, N, O, P"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "M, N, O, P, Q",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "M→O, N→O, O→P, P→Q"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "M→O, N→O, O→P, P→Q"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In M, N, O, P, Q, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "M, N, O, P, Q"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "N, O, P, Q, R",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "N→P, O→P, P→Q, Q→R"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "N→P, O→P, P→Q, Q→R"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In N, O, P, Q, R, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "N, O, P, Q, R"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "O, P, Q, R, S",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "O→Q, P→Q, Q→R, R→S"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "O→Q, P→Q, Q→R, R→S"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In O, P, Q, R, S, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "O, P, Q, R, S"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "P, Q, R, S, T",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "P→R, Q→R, R→S, S→T"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "P→R, Q→R, R→S, S→T"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In P, Q, R, S, T, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "P, Q, R, S, T"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "Q, R, S, T, U",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "Q→S, R→S, S→T, T→U"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "Q→S, R→S, S→T, T→U"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In Q, R, S, T, U, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "Q, R, S, T, U"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "R, S, T, U, V",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "R→T, S→T, T→U, U→V"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "R→T, S→T, T→U, U→V"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In R, S, T, U, V, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "R, S, T, U, V"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "S, T, U, V, W",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "S→U, T→U, U→V, V→W"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "S→U, T→U, U→V, V→W"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In S, T, U, V, W, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "S, T, U, V, W"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "T, U, V, W, X",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "T→V, U→V, V→W, W→X"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "T→V, U→V, V→W, W→X"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In T, U, V, W, X, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "T, U, V, W, X"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "U, V, W, X, Y",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "U→W, V→W, W→X, X→Y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "U→W, V→W, W→X, X→Y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In U, V, W, X, Y, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "U, V, W, X, Y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "V, W, X, Y, Z",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "V→X, W→X, X→Y, Y→Z"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "V→X, W→X, X→Y, Y→Z"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In V, W, X, Y, Z, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "V, W, X, Y, Z"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "W, X, Y, Z, A",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "W→Y, X→Y, Y→Z, Z→A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "W→Y, X→Y, Y→Z, Z→A"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In W, X, Y, Z, A, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "W, X, Y, Z, A"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "X, Y, Z, A, B",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "X→Z, Y→Z, Z→A, A→B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "X→Z, Y→Z, Z→A, A→B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In X, Y, Z, A, B, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "X, Y, Z, A, B"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "Y, Z, A, B, C",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "Y→A, Z→A, A→B, B→C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "Y→A, Z→A, A→B, B→C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In Y, Z, A, B, C, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "Y, Z, A, B, C"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "Z, A, B, C, D",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "Z→B, A→B, B→C, C→D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "Z→B, A→B, B→C, C→D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In Z, A, B, C, D, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "Z, A, B, C, D"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "A, B, C, D, E",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "A→C, B→C, C→D, D→E, A→B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "A→C, B→C, C→D, D→E, A→B"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In A, B, C, D, E, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "A, B, C, D, E"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "B, C, D, E, F",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "B→D, C→D, D→E, E→F, B→C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "B→D, C→D, D→E, E→F, B→C"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In B, C, D, E, F, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "B, C, D, E, F"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "C, D, E, F, G",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "C→E, D→E, E→F, F→G, C→D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "C→E, D→E, E→F, F→G, C→D"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In C, D, E, F, G, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "C, D, E, F, G"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dag-topological-valid-order-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Validate prerequisite order",
+        "answer": "D, E, F, G, H",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "D→F, E→F, F→G, G→H, D→E"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Every directed edge must point from an earlier vertex to a later one.",
+            "cells": [
+              {
+                "label": "Edges",
+                "value": "D→F, E→F, F→G, G→H, D→E"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "In D, E, F, G, H, every prerequisite appears before its dependent. Each other option reverses at least one stated edge.",
+            "cells": [
+              {
+                "label": "Valid order",
+                "value": "D, E, F, G, H"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

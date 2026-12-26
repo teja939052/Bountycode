@@ -80,7 +80,8 @@ export const authApi = {
     return request("/api/v1/auth/forgot-password", {
       method: "POST",
       body: JSON.stringify({ email }),
-    });
+      skipAuthRefresh: true,
+    }, 0);
   },
 
   resetPassword(
@@ -92,7 +93,8 @@ export const authApi = {
     return request("/api/v1/auth/reset-password", {
       method: "POST",
       body: JSON.stringify({ email, token, new_password: newPassword }),
-    });
+      skipAuthRefresh: true,
+    }, 0);
   },
 
   onboardingStatus(): Promise<OnboardingStatus> {

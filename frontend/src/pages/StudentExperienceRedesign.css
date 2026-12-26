@@ -2,3 +2,20 @@
 .db-mobile-bottom{display:none}.db-shell .db-nav nav a.db-nav-current{background:#eaf4ec;color:#146b43}.db-shell .db-focus-badge{color:#146b43;background:#dceee0}.db-shell .db-focus h2,.db-shell .db-focus-copy p{color:#17231c}.db-shell .db-focus .db-primary{background:#146b43;color:white}.db-shell .db-progress-track>span{background:#146b43}.db-shell .db-content{min-width:0}@media(max-width:1023px){.db-mobile-bottom{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:35;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom);background:white;border-top:1px solid #dce7df}.db-mobile-bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;font-size:11px;color:#536257}.db-mobile-bottom a[aria-current=page]{font-weight:650;color:#146b43;background:#f3f8f3}.db-shell .db-content{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.db-shell .db-nav-open{z-index:50}}
 
 .db-shell .db-learning-session{grid-template-columns:minmax(0,1fr)}.db-shell .db-daily-companion{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.db-shell .db-secondary-details{margin:0;padding:16px;min-width:0}.db-shell .db-secondary-details>summary{padding:4px;list-style-position:inside}.db-shell .db-secondary-details[open]>summary{margin-bottom:12px}.db-shell .db-secondary-details .db-card{margin-top:12px}.db-shell .db-focus{min-height:180px}.db-shell .db-week-detail{overflow-wrap:anywhere}.db-shell .db-task-body{min-width:0;overflow-wrap:anywhere}.db-shell .db-inner>*{min-width:0}@media(max-width:900px){.db-shell .db-daily-companion{grid-template-columns:minmax(0,1fr)}}
+
+/* Connected Studio — dashboard hierarchy, real evidence and accessible motion. */
+.db-shell{--db-ink:#23342f;--db-muted:#52645c;--db-accent:#174d3b;--db-line:#dce2d7;background:#f8f8f3}
+.db-shell .db-nav,.db-shell .db-topbar{background:#fffefa}
+.db-brand-lockup{display:grid;gap:7px;min-width:0}.db-brand-lockup>small{margin:0 0 0 3px;color:#53665b;letter-spacing:.16em;font-size:9px;font-weight:750}
+.db-shell .db-inner{max-width:1320px;gap:22px}
+.db-shell .db-welcome{padding:8px 0 14px}
+.db-shell .db-welcome h1{font-family:Manrope,Inter,sans-serif;font-weight:760;letter-spacing:-.055em}
+.db-shell .db-welcome h1 span{color:#ad643c}
+.db-shell .db-focus{background:radial-gradient(ellipse at 96% 12%,#ead5bc88,transparent 48%),linear-gradient(120deg,#e9f0e7,#f5f5e9);border:1px solid #ccd9cb;border-radius:18px;box-shadow:0 6px 28px #23342f08}
+.db-shell .db-card,.db-shell .db-allocation-card{background:#fffefa;border-color:#dce2d7;border-radius:16px;box-shadow:0 4px 18px #23342f06}
+.db-shell .db-primary,.db-shell .db-focus .db-primary{background:#174d3b;border-color:#174d3b}.db-shell .db-primary:hover{background:#103a2d}
+.db-shell .db-nav nav a.db-nav-current{background:#e5eee5;color:#174d3b}.db-shell .db-progress-track>span{background:#174d3b}
+.db-shell .db-demo-link{background:#f1e7d8;color:#5c4534!important}
+.db-shell .db-secondary-details>summary{font-weight:750}
+.db-shell .db-task-next{background:#eaf1e7;border-radius:10px}
+@media(max-width:640px){.db-shell .db-inner{gap:15px}.db-shell .db-card,.db-shell .db-allocation-card{border-radius:12px}.db-shell .db-focus{border-radius:14px}}

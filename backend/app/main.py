@@ -417,6 +417,13 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             "form-action 'self';"
         )
         response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+        # All study responses are identity-bound, including budgets and evidence.
+        # Public CDN assets are served separately by Pages, never from this route.
+        path = request.url.path
+        if path == "/api/v1/study" or path.startswith("/api/v1/study/"):
+            response.headers["Cache-Control"] = "private, no-store"
+            response.headers["CDN-Cache-Control"] = "no-store"
+            response.headers["Cloudflare-CDN-Cache-Control"] = "no-store"
         return response
 
 

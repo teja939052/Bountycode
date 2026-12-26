@@ -6,7 +6,7 @@ from sqlalchemy import select
 from app.models.learning import LearningSession, RepairMission, Skill, QuestionEncounter
 from app.services.released_assessment import _lock_user, _seen
 from app.services.question_store import cognitive_protocol_items, get_grading_question
-from app.services.cognitive_protocol import PROTOCOL_VERSION, protocol_item, select_item, next_stage, diagnostic_state, reviewed_distractor
+from app.services.cognitive_protocol import PROTOCOL_VERSION, protocol_item, select_item, next_stage, diagnostic_state, reviewed_distractor, validate_history
 from app.services.cognitive_evidence import observed_families, record_exposure
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
@@ -28,10 +28,16 @@ async def _owned(session, uid, mission_id):
     return mission,skill,row
 
 def _history(row):
-    return list((row.step_results or {}).get("history",[])) if row else []
+    if row is None:
+        return []
+    results = row.step_results
+    return results.get("history", []) if isinstance(results, dict) else None
 
 def _dto(row,mission,skill,q=None):
     history=_history(row)
+    if not valid_repair_history(history):
+        return {"mission_id":str(mission.id),"skill_id":skill,"stage":"unavailable",
+                "verified":False,"history_count":0,"message":"Repair history requires reconciliation."}
     stage,_=next_stage(history)
     current=(row.simulation_states or {}).get("current") if row else None
     result={"mission_id":str(mission.id),"skill_id":skill,"stage":stage,
@@ -48,12 +54,35 @@ def _dto(row,mission,skill,q=None):
             "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]}
     return result
 
+def valid_repair_history(history):
+    # Persisted sessions from older versions may not have a complete evidence shape.
+    try:
+        return isinstance(history, list) and validate_history(history)
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError):
+        return False
+
+
+def current_snapshot_valid(current):
+    return (isinstance(current, dict) and all(isinstance(current.get(k), str) and current[k]
+            for k in ("item", "version", "encounter")) and isinstance(current.get("mapping"), dict))
+
+
+def current_stage_matches(history, mapping):
+    """Use the same stage contract for a resumed repair and planner visibility."""
+    if not isinstance(mapping, dict) or not valid_repair_history(history):
+        return False
+    role, target = next_stage(history)
+    return role in {"diagnostic", "intervention", "retest"} and mapping.get("role") == role and (target is None or mapping.get("discriminator") == target)
+
+
 async def _question(session,row,skill):
     current=(row.simulation_states or {}).get("current")
+    if not current_snapshot_valid(current) or not current_stage_matches(_history(row), current["mapping"]):
+        raise HTTPException(409,"Repair state requires reconciliation.")
     q=await get_grading_question(current["item"],session=session,version=current["version"],lock=True,
                                  allow_reserved=True,allow_protocol=True)
-    if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"]:
-        raise HTTPException(409,"The reviewed release changed; this repair remains open.")
+    if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"] or not current_stage_matches(_history(row), current["mapping"]):
+        raise HTTPException(409,"The reviewed release or repair stage changed; this repair remains open.")
     return q
 
 async def _preferred_discriminator(session,uid,mission_id,skill):
@@ -82,9 +111,17 @@ async def advance(session,uid,mission_id):
     mission,skill,row=await _owned(session,uid,mission_id)
     if mission.status not in {"open","in_progress"}:
         return _dto(row,mission,skill)
+    if row is None:
+        from app.services.released_assessment import targeted_repair_catalog, _sessions
+        active = any(not r.completed and r.simulation_states.get("repair_mission_id") == str(mission_id) for r in await _sessions(session, uid))
+        targeted = any(x["mission_id"] == str(mission_id) for x in await targeted_repair_catalog(session, uid))
+        if active or targeted:
+            raise HTTPException(409, "Resume the available repair follow-up from this mission")
     if row and (row.simulation_states or {}).get("current"):
         return _dto(row,mission,skill,await _question(session,row,skill))
     history=_history(row)
+    if not valid_repair_history(history):
+        raise HTTPException(409,"Repair evidence history requires reconciliation.")
     stage,_=next_stage(history)
     if stage in {"uncertain","complete"}:
         return _dto(row,mission,skill)
@@ -102,7 +139,7 @@ async def advance(session,uid,mission_id):
         return {**_dto(row,mission,skill),"stage":"unavailable","message":"Not enough reviewed, unused repair material. Your mission stays open."}
     q=await get_grading_question(q["id"],session=session,version=q["version"],lock=True,
                                  allow_reserved=True,allow_protocol=True)
-    if not q or q["skill_id"]!=skill or not protocol_item(q):
+    if not q or q["skill_id"]!=skill or not current_stage_matches(history, protocol_item(q)):
         raise HTTPException(409,"Repair release unavailable")
     if row is None:
         row=LearningSession(user_id=uid,lesson_id=PREFIX+str(mission.id),content_version=PROTOCOL_VERSION,
@@ -123,14 +160,16 @@ async def answer(session,uid,mission_id,operation_id,encounter_id,option_id,vers
     if row is None:
         raise HTTPException(404,"Repair session not found")
     history=_history(row)
+    if not valid_repair_history(history):
+        raise HTTPException(409,"Repair evidence history requires reconciliation.")
     for h in history:
         if h["operation_id"]==str(operation_id):
-            if (h["encounter"],h["option"],h["version"])!=(str(encounter_id),option_id,version):
+            if (h["encounter"],h.get("option"),h["version"])!=(str(encounter_id),option_id,version):
                 raise HTTPException(409,"Operation already used")
             # A replay must not submit or expose another question.
             return _dto(row,mission,skill)
     current=(row.simulation_states or {}).get("current")
-    if mission.status not in {"open","in_progress"} or not current or current["encounter"]!=str(encounter_id) or current["version"]!=version:
+    if mission.status not in {"open","in_progress"} or not current_snapshot_valid(current) or current["encounter"]!=str(encounter_id) or current["version"]!=version:
         raise HTTPException(409,"Reload the current repair step")
     q=await _question(session,row,skill)
     meta=current["mapping"]
@@ -193,14 +232,18 @@ async def available_repair_steps(session,uid):
         if row and row.completed:
             continue
         history=_history(row)
+        if not valid_repair_history(history):
+            continue
         stage,_=next_stage(history)
         if stage not in {"diagnostic","intervention","retest"} or len(history)>=32:
             continue
         current=(row.simulation_states or {}).get("current") if row else None
         if current:
+            if not current_snapshot_valid(current) or not current_stage_matches(history, current["mapping"]):
+                continue
             q=await get_grading_question(current["item"],session=session,version=current["version"],
                 allow_reserved=True,allow_protocol=True)
-            if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"]:
+            if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"] or not current_stage_matches(history, current["mapping"]):
                 continue
         else:
             if skill not in inventory:

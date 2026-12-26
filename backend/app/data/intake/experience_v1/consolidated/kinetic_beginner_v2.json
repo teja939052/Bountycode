@@ -608,7 +608,7 @@
     "srs_concept_tag": "coding.variables",
     "title": "Literal versus variable",
     "domain": "shared_programming",
-    "description": "A literal writes a concrete value directly in source code, such as 7 or \"hello\".",
+    "description": "A literal is a value written directly, like 7. A variable is a name you can use to read or change a value. Think of a labeled locker for a number.",
     "difficulty": "beginner",
     "est_minutes": 5,
     "xp_reward": 0,
@@ -618,11 +618,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Literal versus variable",
-      "Explain how naming a tax rate avoids repeating a magic number."
+      "Use two named prices 25 and 40. Write an expression for their total, identify the two literals and the three names."
     ],
     "concept_explanation": {
       "title": "Literal versus variable",
-      "text": "A literal writes a concrete value directly in source code, such as 7 or \"hello\". A variable is a named binding that lets later instructions refer to a value. The exact storage model varies by language, but reading and assigning names is a common mental model."
+      "text": "A literal is a value written directly, like 7. A variable is a name you can use to read or change a value. Think of a labeled locker for a number."
     },
     "worked_example": {
       "title": "Connect the rule to a concrete example",
@@ -650,24 +650,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.01.v1.check",
-        "question": "What value does total receive?",
+        "question": "points = 12; bonus = 4; total = points + bonus. Which token is a literal?",
         "options": [
-          "73",
-          "7",
-          "3",
-          "10"
+          "total",
+          "points",
+          "bonus",
+          "12"
         ],
         "correct_index": 3,
-        "explanation": "Read the values of score and bonus, then add them.",
+        "explanation": "12 is written directly. The other tokens are names.",
         "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "Read the values of score and bonus, then add them."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Explain how naming a tax rate avoids repeating a magic number."
+      "problem": "Use two named prices 25 and 40. Write an expression for their total, identify the two literals and the three names."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -683,7 +683,7 @@
     "srs_concept_tag": "coding.variables",
     "title": "Name versus value",
     "domain": "shared_programming",
-    "description": "A variable name is an identifier used to refer to a value or object.",
+    "description": "Two labels can hold the same number without being linked. Changing one integer variable does not change another.",
     "difficulty": "beginner",
     "est_minutes": 5,
     "xp_reward": 0,
@@ -693,11 +693,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Name versus value",
-      "Draw a state table for two separate counters that start with the same value."
+      "Start apples=2 and oranges=2. Add 4 to oranges, then 1 to apples. Trace both counters."
     ],
     "concept_explanation": {
       "title": "Name versus value",
-      "text": "A variable name is an identifier used to refer to a value or object. Names can differ even when values are equal; a name and its value are not interchangeable. The storage and binding semantics vary by language."
+      "text": "Two labels can hold the same number without being linked. Changing one integer variable does not change another."
     },
     "worked_example": {
       "title": "Connect the rule to a concrete example",
@@ -725,24 +725,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.02.v1.check",
-        "question": "Which is the identifier in score ← 10?",
+        "question": "red = 6; blue = 6; red = red + 3. What is blue?",
         "options": [
-          "10",
-          "←",
-          "score",
-          "Both score and 10"
+          "3",
+          "9",
+          "6",
+          "12"
         ],
         "correct_index": 2,
-        "explanation": "The identifier names the assignment target.",
+        "explanation": "Only red is assigned in the last line.",
         "hints": [
-          "Reconstruct the relevant rule from memory.",
-          "Check the operation and its boundary or representation."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Draw a state table for two separate counters that start with the same value."
+      "problem": "Start apples=2 and oranges=2. Add 4 to oranges, then 1 to apples. Trace both counters."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -758,7 +758,7 @@
     "srs_concept_tag": "coding.variables",
     "title": "Assignment direction",
     "domain": "shared_programming",
-    "description": "In this pseudocode notation, target ← expression means evaluate the expression and write its value to the named target.",
+    "description": "Read the value on the right of the arrow, then copy it into the name on the left. The source is not erased.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -768,11 +768,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Assignment direction",
-      "Explain why reversing the assignment direction changes the result."
+      "Start left=10 and right=4. Trace left ← right, then separately restart and trace right ← left."
     ],
     "concept_explanation": {
       "title": "Assignment direction",
-      "text": "In this pseudocode notation, target ← expression means evaluate the expression and write its value to the named target. Unlike a mathematical equation, it is directional. We read existing values before changing the target."
+      "text": "Read the value on the right of the arrow, then copy it into the name on the left. The source is not erased."
     },
     "worked_example": {
       "title": "Connect the rule to a concrete example",
@@ -800,24 +800,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.03.v1.check",
-        "question": "If a=4 and b=8, what happens after b ← a?",
+        "question": "p ← 3; q ← 11; q ← p. What are p and q?",
         "options": [
-          "a=8,b=8",
-          "a=4,b=4",
-          "a=8,b=4",
-          "a=4,b=8"
+          "p=11, q=11",
+          "p=3, q=3",
+          "p=3, q=11",
+          "p=11, q=3"
         ],
         "correct_index": 1,
-        "explanation": "Read a and assign that value to b.",
+        "explanation": "q receives the value of p; p stays 3.",
         "hints": [
-          "Reconstruct the relevant rule from memory.",
-          "Check the operation and its boundary or representation."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Explain why reversing the assignment direction changes the result."
+      "problem": "Start left=10 and right=4. Trace left ← right, then separately restart and trace right ← left."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -833,7 +833,7 @@
     "srs_concept_tag": "coding.variables",
     "title": "Reassignment",
     "domain": "shared_programming",
-    "description": "Assignment evaluates its right-hand expression using the current state, then changes the target binding or storage location.",
+    "description": "Imagine x as a labeled slot. Read its current number, calculate a new number, then replace the old one. The next line reads the updated number.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -843,11 +843,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Reassignment",
-      "Dry-run a balance that receives a deposit and then a withdrawal."
+      "Start with a balance of 20. Deposit 7, then withdraw 9. Record the balance after each operation."
     ],
     "concept_explanation": {
       "title": "Reassignment",
-      "text": "Assignment evaluates its right-hand expression using the current state, then changes the target binding or storage location. A later assignment can replace an earlier value. It is an operation in time, not an algebraic equation that must remain true forever."
+      "text": "Imagine x as a labeled slot. Read its current number, calculate a new number, then replace the old one. The next line reads the updated number."
     },
     "worked_example": {
       "title": "Connect the rule to a concrete example",
@@ -875,24 +875,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.04.v1.check",
-        "question": "What is x after all three assignments?",
+        "question": "balance = 10; balance = balance + 5; balance = balance - 4. What is the final balance?",
         "options": [
-          "18",
+          "11",
           "6",
-          "12",
-          "24"
+          "15",
+          "19"
         ],
         "correct_index": 0,
-        "explanation": "The final expression uses 6, not the original 4.",
+        "explanation": "10+5=15, then 15−4=11. Use the latest value.",
         "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "The final expression uses 6, not the original 4."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Dry-run a balance that receives a deposit and then a withdrawal."
+      "problem": "Start with a balance of 20. Deposit 7, then withdraw 9. Record the balance after each operation."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -908,7 +908,7 @@
     "srs_concept_tag": "coding.variables",
     "title": "Trace a sequence of assignments",
     "domain": "shared_programming",
-    "description": "A dry run records state after each executed instruction.",
+    "description": "Make a tiny table with one row per line. Read numbers from the latest row and update only the name on the left.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -918,11 +918,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Trace a sequence of assignments",
-      "Construct a trace table for a running total and a separate count."
+      "Start total=0 and count=0. Process 4, then 7. After each item add it to total and add one to count. Record all rows."
     ],
     "concept_explanation": {
       "title": "Trace a sequence of assignments",
-      "text": "A dry run records state after each executed instruction. Later expressions read the most recent state. Write one row per assignment to avoid mistakenly using the original values."
+      "text": "Make a tiny table with one row per line. Read numbers from the latest row and update only the name on the left."
     },
     "worked_example": {
       "title": "Connect the rule to a concrete example",
@@ -950,24 +950,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.05.v1.check",
-        "question": "What is the final y?",
+        "question": "x=3; y=x+4; x=y-2; y=x+y. What is y?",
         "options": [
-          "7",
           "5",
-          "4",
-          "9"
+          "10",
+          "7",
+          "12"
         ],
         "correct_index": 3,
-        "explanation": "The final expression adds current x=4 and y=5.",
+        "explanation": "y first becomes 7, x then becomes 5; 5+7=12.",
         "hints": [
-          "Reconstruct the relevant rule from memory.",
-          "Check the operation and its boundary or representation."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Construct a trace table for a running total and a separate count."
+      "problem": "Start total=0 and count=0. Process 4, then 7. After each item add it to total and add one to count. Record all rows."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -983,7 +983,7 @@
     "srs_concept_tag": "coding.variables",
     "title": "Swap with a temporary",
     "domain": "shared_programming",
-    "description": "To exchange two values using ordinary sequential assignment, save one value before overwriting it.",
+    "description": "Save the first value in a temporary slot, copy the second into the first, then copy the saved value into the second.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -993,11 +993,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Swap with a temporary",
-      "Use the same swap operation to explain one adjacent swap in bubble sort."
+      "Swap adjacent array values 9 and 2 using temp. Then trace the broken version a=b; b=a and identify which value disappeared."
     ],
     "concept_explanation": {
       "title": "Swap with a temporary",
-      "text": "To exchange two values using ordinary sequential assignment, save one value before overwriting it. The temporary variable preserves information that would otherwise be lost. Some languages support parallel assignment; the temporary technique illustrates the universal state transition."
+      "text": "Save the first value in a temporary slot, copy the second into the first, then copy the saved value into the second."
     },
     "worked_example": {
       "title": "Connect the rule to a concrete example",
@@ -1025,24 +1025,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.state.06.v1.check",
-        "question": "Why does a=b; b=a fail to swap distinct integers?",
+        "question": "a=12; b=4; temp=b; b=a; a=temp. What are a,b?",
         "options": [
-          "It reverses twice",
-          "It changes their types",
-          "It loses the original a before b is assigned",
-          "It always causes overflow"
+          "4,4",
+          "12,4",
+          "4,12",
+          "12,12"
         ],
         "correct_index": 2,
-        "explanation": "Both assignments end up using the original b.",
+        "explanation": "temp saved the original b, so the reversed-direction swap still preserves both values.",
         "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "Both assignments end up using the original b."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Use the same swap operation to explain one adjacent swap in bubble sort."
+      "problem": "Swap adjacent array values 9 and 2 using temp. Then trace the broken version a=b; b=a and identify which value disappeared."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -3308,7 +3308,7 @@
     "srs_concept_tag": "coding.conditions",
     "title": "Single if",
     "domain": "shared_programming",
-    "description": "A single if executes an action only when its condition is true.",
+    "description": "An if is a gate. If its rule is true, run the action. If false, skip the action and continue.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -3318,11 +3318,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Single if",
-      "Write a condition that applies a discount only to qualifying totals."
+      "Test a withdrawal of 30 with balances 29, 30 and 31. Record the final balance for each."
     ],
     "concept_explanation": {
       "title": "Single if",
-      "text": "A single if executes an action only when its condition is true. If the condition is false, execution skips the body and continues after it. This makes optional actions possible without repeating code."
+      "text": "An if is a gate. If its rule is true, run the action. If false, skip the action and continue."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -3350,24 +3350,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.branching.01.v1.check",
-        "question": "For balance=99, what remains?",
+        "question": "balance=45; if balance>=60: balance=balance-60. What balance is reported?",
         "options": [
-          "99",
-          "-1",
-          "100",
+          "45",
+          "-15",
+          "60",
           "0"
         ],
         "correct_index": 0,
-        "explanation": "99 does not meet the threshold; no subtraction occurs.",
+        "explanation": "The guard is false so the subtraction is skipped.",
         "hints": [
-          "Recall the branching rule before looking at choices.",
-          "Trace the relevant condition and its selected branch."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Write a condition that applies a discount only to qualifying totals."
+      "problem": "Test a withdrawal of 30 with balances 29, 30 and 31. Record the final balance for each."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -3383,7 +3383,7 @@
     "srs_concept_tag": "coding.conditions",
     "title": "if else",
     "domain": "shared_programming",
-    "description": "An if-else statement selects exactly one of two branches when evaluation succeeds.",
+    "description": "An if-else is a fork in the road: take exactly one path, then continue after both paths meet.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -3393,11 +3393,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "if else",
-      "Design an even/odd classification for integers."
+      "Set a pass threshold of 50. Trace outcomes for 49, 50 and 75."
     ],
     "concept_explanation": {
       "title": "if else",
-      "text": "An if-else statement selects exactly one of two branches when evaluation succeeds. Use it when two mutually exclusive outcomes cover every permitted input. After the selected branch, execution continues with common statements."
+      "text": "An if-else is a fork in the road: take exactly one path, then continue after both paths meet."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -3425,24 +3425,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.branching.02.v1.check",
-        "question": "How many branches run for a valid marks value?",
+        "question": "If temperature >= 30 set fan=on, else set fan=off. Temperature is 29. What is fan?",
         "options": [
-          "Two",
-          "Depends on marks",
-          "Zero always",
-          "One"
+          "unset",
+          "on",
+          "both",
+          "off"
         ],
         "correct_index": 3,
-        "explanation": "The construct selects exactly one of the two branches.",
+        "explanation": "29 is below the threshold so the else path runs.",
         "hints": [
-          "Recall the branching rule before looking at choices.",
-          "Trace the relevant condition and its selected branch."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Design an even/odd classification for integers."
+      "problem": "Set a pass threshold of 50. Trace outcomes for 49, 50 and 75."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -4133,7 +4133,7 @@
     "srs_concept_tag": "coding.loops",
     "title": "Why repetition",
     "domain": "shared_programming",
-    "description": "Repetition applies one rule to many inputs without duplicating instructions.",
+    "description": "A loop repeats one action for each item. Count the times the action actually runs.",
     "difficulty": "beginner",
     "est_minutes": 5,
     "xp_reward": 0,
@@ -4143,11 +4143,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Why repetition",
-      "Describe the repeated action and stopping rule for processing student marks."
+      "Trace one receipt per order for 3 orders, then for 0 orders."
     ],
     "concept_explanation": {
       "title": "Why repetition",
-      "text": "Repetition applies one rule to many inputs without duplicating instructions. The number of repetitions can depend on input. Identify the repeated action and the stopping rule before choosing syntax."
+      "text": "A loop repeats one action for each item. Count the times the action actually runs."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -4175,24 +4175,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.01.v1.check",
-        "question": "Why use a loop rather than six print statements?",
+        "question": "A receipt loop runs once per order. There are zero orders. How many receipts print?",
         "options": [
-          "No input needed",
-          "Handles varying order counts",
-          "Guarantees correct receipts",
-          "Always less RAM"
+          "1",
+          "0",
+          "2",
+          "unlimited"
         ],
         "correct_index": 1,
-        "explanation": "A loop can use an input-dependent bound.",
+        "explanation": "There are no input items, so the body has no visits.",
         "hints": [
-          "The number of iterations may vary.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Describe the repeated action and stopping rule for processing student marks."
+      "problem": "Trace one receipt per order for 3 orders, then for 0 orders."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -4283,7 +4283,7 @@
     "srs_concept_tag": "coding.for_loops",
     "title": "Count-controlled loop",
     "domain": "shared_programming",
-    "description": "A count-controlled loop repeats a known number of times.",
+    "description": "A zero-based loop over n items visits 0 through n−1. The end boundary n is excluded.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -4293,11 +4293,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Count-controlled loop",
-      "Print squares of integers 0 through n−1."
+      "Trace range(1), range(0), and range(5). Mark the excluded boundary."
     ],
     "concept_explanation": {
       "title": "Count-controlled loop",
-      "text": "A count-controlled loop repeats a known number of times. A half-open zero-based range from zero to n visits n positions when n is nonnegative. Python range(n) and a C-style loop with i<n express that convention."
+      "text": "A zero-based loop over n items visits 0 through n−1. The end boundary n is excluded."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -4325,24 +4325,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.03.v1.check",
-        "question": "Which C-style loop visits n zero-based indices for n>=0 (assume i is declared)?",
+        "question": "Python: for i in range(3): print(i). Which sequence prints?",
         "options": [
-          "for(i=n;i>=0;i++)",
-          "for(i=1;i<n;i++)",
-          "for(i=0;i<=n;i++)",
-          "for(i=0;i<n;i++)"
+          "3",
+          "1,2,3",
+          "0,1,2,3",
+          "0,1,2"
         ],
         "correct_index": 3,
-        "explanation": "The values are 0 through n−1.",
+        "explanation": "range(3) begins at 0 and excludes 3.",
         "hints": [
-          "The upper bound is excluded.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Print squares of integers 0 through n−1."
+      "problem": "Trace range(1), range(0), and range(5). Mark the excluded boundary."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -4358,7 +4358,7 @@
     "srs_concept_tag": "coding.while",
     "title": "While loop",
     "domain": "shared_programming",
-    "description": "A while loop repeats while its condition is true.",
+    "description": "A while loop checks its condition before each repeat, using the latest value.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -4368,11 +4368,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "While loop",
-      "Describe a while loop removing the final decimal digit repeatedly."
+      "Start x=15 and halve with floor division until x<=2. Record every test and update."
     ],
     "concept_explanation": {
       "title": "While loop",
-      "text": "A while loop repeats while its condition is true. It is useful when repetition depends on evolving state rather than a known count. Reevaluate the condition using the updated state each time."
+      "text": "A while loop checks its condition before each repeat, using the latest value."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -4400,24 +4400,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.04.v1.check",
-        "question": "What is x at termination?",
+        "question": "x=18; while x>4: x=x//2. What is the final x?",
         "options": [
-          "3",
-          "5",
           "2",
-          "0"
+          "9",
+          "4",
+          "18"
         ],
         "correct_index": 2,
-        "explanation": "Two satisfies the stopping condition.",
+        "explanation": "18 becomes 9, then 4. The next condition is false.",
         "hints": [
-          "Find the first value not greater than three.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Describe a while loop removing the final decimal digit repeatedly."
+      "problem": "Start x=15 and halve with floor division until x<=2. Record every test and update."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -4433,7 +4433,7 @@
     "srs_concept_tag": "coding.while",
     "title": "Loop condition before body",
     "domain": "shared_programming",
-    "description": "A pre-test loop checks its condition before the body.",
+    "description": "Check the rule first. If it is false at the beginning, the loop body never runs.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -4443,11 +4443,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Loop condition before body",
-      "Compare pre-test behavior for empty and nonempty collections."
+      "Compare starting x=0 and x=3 for while x>0: x=x-1. Count each body visit."
     ],
     "concept_explanation": {
       "title": "Loop condition before body",
-      "text": "A pre-test loop checks its condition before the body. An initially false condition produces zero iterations. This handles empty inputs and already-satisfied goals naturally."
+      "text": "Check the rule first. If it is false at the beginning, the loop body never runs."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -4475,24 +4475,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.05.v1.check",
-        "question": "What is final x?",
+        "question": "x=2; while x>3: x=x-1. What is x after the loop?",
         "options": [
           "1",
-          "0",
-          "Undefined",
-          "-1"
+          "2",
+          "3",
+          "0"
         ],
         "correct_index": 1,
-        "explanation": "No body ran; x remains zero.",
+        "explanation": "The first test is false, so no decrement occurs.",
         "hints": [
-          "Did the assignment execute?",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Compare pre-test behavior for empty and nonempty collections."
+      "problem": "Compare starting x=0 and x=3 for while x>0: x=x-1. Count each body visit."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -4958,7 +4958,7 @@
     "srs_concept_tag": "coding.loop_control",
     "title": "Break",
     "domain": "shared_programming",
-    "description": "Break exits the nearest enclosing loop.",
+    "description": "break stops the nearest loop immediately. Statements after break in that iteration and later iterations do not run.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -4968,11 +4968,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Break",
-      "Find a target's first occurrence and stop scanning."
+      "Trace a search through [9,3,4,3] that stops at the first 3. List visited items and printed items separately."
     ],
     "concept_explanation": {
       "title": "Break",
-      "text": "Break exits the nearest enclosing loop. Use it when a goal is reached early. In nested loops it does not automatically exit all surrounding loops."
+      "text": "break stops the nearest loop immediately. Statements after break in that iteration and later iterations do not run."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -5000,24 +5000,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.12.v1.check",
-        "question": "What does break in an inner loop normally exit?",
+        "question": "Read [2,5,8]. Stop before printing when x==5. What prints?",
         "options": [
-          "Both loops",
-          "Inner loop only",
-          "Program",
-          "Outer loop restarts"
+          "2,5",
+          "2",
+          "2,8",
+          "5,8"
         ],
         "correct_index": 1,
-        "explanation": "The outer loop can continue.",
+        "explanation": "2 prints; 5 triggers break before printing; 8 is never visited.",
         "hints": [
-          "Find the nearest enclosing loop.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Find a target's first occurrence and stop scanning."
+      "problem": "Trace a search through [9,3,4,3] that stops at the first 3. List visited items and printed items separately."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -5033,7 +5033,7 @@
     "srs_concept_tag": "coding.loop_control",
     "title": "Continue",
     "domain": "shared_programming",
-    "description": "Continue skips the rest of the current iteration and moves to the next iteration mechanism.",
+    "description": "continue skips the rest of the current iteration, not the entire loop.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -5043,11 +5043,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Continue",
-      "Write a scan that ignores invalid negative measurements."
+      "Trace [5,0,7,2] with continue on zero. List printed values and visits."
     ],
     "concept_explanation": {
       "title": "Continue",
-      "text": "Continue skips the rest of the current iteration and moves to the next iteration mechanism. Break instead exits. In while loops ensure continue does not bypass required updates."
+      "text": "continue skips the rest of the current iteration, not the entire loop."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -5075,24 +5075,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.13.v1.check",
-        "question": "What if continue skips the only update in a while loop?",
+        "question": "Read [2,3,4,5]. Skip even values with continue; print other values. What prints?",
         "options": [
-          "Possible nontermination",
-          "All values print twice",
-          "Always syntax error",
-          "Automatic update"
+          "3,5",
+          "3",
+          "2,4",
+          "2,3,4,5"
         ],
         "correct_index": 0,
-        "explanation": "Progress may be lost.",
+        "explanation": "Both even values skip printing, while the loop continues to each odd value.",
         "hints": [
-          "The next test may see unchanged state.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Write a scan that ignores invalid negative measurements."
+      "problem": "Trace [5,0,7,2] with continue on zero. List printed values and visits."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -5108,7 +5108,7 @@
     "srs_concept_tag": "coding.loops",
     "title": "Counter pattern",
     "domain": "shared_programming",
-    "description": "A counter records how many events satisfy a condition.",
+    "description": "A counter increases by one whenever an item passes a test. It does not add the item's value.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -5118,11 +5118,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Counter pattern",
-      "Write a function to count odd values without summing them."
+      "Count values at least 5 in [5,2,7,5]. Record count after every item."
     ],
     "concept_explanation": {
       "title": "Counter pattern",
-      "text": "A counter records how many events satisfy a condition. Initialize it once before the loop, then increment only for matching items. It is different from an accumulator that sums the actual values."
+      "text": "A counter increases by one whenever an item passes a test. It does not add the item's value."
     },
     "worked_example": {
       "title": "Connect the rule to a concrete example",
@@ -5150,24 +5150,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.14.v1.check",
-        "question": "What is the final count?",
+        "question": "Count values above 4 in [4,6,1,8,9]. What is count?",
         "options": [
           "4",
-          "16",
-          "2",
-          "22"
+          "23",
+          "3",
+          "2"
         ],
         "correct_index": 2,
-        "explanation": "There are exactly two qualifying values.",
+        "explanation": "6,8,9 match the strict comparison, giving three visits.",
         "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "There are exactly two qualifying values."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Write a function to count odd values without summing them."
+      "problem": "Count values at least 5 in [5,2,7,5]. Record count after every item."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -5183,7 +5183,7 @@
     "srs_concept_tag": "coding.loops",
     "title": "Accumulator pattern",
     "domain": "shared_programming",
-    "description": "An accumulator combines values across iterations.",
+    "description": "A running total starts at zero once. Each new item is added to the current total.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -5193,11 +5193,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Accumulator pattern",
-      "Adapt the accumulator to product, choosing its identity."
+      "Trace total after each of [6,-3,0,2]. Compare against resetting total inside the loop."
     ],
     "concept_explanation": {
       "title": "Accumulator pattern",
-      "text": "An accumulator combines values across iterations. A running sum starts with zero and adds each value. Its invariant is that it equals the sum of the processed prefix. Initialize outside the loop."
+      "text": "A running total starts at zero once. Each new item is added to the current total."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -5225,24 +5225,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.15.v1.check",
-        "question": "Why is resetting total inside every iteration wrong?",
+        "question": "total=0; add 5, then -2, then 4. What is total?",
         "options": [
-          "Sorts input",
-          "Changes addition to multiplication",
-          "Preserves all values",
-          "Discards previous accumulation"
+          "3",
+          "4",
+          "11",
+          "7"
         ],
         "correct_index": 3,
-        "explanation": "The accumulator must retain state.",
+        "explanation": "0+5=5, 5−2=3, 3+4=7.",
         "hints": [
-          "Each reset erases the previous sum.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Adapt the accumulator to product, choosing its identity."
+      "problem": "Trace total after each of [6,-3,0,2]. Compare against resetting total inside the loop."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -5258,7 +5258,7 @@
     "srs_concept_tag": "coding.loops",
     "title": "Minimum and maximum",
     "domain": "shared_programming",
-    "description": "Track an extremum of a nonempty sequence by initializing from an actual element and comparing later values.",
+    "description": "For a nonempty list, start best at its first actual value and replace it only when a larger value arrives.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -5268,11 +5268,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Minimum and maximum",
-      "Find minimum and maximum in one nonempty traversal."
+      "Trace best for [-8,-3,-5,-1]. Explain what would go wrong if best started at zero."
     ],
     "concept_explanation": {
       "title": "Minimum and maximum",
-      "text": "Track an extremum of a nonempty sequence by initializing from an actual element and comparing later values. Zero is unsafe as an initial maximum for all-negative inputs. Specify empty-input behavior separately."
+      "text": "For a nonempty list, start best at its first actual value and replace it only when a larger value arrives."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -5300,24 +5300,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.16.v1.check",
-        "question": "Why not initialize maximum to zero?",
+        "question": "Find the maximum of [-7,-4,-9]. What is best?",
         "options": [
-          "Prevents parsing",
-          "Zero always occurs",
-          "It may exceed every element",
-          "Loop becomes infinite"
+          "-7",
+          "0",
+          "-4",
+          "-9"
         ],
         "correct_index": 2,
-        "explanation": "Zero would be an invented maximum.",
+        "explanation": "-4 is greater than both other values. Zero is not in the list.",
         "hints": [
-          "Consider an all-negative sequence.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Find minimum and maximum in one nonempty traversal."
+      "problem": "Trace best for [-8,-3,-5,-1]. Explain what would go wrong if best started at zero."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -5333,7 +5333,7 @@
     "srs_concept_tag": "coding.while",
     "title": "Sentinel loops",
     "domain": "shared_programming",
-    "description": "A sentinel signals termination rather than ordinary data.",
+    "description": "A sentinel is a stop marker. Test for it before processing a reading.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -5343,11 +5343,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Sentinel loops",
-      "Specify a sentinel loop and end-of-input behavior."
+      "Sum [3,0,5,-1,9] until -1. Identify the exact stopping point."
     ],
     "concept_explanation": {
       "title": "Sentinel loops",
-      "text": "A sentinel signals termination rather than ordinary data. Choose a marker outside the valid input domain. Check the sentinel before processing; also handle end-of-input as required."
+      "text": "A sentinel is a stop marker. Test for it before processing a reading."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -5375,24 +5375,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.17.v1.check",
-        "question": "Why is zero a poor sentinel if zero is valid data?",
+        "question": "Read [0,4,-1,8], stop at -1, sum valid readings. What is the sum?",
         "options": [
-          "Cannot be stored",
-          "Confuses valid data with stopping",
-          "Always overflows",
-          "Cannot compare"
+          "3",
+          "4",
+          "12",
+          "0"
         ],
         "correct_index": 1,
-        "explanation": "A valid zero would end reading incorrectly.",
+        "explanation": "0 and 4 are valid; -1 stops before adding; 8 is not read.",
         "hints": [
-          "Marker and data must differ.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Specify a sentinel loop and end-of-input behavior."
+      "problem": "Sum [3,0,5,-1,9] until -1. Identify the exact stopping point."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -5633,7 +5633,7 @@
     "srs_concept_tag": "pseudocode.off_by_one_detection",
     "title": "Off-by-one repair",
     "domain": "shared_programming",
-    "description": "Off-by-one errors execute one iteration too many or few.",
+    "description": "An off-by-one bug visits too many or too few positions. A zero-based list of n items needs indices 0 through n−1.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -5643,11 +5643,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Off-by-one repair",
-      "Repair a C-style loop that accesses a[n]."
+      "Trace range(len(a)-1) and range(len(a)) for a=[7]. Repeat for an empty list."
     ],
     "concept_explanation": {
       "title": "Off-by-one repair",
-      "text": "Off-by-one errors execute one iteration too many or few. Compare the intended index interval with the actual condition. Test empty, singleton and final-index cases."
+      "text": "An off-by-one bug visits too many or too few positions. A zero-based list of n items needs indices 0 through n−1."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -5675,24 +5675,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.21.v1.check",
-        "question": "Which range visits every index?",
+        "question": "A list has 5 items. A loop uses range(4). How many items are missed?",
         "options": [
-          "range(len(a)+1)",
-          "range(1,len(a))",
-          "range(len(a))",
-          "range(len(a)-2)"
+          "4",
+          "0",
+          "1",
+          "5"
         ],
         "correct_index": 2,
-        "explanation": "This visits zero through length minus one.",
+        "explanation": "range(4) visits only 0 through 3; index 4 is skipped.",
         "hints": [
-          "Use length as excluded bound.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Repair a C-style loop that accesses a[n]."
+      "problem": "Trace range(len(a)-1) and range(len(a)) for a=[7]. Repeat for an empty list."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -5708,7 +5708,7 @@
     "srs_concept_tag": "pseudocode.dry_run_techniques",
     "title": "Trace tables",
     "domain": "shared_programming",
-    "description": "A trace table records variable values at consistent execution points.",
+    "description": "A trace table records the initial values and each update. The next line reads the most recent row.",
     "difficulty": "beginner",
     "est_minutes": 9,
     "xp_reward": 0,
@@ -5718,11 +5718,11 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Trace tables",
-      "Make a trace table with both counter and accumulator."
+      "Start total=0; for i=1,2,3,4 add i. Draw the initial row and one row per update."
     ],
     "concept_explanation": {
       "title": "Trace tables",
-      "text": "A trace table records variable values at consistent execution points. Include initial state and the final failed test when diagnosing boundaries. This exposes the algorithm state before running code."
+      "text": "A trace table records the initial values and each update. The next line reads the most recent row."
     },
     "worked_example": {
       "title": "Trace the mechanism",
@@ -5750,24 +5750,24 @@
     "assessment": [
       {
         "id": "kinetic.beginner.loops.22.v1.check",
-        "question": "Final total?",
+        "question": "total=0; for i from 2 through 4 inclusive: total=total+i. What is total?",
         "options": [
           "4",
+          "9",
           "6",
-          "10",
-          "3"
+          "10"
         ],
         "correct_index": 1,
-        "explanation": "3+3=6.",
+        "explanation": "Add 2, then 3, then 4: the running totals are 2,5,9.",
         "hints": [
-          "Add three to the preceding total.",
-          "Trace the initial state, condition, body and update in actual execution order."
+          "Trace the stated values one step at a time.",
+          "Check which instruction or condition actually changes the state."
         ]
       }
     ],
     "transfer_task": {
       "title": "Transfer to a new situation",
-      "problem": "Make a trace table with both counter and accumulator."
+      "problem": "Start total=0; for i=1,2,3,4 add i. Draw the initial row and one row per update."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"

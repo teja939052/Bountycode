@@ -1,0 +1,1989 @@
+{
+  "schema": 1,
+  "source_blob": "b59e0b9ae973d4e7778db702cbd639930d180397",
+  "source_batch": 231,
+  "family": "parametric:c-pointer-alias-update",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-param-c-pointer-alias-update-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "4 18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "y",
+                "value": "19"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "y",
+                "value": "19"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 2. Then p points to y, which decreases by 1. The two values are 4 and 18.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "y",
+                "value": "18"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "2 24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "y",
+                "value": "21"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "3"
+              },
+              {
+                "label": "y",
+                "value": "21"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 3. Then p points to x, which decreases by 1. The two values are 2 and 24.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "2"
+              },
+              {
+                "label": "y",
+                "value": "24"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "8 22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "y",
+                "value": "23"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "y",
+                "value": "23"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 4. Then p points to y, which decreases by 1. The two values are 8 and 22.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "y",
+                "value": "22"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "4 30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "y",
+                "value": "25"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "5"
+              },
+              {
+                "label": "y",
+                "value": "25"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 5. Then p points to x, which decreases by 1. The two values are 4 and 30.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "4"
+              },
+              {
+                "label": "y",
+                "value": "30"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "12 26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "y",
+                "value": "27"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "y",
+                "value": "27"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 6. Then p points to y, which decreases by 1. The two values are 12 and 26.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "y",
+                "value": "26"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "6 36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "y",
+                "value": "29"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "7"
+              },
+              {
+                "label": "y",
+                "value": "29"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 7. Then p points to x, which decreases by 1. The two values are 6 and 36.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "6"
+              },
+              {
+                "label": "y",
+                "value": "36"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "16 30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "y",
+                "value": "31"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "y",
+                "value": "31"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 8. Then p points to y, which decreases by 1. The two values are 16 and 30.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "y",
+                "value": "30"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "8 35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "y",
+                "value": "33"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "9"
+              },
+              {
+                "label": "y",
+                "value": "33"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 2. Then p points to x, which decreases by 1. The two values are 8 and 35.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "8"
+              },
+              {
+                "label": "y",
+                "value": "35"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "13 34",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "y",
+                "value": "35"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "y",
+                "value": "35"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 3. Then p points to y, which decreases by 1. The two values are 13 and 34.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "y",
+                "value": "34"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "10 41",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "y",
+                "value": "37"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "11"
+              },
+              {
+                "label": "y",
+                "value": "37"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 4. Then p points to x, which decreases by 1. The two values are 10 and 41.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "10"
+              },
+              {
+                "label": "y",
+                "value": "41"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "17 38",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "y",
+                "value": "39"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "y",
+                "value": "39"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 5. Then p points to y, which decreases by 1. The two values are 17 and 38.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "y",
+                "value": "38"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "12 47",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "y",
+                "value": "41"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "13"
+              },
+              {
+                "label": "y",
+                "value": "41"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 6. Then p points to x, which decreases by 1. The two values are 12 and 47.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "12"
+              },
+              {
+                "label": "y",
+                "value": "47"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "21 42",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "y",
+                "value": "43"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "y",
+                "value": "43"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 7. Then p points to y, which decreases by 1. The two values are 21 and 42.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "y",
+                "value": "42"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "14 53",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "y",
+                "value": "45"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "15"
+              },
+              {
+                "label": "y",
+                "value": "45"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 8. Then p points to x, which decreases by 1. The two values are 14 and 53.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "14"
+              },
+              {
+                "label": "y",
+                "value": "53"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "18 46",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "y",
+                "value": "47"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "y",
+                "value": "47"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 2. Then p points to y, which decreases by 1. The two values are 18 and 46.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "y",
+                "value": "46"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "16 52",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "y",
+                "value": "49"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "17"
+              },
+              {
+                "label": "y",
+                "value": "49"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 3. Then p points to x, which decreases by 1. The two values are 16 and 52.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "16"
+              },
+              {
+                "label": "y",
+                "value": "52"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "22 50",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "y",
+                "value": "51"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "y",
+                "value": "51"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 4. Then p points to y, which decreases by 1. The two values are 22 and 50.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "y",
+                "value": "50"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "18 58",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "y",
+                "value": "53"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "19"
+              },
+              {
+                "label": "y",
+                "value": "53"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 5. Then p points to x, which decreases by 1. The two values are 18 and 58.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "18"
+              },
+              {
+                "label": "y",
+                "value": "58"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "26 54",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "y",
+                "value": "55"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "y",
+                "value": "55"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 6. Then p points to y, which decreases by 1. The two values are 26 and 54.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "26"
+              },
+              {
+                "label": "y",
+                "value": "54"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "20 64",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "y",
+                "value": "57"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "21"
+              },
+              {
+                "label": "y",
+                "value": "57"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 7. Then p points to x, which decreases by 1. The two values are 20 and 64.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "20"
+              },
+              {
+                "label": "y",
+                "value": "64"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "30 58",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "y",
+                "value": "59"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "y",
+                "value": "59"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 8. Then p points to y, which decreases by 1. The two values are 30 and 58.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "30"
+              },
+              {
+                "label": "y",
+                "value": "58"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "22 63",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "23"
+              },
+              {
+                "label": "y",
+                "value": "61"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "23"
+              },
+              {
+                "label": "y",
+                "value": "61"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 2. Then p points to x, which decreases by 1. The two values are 22 and 63.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "22"
+              },
+              {
+                "label": "y",
+                "value": "63"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "27 62",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "24"
+              },
+              {
+                "label": "y",
+                "value": "63"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "24"
+              },
+              {
+                "label": "y",
+                "value": "63"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 3. Then p points to y, which decreases by 1. The two values are 27 and 62.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "27"
+              },
+              {
+                "label": "y",
+                "value": "62"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "24 69",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "25"
+              },
+              {
+                "label": "y",
+                "value": "65"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "25"
+              },
+              {
+                "label": "y",
+                "value": "65"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 4. Then p points to x, which decreases by 1. The two values are 24 and 69.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "24"
+              },
+              {
+                "label": "y",
+                "value": "69"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "31 66",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "26"
+              },
+              {
+                "label": "y",
+                "value": "67"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "26"
+              },
+              {
+                "label": "y",
+                "value": "67"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 5. Then p points to y, which decreases by 1. The two values are 31 and 66.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "31"
+              },
+              {
+                "label": "y",
+                "value": "66"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "26 75",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "27"
+              },
+              {
+                "label": "y",
+                "value": "69"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "27"
+              },
+              {
+                "label": "y",
+                "value": "69"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 6. Then p points to x, which decreases by 1. The two values are 26 and 75.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "26"
+              },
+              {
+                "label": "y",
+                "value": "75"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "35 70",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "28"
+              },
+              {
+                "label": "y",
+                "value": "71"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "28"
+              },
+              {
+                "label": "y",
+                "value": "71"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 7. Then p points to y, which decreases by 1. The two values are 35 and 70.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "35"
+              },
+              {
+                "label": "y",
+                "value": "70"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "28 81",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "29"
+              },
+              {
+                "label": "y",
+                "value": "73"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "29"
+              },
+              {
+                "label": "y",
+                "value": "73"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 8. Then p points to x, which decreases by 1. The two values are 28 and 81.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "28"
+              },
+              {
+                "label": "y",
+                "value": "81"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "32 74",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "30"
+              },
+              {
+                "label": "y",
+                "value": "75"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "30"
+              },
+              {
+                "label": "y",
+                "value": "75"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to x, which increases by 2. Then p points to y, which decreases by 1. The two values are 32 and 74.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "32"
+              },
+              {
+                "label": "y",
+                "value": "74"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-c-pointer-alias-update-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "C pointer alias and reassignment",
+        "answer": "30 80",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "x",
+                "value": "31"
+              },
+              {
+                "label": "y",
+                "value": "77"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Follow the pointed-to object before and after p is reassigned.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "31"
+              },
+              {
+                "label": "y",
+                "value": "77"
+              },
+              {
+                "label": "p",
+                "value": "&y"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "First p points to y, which increases by 3. Then p points to x, which decreases by 1. The two values are 30 and 80.",
+            "cells": [
+              {
+                "label": "x",
+                "value": "30"
+              },
+              {
+                "label": "y",
+                "value": "80"
+              },
+              {
+                "label": "p",
+                "value": "&x"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

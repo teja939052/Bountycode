@@ -12,6 +12,8 @@ WEIGHTS = {"easy": 0.75, "medium": 1.0, "hard": 1.5}
 def independent_summary(rows):
     """Rows must be ordered oldest first. Ignore unbound and assisted attempts."""
     distinct = {}
+    seen_questions, seen_families = set(), set()
+    unmapped = 0
     for row in rows:
         meta = row.attempt_metadata or {}
         if (row.evidence_type != "independent" or meta.get("server_graded") is not True
@@ -19,7 +21,25 @@ def independent_summary(rows):
                 or not row.assessment_session_id or row.attempt_number != 1
                 or not row.question_id or type(row.passed) is not bool):
             continue
-        distinct.setdefault(row.question_id, row)
+        if row.question_id in seen_questions:
+            continue
+        seen_questions.add(row.question_id)
+        # New attempts carry the exact server-resolved mapping snapshot.
+        # Existing structured context checks also carry reviewed family identity.
+        mapping = meta.get("cognitive_mapping_snapshot")
+        if not isinstance(mapping, dict):
+            mapping = meta.get("cognitive_check")
+        family = mapping.get("family") if isinstance(mapping, dict) else None
+        version = mapping.get("mapping_version") if isinstance(mapping, dict) else None
+        if isinstance(family, str) and family.strip() and isinstance(version, str) and version.strip():
+            if family in seen_families:
+                continue
+            seen_families.add(family)
+        else:
+            # Legacy unmapped independent questions retain their existing
+            # per-item treatment; they do not establish reviewed family coverage.
+            unmapped += 1
+        distinct[row.question_id] = row
     correct = sum(r.passed for r in distinct.values())
     weighted = sum(WEIGHTS.get((r.attempt_metadata or {}).get("difficulty"), 1.0)
                    for r in distinct.values() if r.passed)
@@ -48,7 +68,9 @@ def independent_summary(rows):
     transfer = len(transfer_contexts)
     delayed = len(retention_milestones)
     n = len(distinct)
-    return {"distinct_questions": n, "correct": correct, "weighted": weighted,
+    return {"distinct_questions": n, "distinct_question_ids": len(seen_questions),
+            "mapped_families": len(seen_families), "unmapped_evidence": unmapped,
+            "correct": correct, "weighted": weighted,
             "transfer": transfer, "delayed": delayed,
             "level": mastery(n, n, correct, weighted, transfer, delayed),
             "score": round(10 * correct / n) if n else 0,

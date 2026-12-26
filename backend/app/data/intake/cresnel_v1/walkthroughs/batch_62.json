@@ -1,0 +1,1209 @@
+{
+  "schema": 1,
+  "source_blob": "2ad9a461addee57b41b4d26600edacbb87873126",
+  "source_batch": 62,
+  "family": "parametric:transaction-rollback",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-transaction-rollback-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "100",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "100"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "100"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "100"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "117",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "117"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "138"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "117"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "138"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "117"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "117"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "134",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "134"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "156"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "134"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "156"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "134"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "134"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "151",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "151"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "174"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "151"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "174"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "151"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "151"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "168",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "168"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "192"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "168"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "192"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "168"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "168"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "185",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "185"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "185"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "185"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "185"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "202",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "202"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "228"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "202"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "228"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "202"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "202"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "219",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "219"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "246"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "219"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "246"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "219"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "219"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "236",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "236"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "264"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "236"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "264"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "236"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "236"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "253",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "253"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "282"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "253"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "282"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "253"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "253"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "270",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "270"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "300"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "270"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "300"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "270"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "270"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "287",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "287"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "318"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "287"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "318"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "287"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "287"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "304",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "304"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "336"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "304"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "336"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "304"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "304"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "321",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "321"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "354"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "321"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "354"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "321"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "321"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "338",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "338"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "372"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "338"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "372"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "338"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "338"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "355",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "355"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "390"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "355"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "390"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "355"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "355"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "372",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "372"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "408"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "372"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "408"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "372"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "372"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "389",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "389"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "426"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "389"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "426"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "389"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "389"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "406",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "406"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "444"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "406"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "444"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "406"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "406"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-transaction-rollback-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through transaction rollback",
+        "answer": "423",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Committed",
+                "value": "423"
+              },
+              {
+                "label": "Uncommitted",
+                "value": "462"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The transaction changes its working balance without committing.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "423"
+              },
+              {
+                "label": "transactionBalance",
+                "value": "462"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "ROLLBACK discards the uncommitted change.",
+            "cells": [
+              {
+                "label": "committed",
+                "value": "423"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Edge case to remember: Rollback cannot undo an already committed transaction in this model.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "423"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

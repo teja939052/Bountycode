@@ -1,0 +1,3009 @@
+{
+  "schema": 1,
+  "source_blob": "8354dac03856d30c629ac96769f38f02612817d5",
+  "source_batch": 81,
+  "family": "parametric:heap-second-minimum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-heap-second-minimum-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "8, 3, 6, 3, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "8"
+              },
+              {
+                "label": "heap",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "3"
+              },
+              {
+                "label": "heap",
+                "value": "3, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "6"
+              },
+              {
+                "label": "heap",
+                "value": "3, 8, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "3"
+              },
+              {
+                "label": "heap",
+                "value": "3, 3, 6, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "10"
+              },
+              {
+                "label": "heap",
+                "value": "3, 3, 6, 8, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "3"
+              },
+              {
+                "label": "heap",
+                "value": "3, 8, 6, 10"
+              },
+              {
+                "label": "extracted",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "3"
+              },
+              {
+                "label": "heap",
+                "value": "6, 8, 10"
+              },
+              {
+                "label": "extracted",
+                "value": "3, 3"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "9, 4, 7, 5, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "9"
+              },
+              {
+                "label": "heap",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "4"
+              },
+              {
+                "label": "heap",
+                "value": "4, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "7"
+              },
+              {
+                "label": "heap",
+                "value": "4, 9, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "5"
+              },
+              {
+                "label": "heap",
+                "value": "4, 5, 7, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "11"
+              },
+              {
+                "label": "heap",
+                "value": "4, 5, 7, 9, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "4"
+              },
+              {
+                "label": "heap",
+                "value": "5, 9, 7, 11"
+              },
+              {
+                "label": "extracted",
+                "value": "4"
+              },
+              {
+                "label": "sum",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "5"
+              },
+              {
+                "label": "heap",
+                "value": "7, 9, 11"
+              },
+              {
+                "label": "extracted",
+                "value": "4, 5"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "10, 5, 8, 7, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "10"
+              },
+              {
+                "label": "heap",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "5"
+              },
+              {
+                "label": "heap",
+                "value": "5, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "8"
+              },
+              {
+                "label": "heap",
+                "value": "5, 10, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "7"
+              },
+              {
+                "label": "heap",
+                "value": "5, 7, 8, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "12"
+              },
+              {
+                "label": "heap",
+                "value": "5, 7, 8, 10, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "5"
+              },
+              {
+                "label": "heap",
+                "value": "7, 10, 8, 12"
+              },
+              {
+                "label": "extracted",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "7"
+              },
+              {
+                "label": "heap",
+                "value": "8, 10, 12"
+              },
+              {
+                "label": "extracted",
+                "value": "5, 7"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "11, 6, 9, 6, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "11"
+              },
+              {
+                "label": "heap",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "6"
+              },
+              {
+                "label": "heap",
+                "value": "6, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "9"
+              },
+              {
+                "label": "heap",
+                "value": "6, 11, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "6"
+              },
+              {
+                "label": "heap",
+                "value": "6, 6, 9, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "13"
+              },
+              {
+                "label": "heap",
+                "value": "6, 6, 9, 11, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "6"
+              },
+              {
+                "label": "heap",
+                "value": "6, 11, 9, 13"
+              },
+              {
+                "label": "extracted",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "6"
+              },
+              {
+                "label": "heap",
+                "value": "9, 11, 13"
+              },
+              {
+                "label": "extracted",
+                "value": "6, 6"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "12, 7, 10, 8, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "12"
+              },
+              {
+                "label": "heap",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "7"
+              },
+              {
+                "label": "heap",
+                "value": "7, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "10"
+              },
+              {
+                "label": "heap",
+                "value": "7, 12, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "8"
+              },
+              {
+                "label": "heap",
+                "value": "7, 8, 10, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "14"
+              },
+              {
+                "label": "heap",
+                "value": "7, 8, 10, 12, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "7"
+              },
+              {
+                "label": "heap",
+                "value": "8, 12, 10, 14"
+              },
+              {
+                "label": "extracted",
+                "value": "7"
+              },
+              {
+                "label": "sum",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "8"
+              },
+              {
+                "label": "heap",
+                "value": "10, 12, 14"
+              },
+              {
+                "label": "extracted",
+                "value": "7, 8"
+              },
+              {
+                "label": "sum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "13, 8, 11, 10, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "13"
+              },
+              {
+                "label": "heap",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "8"
+              },
+              {
+                "label": "heap",
+                "value": "8, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "11"
+              },
+              {
+                "label": "heap",
+                "value": "8, 13, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "10"
+              },
+              {
+                "label": "heap",
+                "value": "8, 10, 11, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "15"
+              },
+              {
+                "label": "heap",
+                "value": "8, 10, 11, 13, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "8"
+              },
+              {
+                "label": "heap",
+                "value": "10, 13, 11, 15"
+              },
+              {
+                "label": "extracted",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "10"
+              },
+              {
+                "label": "heap",
+                "value": "11, 13, 15"
+              },
+              {
+                "label": "extracted",
+                "value": "8, 10"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "14, 9, 12, 9, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "14"
+              },
+              {
+                "label": "heap",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "9"
+              },
+              {
+                "label": "heap",
+                "value": "9, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "12"
+              },
+              {
+                "label": "heap",
+                "value": "9, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "9"
+              },
+              {
+                "label": "heap",
+                "value": "9, 9, 12, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "16"
+              },
+              {
+                "label": "heap",
+                "value": "9, 9, 12, 14, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "9"
+              },
+              {
+                "label": "heap",
+                "value": "9, 14, 12, 16"
+              },
+              {
+                "label": "extracted",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "9"
+              },
+              {
+                "label": "heap",
+                "value": "12, 14, 16"
+              },
+              {
+                "label": "extracted",
+                "value": "9, 9"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "15, 10, 13, 11, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "15"
+              },
+              {
+                "label": "heap",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "10"
+              },
+              {
+                "label": "heap",
+                "value": "10, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "13"
+              },
+              {
+                "label": "heap",
+                "value": "10, 15, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "11"
+              },
+              {
+                "label": "heap",
+                "value": "10, 11, 13, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "17"
+              },
+              {
+                "label": "heap",
+                "value": "10, 11, 13, 15, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "10"
+              },
+              {
+                "label": "heap",
+                "value": "11, 15, 13, 17"
+              },
+              {
+                "label": "extracted",
+                "value": "10"
+              },
+              {
+                "label": "sum",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "11"
+              },
+              {
+                "label": "heap",
+                "value": "13, 15, 17"
+              },
+              {
+                "label": "extracted",
+                "value": "10, 11"
+              },
+              {
+                "label": "sum",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "16, 11, 14, 13, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "16"
+              },
+              {
+                "label": "heap",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "11"
+              },
+              {
+                "label": "heap",
+                "value": "11, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "14"
+              },
+              {
+                "label": "heap",
+                "value": "11, 16, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "13"
+              },
+              {
+                "label": "heap",
+                "value": "11, 13, 14, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "18"
+              },
+              {
+                "label": "heap",
+                "value": "11, 13, 14, 16, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "11"
+              },
+              {
+                "label": "heap",
+                "value": "13, 16, 14, 18"
+              },
+              {
+                "label": "extracted",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "13"
+              },
+              {
+                "label": "heap",
+                "value": "14, 16, 18"
+              },
+              {
+                "label": "extracted",
+                "value": "11, 13"
+              },
+              {
+                "label": "sum",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "17, 12, 15, 12, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "17"
+              },
+              {
+                "label": "heap",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "12"
+              },
+              {
+                "label": "heap",
+                "value": "12, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "15"
+              },
+              {
+                "label": "heap",
+                "value": "12, 17, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "12"
+              },
+              {
+                "label": "heap",
+                "value": "12, 12, 15, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "19"
+              },
+              {
+                "label": "heap",
+                "value": "12, 12, 15, 17, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "12"
+              },
+              {
+                "label": "heap",
+                "value": "12, 17, 15, 19"
+              },
+              {
+                "label": "extracted",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "12"
+              },
+              {
+                "label": "heap",
+                "value": "15, 17, 19"
+              },
+              {
+                "label": "extracted",
+                "value": "12, 12"
+              },
+              {
+                "label": "sum",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "18, 13, 16, 14, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "18"
+              },
+              {
+                "label": "heap",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "13"
+              },
+              {
+                "label": "heap",
+                "value": "13, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "16"
+              },
+              {
+                "label": "heap",
+                "value": "13, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "14"
+              },
+              {
+                "label": "heap",
+                "value": "13, 14, 16, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "20"
+              },
+              {
+                "label": "heap",
+                "value": "13, 14, 16, 18, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "13"
+              },
+              {
+                "label": "heap",
+                "value": "14, 18, 16, 20"
+              },
+              {
+                "label": "extracted",
+                "value": "13"
+              },
+              {
+                "label": "sum",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "14"
+              },
+              {
+                "label": "heap",
+                "value": "16, 18, 20"
+              },
+              {
+                "label": "extracted",
+                "value": "13, 14"
+              },
+              {
+                "label": "sum",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "19, 14, 17, 16, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "19"
+              },
+              {
+                "label": "heap",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "14"
+              },
+              {
+                "label": "heap",
+                "value": "14, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "17"
+              },
+              {
+                "label": "heap",
+                "value": "14, 19, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "16"
+              },
+              {
+                "label": "heap",
+                "value": "14, 16, 17, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "21"
+              },
+              {
+                "label": "heap",
+                "value": "14, 16, 17, 19, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "14"
+              },
+              {
+                "label": "heap",
+                "value": "16, 19, 17, 21"
+              },
+              {
+                "label": "extracted",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "16"
+              },
+              {
+                "label": "heap",
+                "value": "17, 19, 21"
+              },
+              {
+                "label": "extracted",
+                "value": "14, 16"
+              },
+              {
+                "label": "sum",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "20, 15, 18, 15, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "20"
+              },
+              {
+                "label": "heap",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "15"
+              },
+              {
+                "label": "heap",
+                "value": "15, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "18"
+              },
+              {
+                "label": "heap",
+                "value": "15, 20, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "15"
+              },
+              {
+                "label": "heap",
+                "value": "15, 15, 18, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "22"
+              },
+              {
+                "label": "heap",
+                "value": "15, 15, 18, 20, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "15"
+              },
+              {
+                "label": "heap",
+                "value": "15, 20, 18, 22"
+              },
+              {
+                "label": "extracted",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "15"
+              },
+              {
+                "label": "heap",
+                "value": "18, 20, 22"
+              },
+              {
+                "label": "extracted",
+                "value": "15, 15"
+              },
+              {
+                "label": "sum",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "21, 16, 19, 17, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "21"
+              },
+              {
+                "label": "heap",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "16"
+              },
+              {
+                "label": "heap",
+                "value": "16, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "19"
+              },
+              {
+                "label": "heap",
+                "value": "16, 21, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "17"
+              },
+              {
+                "label": "heap",
+                "value": "16, 17, 19, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "23"
+              },
+              {
+                "label": "heap",
+                "value": "16, 17, 19, 21, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "16"
+              },
+              {
+                "label": "heap",
+                "value": "17, 21, 19, 23"
+              },
+              {
+                "label": "extracted",
+                "value": "16"
+              },
+              {
+                "label": "sum",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "17"
+              },
+              {
+                "label": "heap",
+                "value": "19, 21, 23"
+              },
+              {
+                "label": "extracted",
+                "value": "16, 17"
+              },
+              {
+                "label": "sum",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "22, 17, 20, 19, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "22"
+              },
+              {
+                "label": "heap",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "17"
+              },
+              {
+                "label": "heap",
+                "value": "17, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "20"
+              },
+              {
+                "label": "heap",
+                "value": "17, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "19"
+              },
+              {
+                "label": "heap",
+                "value": "17, 19, 20, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "24"
+              },
+              {
+                "label": "heap",
+                "value": "17, 19, 20, 22, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "17"
+              },
+              {
+                "label": "heap",
+                "value": "19, 22, 20, 24"
+              },
+              {
+                "label": "extracted",
+                "value": "17"
+              },
+              {
+                "label": "sum",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "19"
+              },
+              {
+                "label": "heap",
+                "value": "20, 22, 24"
+              },
+              {
+                "label": "extracted",
+                "value": "17, 19"
+              },
+              {
+                "label": "sum",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "23, 18, 21, 18, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "23"
+              },
+              {
+                "label": "heap",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "18"
+              },
+              {
+                "label": "heap",
+                "value": "18, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "21"
+              },
+              {
+                "label": "heap",
+                "value": "18, 23, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "18"
+              },
+              {
+                "label": "heap",
+                "value": "18, 18, 21, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "25"
+              },
+              {
+                "label": "heap",
+                "value": "18, 18, 21, 23, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "18"
+              },
+              {
+                "label": "heap",
+                "value": "18, 23, 21, 25"
+              },
+              {
+                "label": "extracted",
+                "value": "18"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "18"
+              },
+              {
+                "label": "heap",
+                "value": "21, 23, 25"
+              },
+              {
+                "label": "extracted",
+                "value": "18, 18"
+              },
+              {
+                "label": "sum",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "24, 19, 22, 20, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "24"
+              },
+              {
+                "label": "heap",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "19"
+              },
+              {
+                "label": "heap",
+                "value": "19, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "22"
+              },
+              {
+                "label": "heap",
+                "value": "19, 24, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "20"
+              },
+              {
+                "label": "heap",
+                "value": "19, 20, 22, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "26"
+              },
+              {
+                "label": "heap",
+                "value": "19, 20, 22, 24, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "19"
+              },
+              {
+                "label": "heap",
+                "value": "20, 24, 22, 26"
+              },
+              {
+                "label": "extracted",
+                "value": "19"
+              },
+              {
+                "label": "sum",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "20"
+              },
+              {
+                "label": "heap",
+                "value": "22, 24, 26"
+              },
+              {
+                "label": "extracted",
+                "value": "19, 20"
+              },
+              {
+                "label": "sum",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "25, 20, 23, 22, 27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "25"
+              },
+              {
+                "label": "heap",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "20"
+              },
+              {
+                "label": "heap",
+                "value": "20, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "23"
+              },
+              {
+                "label": "heap",
+                "value": "20, 25, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "22"
+              },
+              {
+                "label": "heap",
+                "value": "20, 22, 23, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "27"
+              },
+              {
+                "label": "heap",
+                "value": "20, 22, 23, 25, 27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "20"
+              },
+              {
+                "label": "heap",
+                "value": "22, 25, 23, 27"
+              },
+              {
+                "label": "extracted",
+                "value": "20"
+              },
+              {
+                "label": "sum",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "22"
+              },
+              {
+                "label": "heap",
+                "value": "23, 25, 27"
+              },
+              {
+                "label": "extracted",
+                "value": "20, 22"
+              },
+              {
+                "label": "sum",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "26, 21, 24, 21, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "26"
+              },
+              {
+                "label": "heap",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "21"
+              },
+              {
+                "label": "heap",
+                "value": "21, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "24"
+              },
+              {
+                "label": "heap",
+                "value": "21, 26, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "21"
+              },
+              {
+                "label": "heap",
+                "value": "21, 21, 24, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "28"
+              },
+              {
+                "label": "heap",
+                "value": "21, 21, 24, 26, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "21"
+              },
+              {
+                "label": "heap",
+                "value": "21, 26, 24, 28"
+              },
+              {
+                "label": "extracted",
+                "value": "21"
+              },
+              {
+                "label": "sum",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "21"
+              },
+              {
+                "label": "heap",
+                "value": "24, 26, 28"
+              },
+              {
+                "label": "extracted",
+                "value": "21, 21"
+              },
+              {
+                "label": "sum",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-heap-second-minimum-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through heap second minimum",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Inserted",
+                "value": "27, 22, 25, 23, 29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "27"
+              },
+              {
+                "label": "heap",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "22"
+              },
+              {
+                "label": "heap",
+                "value": "22, 27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "25"
+              },
+              {
+                "label": "heap",
+                "value": "22, 27, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "23"
+              },
+              {
+                "label": "heap",
+                "value": "22, 23, 25, 27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Insert and sift upward to restore heap order.",
+            "cells": [
+              {
+                "label": "inserted",
+                "value": "29"
+              },
+              {
+                "label": "heap",
+                "value": "22, 23, 25, 27, 29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "22"
+              },
+              {
+                "label": "heap",
+                "value": "23, 27, 25, 29"
+              },
+              {
+                "label": "extracted",
+                "value": "22"
+              },
+              {
+                "label": "sum",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extract the root and restore heap order by sifting down.",
+            "cells": [
+              {
+                "label": "removed",
+                "value": "23"
+              },
+              {
+                "label": "heap",
+                "value": "25, 27, 29"
+              },
+              {
+                "label": "extracted",
+                "value": "22, 23"
+              },
+              {
+                "label": "sum",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: Duplicates remain separate heap entries; require enough items for the requested extractions.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n log n + k log n)",
+          "space": "O(n)",
+          "assumptions": "Repeated insertion build; bottom-up heapify can reduce build to O(n)."
+        }
+      }
+    }
+  ]
+}

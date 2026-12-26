@@ -1,0 +1,4869 @@
+{
+  "schema": 1,
+  "source_blob": "a89aa2426643b461140d88ca82b268d0ccf9f3e0",
+  "source_batch": 145,
+  "family": "parametric:string-common-prefix-length",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-string-common-prefix-length-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "abc, abd, ace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aabc, aabd, aace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaabc, aaabd, aaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaabc, aaaabd, aaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaabc, aaaaabd, aaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaabc, aaaaaabd, aaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaabc, aaaaaaabd, aaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaabc, aaaaaaaabd, aaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaabc, aaaaaaaaabd, aaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaabc, aaaaaaaaaabd, aaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaabc, aaaaaaaaaaabd, aaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaaabc, aaaaaaaaaaaabd, aaaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaaaabc, aaaaaaaaaaaaabd, aaaaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaaaaabc, aaaaaaaaaaaaaabd, aaaaaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaaaaaabc, aaaaaaaaaaaaaaabd, aaaaaaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaaaaaaabc, aaaaaaaaaaaaaaaabd, aaaaaaaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaaaaaaaabc, aaaaaaaaaaaaaaaaabd, aaaaaaaaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaaaaaaaaabc, aaaaaaaaaaaaaaaaaabd, aaaaaaaaaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaaaaaaaaaabc, aaaaaaaaaaaaaaaaaaabd, aaaaaaaaaaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "19"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-string-common-prefix-length-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through string common prefix length",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Words",
+                "value": "aaaaaaaaaaaaaaaaaaaabc, aaaaaaaaaaaaaaaaaaaabd, aaaaaaaaaaaaaaaaaaaace"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "0"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "1"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "2"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "3"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "4"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "5"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "6"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "7"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "8"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "9"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "10"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "11"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "12"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "13"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "14"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "15"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "16"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "17"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "18"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "All words match at this character.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "19"
+              },
+              {
+                "label": "char",
+                "value": "a"
+              },
+              {
+                "label": "prefix",
+                "value": "aaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Stop at the first mismatch or end of a word.",
+            "cells": [
+              {
+                "label": "index",
+                "value": "20"
+              },
+              {
+                "label": "characters",
+                "value": "b, b, c"
+              },
+              {
+                "label": "length",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: An empty word forces a zero-length common prefix.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(mL)",
+          "space": "O(1)",
+          "assumptions": "m words and prefix length L; input excluded."
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """Per-domain import orchestration.
 
 Each domain import function coordinates:
-1. Read from MongoDB source (MongoReader)
+1. Read from MongoDB source (ExportReader)
 2. Transform (transformers module)
 3. Map legacy IDs → PostgreSQL UUIDs (UserIdentityMap)
 4. Write to PostgreSQL (writer module)
@@ -16,7 +16,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.scripts.migration.checkpoint import mark_completed, mark_in_progress, load
-from app.scripts.migration.reader import MongoReader
+from app.scripts.migration.reader import ExportReader
 from app.scripts.migration.transformers import TRANSFORMERS
 from app.scripts.migration.types import ImportResult, ImportStatus
 from app.scripts.migration.writer import PostgresWriter, UserWriter, WRITERS
@@ -94,7 +94,7 @@ DOMAIN_WRITERS = {
 async def import_domain(
     domain: str,
     session: AsyncSession,
-    reader: MongoReader,
+    reader: ExportReader,
     writer_cls: type[PostgresWriter],
     batch_size: int = 100,
     dry_run: bool = False,
@@ -217,7 +217,7 @@ async def import_domain(
 
 async def import_identity(
     session: AsyncSession,
-    reader: MongoReader,
+    reader: ExportReader,
     batch_size: int = 100,
     dry_run: bool = False,
 ) -> ImportResult:

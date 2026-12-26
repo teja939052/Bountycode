@@ -678,9 +678,9 @@ export default function Landing() {
                 className="mt-8 font-display text-[4rem] font-black leading-[1.02] tracking-tight sm:text-6xl md:text-7xl md:leading-[1] xl:text-[6rem]"
                 style={{ color: INK }}
               >
-                <span className="hero-gradient-text">From your first line</span>
+                <span className="hero-gradient-text">From your first line of code</span>
                 <br />
-                <span className="hero-gradient-text">to your first offer.</span>
+                <span className="hero-gradient-text" style={{ color: "#d4a843" }}>to your first offer.</span>
               </h1>
 
               <p className="mt-10 text-lg font-bold sm:text-xl md:text-lg mx-auto max-w-2xl" style={{ color: INK, opacity: 0.9 }}>

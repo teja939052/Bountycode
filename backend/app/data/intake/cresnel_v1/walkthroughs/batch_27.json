@@ -1,0 +1,2769 @@
+{
+  "schema": 1,
+  "source_blob": "ecf1c314e626160510dce70ec44ca4db936c1d4e",
+  "source_batch": 27,
+  "family": "parametric:prefix-range",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-prefix-range-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "-2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-5, 3, 2, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "0..1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-5"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -5, -2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -5, -2, 0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -5, -2, 0, -2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -5, -2, 0, -2, 2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "-2"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "-2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-4, 3, 3, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "1..3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -4, -1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -4, -1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -4, -1, 2, 0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -4, -1, 2, 0, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "0"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "-4"
+              },
+              {
+                "label": "sum",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-3, 3, 4, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "2..3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -3, 0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -3, 0, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -3, 0, 4, 2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -3, 0, 4, 2, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "2"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-2, 3, 5, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -2, 1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -2, 1, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -2, 1, 6, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -2, 1, 6, 4, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "6"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "-1, 3, 6, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "1..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "-1"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -1, 2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -1, 2, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -1, 2, 8, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, -1, 2, 8, 6, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "8"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "-1"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "0, 3, 7, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "2..4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "0"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 0"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 0, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 0, 3, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 0, 3, 10, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 0, 3, 10, 8, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "12"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "3"
+              },
+              {
+                "label": "sum",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "1, 3, 8, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "0..1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 1, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 1, 4, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 1, 4, 12, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 1, 4, 12, 10, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "4"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, 3, 9, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "1..3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 2, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 2, 5, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 2, 5, 14, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 2, 5, 14, 12, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "12"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "2"
+              },
+              {
+                "label": "sum",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, 3, 10, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "2..3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 3, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 3, 6, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 3, 6, 16, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 3, 6, 16, 14, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "14"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "6"
+              },
+              {
+                "label": "sum",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, 3, 11, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 4, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 4, 7, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 4, 7, 18, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 4, 7, 18, 16, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "18"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, 3, 12, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "1..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 5, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 5, 8, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 5, 8, 20, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 5, 8, 20, 18, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "20"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "5"
+              },
+              {
+                "label": "sum",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, 3, 13, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "2..4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 6, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 6, 9, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 6, 9, 22, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 6, 9, 22, 20, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "24"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "9"
+              },
+              {
+                "label": "sum",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, 3, 14, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "0..1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 7, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 7, 10, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 7, 10, 24, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 7, 10, 24, 22, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "10"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, 3, 15, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "1..3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 8, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 8, 11, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 8, 11, 26, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 8, 11, 26, 24, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "24"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "8"
+              },
+              {
+                "label": "sum",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, 3, 16, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "2..3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 9, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 9, 12, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 9, 12, 28, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 9, 12, 28, 26, 30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "26"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "12"
+              },
+              {
+                "label": "sum",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 3, 17, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "0..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 10, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 10, 13, 30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 10, 13, 30, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 10, 13, 30, 28, 32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "30"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 3, 18, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "1..2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 11, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 11, 14, 32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 11, 14, 32, 30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 11, 14, 32, 30, 34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "32"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "11"
+              },
+              {
+                "label": "sum",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 3, 19, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "2..4"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 12, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 12, 15, 34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 12, 15, 34, 32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 12, 15, 34, 32, 36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "36"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "15"
+              },
+              {
+                "label": "sum",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 3, 20, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "0..1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 13, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 13, 16, 36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 13, 16, 36, 34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 13, 16, 36, 34, 38"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "16"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "0"
+              },
+              {
+                "label": "sum",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-prefix-range-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through prefix range",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 3, 21, -2, 4"
+              },
+              {
+                "label": "Range",
+                "value": "1..3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "0"
+              },
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "1"
+              },
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 14, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "2"
+              },
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 14, 17, 38"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "3"
+              },
+              {
+                "label": "value",
+                "value": "-2"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 14, 17, 38, 36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Extend the prefix by the next element.",
+            "cells": [
+              {
+                "label": "i",
+                "value": "4"
+              },
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "prefix",
+                "value": "0, 14, 17, 38, 36, 40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Subtract prefix[lo] from prefix[hi+1].",
+            "cells": [
+              {
+                "label": "prefix[hi+1]",
+                "value": "36"
+              },
+              {
+                "label": "prefix[lo]",
+                "value": "14"
+              },
+              {
+                "label": "sum",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) build; O(1) query",
+          "space": "O(n)",
+          "assumptions": "An n+1-entry prefix array, one inclusive valid range query."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1629 @@
+{
+  "schema": 1,
+  "source_blob": "4e9da5385d37e862e6823853e6ad39a51a7a7b54",
+  "source_batch": 222,
+  "family": "parametric:dsu-component-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-dsu-component-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "5"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "5"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 4; 1-2: 3; 0-2: 3; 3-4: 2; 2-3: 1; 4-4: 1. Final count 1.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 4; 1-2: 3; 0-2: 3; 3-4: 2; 2-3: 1; 4-4: 1"
+              },
+              {
+                "label": "Components",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "6"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "6"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 5; 1-2: 4; 0-2: 4; 3-4: 3. Final count 3.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 5; 1-2: 4; 0-2: 4; 3-4: 3"
+              },
+              {
+                "label": "Components",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "7"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "7"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 6; 1-2: 5; 0-2: 5; 3-4: 4; 2-3: 3. Final count 3.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 6; 1-2: 5; 0-2: 5; 3-4: 4; 2-3: 3"
+              },
+              {
+                "label": "Components",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "8"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "8"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 7; 1-2: 6; 0-2: 6; 3-4: 5; 4-7: 4. Final count 4.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 7; 1-2: 6; 0-2: 6; 3-4: 5; 4-7: 4"
+              },
+              {
+                "label": "Components",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "9"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "9"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 8; 1-2: 7; 0-2: 7; 3-4: 6; 2-3: 5. Final count 5.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 8; 1-2: 7; 0-2: 7; 3-4: 6; 2-3: 5"
+              },
+              {
+                "label": "Components",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "10"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "10"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 9; 1-2: 8; 0-2: 8; 3-4: 7. Final count 7.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 9; 1-2: 8; 0-2: 8; 3-4: 7"
+              },
+              {
+                "label": "Components",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "11"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "11"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 10; 1-2: 9; 0-2: 9; 3-4: 8; 2-3: 7; 4-10: 6. Final count 6.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 10; 1-2: 9; 0-2: 9; 3-4: 8; 2-3: 7; 4-10: 6"
+              },
+              {
+                "label": "Components",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "12"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "12"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 11; 1-2: 10; 0-2: 10; 3-4: 9. Final count 9.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 11; 1-2: 10; 0-2: 10; 3-4: 9"
+              },
+              {
+                "label": "Components",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "13"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "13"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 12; 1-2: 11; 0-2: 11; 3-4: 10; 2-3: 9. Final count 9.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 12; 1-2: 11; 0-2: 11; 3-4: 10; 2-3: 9"
+              },
+              {
+                "label": "Components",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "14"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "14"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 13; 1-2: 12; 0-2: 12; 3-4: 11; 4-13: 10. Final count 10.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 13; 1-2: 12; 0-2: 12; 3-4: 11; 4-13: 10"
+              },
+              {
+                "label": "Components",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "15"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "15"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 14; 1-2: 13; 0-2: 13; 3-4: 12; 2-3: 11. Final count 11.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 14; 1-2: 13; 0-2: 13; 3-4: 12; 2-3: 11"
+              },
+              {
+                "label": "Components",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "16"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "16"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 15; 1-2: 14; 0-2: 14; 3-4: 13. Final count 13.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 15; 1-2: 14; 0-2: 14; 3-4: 13"
+              },
+              {
+                "label": "Components",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "17"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "17"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 16; 1-2: 15; 0-2: 15; 3-4: 14; 2-3: 13; 4-16: 12. Final count 12.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 16; 1-2: 15; 0-2: 15; 3-4: 14; 2-3: 13; 4-16: 12"
+              },
+              {
+                "label": "Components",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "18"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "18"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 17; 1-2: 16; 0-2: 16; 3-4: 15. Final count 15.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 17; 1-2: 16; 0-2: 16; 3-4: 15"
+              },
+              {
+                "label": "Components",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "19"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "19"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 18; 1-2: 17; 0-2: 17; 3-4: 16; 2-3: 15. Final count 15.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 18; 1-2: 17; 0-2: 17; 3-4: 16; 2-3: 15"
+              },
+              {
+                "label": "Components",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "20"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "20"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 19; 1-2: 18; 0-2: 18; 3-4: 17; 4-19: 16. Final count 16.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 19; 1-2: 18; 0-2: 18; 3-4: 17; 4-19: 16"
+              },
+              {
+                "label": "Components",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "21"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "21"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 20; 1-2: 19; 0-2: 19; 3-4: 18; 2-3: 17. Final count 17.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 20; 1-2: 19; 0-2: 19; 3-4: 18; 2-3: 17"
+              },
+              {
+                "label": "Components",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "22"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "22"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 21; 1-2: 20; 0-2: 20; 3-4: 19. Final count 19.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 21; 1-2: 20; 0-2: 20; 3-4: 19"
+              },
+              {
+                "label": "Components",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "23"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "23"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 22; 1-2: 21; 0-2: 21; 3-4: 20; 2-3: 19; 4-22: 18. Final count 18.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 22; 1-2: 21; 0-2: 21; 3-4: 20; 2-3: 19; 4-22: 18"
+              },
+              {
+                "label": "Components",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "24"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "24"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 23; 1-2: 22; 0-2: 22; 3-4: 21. Final count 21.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 23; 1-2: 22; 0-2: 22; 3-4: 21"
+              },
+              {
+                "label": "Components",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "25"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "25"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 24; 1-2: 23; 0-2: 23; 3-4: 22; 2-3: 21. Final count 21.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 24; 1-2: 23; 0-2: 23; 3-4: 22; 2-3: 21"
+              },
+              {
+                "label": "Components",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "26"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "26"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 25; 1-2: 24; 0-2: 24; 3-4: 23; 4-25: 22. Final count 22.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 25; 1-2: 24; 0-2: 24; 3-4: 23; 4-25: 22"
+              },
+              {
+                "label": "Components",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "27"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "27"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 26; 1-2: 25; 0-2: 25; 3-4: 24; 2-3: 23. Final count 23.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 26; 1-2: 25; 0-2: 25; 3-4: 24; 2-3: 23"
+              },
+              {
+                "label": "Components",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "28"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "28"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 27; 1-2: 26; 0-2: 26; 3-4: 25. Final count 25.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 27; 1-2: 26; 0-2: 26; 3-4: 25"
+              },
+              {
+                "label": "Components",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "29"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "29"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3, 4-28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 28; 1-2: 27; 0-2: 27; 3-4: 26; 2-3: 25; 4-28: 24. Final count 24.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 28; 1-2: 27; 0-2: 27; 3-4: 26; 2-3: 25; 4-28: 24"
+              },
+              {
+                "label": "Components",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "30"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "30"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 29; 1-2: 28; 0-2: 28; 3-4: 27. Final count 27.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 29; 1-2: 28; 0-2: 28; 3-4: 27"
+              },
+              {
+                "label": "Components",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "31"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "31"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 30; 1-2: 29; 0-2: 29; 3-4: 28; 2-3: 27. Final count 27.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 30; 1-2: 29; 0-2: 29; 3-4: 28; 2-3: 27"
+              },
+              {
+                "label": "Components",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "32"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "32"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 4-31"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 31; 1-2: 30; 0-2: 30; 3-4: 29; 4-31: 28. Final count 28.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 31; 1-2: 30; 0-2: 30; 3-4: 29; 4-31: 28"
+              },
+              {
+                "label": "Components",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "33"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "33"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4, 2-3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 32; 1-2: 31; 0-2: 31; 3-4: 30; 2-3: 29. Final count 29.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 32; 1-2: 31; 0-2: 31; 3-4: 30; 2-3: 29"
+              },
+              {
+                "label": "Components",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-dsu-component-count-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Disjoint-set component counting",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "34"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Subtract one only when a union joins different components.",
+            "cells": [
+              {
+                "label": "Nodes",
+                "value": "34"
+              },
+              {
+                "label": "Unions",
+                "value": "0-1, 1-2, 0-2, 3-4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Component count after each union: 0-1: 33; 1-2: 32; 0-2: 32; 3-4: 31. Final count 31.",
+            "cells": [
+              {
+                "label": "Count trace",
+                "value": "0-1: 33; 1-2: 32; 0-2: 32; 3-4: 31"
+              },
+              {
+                "label": "Components",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

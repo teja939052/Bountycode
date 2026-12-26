@@ -5,8 +5,13 @@ import {chromium,firefox,webkit} from "playwright";
 import {allowedParent,frameAncestorSources,expectedPolicySources} from "./staging-policy.mjs";
 const [appArg,hostArg]=process.argv.slice(2);
 if(!appArg||!hostArg)throw Error("Usage: node staging-handshake.mjs APP_URL RUNTIME_ORIGIN");
-const app=new URL(appArg),host=new URL(hostArg).origin;
-assert.equal(app.protocol,"https:");assert.ok(host.startsWith("https:")&&app.origin!==host);
+const app=new URL(appArg),hostUrl=new URL(hostArg);
+assert.equal(app.protocol,"https:");
+assert.ok(!app.username&&!app.password&&!app.search&&!app.hash&&!hostUrl.username&&!hostUrl.password&&!hostUrl.search&&!hostUrl.hash);
+assert.equal(hostUrl.protocol,"https:");
+const host=hostUrl.origin+(hostUrl.pathname==="/"?"":hostUrl.pathname.replace(/\/+$/,""));
+const hostOrigin=hostUrl.origin;
+assert.notEqual(app.origin,hostUrl.origin);
 const browserName=process.env.BOUNTYFORGE_BROWSER||"chromium";
 const engine={chromium,firefox,webkit}[browserName];
 if(!engine)throw Error("Unknown browser "+browserName);
@@ -54,10 +59,14 @@ try{
  assert.deepEqual(array("allowedParentSuffixes"),policy.parentSuffixes,"Native bridge suffix allowlist differs from host-policy.json");
  await verifyAsset("bountyforge/frame.mjs");await verifyAsset("bountyforge/cc-program-cache.mjs");
  const results=[];
- for(const path of ["/bountyforge/","/ristretto/bountyforge/"]){
-  const html=await verifyAsset(path.slice(1)+"index.html",path);
+ for(const path of ["/bountyforge/index.html","/ristretto/bountyforge/index.html"]){
+  const html=await verifyAsset(path.slice(1),path);
   for(const match of html.matchAll(/<script\b[^>]*\bsrc=["\x27]([^"\x27]+)["\x27]/gi)){
-    const url=new URL(match[1],host+path);assert.equal(url.origin,host,"Unexpected cross-origin module");await verifyAsset(url.pathname.slice(1));
+    const url=new URL(match[1],host+path);assert.equal(url.origin,hostOrigin,"Unexpected cross-origin module");
+    const assetPath=url.pathname.startsWith(hostUrl.pathname)
+      ? url.pathname.slice(hostUrl.pathname.length).replace(/^\/+/,"")
+      : url.pathname.slice(1);
+    await verifyAsset(assetPath,"/"+assetPath);
   }
   const response=await context.request.get(host+path,{timeout:15000,maxRedirects:0});
   assert.equal(response.status(),200,path+" unavailable");
@@ -66,17 +75,17 @@ try{
   const sources=frameAncestorSources(csp);
   assert.deepEqual(sources&&[...sources].sort(),expected,path+" live frame-ancestors differs from host policy");
   assert.ok(!headers["x-frame-options"],path+" unexpected X-Frame-Options");
-  const handshake=page=>page.evaluate(({host,path})=>new Promise(resolve=>{
+  const handshake=page=>page.evaluate(({host,hostOrigin,path})=>new Promise(resolve=>{
    const frame=document.createElement("iframe"),protocol="bountyforge-v1";
    frame.hidden=true;frame.sandbox.add("allow-scripts","allow-same-origin");
    frame.src=host+path;
    let retry,deadline,loads=0;
    const finish=result=>{clearTimeout(deadline);clearInterval(retry);removeEventListener("message",receive);frame.remove();resolve({...result,loads});};
-   const receive=e=>{if(e.source===frame.contentWindow&&e.origin===host&&e.data?.protocol===protocol&&e.data.type==="ready")finish({ok:true,ready:e.data});};
-   const hello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
+   const receive=e=>{if(e.source===frame.contentWindow&&e.origin===hostOrigin&&e.data?.protocol===protocol&&e.data.type==="ready")finish({ok:true,ready:e.data});};
+   const hello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},hostOrigin);
    addEventListener("message",receive);frame.addEventListener("load",()=>{loads++;hello();});
    deadline=setTimeout(()=>finish({ok:false}),15000);retry=setInterval(hello,500);document.body.append(frame);
-  }),{host,path});
+  }),{host,hostOrigin,path});
   const actualResult=await handshake(page);
   console.log("ACTUAL_APP_HANDSHAKE",JSON.stringify({path,...actualResult}));
   const control=await context.newPage();

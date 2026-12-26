@@ -1,0 +1,663 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.c.structs.definition.01.v1",
+      "base_lesson_id": "c.structs.definition.01",
+      "base_content_version": 1,
+      "base_blob_sha": "a900af0c43360928a0f5da02804128f303f9c104",
+      "skill_id": "c.structs",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Keep related values together",
+      "objective": "Read and update a named member of a C struct.",
+      "example": {
+        "language": "c",
+        "code": "#include <stdio.h>\nstruct Student { int marks; int year; };\nint main(void) { struct Student s = {70, 1}; s.marks = 82; printf(\"%d\\n\", s.marks); return 0; }\n",
+        "expected_stdout": "82\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a student record containing a score and a year. Both describe one student."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "A struct groups named members. The dot selects a member of a struct object."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "The marks member is assigned 82. Predict the printed value."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Follow marks from 70 to 82. The year member stays 1."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Changing one member does not replace all members of the struct."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the marks assignment to 91 and predict the result."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "A struct groups fields; dot accesses a field of the object."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the program print?",
+        "options": [
+          "70",
+          "82",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Read the member named after the dot.",
+          "Trace the current value before reading the output."
+        ],
+        "explanation": "The assignment changes marks, and printf reads it.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "struct_overwrite",
+          "trigger": "Thinking that assigning a member replaces the entire record",
+          "repair": "Compare marks and year before and after the member assignment."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change 82 to 91.",
+        "stdout": "91\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW",
+        "code": "#include <stdio.h>\nstruct Student { int marks; int year; };\nint main(void) { struct Student s = {70, 1}; s.marks = 91; printf(\"%d\\n\", s.marks); return 0; }\n"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.cpp.stl.map.01.v1",
+      "base_lesson_id": "cpp.stl.map.01",
+      "base_content_version": 1,
+      "base_blob_sha": "9b1c69116ec3f143380c0a01c2bf5a0c5bb8a51f",
+      "skill_id": "cpp.stl_containers",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Find the value by its key",
+      "objective": "Distinguish updating an existing map key from inserting a new key.",
+      "example": {
+        "language": "cpp",
+        "code": "#include <iostream>\n#include <map>\nint main() { std::map<int,int> m{{1,4},{2,7}}; m[1]=9; std::cout << m.size() << ' ' << m.at(1) << '\\n'; }\n",
+        "expected_stdout": "2 9\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine numbered lockers holding scores. The key identifies the locker."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "A map holds unique keys and associated values. at(1) accesses key 1."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Key 1 already exists. Predict the size and updated value."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Replace the value of key 1; key 2 remains unchanged."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Writing an existing key does not add another entry. A missing key is different."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change m[1]=9 to m[3]=9 and predict the size and value at key 1."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "A map associates each unique key with a value."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is printed?",
+        "options": [
+          "3 9",
+          "2 4",
+          "2 9"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check whether key 1 already exists.",
+          "Trace the current value before reading the output."
+        ],
+        "explanation": "The size is unchanged; key 1 now maps to 9.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "map_update_adds_key",
+          "trigger": "Counting reassignment as insertion",
+          "repair": "Compare the set of keys before and after the write."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change m[1]=9 to m[3]=9.",
+        "stdout": "3 4\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW",
+        "code": "#include <iostream>\n#include <map>\nint main() { std::map<int,int> m{{1,4},{2,7}}; m[3]=9; std::cout << m.size() << ' ' << m.at(1) << '\\n'; }\n"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.python.variables.types.01.v1",
+      "base_lesson_id": "python.variables.types.01",
+      "base_content_version": 1,
+      "base_blob_sha": "21b2803746e583fd23c145d547cd7fed07b6d8ec",
+      "skill_id": "python.object_references",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Names can be rebound",
+      "objective": "Trace a Python name as it refers to values of different types.",
+      "example": {
+        "language": "python",
+        "code": "x = 7\ny = x\nx = 'seven'\nprint(y)\n",
+        "expected_stdout": "7\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine labels on objects. More than one label can refer to the same object."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Python assignment binds a name to an object. y = x binds y to the current object."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "x is rebound to a string. Predict the value read through y."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Follow x to a new string while y still refers to the integer 7."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Rebinding x is not a mutation of the integer object or the binding y."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Replace 7 with 12 and predict what y prints."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Names refer to objects; rebinding a name changes that binding alone."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is printed?",
+        "options": [
+          "seven",
+          "7",
+          "An error"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Follow the object y refers to.",
+          "Trace the current value before reading the output."
+        ],
+        "explanation": "y still refers to the integer 7.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "rebind_changes_other_name",
+          "trigger": "Assuming reassignment of x also rebinds y",
+          "repair": "Draw two labels and move only x to another object."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Replace 7 with 12.",
+        "stdout": "12\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW",
+        "code": "x = 12\ny = x\nx = 'seven'\nprint(y)\n"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.python.collections.lists.01.v1",
+      "base_lesson_id": "python.collections.lists.01",
+      "base_content_version": 1,
+      "base_blob_sha": "dc78e808abc4354c122341d9cd71aec38aca27d3",
+      "skill_id": "coding.lists",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Choose a position in a list",
+      "objective": "Use zero-based indexing and distinguish an indexed write from an append.",
+      "example": {
+        "language": "python",
+        "code": "scores = [4, 8, 12]\nscores[1] = 9\nprint(scores[1], len(scores))\n",
+        "expected_stdout": "9 3\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine three seats numbered 0, 1 and 2."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "A list is ordered. Index 1 selects the second element."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Replace index 1 with 9. Predict the value and length."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Update the selected cell and count the same three positions."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Writing to an existing index does not increase the length."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the assignment to scores.append(9). Predict the printed pair."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "An index selects a position; append creates a new position."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the program print?",
+        "options": [
+          "9 4",
+          "8 3",
+          "9 3"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Count existing positions after the assignment.",
+          "Trace the current value before reading the output."
+        ],
+        "explanation": "Index 1 is now 9; length stays 3.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "indexed_write_appends",
+          "trigger": "Expecting indexed assignment to append",
+          "repair": "Keep the three cells fixed while replacing only cell 1."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Replace scores[1] = 9 with scores.append(9).",
+        "stdout": "8 4\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW",
+        "code": "scores = [4, 8, 12]\nscores.append(9)\nprint(scores[1], len(scores))\n"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.python.collections.dicts.01.v1",
+      "base_lesson_id": "python.collections.dicts.01",
+      "base_content_version": 1,
+      "base_blob_sha": "a50cb5b55269fe76a414d7323aa3113d5542ca2c",
+      "skill_id": "coding.dicts",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Look up a value without counting positions",
+      "objective": "Read and update a dictionary by its key.",
+      "example": {
+        "language": "python",
+        "code": "stock = {'pen': 3, 'book': 5}\nstock['pen'] = 8\nprint(stock['pen'], len(stock))\n",
+        "expected_stdout": "8 2\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a shop with item names and quantities."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "A dictionary associates each unique key with a value."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "The pen key already exists. Predict its value and the number of entries."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Change the value of pen while book stays 5."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Keys are not positional indices; a missing key lookup using brackets raises KeyError."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the assignment to stock['bag'] = 8. Predict the printed pair."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Dictionary operations use keys, not positions."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is printed?",
+        "options": [
+          "8 3",
+          "8 2",
+          "3 2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Determine whether pen is a new key.",
+          "Trace the current value before reading the output."
+        ],
+        "explanation": "The existing key is updated without creating an entry.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "dict_key_position",
+          "trigger": "Treating a key as a positional index",
+          "repair": "Show a pair of named keys and their independently stored values."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Replace stock['pen'] = 8 with stock['bag'] = 8.",
+        "stdout": "3 3\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW",
+        "code": "stock = {'pen': 3, 'book': 5}\nstock['bag'] = 8\nprint(stock['pen'], len(stock))\n"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.java.interfaces.01.v1",
+      "base_lesson_id": "java.interfaces.01",
+      "base_content_version": 2,
+      "base_blob_sha": "a7175c650138b42a491da723a5129a83efb78650",
+      "skill_id": "java.interfaces",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "One contract, different implementations",
+      "objective": "Explain how an interface reference invokes the implementation of an object's method.",
+      "example": {
+        "language": "java",
+        "code": "interface Meter { int read(); }\nclass Fixed implements Meter { public int read() { return 4; } }\npublic class Main { public static void main(String[] args) { Meter m = new Fixed(); System.out.println(m.read()); } }\n",
+        "expected_stdout": "4\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a socket with a standard connection: compatible devices can implement it differently."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "An interface declares the read contract; Fixed supplies a public implementation."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "The variable has interface type Meter but refers to a Fixed object. Predict the output."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The read call dispatches to Fixed.read and returns 4."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Declaring a variable as Meter does not create an interface object or erase the concrete implementation."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change Fixed.read to return 9 and predict the result."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "An interface specifies a contract; a concrete implementation supplies behavior."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is printed?",
+        "options": [
+          "Meter",
+          "4",
+          "An error"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look at the method on the concrete object.",
+          "Trace the current value before reading the output."
+        ],
+        "explanation": "Fixed.read returns 4.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "interface_has_no_dispatch",
+          "trigger": "Assuming an interface reference cannot invoke an implemented method",
+          "repair": "Follow the reference to the concrete object, then dispatch the method."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change return 4 to return 9.",
+        "stdout": "9\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW",
+        "code": "interface Meter { int read(); }\nclass Fixed implements Meter { public int read() { return 9; } }\npublic class Main { public static void main(String[] args) { Meter m = new Fixed(); System.out.println(m.read()); } }\n"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.pseudocode.tracing.01.v1",
+      "base_lesson_id": "pseudocode.tracing.01",
+      "base_content_version": 1,
+      "base_blob_sha": "4dd5dee7ef4866f18958b642e26750678f51e355",
+      "skill_id": "pseudocode.tracing",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Make a trace table",
+      "objective": "Track assignment order and read the current value of each variable.",
+      "example": {
+        "language": "pseudocode",
+        "code": "x ← 5\ny ← 10\nsum ← x + y\nx ← 2\nPRINT sum",
+        "expected_stdout": "15",
+        "verification": "PENDING_TRACE_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine recording the contents of three labeled boxes after every instruction."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Assignment evaluates its right side now, then stores the resulting value."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "sum is assigned before x changes. Predict the printed value."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Trace rows: x=5, y=10, sum=15, x=2. sum remains 15."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "An earlier arithmetic assignment is not a spreadsheet formula that recalculates later."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Move x ← 2 before sum ← x + y and predict the output."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "A trace table records the state after each sequential instruction."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is printed?",
+        "options": [
+          "12",
+          "15",
+          "2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Use x's value when sum is assigned.",
+          "Trace the current value before reading the output."
+        ],
+        "explanation": "sum stores 15 before x changes.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "assignment_live_formula",
+          "trigger": "Assuming sum automatically recalculates",
+          "repair": "Trace the assignment row and keep sum unchanged when x is later assigned."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Move x ← 2 before sum ← x + y.",
+        "stdout": "12",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}

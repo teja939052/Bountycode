@@ -1,0 +1,1449 @@
+{
+  "schema": 1,
+  "source_blob": "0ae80a478f38cbc44a4416eea7fba1e2224370b0",
+  "source_batch": 39,
+  "family": "parametric:discount-amount",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-discount-amount-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "190",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "200"
+              },
+              {
+                "label": "Discount %",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "200"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "discount",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "200"
+              },
+              {
+                "label": "discount",
+                "value": "10"
+              },
+              {
+                "label": "payable",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "190"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "360",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "400"
+              },
+              {
+                "label": "Discount %",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "400"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "discount",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "400"
+              },
+              {
+                "label": "discount",
+                "value": "40"
+              },
+              {
+                "label": "payable",
+                "value": "360"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "360"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "510",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "600"
+              },
+              {
+                "label": "Discount %",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "600"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "discount",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "600"
+              },
+              {
+                "label": "discount",
+                "value": "90"
+              },
+              {
+                "label": "payable",
+                "value": "510"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "510"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "640",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "800"
+              },
+              {
+                "label": "Discount %",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "800"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "discount",
+                "value": "160"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "800"
+              },
+              {
+                "label": "discount",
+                "value": "160"
+              },
+              {
+                "label": "payable",
+                "value": "640"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "640"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "750",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1000"
+              },
+              {
+                "label": "Discount %",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1000"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "discount",
+                "value": "250"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1000"
+              },
+              {
+                "label": "discount",
+                "value": "250"
+              },
+              {
+                "label": "payable",
+                "value": "750"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "750"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "840",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1200"
+              },
+              {
+                "label": "Discount %",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1200"
+              },
+              {
+                "label": "rate",
+                "value": "30"
+              },
+              {
+                "label": "discount",
+                "value": "360"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1200"
+              },
+              {
+                "label": "discount",
+                "value": "360"
+              },
+              {
+                "label": "payable",
+                "value": "840"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "840"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "910",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1400"
+              },
+              {
+                "label": "Discount %",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1400"
+              },
+              {
+                "label": "rate",
+                "value": "35"
+              },
+              {
+                "label": "discount",
+                "value": "490"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1400"
+              },
+              {
+                "label": "discount",
+                "value": "490"
+              },
+              {
+                "label": "payable",
+                "value": "910"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "910"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "960",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1600"
+              },
+              {
+                "label": "Discount %",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1600"
+              },
+              {
+                "label": "rate",
+                "value": "40"
+              },
+              {
+                "label": "discount",
+                "value": "640"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1600"
+              },
+              {
+                "label": "discount",
+                "value": "640"
+              },
+              {
+                "label": "payable",
+                "value": "960"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "960"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "1710",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "1800"
+              },
+              {
+                "label": "Discount %",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1800"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "discount",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "1800"
+              },
+              {
+                "label": "discount",
+                "value": "90"
+              },
+              {
+                "label": "payable",
+                "value": "1710"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1710"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "1800",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2000"
+              },
+              {
+                "label": "Discount %",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2000"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "discount",
+                "value": "200"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2000"
+              },
+              {
+                "label": "discount",
+                "value": "200"
+              },
+              {
+                "label": "payable",
+                "value": "1800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1800"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "1870",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2200"
+              },
+              {
+                "label": "Discount %",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2200"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "discount",
+                "value": "330"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2200"
+              },
+              {
+                "label": "discount",
+                "value": "330"
+              },
+              {
+                "label": "payable",
+                "value": "1870"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1870"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "1920",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2400"
+              },
+              {
+                "label": "Discount %",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2400"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "discount",
+                "value": "480"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2400"
+              },
+              {
+                "label": "discount",
+                "value": "480"
+              },
+              {
+                "label": "payable",
+                "value": "1920"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1920"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "1950",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2600"
+              },
+              {
+                "label": "Discount %",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2600"
+              },
+              {
+                "label": "rate",
+                "value": "25"
+              },
+              {
+                "label": "discount",
+                "value": "650"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2600"
+              },
+              {
+                "label": "discount",
+                "value": "650"
+              },
+              {
+                "label": "payable",
+                "value": "1950"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1950"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "1960",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "2800"
+              },
+              {
+                "label": "Discount %",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2800"
+              },
+              {
+                "label": "rate",
+                "value": "30"
+              },
+              {
+                "label": "discount",
+                "value": "840"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "2800"
+              },
+              {
+                "label": "discount",
+                "value": "840"
+              },
+              {
+                "label": "payable",
+                "value": "1960"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1960"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "1950",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3000"
+              },
+              {
+                "label": "Discount %",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3000"
+              },
+              {
+                "label": "rate",
+                "value": "35"
+              },
+              {
+                "label": "discount",
+                "value": "1050"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3000"
+              },
+              {
+                "label": "discount",
+                "value": "1050"
+              },
+              {
+                "label": "payable",
+                "value": "1950"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1950"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "1920",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3200"
+              },
+              {
+                "label": "Discount %",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3200"
+              },
+              {
+                "label": "rate",
+                "value": "40"
+              },
+              {
+                "label": "discount",
+                "value": "1280"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3200"
+              },
+              {
+                "label": "discount",
+                "value": "1280"
+              },
+              {
+                "label": "payable",
+                "value": "1920"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1920"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "3230",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3400"
+              },
+              {
+                "label": "Discount %",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3400"
+              },
+              {
+                "label": "rate",
+                "value": "5"
+              },
+              {
+                "label": "discount",
+                "value": "170"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3400"
+              },
+              {
+                "label": "discount",
+                "value": "170"
+              },
+              {
+                "label": "payable",
+                "value": "3230"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3230"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "3240",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3600"
+              },
+              {
+                "label": "Discount %",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3600"
+              },
+              {
+                "label": "rate",
+                "value": "10"
+              },
+              {
+                "label": "discount",
+                "value": "360"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3600"
+              },
+              {
+                "label": "discount",
+                "value": "360"
+              },
+              {
+                "label": "payable",
+                "value": "3240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3240"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "3230",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "3800"
+              },
+              {
+                "label": "Discount %",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3800"
+              },
+              {
+                "label": "rate",
+                "value": "15"
+              },
+              {
+                "label": "discount",
+                "value": "570"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "3800"
+              },
+              {
+                "label": "discount",
+                "value": "570"
+              },
+              {
+                "label": "payable",
+                "value": "3230"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3230"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-discount-amount-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through discount amount",
+        "answer": "3200",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Marked price",
+                "value": "4000"
+              },
+              {
+                "label": "Discount %",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Calculate the discount on the marked price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "4000"
+              },
+              {
+                "label": "rate",
+                "value": "20"
+              },
+              {
+                "label": "discount",
+                "value": "800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Subtract the discount to obtain the payable price.",
+            "cells": [
+              {
+                "label": "marked",
+                "value": "4000"
+              },
+              {
+                "label": "discount",
+                "value": "800"
+              },
+              {
+                "label": "payable",
+                "value": "3200"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: A 100% discount leaves zero payable before any separately specified fees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3200"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,5669 @@
+{
+  "schema": 1,
+  "source_blob": "de1a33ddccd50a62f9921dd2f3a85e07f1bbd370",
+  "source_batch": 153,
+  "family": "parametric:graph-degree-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-graph-degree-sum-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "4"
+              },
+              {
+                "label": "Edges",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "5"
+              },
+              {
+                "label": "Edges",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "6"
+              },
+              {
+                "label": "Edges",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "7"
+              },
+              {
+                "label": "Edges",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "8"
+              },
+              {
+                "label": "Edges",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "9"
+              },
+              {
+                "label": "Edges",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "10"
+              },
+              {
+                "label": "Edges",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "11"
+              },
+              {
+                "label": "Edges",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "12"
+              },
+              {
+                "label": "Edges",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "13"
+              },
+              {
+                "label": "Edges",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "14"
+              },
+              {
+                "label": "Edges",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "15"
+              },
+              {
+                "label": "Edges",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "16"
+              },
+              {
+                "label": "Edges",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "17"
+              },
+              {
+                "label": "Edges",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "18"
+              },
+              {
+                "label": "Edges",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "19"
+              },
+              {
+                "label": "Edges",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "40",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "20"
+              },
+              {
+                "label": "Edges",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "42",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "21"
+              },
+              {
+                "label": "Edges",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "44",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "22"
+              },
+              {
+                "label": "Edges",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "21"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "44"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-graph-degree-sum-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through graph degree sum",
+        "answer": "46",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Vertices",
+                "value": "23"
+              },
+              {
+                "label": "Edges",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "21"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each cycle vertex has two distinct neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "22"
+              },
+              {
+                "label": "degree",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "46"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Each undirected edge contributes to two degrees.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "46"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V) trace; O(1) formula",
+          "space": "O(1)",
+          "assumptions": "Simple cycle with at least three vertices."
+        }
+      }
+    }
+  ]
+}

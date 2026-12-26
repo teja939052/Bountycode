@@ -1,0 +1,3793 @@
+{
+  "schema": 1,
+  "source_blob": "689bdaa92d3bcbb7ac00dff07aac54032648cdfa",
+  "source_batch": 175,
+  "family": "parametric:pseudo-update-order-recurrence",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "2"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "2"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "3"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "3"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "4"
+              },
+              {
+                "label": "oldB",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "4"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "4"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "5"
+              },
+              {
+                "label": "oldB",
+                "value": "5"
+              },
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "10"
+              },
+              {
+                "label": "oldB",
+                "value": "10"
+              },
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "48",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "5"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "5"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "6"
+              },
+              {
+                "label": "oldB",
+                "value": "6"
+              },
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "12"
+              },
+              {
+                "label": "oldB",
+                "value": "12"
+              },
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "oldA",
+                "value": "24"
+              },
+              {
+                "label": "oldB",
+                "value": "24"
+              },
+              {
+                "label": "a",
+                "value": "48"
+              },
+              {
+                "label": "b",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "48"
+              },
+              {
+                "label": "b",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "48"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "112",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "6"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "6"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "7"
+              },
+              {
+                "label": "oldB",
+                "value": "7"
+              },
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "14"
+              },
+              {
+                "label": "oldB",
+                "value": "14"
+              },
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "oldA",
+                "value": "28"
+              },
+              {
+                "label": "oldB",
+                "value": "28"
+              },
+              {
+                "label": "a",
+                "value": "56"
+              },
+              {
+                "label": "b",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "56"
+              },
+              {
+                "label": "b",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "oldA",
+                "value": "56"
+              },
+              {
+                "label": "oldB",
+                "value": "56"
+              },
+              {
+                "label": "a",
+                "value": "112"
+              },
+              {
+                "label": "b",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "a",
+                "value": "112"
+              },
+              {
+                "label": "b",
+                "value": "112"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "112"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "256",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "7"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "7"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "8"
+              },
+              {
+                "label": "oldB",
+                "value": "8"
+              },
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "16"
+              },
+              {
+                "label": "oldB",
+                "value": "16"
+              },
+              {
+                "label": "a",
+                "value": "32"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "32"
+              },
+              {
+                "label": "b",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "oldA",
+                "value": "32"
+              },
+              {
+                "label": "oldB",
+                "value": "32"
+              },
+              {
+                "label": "a",
+                "value": "64"
+              },
+              {
+                "label": "b",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "64"
+              },
+              {
+                "label": "b",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "oldA",
+                "value": "64"
+              },
+              {
+                "label": "oldB",
+                "value": "64"
+              },
+              {
+                "label": "a",
+                "value": "128"
+              },
+              {
+                "label": "b",
+                "value": "64"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "a",
+                "value": "128"
+              },
+              {
+                "label": "b",
+                "value": "128"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "oldA",
+                "value": "128"
+              },
+              {
+                "label": "oldB",
+                "value": "128"
+              },
+              {
+                "label": "a",
+                "value": "256"
+              },
+              {
+                "label": "b",
+                "value": "128"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "a",
+                "value": "256"
+              },
+              {
+                "label": "b",
+                "value": "256"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "256"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "8"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "8"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "9"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "9"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "10"
+              },
+              {
+                "label": "oldB",
+                "value": "10"
+              },
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "44",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "10"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "10"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "11"
+              },
+              {
+                "label": "oldB",
+                "value": "11"
+              },
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "22"
+              },
+              {
+                "label": "oldB",
+                "value": "22"
+              },
+              {
+                "label": "a",
+                "value": "44"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "44"
+              },
+              {
+                "label": "b",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "44"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "96",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "11"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "11"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "12"
+              },
+              {
+                "label": "oldB",
+                "value": "12"
+              },
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "24"
+              },
+              {
+                "label": "oldB",
+                "value": "24"
+              },
+              {
+                "label": "a",
+                "value": "48"
+              },
+              {
+                "label": "b",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "48"
+              },
+              {
+                "label": "b",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "oldA",
+                "value": "48"
+              },
+              {
+                "label": "oldB",
+                "value": "48"
+              },
+              {
+                "label": "a",
+                "value": "96"
+              },
+              {
+                "label": "b",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "96"
+              },
+              {
+                "label": "b",
+                "value": "96"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "96"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "208",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "12"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "12"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "13"
+              },
+              {
+                "label": "oldB",
+                "value": "13"
+              },
+              {
+                "label": "a",
+                "value": "26"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "26"
+              },
+              {
+                "label": "b",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "26"
+              },
+              {
+                "label": "oldB",
+                "value": "26"
+              },
+              {
+                "label": "a",
+                "value": "52"
+              },
+              {
+                "label": "b",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "52"
+              },
+              {
+                "label": "b",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "oldA",
+                "value": "52"
+              },
+              {
+                "label": "oldB",
+                "value": "52"
+              },
+              {
+                "label": "a",
+                "value": "104"
+              },
+              {
+                "label": "b",
+                "value": "52"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "104"
+              },
+              {
+                "label": "b",
+                "value": "104"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "oldA",
+                "value": "104"
+              },
+              {
+                "label": "oldB",
+                "value": "104"
+              },
+              {
+                "label": "a",
+                "value": "208"
+              },
+              {
+                "label": "b",
+                "value": "104"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "a",
+                "value": "208"
+              },
+              {
+                "label": "b",
+                "value": "208"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "208"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "448",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "13"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "13"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "14"
+              },
+              {
+                "label": "oldB",
+                "value": "14"
+              },
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "28"
+              },
+              {
+                "label": "oldB",
+                "value": "28"
+              },
+              {
+                "label": "a",
+                "value": "56"
+              },
+              {
+                "label": "b",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "56"
+              },
+              {
+                "label": "b",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "oldA",
+                "value": "56"
+              },
+              {
+                "label": "oldB",
+                "value": "56"
+              },
+              {
+                "label": "a",
+                "value": "112"
+              },
+              {
+                "label": "b",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "112"
+              },
+              {
+                "label": "b",
+                "value": "112"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "oldA",
+                "value": "112"
+              },
+              {
+                "label": "oldB",
+                "value": "112"
+              },
+              {
+                "label": "a",
+                "value": "224"
+              },
+              {
+                "label": "b",
+                "value": "112"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "a",
+                "value": "224"
+              },
+              {
+                "label": "b",
+                "value": "224"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "oldA",
+                "value": "224"
+              },
+              {
+                "label": "oldB",
+                "value": "224"
+              },
+              {
+                "label": "a",
+                "value": "448"
+              },
+              {
+                "label": "b",
+                "value": "224"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "a",
+                "value": "448"
+              },
+              {
+                "label": "b",
+                "value": "448"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "448"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "14"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "14"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "15"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "15"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "16"
+              },
+              {
+                "label": "oldB",
+                "value": "16"
+              },
+              {
+                "label": "a",
+                "value": "32"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "32"
+              },
+              {
+                "label": "b",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "68",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "16"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "16"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "17"
+              },
+              {
+                "label": "oldB",
+                "value": "17"
+              },
+              {
+                "label": "a",
+                "value": "34"
+              },
+              {
+                "label": "b",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "34"
+              },
+              {
+                "label": "b",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "34"
+              },
+              {
+                "label": "oldB",
+                "value": "34"
+              },
+              {
+                "label": "a",
+                "value": "68"
+              },
+              {
+                "label": "b",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "68"
+              },
+              {
+                "label": "b",
+                "value": "68"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "68"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "144",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "17"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "17"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "18"
+              },
+              {
+                "label": "oldB",
+                "value": "18"
+              },
+              {
+                "label": "a",
+                "value": "36"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "36"
+              },
+              {
+                "label": "b",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "36"
+              },
+              {
+                "label": "oldB",
+                "value": "36"
+              },
+              {
+                "label": "a",
+                "value": "72"
+              },
+              {
+                "label": "b",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "72"
+              },
+              {
+                "label": "b",
+                "value": "72"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "oldA",
+                "value": "72"
+              },
+              {
+                "label": "oldB",
+                "value": "72"
+              },
+              {
+                "label": "a",
+                "value": "144"
+              },
+              {
+                "label": "b",
+                "value": "72"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "144"
+              },
+              {
+                "label": "b",
+                "value": "144"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "144"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "304",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "18"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "18"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "19"
+              },
+              {
+                "label": "oldB",
+                "value": "19"
+              },
+              {
+                "label": "a",
+                "value": "38"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "38"
+              },
+              {
+                "label": "b",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "38"
+              },
+              {
+                "label": "oldB",
+                "value": "38"
+              },
+              {
+                "label": "a",
+                "value": "76"
+              },
+              {
+                "label": "b",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "76"
+              },
+              {
+                "label": "b",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "oldA",
+                "value": "76"
+              },
+              {
+                "label": "oldB",
+                "value": "76"
+              },
+              {
+                "label": "a",
+                "value": "152"
+              },
+              {
+                "label": "b",
+                "value": "76"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "152"
+              },
+              {
+                "label": "b",
+                "value": "152"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "oldA",
+                "value": "152"
+              },
+              {
+                "label": "oldB",
+                "value": "152"
+              },
+              {
+                "label": "a",
+                "value": "304"
+              },
+              {
+                "label": "b",
+                "value": "152"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "a",
+                "value": "304"
+              },
+              {
+                "label": "b",
+                "value": "304"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "304"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "640",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "19"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "19"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "20"
+              },
+              {
+                "label": "oldB",
+                "value": "20"
+              },
+              {
+                "label": "a",
+                "value": "40"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "40"
+              },
+              {
+                "label": "b",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "oldA",
+                "value": "40"
+              },
+              {
+                "label": "oldB",
+                "value": "40"
+              },
+              {
+                "label": "a",
+                "value": "80"
+              },
+              {
+                "label": "b",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "a",
+                "value": "80"
+              },
+              {
+                "label": "b",
+                "value": "80"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "oldA",
+                "value": "80"
+              },
+              {
+                "label": "oldB",
+                "value": "80"
+              },
+              {
+                "label": "a",
+                "value": "160"
+              },
+              {
+                "label": "b",
+                "value": "80"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "a",
+                "value": "160"
+              },
+              {
+                "label": "b",
+                "value": "160"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "oldA",
+                "value": "160"
+              },
+              {
+                "label": "oldB",
+                "value": "160"
+              },
+              {
+                "label": "a",
+                "value": "320"
+              },
+              {
+                "label": "b",
+                "value": "160"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "a",
+                "value": "320"
+              },
+              {
+                "label": "b",
+                "value": "320"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "oldA",
+                "value": "320"
+              },
+              {
+                "label": "oldB",
+                "value": "320"
+              },
+              {
+                "label": "a",
+                "value": "640"
+              },
+              {
+                "label": "b",
+                "value": "320"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "a",
+                "value": "640"
+              },
+              {
+                "label": "b",
+                "value": "640"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "640"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "20"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "20"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-update-order-recurrence-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo update order recurrence",
+        "answer": "44",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "InitialA",
+                "value": "21"
+              },
+              {
+                "label": "InitialB",
+                "value": "1"
+              },
+              {
+                "label": "Repeats",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "oldA",
+                "value": "21"
+              },
+              {
+                "label": "oldB",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign a using both old values.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "oldA",
+                "value": "22"
+              },
+              {
+                "label": "oldB",
+                "value": "22"
+              },
+              {
+                "label": "a",
+                "value": "44"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Assign b using the new a.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "a",
+                "value": "44"
+              },
+              {
+                "label": "b",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: Simultaneous assignment would have different semantics.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "44"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(1)",
+          "assumptions": "Sequential assignments."
+        }
+      }
+    }
+  ]
+}

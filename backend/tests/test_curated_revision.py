@@ -69,3 +69,36 @@ def test_format_filter_matches_exact_catalog():
     result=browse(question_format=first["format"],limit=100)
     assert result["total"]>0
     assert all(q["format"]==first["format"] for q in result["items"])
+
+
+def test_reference_visuals_are_post_reveal_source_projections():
+    from app.services.revision_visuals import source_replay
+    q = question("curated-06:DSA-001")
+    assert "reference_analysis" not in q and "source_replay" not in q
+    a = answer(q["id"])
+    assert set(a["reference_analysis"]) == {"c", "cpp", "java", "python"}
+    assert a["reference_analysis"]["python"]["source"] == "static_ast"
+    assert all(a["reference_analysis"][lang]["source"] == "static_lexical" for lang in ("c", "cpp", "java"))
+    assert all(v["execution_verified"] is False for v in a["reference_analysis"].values())
+    assert set(answer(q["id"], "java")["reference_analysis"]) == {"java"}
+    rows, _ = inventory()
+    source_id = next(qid for qid, (_, raw, _) in rows.items()
+                     if isinstance(raw.get("solution_trace"), dict)
+                     and raw["solution_trace"].get("kind") == "cpu_timeline")
+    assert "source_replay" not in question(source_id)
+    visual = answer(source_id)["source_replay"]
+    assert visual == source_replay(rows[source_id][1])
+    assert visual["execution_verified"] is False
+    assert visual["provenance"] == "source_artifact"
+    assert len(visual["frames"]) == len(rows[source_id][1]["solution_trace"]["intervals"])
+
+
+def test_original_question_source_map_never_precedes_answer_reveal():
+    rows, _ = inventory()
+    candidate = next(qid for qid in rows if (q := question(qid))["code"] and q["languages"] == ["python"])
+    q = question(candidate)
+    assert "question_analysis" not in q
+    a = answer(candidate)
+    assert a["question_analysis"]["language"] == "python"
+    assert a["question_analysis"]["trace"]["execution_verified"] is False
+    assert answer(candidate, "java")["question_analysis"] is None

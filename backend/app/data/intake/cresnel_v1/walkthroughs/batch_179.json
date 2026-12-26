@@ -1,0 +1,2049 @@
+{
+  "schema": 1,
+  "source_blob": "564507d3cc60dd5d5d57379b95a1e80604c5b651",
+  "source_batch": 179,
+  "family": "parametric:quant-two-red-without-replacement",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "2/7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "4"
+              },
+              {
+                "label": "Blue",
+                "value": "3"
+              },
+              {
+                "label": "Total balls",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              },
+              {
+                "label": "probability",
+                "value": "4/7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "3"
+              },
+              {
+                "label": "blue",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              },
+              {
+                "label": "probability",
+                "value": "3/6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "12"
+              },
+              {
+                "label": "denominator",
+                "value": "42"
+              },
+              {
+                "label": "gcd",
+                "value": "6"
+              },
+              {
+                "label": "fraction",
+                "value": "2/7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2/7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "5/18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "5"
+              },
+              {
+                "label": "Blue",
+                "value": "4"
+              },
+              {
+                "label": "Total balls",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              },
+              {
+                "label": "probability",
+                "value": "5/9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "4"
+              },
+              {
+                "label": "blue",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              },
+              {
+                "label": "probability",
+                "value": "4/8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "20"
+              },
+              {
+                "label": "denominator",
+                "value": "72"
+              },
+              {
+                "label": "gcd",
+                "value": "4"
+              },
+              {
+                "label": "fraction",
+                "value": "5/18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5/18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "3/11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "6"
+              },
+              {
+                "label": "Blue",
+                "value": "5"
+              },
+              {
+                "label": "Total balls",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              },
+              {
+                "label": "probability",
+                "value": "6/11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "5"
+              },
+              {
+                "label": "blue",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              },
+              {
+                "label": "probability",
+                "value": "5/10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "30"
+              },
+              {
+                "label": "denominator",
+                "value": "110"
+              },
+              {
+                "label": "gcd",
+                "value": "10"
+              },
+              {
+                "label": "fraction",
+                "value": "3/11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3/11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "7/26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "7"
+              },
+              {
+                "label": "Blue",
+                "value": "6"
+              },
+              {
+                "label": "Total balls",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              },
+              {
+                "label": "probability",
+                "value": "7/13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "6"
+              },
+              {
+                "label": "blue",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              },
+              {
+                "label": "probability",
+                "value": "6/12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "42"
+              },
+              {
+                "label": "denominator",
+                "value": "156"
+              },
+              {
+                "label": "gcd",
+                "value": "6"
+              },
+              {
+                "label": "fraction",
+                "value": "7/26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7/26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "4/15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "8"
+              },
+              {
+                "label": "Blue",
+                "value": "7"
+              },
+              {
+                "label": "Total balls",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              },
+              {
+                "label": "probability",
+                "value": "8/15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "7"
+              },
+              {
+                "label": "blue",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              },
+              {
+                "label": "probability",
+                "value": "7/14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "56"
+              },
+              {
+                "label": "denominator",
+                "value": "210"
+              },
+              {
+                "label": "gcd",
+                "value": "14"
+              },
+              {
+                "label": "fraction",
+                "value": "4/15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4/15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "9/34",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "9"
+              },
+              {
+                "label": "Blue",
+                "value": "8"
+              },
+              {
+                "label": "Total balls",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              },
+              {
+                "label": "probability",
+                "value": "9/17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "8"
+              },
+              {
+                "label": "blue",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              },
+              {
+                "label": "probability",
+                "value": "8/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "72"
+              },
+              {
+                "label": "denominator",
+                "value": "272"
+              },
+              {
+                "label": "gcd",
+                "value": "8"
+              },
+              {
+                "label": "fraction",
+                "value": "9/34"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9/34"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "15/26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "10"
+              },
+              {
+                "label": "Blue",
+                "value": "3"
+              },
+              {
+                "label": "Total balls",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "10"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              },
+              {
+                "label": "probability",
+                "value": "10/13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "9"
+              },
+              {
+                "label": "blue",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              },
+              {
+                "label": "probability",
+                "value": "9/12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "90"
+              },
+              {
+                "label": "denominator",
+                "value": "156"
+              },
+              {
+                "label": "gcd",
+                "value": "6"
+              },
+              {
+                "label": "fraction",
+                "value": "15/26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15/26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "11/21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "11"
+              },
+              {
+                "label": "Blue",
+                "value": "4"
+              },
+              {
+                "label": "Total balls",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "11"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              },
+              {
+                "label": "probability",
+                "value": "11/15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "10"
+              },
+              {
+                "label": "blue",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "14"
+              },
+              {
+                "label": "probability",
+                "value": "10/14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "110"
+              },
+              {
+                "label": "denominator",
+                "value": "210"
+              },
+              {
+                "label": "gcd",
+                "value": "10"
+              },
+              {
+                "label": "fraction",
+                "value": "11/21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11/21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "33/68",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "12"
+              },
+              {
+                "label": "Blue",
+                "value": "5"
+              },
+              {
+                "label": "Total balls",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "17"
+              },
+              {
+                "label": "probability",
+                "value": "12/17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "11"
+              },
+              {
+                "label": "blue",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "16"
+              },
+              {
+                "label": "probability",
+                "value": "11/16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "132"
+              },
+              {
+                "label": "denominator",
+                "value": "272"
+              },
+              {
+                "label": "gcd",
+                "value": "4"
+              },
+              {
+                "label": "fraction",
+                "value": "33/68"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "33/68"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "26/57",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "13"
+              },
+              {
+                "label": "Blue",
+                "value": "6"
+              },
+              {
+                "label": "Total balls",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "13"
+              },
+              {
+                "label": "total",
+                "value": "19"
+              },
+              {
+                "label": "probability",
+                "value": "13/19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "12"
+              },
+              {
+                "label": "blue",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              },
+              {
+                "label": "probability",
+                "value": "12/18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "156"
+              },
+              {
+                "label": "denominator",
+                "value": "342"
+              },
+              {
+                "label": "gcd",
+                "value": "6"
+              },
+              {
+                "label": "fraction",
+                "value": "26/57"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26/57"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "13/30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "14"
+              },
+              {
+                "label": "Blue",
+                "value": "7"
+              },
+              {
+                "label": "Total balls",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "14"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              },
+              {
+                "label": "probability",
+                "value": "14/21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "13"
+              },
+              {
+                "label": "blue",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              },
+              {
+                "label": "probability",
+                "value": "13/20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "182"
+              },
+              {
+                "label": "denominator",
+                "value": "420"
+              },
+              {
+                "label": "gcd",
+                "value": "14"
+              },
+              {
+                "label": "fraction",
+                "value": "13/30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13/30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "105/253",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "15"
+              },
+              {
+                "label": "Blue",
+                "value": "8"
+              },
+              {
+                "label": "Total balls",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "15"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              },
+              {
+                "label": "probability",
+                "value": "15/23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "14"
+              },
+              {
+                "label": "blue",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              },
+              {
+                "label": "probability",
+                "value": "14/22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "210"
+              },
+              {
+                "label": "denominator",
+                "value": "506"
+              },
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "fraction",
+                "value": "105/253"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "105/253"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "40/57",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "16"
+              },
+              {
+                "label": "Blue",
+                "value": "3"
+              },
+              {
+                "label": "Total balls",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "16"
+              },
+              {
+                "label": "total",
+                "value": "19"
+              },
+              {
+                "label": "probability",
+                "value": "16/19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "15"
+              },
+              {
+                "label": "blue",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "18"
+              },
+              {
+                "label": "probability",
+                "value": "15/18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "240"
+              },
+              {
+                "label": "denominator",
+                "value": "342"
+              },
+              {
+                "label": "gcd",
+                "value": "6"
+              },
+              {
+                "label": "fraction",
+                "value": "40/57"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "40/57"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "68/105",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "17"
+              },
+              {
+                "label": "Blue",
+                "value": "4"
+              },
+              {
+                "label": "Total balls",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "17"
+              },
+              {
+                "label": "total",
+                "value": "21"
+              },
+              {
+                "label": "probability",
+                "value": "17/21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "16"
+              },
+              {
+                "label": "blue",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "20"
+              },
+              {
+                "label": "probability",
+                "value": "16/20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "272"
+              },
+              {
+                "label": "denominator",
+                "value": "420"
+              },
+              {
+                "label": "gcd",
+                "value": "4"
+              },
+              {
+                "label": "fraction",
+                "value": "68/105"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "68/105"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "153/253",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "18"
+              },
+              {
+                "label": "Blue",
+                "value": "5"
+              },
+              {
+                "label": "Total balls",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "18"
+              },
+              {
+                "label": "total",
+                "value": "23"
+              },
+              {
+                "label": "probability",
+                "value": "18/23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "17"
+              },
+              {
+                "label": "blue",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "22"
+              },
+              {
+                "label": "probability",
+                "value": "17/22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "306"
+              },
+              {
+                "label": "denominator",
+                "value": "506"
+              },
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "fraction",
+                "value": "153/253"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "153/253"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "57/100",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "19"
+              },
+              {
+                "label": "Blue",
+                "value": "6"
+              },
+              {
+                "label": "Total balls",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "19"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              },
+              {
+                "label": "probability",
+                "value": "19/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "18"
+              },
+              {
+                "label": "blue",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              },
+              {
+                "label": "probability",
+                "value": "18/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "342"
+              },
+              {
+                "label": "denominator",
+                "value": "600"
+              },
+              {
+                "label": "gcd",
+                "value": "6"
+              },
+              {
+                "label": "fraction",
+                "value": "57/100"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "57/100"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "190/351",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "20"
+              },
+              {
+                "label": "Blue",
+                "value": "7"
+              },
+              {
+                "label": "Total balls",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "20"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              },
+              {
+                "label": "probability",
+                "value": "20/27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "19"
+              },
+              {
+                "label": "blue",
+                "value": "7"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              },
+              {
+                "label": "probability",
+                "value": "19/26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "380"
+              },
+              {
+                "label": "denominator",
+                "value": "702"
+              },
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "fraction",
+                "value": "190/351"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "190/351"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "15/29",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "21"
+              },
+              {
+                "label": "Blue",
+                "value": "8"
+              },
+              {
+                "label": "Total balls",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "21"
+              },
+              {
+                "label": "total",
+                "value": "29"
+              },
+              {
+                "label": "probability",
+                "value": "21/29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "20"
+              },
+              {
+                "label": "blue",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "28"
+              },
+              {
+                "label": "probability",
+                "value": "20/28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "420"
+              },
+              {
+                "label": "denominator",
+                "value": "812"
+              },
+              {
+                "label": "gcd",
+                "value": "28"
+              },
+              {
+                "label": "fraction",
+                "value": "15/29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15/29"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "77/100",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "22"
+              },
+              {
+                "label": "Blue",
+                "value": "3"
+              },
+              {
+                "label": "Total balls",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "22"
+              },
+              {
+                "label": "total",
+                "value": "25"
+              },
+              {
+                "label": "probability",
+                "value": "22/25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "21"
+              },
+              {
+                "label": "blue",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "24"
+              },
+              {
+                "label": "probability",
+                "value": "21/24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "462"
+              },
+              {
+                "label": "denominator",
+                "value": "600"
+              },
+              {
+                "label": "gcd",
+                "value": "6"
+              },
+              {
+                "label": "fraction",
+                "value": "77/100"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "77/100"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-quant-two-red-without-replacement-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through quant two red without replacement",
+        "answer": "253/351",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Red",
+                "value": "23"
+              },
+              {
+                "label": "Blue",
+                "value": "4"
+              },
+              {
+                "label": "Total balls",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The first draw has red choices out of all balls.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "23"
+              },
+              {
+                "label": "total",
+                "value": "27"
+              },
+              {
+                "label": "probability",
+                "value": "23/27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After a red draw, remove one red ball.",
+            "cells": [
+              {
+                "label": "red",
+                "value": "22"
+              },
+              {
+                "label": "blue",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "26"
+              },
+              {
+                "label": "probability",
+                "value": "22/26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Multiply conditional probabilities and reduce.",
+            "cells": [
+              {
+                "label": "numerator",
+                "value": "506"
+              },
+              {
+                "label": "denominator",
+                "value": "702"
+              },
+              {
+                "label": "gcd",
+                "value": "2"
+              },
+              {
+                "label": "fraction",
+                "value": "253/351"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: With replacement, the second probability would be unchanged.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "253/351"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

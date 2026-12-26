@@ -1,0 +1,750 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.dsa.arrays.traversal.01.v1",
+      "base_lesson_id": "dsa.arrays.traversal.01",
+      "base_content_version": 2,
+      "base_blob_sha": "6b40b7af183bc5ffcb10621a13d20bc8a2f70cd0",
+      "skill_id": "dsa.arrays",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Visit each position once",
+      "objective": "Accumulate an array total without skipping or repeating elements.",
+      "example": {
+        "language": "python",
+        "code": "a = [3, 1, 4]\ntotal = 0\nfor value in a:\n    total += value\nprint(total)\n",
+        "expected_stdout": "8\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine counting three boxes in order."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "The accumulator begins at zero; each visit adds the current element."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict the total after visiting 3, 1 and 4."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Trace running totals 0, 3, 4, 8. Each index is visited once."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Starting at index 1 skips the first element; stopping early misses the last."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Append 2 to the input and compute the new total."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Traversal uses one visit per element, so the work grows linearly."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the displayed program print?",
+        "options": [
+          "8",
+          "5",
+          "4"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Add each value exactly once.",
+          "Follow the state in order."
+        ],
+        "explanation": "8 is 3+1+4.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "skip_first",
+          "trigger": "Skipping the first element",
+          "repair": "Compare the visited indices with the full array."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Append 2.",
+        "stdout": "10\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.prefix_sum.01.v1",
+      "base_lesson_id": "dsa.prefix_sum.01",
+      "base_content_version": 1,
+      "base_blob_sha": "cfcc08fceb6a0cdbbe34312a3977306f517e5af4",
+      "skill_id": "dsa.prefix_sum",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Subtract two boundaries",
+      "objective": "Use a zero-seeded prefix table for inclusive range sums.",
+      "example": {
+        "language": "python",
+        "code": "a = [2, 5, -1, 4]\np = [0]\nfor v in a:\n    p.append(p[-1] + v)\nprint(p[3] - p[1])\n",
+        "expected_stdout": "4\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a meter recording total distance at every checkpoint."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "P[k] is the sum of the first k elements; P[0] is zero."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict the inclusive sum of indices 1 through 2."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Build P=[0,2,7,6,10], then subtract P[1] from P[3]."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Using P[r] omits index r; using P[l+1] omits index l."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the query to inclusive indices 0 through 3."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Build once in linear time and answer each valid range query in constant time."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the displayed program print?",
+        "options": [
+          "6",
+          "4",
+          "5"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Use P[r+1] - P[l].",
+          "Follow the state in order."
+        ],
+        "explanation": "6-2=4.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "prefix_boundary",
+          "trigger": "Mixing inclusive element indices and prefix boundaries",
+          "repair": "Mark both boundaries on the prefix table."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Print p[4]-p[0].",
+        "stdout": "10\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.hashing.frequency.01.v1",
+      "base_lesson_id": "dsa.hashing.frequency.01",
+      "base_content_version": 2,
+      "base_blob_sha": "6d32b238eaaf9b4fb24ece972b8805bc94101a9c",
+      "skill_id": "dsa.hashing",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "One key, one counter",
+      "objective": "Maintain occurrence counts in one pass.",
+      "example": {
+        "language": "python",
+        "code": "a = [4, 1, 4, 2, 4]\nfreq = {}\nfor v in a:\n    freq[v] = freq.get(v, 0) + 1\nprint(freq[4])\n",
+        "expected_stdout": "3\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine keeping a tally for each item sold."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "A dictionary maps each distinct value to a count."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict the count for key 4."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Visit each value, create missing counters at zero, then increment."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Replacing a count with 1 on every visit loses repeats."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Append another 4 and predict its new count."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Frequency counting is expected linear time with a hash map, not guaranteed worst-case linear for every implementation."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the displayed program print?",
+        "options": [
+          "1",
+          "3",
+          "5"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count the occurrences of 4 only.",
+          "Follow the state in order."
+        ],
+        "explanation": "4 appears three times.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "frequency_reset",
+          "trigger": "Resetting rather than incrementing a count",
+          "repair": "Trace the second visit to an existing key."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Append 4.",
+        "stdout": "4\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.recursion.factorial.01.v1",
+      "base_lesson_id": "dsa.recursion.factorial.01",
+      "base_content_version": 2,
+      "base_blob_sha": "32ab53ab46cd9bec70b020329dcc8f7defdd269d",
+      "skill_id": "dsa.recursion",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Stop descending, then return",
+      "objective": "Trace the base case and return values for factorial.",
+      "example": {
+        "language": "python",
+        "code": "def fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\nprint(fact(4))\n",
+        "expected_stdout": "24\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine opening smaller nested boxes until the last one."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Each call holds its own n; n=0 returns 1 immediately."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict fact(4)."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Descend 4,3,2,1,0 and multiply as the calls return."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Returning 0 at the base makes every product zero; missing the base prevents normal termination."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the input from 4 to 5."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "For nonnegative n, this version makes n+1 calls and uses linear stack depth."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the displayed program print?",
+        "options": [
+          "10",
+          "24",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Start at fact(0)=1 and unwind.",
+          "Follow the state in order."
+        ],
+        "explanation": "4×3×2×1=24.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "factorial_base_zero",
+          "trigger": "Returning zero for factorial of zero",
+          "repair": "Compare the identity element for multiplication with zero."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Print fact(5).",
+        "stdout": "120\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.trees.traversal.01.v1",
+      "base_lesson_id": "dsa.trees.traversal.01",
+      "base_content_version": 2,
+      "base_blob_sha": "e585eb02df17a2a52c8794b2b2a15b37034bda55",
+      "skill_id": "dsa.trees",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Left, node, right",
+      "objective": "Perform inorder traversal on a binary tree.",
+      "example": {
+        "language": "python",
+        "code": "tree = (5, (2, None, None), (8, None, None))\ndef walk(t):\n    if t is None:\n        return []\n    v, left, right = t\n    return walk(left) + [v] + walk(right)\nprint(*walk(tree))\n",
+        "expected_stdout": "2 5 8\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a parent with two branches."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Inorder recursively visits the left subtree, then the node, then the right subtree."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict the visitation sequence for root 5 with leaves 2 and 8."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Visit 2, return to 5, then visit 8."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Visiting the root first is preorder. Inorder is sorted only for a valid binary search tree under its ordering policy."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Swap the leaf values and predict inorder again."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Inorder visits each node once; this list-concatenation illustration is not a linear-time implementation for every tree shape."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the displayed program print?",
+        "options": [
+          "5 2 8",
+          "8 5 2",
+          "2 5 8"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Visit left before the root.",
+          "Follow the state in order."
+        ],
+        "explanation": "The order is left, node, right.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "inorder_root_first",
+          "trigger": "Confusing preorder and inorder",
+          "repair": "Mark when each node is emitted."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Swap left and right leaf values.",
+        "stdout": "8 5 2\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.graph.bfs.01.v1",
+      "base_lesson_id": "dsa.graph.bfs.01",
+      "base_content_version": 2,
+      "base_blob_sha": "6e6cfd12bfd28919e9c93184f88ec9767029a98e",
+      "skill_id": "dsa.bfs",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Explore one distance layer at a time",
+      "objective": "Use a FIFO queue and visited-on-enqueue to find an unweighted distance.",
+      "example": {
+        "language": "python",
+        "code": "from collections import deque\ng = [[1, 2], [0, 3], [0, 3], [1, 2]]\nd = [-1] * len(g)\nd[0] = 0\nq = deque([0])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if d[v] == -1:\n            d[v] = d[u] + 1\n            q.append(v)\nprint(d[3])\n",
+        "expected_stdout": "2\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine waves spreading from vertex 0."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "BFS uses a queue and records a vertex when it is first enqueued."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict the number of edges from 0 to 3."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Explore 0, then 1 and 2, then 3. Its first distance is 2."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Marking only after removal can enqueue the same vertex multiple times."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Add a direct undirected edge between 0 and 3."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "BFS gives shortest distances in unweighted graphs; weighted shortest paths need other methods."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the displayed program print?",
+        "options": [
+          "3",
+          "1",
+          "2"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Count edges, not vertices.",
+          "Follow the state in order."
+        ],
+        "explanation": "Either 0→1→3 or 0→2→3 uses two edges.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "bfs_edges_vs_nodes",
+          "trigger": "Counting vertices instead of edges",
+          "repair": "Compare path node count with traversed edges."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Add a direct 0–3 edge in both adjacency lists.",
+        "stdout": "1\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.dp.fibonacci.01.v1",
+      "base_lesson_id": "dsa.dp.fibonacci.01",
+      "base_content_version": 2,
+      "base_blob_sha": "5fda703fcc531770bd64e0e772bfbb4dcbcbbc57",
+      "skill_id": "dsa.dp",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Remember a solved subproblem",
+      "objective": "Trace memoized Fibonacci with explicit base cases.",
+      "example": {
+        "language": "python",
+        "code": "from functools import lru_cache\n@lru_cache(None)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n-1) + fib(n-2)\nprint(fib(6))\n",
+        "expected_stdout": "8\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine asking for the same calculation again and keeping its answer."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "Fibonacci reuses fib(n-1) and fib(n-2); memoization caches completed calls."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict fib(6) with base values 0 and 1."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Compute missing values as needed; reused arguments read the cache instead of branching again."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Caching does not change the recurrence or base cases; it avoids repeated computation."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the argument to 7."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "For nonnegative n, memoization computes O(n) distinct values and uses O(n) cache and call-stack space."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the displayed program print?",
+        "options": [
+          "6",
+          "8",
+          "13"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Build the sequence from 0 and 1.",
+          "Follow the state in order."
+        ],
+        "explanation": "0,1,1,2,3,5,8.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "dp_changes_answer",
+          "trigger": "Thinking memoization changes the mathematical recurrence",
+          "repair": "Compare memoized and plain recursion on a small argument."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Print fib(7).",
+        "stdout": "13\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.greedy.01.v1",
+      "base_lesson_id": "dsa.greedy.01",
+      "base_content_version": 1,
+      "base_blob_sha": "6dd2a3ffcd38e42aa07331d7faee03c5af36a5e3",
+      "skill_id": "dsa.greedy",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Finish early to leave room",
+      "objective": "Select the largest number of compatible half-open intervals by earliest finish.",
+      "example": {
+        "language": "python",
+        "code": "intervals = [(0,4),(0,2),(2,3),(3,5)]\nend = -1\nchosen = []\nfor start, finish in sorted(intervals, key=lambda x:x[1]):\n    if start >= end:\n        chosen.append((start,finish))\n        end = finish\nprint(len(chosen))\n",
+        "expected_stdout": "3\n",
+        "verification": "PENDING_EXECUTION"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine booking one room for as many meetings as possible."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "code",
+          "narration": "For maximum unweighted interval count, sort by finishing time."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Predict how many of these meetings fit without overlap."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Choose [0,2), then [2,3), then [3,5). Touching endpoints are compatible."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Choosing the earliest starting long meeting can block several shorter meetings."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Remove [2,3) and compute the best count."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Earliest finish is optimal for unweighted interval scheduling; it is not a universal greedy rule."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What does the displayed program print?",
+        "options": [
+          "2",
+          "4",
+          "3"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Choose the compatible meeting that ends earliest.",
+          "Follow the state in order."
+        ],
+        "explanation": "Three meetings fit.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "greedy_start_first",
+          "trigger": "Choosing earliest start rather than earliest finish",
+          "repair": "Compare the long meeting with the two shorter alternatives."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Remove (2,3).",
+        "stdout": "2\n",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}

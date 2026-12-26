@@ -1,0 +1,2129 @@
+{
+  "schema": 1,
+  "source_blob": "e08e940529dbe70a9fd1f90ad851069814dc56ef",
+  "source_batch": 8,
+  "family": "parametric:join-pairs",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-join-pairs-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "1"
+              },
+              {
+                "label": "R key 1",
+                "value": "1"
+              },
+              {
+                "label": "L key 2",
+                "value": "1"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "1"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "1"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "2"
+              },
+              {
+                "label": "R key 1",
+                "value": "2"
+              },
+              {
+                "label": "L key 2",
+                "value": "1"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "2"
+              },
+              {
+                "label": "rightRows",
+                "value": "2"
+              },
+              {
+                "label": "pairs",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "1"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "3"
+              },
+              {
+                "label": "R key 1",
+                "value": "3"
+              },
+              {
+                "label": "L key 2",
+                "value": "1"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "3"
+              },
+              {
+                "label": "rightRows",
+                "value": "3"
+              },
+              {
+                "label": "pairs",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "1"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "4"
+              },
+              {
+                "label": "R key 1",
+                "value": "1"
+              },
+              {
+                "label": "L key 2",
+                "value": "1"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "4"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "1"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "4",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "1"
+              },
+              {
+                "label": "R key 1",
+                "value": "2"
+              },
+              {
+                "label": "L key 2",
+                "value": "2"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "1"
+              },
+              {
+                "label": "rightRows",
+                "value": "2"
+              },
+              {
+                "label": "pairs",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "2"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "4"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "2"
+              },
+              {
+                "label": "R key 1",
+                "value": "3"
+              },
+              {
+                "label": "L key 2",
+                "value": "2"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "2"
+              },
+              {
+                "label": "rightRows",
+                "value": "3"
+              },
+              {
+                "label": "pairs",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "2"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "3"
+              },
+              {
+                "label": "R key 1",
+                "value": "1"
+              },
+              {
+                "label": "L key 2",
+                "value": "2"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "3"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "2"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "4"
+              },
+              {
+                "label": "R key 1",
+                "value": "2"
+              },
+              {
+                "label": "L key 2",
+                "value": "2"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "4"
+              },
+              {
+                "label": "rightRows",
+                "value": "2"
+              },
+              {
+                "label": "pairs",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "2"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "1"
+              },
+              {
+                "label": "R key 1",
+                "value": "3"
+              },
+              {
+                "label": "L key 2",
+                "value": "3"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "1"
+              },
+              {
+                "label": "rightRows",
+                "value": "3"
+              },
+              {
+                "label": "pairs",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "3"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "2"
+              },
+              {
+                "label": "R key 1",
+                "value": "1"
+              },
+              {
+                "label": "L key 2",
+                "value": "3"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "2"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "3"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "9",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "3"
+              },
+              {
+                "label": "R key 1",
+                "value": "2"
+              },
+              {
+                "label": "L key 2",
+                "value": "3"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "3"
+              },
+              {
+                "label": "rightRows",
+                "value": "2"
+              },
+              {
+                "label": "pairs",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "3"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "9"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "4"
+              },
+              {
+                "label": "R key 1",
+                "value": "3"
+              },
+              {
+                "label": "L key 2",
+                "value": "3"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "4"
+              },
+              {
+                "label": "rightRows",
+                "value": "3"
+              },
+              {
+                "label": "pairs",
+                "value": "12"
+              },
+              {
+                "label": "total",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "3"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "5",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "1"
+              },
+              {
+                "label": "R key 1",
+                "value": "1"
+              },
+              {
+                "label": "L key 2",
+                "value": "4"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "1"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "1"
+              },
+              {
+                "label": "total",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "4"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "5"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "2"
+              },
+              {
+                "label": "R key 1",
+                "value": "2"
+              },
+              {
+                "label": "L key 2",
+                "value": "4"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "2"
+              },
+              {
+                "label": "rightRows",
+                "value": "2"
+              },
+              {
+                "label": "pairs",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "4"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "3"
+              },
+              {
+                "label": "R key 1",
+                "value": "3"
+              },
+              {
+                "label": "L key 2",
+                "value": "4"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "3"
+              },
+              {
+                "label": "rightRows",
+                "value": "3"
+              },
+              {
+                "label": "pairs",
+                "value": "9"
+              },
+              {
+                "label": "total",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "4"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "4"
+              },
+              {
+                "label": "R key 1",
+                "value": "1"
+              },
+              {
+                "label": "L key 2",
+                "value": "4"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "4"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "4"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "4"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "7",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "1"
+              },
+              {
+                "label": "R key 1",
+                "value": "2"
+              },
+              {
+                "label": "L key 2",
+                "value": "5"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "1"
+              },
+              {
+                "label": "rightRows",
+                "value": "2"
+              },
+              {
+                "label": "pairs",
+                "value": "2"
+              },
+              {
+                "label": "total",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "5"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "2"
+              },
+              {
+                "label": "R key 1",
+                "value": "3"
+              },
+              {
+                "label": "L key 2",
+                "value": "5"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "2"
+              },
+              {
+                "label": "rightRows",
+                "value": "3"
+              },
+              {
+                "label": "pairs",
+                "value": "6"
+              },
+              {
+                "label": "total",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "5"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "8",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "3"
+              },
+              {
+                "label": "R key 1",
+                "value": "1"
+              },
+              {
+                "label": "L key 2",
+                "value": "5"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "3"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "3"
+              },
+              {
+                "label": "total",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "5"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "8"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-join-pairs-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through join pairs",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "L key 1",
+                "value": "4"
+              },
+              {
+                "label": "R key 1",
+                "value": "2"
+              },
+              {
+                "label": "L key 2",
+                "value": "5"
+              },
+              {
+                "label": "R key 2",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "1"
+              },
+              {
+                "label": "leftRows",
+                "value": "4"
+              },
+              {
+                "label": "rightRows",
+                "value": "2"
+              },
+              {
+                "label": "pairs",
+                "value": "8"
+              },
+              {
+                "label": "total",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Each left row matches every right row with the same key.",
+            "cells": [
+              {
+                "label": "key",
+                "value": "2"
+              },
+              {
+                "label": "leftRows",
+                "value": "5"
+              },
+              {
+                "label": "rightRows",
+                "value": "1"
+              },
+              {
+                "label": "pairs",
+                "value": "5"
+              },
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Unmatched right key 3 contributes no inner-join rows.",
+            "cells": [
+              {
+                "label": "total",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Duplicate matching keys multiply row counts when DISTINCT is absent.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

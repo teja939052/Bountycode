@@ -1,0 +1,6229 @@
+{
+  "schema": 1,
+  "source_blob": "8a5b8a6d44e24075ffb09fc06643318a1c6118fb",
+  "source_batch": 87,
+  "family": "parametric:pseudo-triangular-iterations",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "6",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "45",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "55",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "66",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "78",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "91",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "105",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 14 runs the inner loop 14 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "91"
+              },
+              {
+                "label": "increments",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "120",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 14 runs the inner loop 14 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "91"
+              },
+              {
+                "label": "increments",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 15 runs the inner loop 15 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increments",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "120"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "136",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 14 runs the inner loop 14 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "91"
+              },
+              {
+                "label": "increments",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 15 runs the inner loop 15 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increments",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 16 runs the inner loop 16 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "120"
+              },
+              {
+                "label": "increments",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "136"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "153",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 14 runs the inner loop 14 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "91"
+              },
+              {
+                "label": "increments",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 15 runs the inner loop 15 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increments",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 16 runs the inner loop 16 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "120"
+              },
+              {
+                "label": "increments",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 17 runs the inner loop 17 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "before",
+                "value": "136"
+              },
+              {
+                "label": "increments",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "153"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "171",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 14 runs the inner loop 14 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "91"
+              },
+              {
+                "label": "increments",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 15 runs the inner loop 15 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increments",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 16 runs the inner loop 16 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "120"
+              },
+              {
+                "label": "increments",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 17 runs the inner loop 17 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "before",
+                "value": "136"
+              },
+              {
+                "label": "increments",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 18 runs the inner loop 18 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "before",
+                "value": "153"
+              },
+              {
+                "label": "increments",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "171"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "171"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "190",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 14 runs the inner loop 14 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "91"
+              },
+              {
+                "label": "increments",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 15 runs the inner loop 15 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increments",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 16 runs the inner loop 16 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "120"
+              },
+              {
+                "label": "increments",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 17 runs the inner loop 17 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "before",
+                "value": "136"
+              },
+              {
+                "label": "increments",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 18 runs the inner loop 18 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "before",
+                "value": "153"
+              },
+              {
+                "label": "increments",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "171"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 19 runs the inner loop 19 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "before",
+                "value": "171"
+              },
+              {
+                "label": "increments",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "190"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "210",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 14 runs the inner loop 14 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "91"
+              },
+              {
+                "label": "increments",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 15 runs the inner loop 15 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increments",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 16 runs the inner loop 16 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "120"
+              },
+              {
+                "label": "increments",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 17 runs the inner loop 17 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "before",
+                "value": "136"
+              },
+              {
+                "label": "increments",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 18 runs the inner loop 18 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "before",
+                "value": "153"
+              },
+              {
+                "label": "increments",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "171"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 19 runs the inner loop 19 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "before",
+                "value": "171"
+              },
+              {
+                "label": "increments",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 20 runs the inner loop 20 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "20"
+              },
+              {
+                "label": "before",
+                "value": "190"
+              },
+              {
+                "label": "increments",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "210"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "231",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 14 runs the inner loop 14 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "91"
+              },
+              {
+                "label": "increments",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 15 runs the inner loop 15 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increments",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 16 runs the inner loop 16 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "120"
+              },
+              {
+                "label": "increments",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 17 runs the inner loop 17 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "before",
+                "value": "136"
+              },
+              {
+                "label": "increments",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 18 runs the inner loop 18 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "before",
+                "value": "153"
+              },
+              {
+                "label": "increments",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "171"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 19 runs the inner loop 19 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "before",
+                "value": "171"
+              },
+              {
+                "label": "increments",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 20 runs the inner loop 20 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "20"
+              },
+              {
+                "label": "before",
+                "value": "190"
+              },
+              {
+                "label": "increments",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 21 runs the inner loop 21 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "21"
+              },
+              {
+                "label": "before",
+                "value": "210"
+              },
+              {
+                "label": "increments",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "231"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "231"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-triangular-iterations-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo triangular iterations",
+        "answer": "253",
+        "frames": [
+          {
+            "layout": "timeline",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Outer iterations",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 1 runs the inner loop 1 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "1"
+              },
+              {
+                "label": "before",
+                "value": "0"
+              },
+              {
+                "label": "increments",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 2 runs the inner loop 2 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "2"
+              },
+              {
+                "label": "before",
+                "value": "1"
+              },
+              {
+                "label": "increments",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 3 runs the inner loop 3 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "3"
+              },
+              {
+                "label": "before",
+                "value": "3"
+              },
+              {
+                "label": "increments",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 4 runs the inner loop 4 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "4"
+              },
+              {
+                "label": "before",
+                "value": "6"
+              },
+              {
+                "label": "increments",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 5 runs the inner loop 5 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "5"
+              },
+              {
+                "label": "before",
+                "value": "10"
+              },
+              {
+                "label": "increments",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 6 runs the inner loop 6 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "6"
+              },
+              {
+                "label": "before",
+                "value": "15"
+              },
+              {
+                "label": "increments",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 7 runs the inner loop 7 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "7"
+              },
+              {
+                "label": "before",
+                "value": "21"
+              },
+              {
+                "label": "increments",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 8 runs the inner loop 8 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "8"
+              },
+              {
+                "label": "before",
+                "value": "28"
+              },
+              {
+                "label": "increments",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 9 runs the inner loop 9 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "9"
+              },
+              {
+                "label": "before",
+                "value": "36"
+              },
+              {
+                "label": "increments",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "45"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 10 runs the inner loop 10 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "10"
+              },
+              {
+                "label": "before",
+                "value": "45"
+              },
+              {
+                "label": "increments",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "55"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 11 runs the inner loop 11 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "11"
+              },
+              {
+                "label": "before",
+                "value": "55"
+              },
+              {
+                "label": "increments",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "66"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 12 runs the inner loop 12 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "12"
+              },
+              {
+                "label": "before",
+                "value": "66"
+              },
+              {
+                "label": "increments",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 13 runs the inner loop 13 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "13"
+              },
+              {
+                "label": "before",
+                "value": "78"
+              },
+              {
+                "label": "increments",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "91"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 14 runs the inner loop 14 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "14"
+              },
+              {
+                "label": "before",
+                "value": "91"
+              },
+              {
+                "label": "increments",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "105"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 15 runs the inner loop 15 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "15"
+              },
+              {
+                "label": "before",
+                "value": "105"
+              },
+              {
+                "label": "increments",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 16 runs the inner loop 16 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "16"
+              },
+              {
+                "label": "before",
+                "value": "120"
+              },
+              {
+                "label": "increments",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "136"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 17 runs the inner loop 17 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "17"
+              },
+              {
+                "label": "before",
+                "value": "136"
+              },
+              {
+                "label": "increments",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "153"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 18 runs the inner loop 18 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "18"
+              },
+              {
+                "label": "before",
+                "value": "153"
+              },
+              {
+                "label": "increments",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "171"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 19 runs the inner loop 19 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "19"
+              },
+              {
+                "label": "before",
+                "value": "171"
+              },
+              {
+                "label": "increments",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "190"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 20 runs the inner loop 20 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "20"
+              },
+              {
+                "label": "before",
+                "value": "190"
+              },
+              {
+                "label": "increments",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "210"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 21 runs the inner loop 21 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "21"
+              },
+              {
+                "label": "before",
+                "value": "210"
+              },
+              {
+                "label": "increments",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "231"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "Outer iteration 22 runs the inner loop 22 times.",
+            "cells": [
+              {
+                "label": "j",
+                "value": "22"
+              },
+              {
+                "label": "before",
+                "value": "231"
+              },
+              {
+                "label": "increments",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "253"
+              }
+            ]
+          },
+          {
+            "layout": "timeline",
+            "caption": "The nested loop has finished.",
+            "cells": [
+              {
+                "label": "count",
+                "value": "253"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n²)",
+          "space": "O(1)",
+          "assumptions": "Direct nested loop; the model groups the inner iterations by outer iteration."
+        }
+      }
+    }
+  ]
+}

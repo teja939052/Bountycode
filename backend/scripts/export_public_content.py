@@ -1,0 +1,177 @@
+"""Pack explicitly approved free formative content into immutable JSON objects.
+
+Run from backend: python -m scripts.export_public_content --output ../frontend/public/content
+Output directory must not exist. Review the generated directory before deploying.
+No database writes; question releases are checked against live metadata only at export.
+The public approval manifest must independently authorize public distribution.
+"""
+import argparse
+import asyncio
+import hashlib
+import json
+import re
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+APPROVALS = ROOT / "app/data/releases/public_content_approvals.json"
+ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$")
+MAX_BYTES = 256 * 1024
+MAX_ITEMS = 14000
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+def hash_bytes(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def approved_rows(doc):
+    if not isinstance(doc, dict) or doc.get("schema_version") != 1 or not isinstance(doc.get("approvals"), list):
+        raise ValueError("Invalid public approval manifest")
+    result = {}
+    for row in doc["approvals"]:
+        if not isinstance(row, dict) or row.get("kind") not in ("lesson", "question") or not isinstance(row.get("id"), str) or not ID.fullmatch(row["id"]):
+            raise ValueError("Invalid public content identity")
+        if row.get("distribution") != "FREE_PUBLIC_FORMATIVE" or row.get("decision") != "APPROVED":
+            raise ValueError("Explicit free public approval required")
+        if any(not isinstance(row.get(k), str) or not row[k].strip() for k in ("reviewer", "reviewed_at", "review_evidence", "version")):
+            raise ValueError("Missing review evidence")
+        if not isinstance(row.get("source_sha256"), str) or not re.fullmatch(r"[a-f0-9]{64}", row["source_sha256"]):
+            raise ValueError("Exact source hash required")
+        key = (row["kind"], row["id"])
+        if key in result:
+            raise ValueError("Duplicate public approval")
+        result[key] = row
+    if len(result) > MAX_ITEMS:
+        raise ValueError("Public content file budget exceeded")
+    return result
+
+def text(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Missing public text")
+    return value
+
+def strings(value):
+    if not isinstance(value, list) or any(not isinstance(x, str) for x in value):
+        raise ValueError("Invalid public string list")
+    return value
+
+def project_lesson(raw, slug):
+    """Initial narrow Cresnel teaching schema only. No grading tasks in CDN."""
+    if raw.get("authoring_schema") != "cresnel-canonical-v1":
+        raise ValueError("Unsupported public lesson schema")
+    steps = []
+    for step in raw["steps"]:
+        phase = step.get("cresnel_phase")
+        if phase not in ("feel","discover","predict","build","break","transfer","return"):
+            raise ValueError("Unsupported scene")
+        out = {"phase": phase, "title": text(step["title"]), "narration": text(step["content"])}
+        if phase == "predict":
+            out.update(prompt=text(step["prompt"]), options=strings(step["options"]))
+        if phase == "discover" and isinstance(step.get("code"), str):
+            out.update(code=step["code"], language=text(step["language"]))
+        if phase == "build" and step.get("cresnel_lab") is True:
+            out["visual_lab"] = True
+        steps.append(out)
+    if [s["phase"] for s in steps] != ["feel","discover","predict","build","break","transfer","return"]:
+        raise ValueError("Invalid scene order")
+    return {"kind":"lesson","id":slug,"version":str(raw["content_version"]),
+            "title":text(raw["title"]),"objective":text(raw["description"]),
+            "skill_id":text(raw["skill_id"]),"theme":text(raw["cresnel_theme"]),"scenes":steps,
+            "mode":"public_formative_read_only"}
+
+def project_question(raw, resolved, row):
+    """Explicit MCQ practice projection; source must declare formative intent."""
+    if raw.get("assessment_only") is not False or any(k in raw for k in ("cognitive_protocol","cognitive_check")):
+        raise ValueError("Reserved, protocol or ambiguous item")
+    if resolved.get("format") != "single":
+        raise ValueError("Only reviewed single-choice practice statements initially supported")
+    return {"kind":"question","id":text(resolved["id"]),"version":text(resolved["version"]),
+            "title":text(resolved.get("title") or resolved["question"]),
+            "skill_id":text(resolved["skill_id"]),"prompt":text(resolved["question"]),
+            "options":strings(resolved["options"]),"difficulty":text(resolved["difficulty"]),
+            "mode":"public_formative_read_only"}
+
+def validate_binding(row, version, digest):
+    if row["version"] != str(version) or row["source_sha256"] != digest:
+        raise ValueError("Stale public approval: " + row["id"])
+
+def pack(items, output):
+    """Pure packaging. Caller supplies reviewed public projections only."""
+    if len(items) > MAX_ITEMS or output.exists():
+        raise ValueError("Output must be new and within file budget")
+    with TemporaryDirectory(dir=output.parent) as tmp:
+        stage = Path(tmp)/"content"
+        stage.mkdir()
+        objects = stage/"objects"
+        objects.mkdir()
+        shards = {}
+        seen = set()
+        def put(value):
+            raw = encode(value)
+            if len(raw) > MAX_BYTES:
+                raise ValueError("Content object too large")
+            digest = hash_bytes(raw)
+            (objects/(digest+".json")).write_bytes(raw)
+            return digest
+        for item in sorted(items,key=lambda x:(x["kind"],x["id"])):
+            kind, identity = item["kind"],item["id"]
+            if kind not in ("lesson","question") or not ID.fullmatch(identity) or item.get("mode")!="public_formative_read_only" or (kind,identity) in seen:
+                raise ValueError("Invalid or duplicate public object")
+            seen.add((kind,identity))
+            shard = kind + "-" + hash_bytes(identity.encode("utf-8"))[:2]
+            shards.setdefault(shard,[]).append({"id":identity,"version":item["version"],"title":item["title"],"skill_id":item["skill_id"],"hash":put(item)})
+        manifest = {"schema":1,"shards":{k:put({"schema":1,"entries":v}) for k,v in sorted(shards.items())},"count":len(items)}
+        (stage/"manifest.json").write_bytes(encode(manifest))
+        stage.rename(output)
+    return manifest
+
+async def collect(rows):
+    from app.content.curriculum.registry import get_lesson_dict
+    from app.content.lesson_access import lesson_available
+    from app.content.lesson_release import lesson_digest
+    items = []
+    for (kind,slug),row in rows.items():
+        if kind != "lesson":
+            continue
+        raw = get_lesson_dict(slug)
+        if not lesson_available(raw,slug,preview=False) or raw.get("review_state")!="human_reviewed":
+            raise ValueError("Unreleased lesson: "+slug)
+        validate_binding(row,raw["content_version"],lesson_digest(raw))
+        items.append(project_lesson(raw,slug))
+    wanted = {slug:row for (kind,slug),row in rows.items() if kind=="question"}
+    if wanted:
+        from sqlalchemy import select
+        from app.database import get_session_factory
+        from app.models.content import QuestionMetadata
+        from app.services.question_store import get_source_question
+        from app.services.question_release import digest, resolve_release
+        from app.services.skill_taxonomy import is_canonical
+        async with get_session_factory()() as session:
+            for start in range(0,len(wanted),500):
+                ids=list(wanted)[start:start+500]
+                records=(await session.execute(select(QuestionMetadata).where(QuestionMetadata.question_id.in_(ids)))).scalars().all()
+                if len(records)!=len(ids):
+                    raise ValueError("Missing question release metadata")
+                for meta in records:
+                    raw=get_source_question(meta.content_bank,meta.question_id)
+                    if raw is None or not is_canonical(meta.canonical_skill_id):
+                        raise ValueError("Invalid source question")
+                    release=resolve_release(raw,{k:getattr(meta,k) for k in ("question_id","trust_status","serving_status","is_active","content_hash","content_version","canonical_skill_id","estimated_minutes")})
+                    if release is None:
+                        raise ValueError("Unreleased question: "+meta.question_id)
+                    row=wanted[meta.question_id]
+                    validate_binding(row,release["version"],digest(raw))
+                    items.append(project_question(raw,release,row))
+    return items
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output",required=True,type=Path)
+    args=parser.parse_args()
+    rows=approved_rows(json.loads(APPROVALS.read_text(encoding="utf-8")))
+    items=asyncio.run(collect(rows)) if rows else []
+    print(json.dumps(pack(items,args.output)))
+
+if __name__=="__main__":
+    main()

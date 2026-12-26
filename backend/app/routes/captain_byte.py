@@ -108,11 +108,25 @@ async def lesson_explanation(req: LessonExplanationRequest, user=Depends(get_cur
     """Optional formative teaching, not an assessment or evidence writer."""
     from app.services.lesson_service import get_public_lesson
     from app.content.curriculum_quarantine import is_servable
+    from app.content.curriculum.registry import get_lesson_dict
+    from app.content.lesson_access import lesson_available
+    from app.database import get_session_factory
+    from app.services.lesson_coaching_allowance import reserve_lesson_request
+    from uuid import UUID
 
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(401, "Unauthenticated")
-    lesson = await get_public_lesson(req.lesson_id) if is_servable(req.lesson_id) else None
+    if not req.student_message.strip():
+        raise HTTPException(422, "Ask a non-blank question")
+    try:
+        uid_uuid = UUID(str(uid))
+    except (ValueError, TypeError):
+        raise HTTPException(401, "Unauthenticated")
+    # Preview content must never authorize model access. Resolve exact canonical
+    # identity (not client-declared context) and do not use preview permission.
+    raw = get_lesson_dict(req.lesson_id) if is_servable(req.lesson_id) else None
+    lesson = await get_public_lesson(req.lesson_id) if lesson_available(raw, req.lesson_id, preview=False) else None
     if not isinstance(lesson, dict):
         raise HTTPException(404, "Lesson unavailable")
     step = next((s for s in lesson.get("steps", []) if isinstance(s, dict) and s.get("step_id") == req.step_id), None)
@@ -127,7 +141,18 @@ async def lesson_explanation(req: LessonExplanationRequest, user=Depends(get_cur
         raise HTTPException(422, "No authored explanation available")
     title = str(lesson.get("title") or req.lesson_id)[:200]
     objective = str(step.get("title") or title)[:200]
-    return await captain_byte_contextual(
+    stable_id = str(raw.get("lesson_id") or raw.get("slug") or raw.get("id") or req.lesson_id)
+    if stable_id != req.lesson_id:
+        raise HTTPException(404, "Lesson unavailable")
+    try:
+        async with get_session_factory()() as session:
+            remaining = await reserve_lesson_request(session, uid_uuid, stable_id)
+            await session.commit()
+    except Exception:
+        raise HTTPException(503, "AI guidance is unavailable. Use the authored hints.") from None
+    if remaining is None:
+        raise HTTPException(429, "Three AI requests used for this module. Authored hints remain available.")
+    response = await captain_byte_contextual(
         skill=str(lesson.get("skill_id") or lesson.get("srs_concept_tag") or title)[:200],
         objective=objective,
         public_task="Explain the teaching concept using a different small example.",
@@ -138,3 +163,4 @@ async def lesson_explanation(req: LessonExplanationRequest, user=Depends(get_cur
         authored_fallback=content[:1200],
         user_id=str(uid),
     )
+    return {**response, "remaining_requests": remaining}

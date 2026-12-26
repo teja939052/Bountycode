@@ -1,0 +1,1749 @@
+{
+  "schema": 1,
+  "source_blob": "9f3811fd51168560378d250df2a9da9feee4b999",
+  "source_batch": 221,
+  "family": "parametric:pseudo-filtered-accumulator",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "12, 3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[2, 3, 4, 5, 6, 7]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[2, 3, 4, 5, 6, 7]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 2, 4, 6. Their sum is 12; there are 3 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "2, 4, 6"
+              },
+              {
+                "label": "Sum",
+                "value": "12"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "12, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[3, 5, 7, 9, 11, 13]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[3, 5, 7, 9, 11, 13]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 3, 9. Their sum is 12; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "3, 9"
+              },
+              {
+                "label": "Sum",
+                "value": "12"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "20, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[4, 7, 10, 13, 16, 19]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[4, 7, 10, 13, 16, 19]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 4, 16. Their sum is 20; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "4, 16"
+              },
+              {
+                "label": "Sum",
+                "value": "20"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "15, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[5, 6, 7, 8, 9, 10]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[5, 6, 7, 8, 9, 10]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 5, 10. Their sum is 15; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "5, 10"
+              },
+              {
+                "label": "Sum",
+                "value": "15"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "66, 6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[6, 8, 10, 12, 14, 16]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[6, 8, 10, 12, 14, 16]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 6, 8, 10, 12, 14, 16. Their sum is 66; there are 6 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "6, 8, 10, 12, 14, 16"
+              },
+              {
+                "label": "Sum",
+                "value": "66"
+              },
+              {
+                "label": "Count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "0, 0",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[7, 10, 13, 16, 19, 22]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[7, 10, 13, 16, 19, 22]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: none. Their sum is 0; there are 0 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "none"
+              },
+              {
+                "label": "Sum",
+                "value": "0"
+              },
+              {
+                "label": "Count",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "20, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[8, 9, 10, 11, 12, 13]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[8, 9, 10, 11, 12, 13]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 8, 12. Their sum is 20; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "8, 12"
+              },
+              {
+                "label": "Sum",
+                "value": "20"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "15, 1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[9, 11, 13, 15, 17, 19]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[9, 11, 13, 15, 17, 19]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 15. Their sum is 15; there are 1 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "15"
+              },
+              {
+                "label": "Sum",
+                "value": "15"
+              },
+              {
+                "label": "Count",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "48, 3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[10, 13, 16, 19, 22, 25]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[10, 13, 16, 19, 22, 25]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 10, 16, 22. Their sum is 48; there are 3 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "10, 16, 22"
+              },
+              {
+                "label": "Sum",
+                "value": "48"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "27, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[11, 12, 13, 14, 15, 16]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[11, 12, 13, 14, 15, 16]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 12, 15. Their sum is 27; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "12, 15"
+              },
+              {
+                "label": "Sum",
+                "value": "27"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "48, 3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[12, 14, 16, 18, 20, 22]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[12, 14, 16, 18, 20, 22]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 12, 16, 20. Their sum is 48; there are 3 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "12, 16, 20"
+              },
+              {
+                "label": "Sum",
+                "value": "48"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "25, 1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[13, 16, 19, 22, 25, 28]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[13, 16, 19, 22, 25, 28]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 25. Their sum is 25; there are 1 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "25"
+              },
+              {
+                "label": "Sum",
+                "value": "25"
+              },
+              {
+                "label": "Count",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "48, 3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[14, 15, 16, 17, 18, 19]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[14, 15, 16, 17, 18, 19]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 14, 16, 18. Their sum is 48; there are 3 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "14, 16, 18"
+              },
+              {
+                "label": "Sum",
+                "value": "48"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "36, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[15, 17, 19, 21, 23, 25]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[15, 17, 19, 21, 23, 25]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 15, 21. Their sum is 36; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "15, 21"
+              },
+              {
+                "label": "Sum",
+                "value": "36"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "44, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[16, 19, 22, 25, 28, 31]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[16, 19, 22, 25, 28, 31]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 16, 28. Their sum is 44; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "16, 28"
+              },
+              {
+                "label": "Sum",
+                "value": "44"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "20, 1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[17, 18, 19, 20, 21, 22]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[17, 18, 19, 20, 21, 22]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 20. Their sum is 20; there are 1 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "20"
+              },
+              {
+                "label": "Sum",
+                "value": "20"
+              },
+              {
+                "label": "Count",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "138, 6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[18, 20, 22, 24, 26, 28]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[18, 20, 22, 24, 26, 28]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 18, 20, 22, 24, 26, 28. Their sum is 138; there are 6 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "18, 20, 22, 24, 26, 28"
+              },
+              {
+                "label": "Sum",
+                "value": "138"
+              },
+              {
+                "label": "Count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "0, 0",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[19, 22, 25, 28, 31, 34]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[19, 22, 25, 28, 31, 34]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: none. Their sum is 0; there are 0 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "none"
+              },
+              {
+                "label": "Sum",
+                "value": "0"
+              },
+              {
+                "label": "Count",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "44, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[20, 21, 22, 23, 24, 25]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[20, 21, 22, 23, 24, 25]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 20, 24. Their sum is 44; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "20, 24"
+              },
+              {
+                "label": "Sum",
+                "value": "44"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "25, 1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[21, 23, 25, 27, 29, 31]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[21, 23, 25, 27, 29, 31]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 25. Their sum is 25; there are 1 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "25"
+              },
+              {
+                "label": "Sum",
+                "value": "25"
+              },
+              {
+                "label": "Count",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "84, 3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[22, 25, 28, 31, 34, 37]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[22, 25, 28, 31, 34, 37]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 22, 28, 34. Their sum is 84; there are 3 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "22, 28, 34"
+              },
+              {
+                "label": "Sum",
+                "value": "84"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "51, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[23, 24, 25, 26, 27, 28]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[23, 24, 25, 26, 27, 28]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 24, 27. Their sum is 51; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "24, 27"
+              },
+              {
+                "label": "Sum",
+                "value": "51"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "84, 3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[24, 26, 28, 30, 32, 34]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[24, 26, 28, 30, 32, 34]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 24, 28, 32. Their sum is 84; there are 3 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "24, 28, 32"
+              },
+              {
+                "label": "Sum",
+                "value": "84"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "65, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[25, 28, 31, 34, 37, 40]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[25, 28, 31, 34, 37, 40]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 25, 40. Their sum is 65; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "25, 40"
+              },
+              {
+                "label": "Sum",
+                "value": "65"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "84, 3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[26, 27, 28, 29, 30, 31]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[26, 27, 28, 29, 30, 31]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 26, 28, 30. Their sum is 84; there are 3 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "26, 28, 30"
+              },
+              {
+                "label": "Sum",
+                "value": "84"
+              },
+              {
+                "label": "Count",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "60, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[27, 29, 31, 33, 35, 37]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[27, 29, 31, 33, 35, 37]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 27, 33. Their sum is 60; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "27, 33"
+              },
+              {
+                "label": "Sum",
+                "value": "60"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "68, 2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[28, 31, 34, 37, 40, 43]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[28, 31, 34, 37, 40, 43]"
+              },
+              {
+                "label": "Divisor",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 28, 40. Their sum is 68; there are 2 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "28, 40"
+              },
+              {
+                "label": "Sum",
+                "value": "68"
+              },
+              {
+                "label": "Count",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "30, 1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[29, 30, 31, 32, 33, 34]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[29, 30, 31, 32, 33, 34]"
+              },
+              {
+                "label": "Divisor",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 30. Their sum is 30; there are 1 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "30"
+              },
+              {
+                "label": "Sum",
+                "value": "30"
+              },
+              {
+                "label": "Count",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "210, 6",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[30, 32, 34, 36, 38, 40]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[30, 32, 34, 36, 38, 40]"
+              },
+              {
+                "label": "Divisor",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: 30, 32, 34, 36, 38, 40. Their sum is 210; there are 6 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "30, 32, 34, 36, 38, 40"
+              },
+              {
+                "label": "Sum",
+                "value": "210"
+              },
+              {
+                "label": "Count",
+                "value": "6"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-filtered-accumulator-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Trace conditional sums and counts",
+        "answer": "0, 0",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given information",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[31, 34, 37, 40, 43, 46]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Only update both variables when the divisibility test is true.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "[31, 34, 37, 40, 43, 46]"
+              },
+              {
+                "label": "Divisor",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Selected values: none. Their sum is 0; there are 0 selected values.",
+            "cells": [
+              {
+                "label": "Selected",
+                "value": "none"
+              },
+              {
+                "label": "Sum",
+                "value": "0"
+              },
+              {
+                "label": "Count",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

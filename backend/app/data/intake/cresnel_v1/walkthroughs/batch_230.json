@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "source_blob": "ad2cf14f0ca51e2caa8d6c17ba308fde9380ec53",
+  "source_batch": 230,
+  "family": "parametric:interview-scenario-judgement",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Clarify input, output and constraints",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "An interviewer gives a vague array problem. What is the best first action?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "An interviewer gives a vague array problem. What is the best first action?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Clarifying the contract prevents solving the wrong problem.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Clarify input, output and constraints"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Reproduce it and examine the boundary condition",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "Your solution fails on an empty input. What is the best next step?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "Your solution fails on an empty input. What is the best next step?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A reproducible boundary failure supports focused debugging.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Reproduce it and examine the boundary condition"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Current approach, bottleneck and improved invariant",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "You have a correct O(n²) solution and suspect O(n) is possible. What should you explain?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "You have a correct O(n²) solution and suspect O(n) is possible. What should you explain?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Showing the bottleneck and invariant demonstrates reasoning.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Current approach, bottleneck and improved invariant"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "O(n²)",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "An interviewer asks for complexity. A loop over n items calls a function that scans all n each time. What is time complexity?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "An interviewer asks for complexity. A loop over n items calls a function that scans all n each time. What is time complexity?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The n iterations each perform n work.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "O(n²)"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Time versus auxiliary space",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A proposed hash-map approach uses extra memory to avoid repeated scans. What trade-off is relevant?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A proposed hash-map approach uses extra memory to avoid repeated scans. What trade-off is relevant?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Additional memory can reduce repeated search work.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Time versus auxiliary space"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Explain a correct baseline and explore improvements",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "You cannot remember the optimal algorithm. What is a constructive response?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "You cannot remember the optimal algorithm. What is a constructive response?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A transparent baseline allows incremental optimization.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Explain a correct baseline and explore improvements"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "A specific situation, your action and its outcome",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "An interviewer asks for a conflict example. What is most useful?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "An interviewer asks for a conflict example. What is most useful?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Specific evidence demonstrates how you handled the conflict.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "A specific situation, your action and its outcome"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Explain your own actions within the team's work",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A task required teamwork. Which answer best shows your contribution?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A task required teamwork. Which answer best shows your contribution?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The interviewer can distinguish personal contribution from team outcome.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Explain your own actions within the team's work"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Ask about traffic, data and reliability needs",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A system design prompt has no stated scale. What should you do first?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A system design prompt has no stated scale. What should you do first?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Requirements and scale guide design trade-offs.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Ask about traffic, data and reliability needs"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Re-examine the assumption and revise if needed",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "An interviewer challenges an assumption. What is the best response?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "An interviewer challenges an assumption. What is the best response?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Adaptation and evidence-based reasoning matter.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Re-examine the assumption and revise if needed"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Test edge cases and representative inputs",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "Your code passes the sample input. What next gives better confidence?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "Your code passes the sample input. What next gives better confidence?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "One sample does not establish general correctness.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Test edge cases and representative inputs"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Identify the exact wrong step and correct it",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "You made a mistake in a dry run. What should you do?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "You made a mistake in a dry run. What should you do?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "A clear correction shows sound debugging.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Identify the exact wrong step and correct it"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "An input containing repeated values",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A problem allows duplicate values. Which example should you test?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A problem allows duplicate values. Which example should you test?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Duplicates can change equality and counting logic.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "An input containing repeated values"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "Constant factors, memory and maintainability",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "You compare two implementations with the same asymptotic complexity. What else may matter?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "You compare two implementations with the same asymptotic complexity. What else may matter?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Asymptotic complexity does not capture all practical costs.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "Constant factors, memory and maintainability"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-interview-scenario-judgement-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Interview reasoning and communication",
+        "answer": "A real mistake, corrective action and learning",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the question carefully",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A behavioral question asks about failure. Which answer is most informative?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Choose the response that demonstrates reasoning and verifiable evidence.",
+            "cells": [
+              {
+                "label": "Situation",
+                "value": "A behavioral question asks about failure. Which answer is most informative?"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Specific reflection demonstrates accountability and learning.",
+            "cells": [
+              {
+                "label": "Correct choice",
+                "value": "A real mistake, corrective action and learning"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

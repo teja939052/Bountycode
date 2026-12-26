@@ -1,0 +1,1086 @@
+{
+  "schema_version": 1,
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-reserved-v1-boundary-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "boundary_search",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Sorted [1,4,4,7]. Which index is the first element greater than 4?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The first strictly greater value is 7 at index 3.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:boundary:1",
+      "companies": [],
+      "skill_id": "dsa.boundary_search",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.boundary_search",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:boundary:1",
+        "component": "dsa.boundary_search.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-boundary-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "boundary_search",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "For lower_bound with [lo,hi), if a[mid] >= target, which update preserves the first possible answer?",
+      "options": [
+        "lo=mid+1",
+        "hi=mid",
+        "hi=mid-1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "hi=mid",
+      "explanation": "mid may itself be the first valid position.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:boundary:2",
+      "companies": [],
+      "skill_id": "dsa.boundary_search",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.boundary_search",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:boundary:2",
+        "component": "dsa.boundary_search.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-boundary-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "boundary_search",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "All values in a sorted array of length 9 are below target. What is the lower_bound insertion position?",
+      "options": [
+        "8",
+        "9",
+        "-1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "9",
+      "explanation": "The half-open boundary permits the end position n.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:boundary:3",
+      "companies": [],
+      "skill_id": "dsa.boundary_search",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.boundary_search",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:boundary:3",
+        "component": "dsa.boundary_search.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-window-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Window length 3 over [5,-2,4,8]. First sum is 7. Which calculation gives the next sum?",
+      "options": [
+        "7-5+8",
+        "7+8",
+        "7-2+8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7-5+8",
+      "explanation": "Remove the outgoing 5 and add the incoming 8.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:window:1",
+      "companies": [],
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:window:1",
+        "component": "dsa.fixed_sliding_window.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-window-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "All window sums are negative. Which initialization is safe for finding the maximum?",
+      "options": [
+        "0",
+        "First actual window sum",
+        "Positive infinity"
+      ],
+      "correct_index": 1,
+      "correct_answer": "First actual window sum",
+      "explanation": "Zero may exceed every valid window sum.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:window:2",
+      "companies": [],
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:window:2",
+        "component": "dsa.fixed_sliding_window.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-window-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "An array has 10 items. How many distinct starting positions exist for a window of length 4?",
+      "options": [
+        "6",
+        "7",
+        "10"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7",
+      "explanation": "Starts run from 0 to 6 inclusive.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:window:3",
+      "companies": [],
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:window:3",
+        "component": "dsa.fixed_sliding_window.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-prefix-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "prefix_sum",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "p=[0,3,8,6,10] stores exclusive prefixes. Find the sum of zero-based indices 1 through 3 inclusive.",
+      "options": [
+        "7",
+        "2",
+        "10"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "p[4]-p[1]=7.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:prefix:1",
+      "companies": [],
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:prefix:1",
+        "component": "dsa.prefix_sum.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-prefix-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "prefix_sum",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "A prefix-sum array has n+1 entries. What is p[0] in the ordinary sum convention?",
+      "options": [
+        "a[0]",
+        "0",
+        "n"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "The empty prefix has sum zero.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:prefix:2",
+      "companies": [],
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:prefix:2",
+        "component": "dsa.prefix_sum.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-prefix-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "prefix_sum",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "An array has negative values. Is ordinary prefix subtraction still valid for range sums?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if sorted"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Yes",
+      "explanation": "Addition and subtraction remain valid with negatives.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:prefix:3",
+      "companies": [],
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:prefix:3",
+        "component": "dsa.prefix_sum.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-pair-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "hashing",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Count index pairs summing to 6 in [3,3,3,3].",
+      "options": [
+        "4",
+        "6",
+        "2"
+      ],
+      "correct_index": 1,
+      "correct_answer": "6",
+      "explanation": "Any two distinct indices qualify: 4 choose 2.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:pair:1",
+      "companies": [],
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:pair:1",
+        "component": "dsa.hashing.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-pair-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "hashing",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "When counting earlier complements, why query before inserting the current value?",
+      "options": [
+        "To avoid counting the same index twice",
+        "To sort the map",
+        "To remove negative numbers"
+      ],
+      "correct_index": 0,
+      "correct_answer": "To avoid counting the same index twice",
+      "explanation": "The current index cannot pair with itself.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:pair:2",
+      "companies": [],
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:pair:2",
+        "component": "dsa.hashing.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-pair-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "hashing",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "For [-3,1,3,-1], target zero, how many index pairs qualify?",
+      "options": [
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "The pairs are (-3,3) and (1,-1).",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:pair:3",
+      "companies": [],
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:pair:3",
+        "component": "dsa.hashing.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-stack-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "monotonic_stack",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Next strictly greater values for [4,4,2,5]?",
+      "options": [
+        "4,5,5,-1",
+        "5,5,5,-1",
+        "5,2,5,-1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5,5,5,-1",
+      "explanation": "Equal values do not resolve the earlier 4.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:stack:1",
+      "companies": [],
+      "skill_id": "dsa.monotonic_stack",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.monotonic_stack",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:stack:1",
+        "component": "dsa.monotonic_stack.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-stack-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "monotonic_stack",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "A decreasing stack holds unresolved indices. Which condition resolves an earlier index when processing x?",
+      "options": [
+        "a[top] < x",
+        "a[top] <= x",
+        "a[top] > x"
+      ],
+      "correct_index": 0,
+      "correct_answer": "a[top] < x",
+      "explanation": "Strictly greater excludes equal values.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:stack:2",
+      "companies": [],
+      "skill_id": "dsa.monotonic_stack",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.monotonic_stack",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:stack:2",
+        "component": "dsa.monotonic_stack.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-stack-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "monotonic_stack",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Each index is pushed once and popped at most once. What is the total stack-operation complexity?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "correct_index": 0,
+      "correct_answer": "O(n)",
+      "explanation": "The total number of stack operations is bounded by 2n.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:stack:3",
+      "companies": [],
+      "skill_id": "dsa.monotonic_stack",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.monotonic_stack",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:stack:3",
+        "component": "dsa.monotonic_stack.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-dsu-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Six isolated nodes. Union (0,1),(2,3),(1,2),(0,3). Number of components?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "3",
+      "explanation": "Only the first three unions merge components; 6-3=3.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:dsu:1",
+      "companies": [],
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:dsu:1",
+        "component": "dsa.union_find.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-dsu-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Which statement about path compression is true?",
+      "options": [
+        "It can change representatives' tree paths without changing component membership",
+        "It deletes vertices",
+        "It splits components"
+      ],
+      "correct_index": 0,
+      "correct_answer": "It can change representatives' tree paths without changing component membership",
+      "explanation": "Path compression optimizes lookup, not connectivity semantics.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:dsu:2",
+      "companies": [],
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:dsu:2",
+        "component": "dsa.union_find.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-dsu-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "union_find",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "After union(a,b), find(a) and find(b) must return what?",
+      "options": [
+        "Different representatives",
+        "The same representative",
+        "Always zero"
+      ],
+      "correct_index": 1,
+      "correct_answer": "The same representative",
+      "explanation": "Both belong to one component.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:dsu:3",
+      "companies": [],
+      "skill_id": "dsa.union_find",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.union_find",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:dsu:3",
+        "component": "dsa.union_find.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-bfs-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Edges 0-1,1-2,0-3,3-4,4-2. Fewest edges from 0 to 2?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "0-1-2 has length two.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:bfs:1",
+      "companies": [],
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:bfs:1",
+        "component": "dsa.bfs.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-bfs-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Why use a FIFO queue for unweighted shortest-path BFS?",
+      "options": [
+        "It processes vertices by increasing discovery distance",
+        "It sorts vertex IDs",
+        "It minimizes weighted path costs in all graphs"
+      ],
+      "correct_index": 0,
+      "correct_answer": "It processes vertices by increasing discovery distance",
+      "explanation": "FIFO preserves BFS distance layers.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:bfs:2",
+      "companies": [],
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:bfs:2",
+        "component": "dsa.bfs.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-bfs-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "bfs",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "If source equals target, shortest unweighted distance is?",
+      "options": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "A zero-edge path already reaches the target.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:bfs:3",
+      "companies": [],
+      "skill_id": "dsa.bfs",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.bfs",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:bfs:3",
+        "component": "dsa.bfs.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-nonadjacent-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Maximum nonadjacent sum of [8,9,8], allowing empty selection?",
+      "options": [
+        "9",
+        "16",
+        "25"
+      ],
+      "correct_index": 1,
+      "correct_answer": "16",
+      "explanation": "Choose both endpoints, which are not adjacent.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:nonadjacent:1",
+      "companies": [],
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:nonadjacent:1",
+        "component": "dsa.dp.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-nonadjacent-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "For all-negative values with empty selection allowed, the maximum nonadjacent sum is?",
+      "options": [
+        "0",
+        "Largest negative number",
+        "Sum of all values"
+      ],
+      "correct_index": 0,
+      "correct_answer": "0",
+      "explanation": "The empty subset gives zero.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:nonadjacent:2",
+      "companies": [],
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:nonadjacent:2",
+        "component": "dsa.dp.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-nonadjacent-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "dp",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "If selecting index i forbids i-1, which earlier optimum can be added to a[i]?",
+      "options": [
+        "Best through i-1",
+        "Best through i-2",
+        "Best through i"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Best through i-2",
+      "explanation": "The last eligible earlier index is i-2.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:nonadjacent:3",
+      "companies": [],
+      "skill_id": "dsa.dp",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.dp",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:nonadjacent:3",
+        "component": "dsa.dp.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-distinct-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "variable_sliding_window",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Longest distinct substring length in 'abba'?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Any length-three substring repeats b.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:distinct:1",
+      "companies": [],
+      "skill_id": "dsa.variable_sliding_window",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.variable_sliding_window",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:distinct:1",
+        "component": "dsa.variable_sliding_window.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-distinct-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "variable_sliding_window",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "If the last occurrence of the current character is before the window's left boundary, what should happen to left?",
+      "options": [
+        "Move backward to that occurrence",
+        "Keep its current value",
+        "Reset to zero"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Keep its current value",
+      "explanation": "An occurrence outside the active window is not a conflict.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:distinct:2",
+      "companies": [],
+      "skill_id": "dsa.variable_sliding_window",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.variable_sliding_window",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:distinct:2",
+        "component": "dsa.variable_sliding_window.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-distinct-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "variable_sliding_window",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Longest distinct substring length in 'aaaa'?",
+      "options": [
+        "0",
+        "1",
+        "4"
+      ],
+      "correct_index": 1,
+      "correct_answer": "1",
+      "explanation": "Only one a can be present without repetition.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:distinct:3",
+      "companies": [],
+      "skill_id": "dsa.variable_sliding_window",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.variable_sliding_window",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:distinct:3",
+        "component": "dsa.variable_sliding_window.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-diff-1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "difference_array",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "For inclusive add v to indices l..r, which difference edits are correct?",
+      "options": [
+        "d[l]+=v; d[r]-=v",
+        "d[l]+=v; d[r+1]-=v",
+        "d[l]-=v; d[r+1]+=v"
+      ],
+      "correct_index": 1,
+      "correct_answer": "d[l]+=v; d[r+1]-=v",
+      "explanation": "The update must stop immediately after r.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:diff:1",
+      "companies": [],
+      "skill_id": "dsa.difference_array",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.difference_array",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:diff:1",
+        "component": "dsa.difference_array.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-diff-2",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "difference_array",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "Starting [0,0,0], add 2 to [0,1] and 5 to [1,2]. Final array?",
+      "options": [
+        "2,7,5",
+        "2,5,5",
+        "7,7,5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2,7,5",
+      "explanation": "The middle position receives both additions.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:diff:2",
+      "companies": [],
+      "skill_id": "dsa.difference_array",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.difference_array",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:diff:2",
+        "component": "dsa.difference_array.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    },
+    {
+      "id": "bc-reserved-v1-diff-3",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "difference_array",
+      "difficulty": "medium",
+      "title": "Independent concept check",
+      "question": "If an update ends at n-1, what extra difference index avoids a special case?",
+      "options": [
+        "n",
+        "n-2",
+        "-1"
+      ],
+      "correct_index": 0,
+      "correct_answer": "n",
+      "explanation": "An n+1-entry difference array allows the stop marker at n.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "reserved-v1:diff:3",
+      "companies": [],
+      "skill_id": "dsa.difference_array",
+      "estimated_minutes": 5,
+      "candidate_binding": {
+        "skill_id": "dsa.difference_array",
+        "version": "reserved-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "reserved-v1:diff:3",
+        "component": "dsa.difference_array.reasoning"
+      },
+      "source_provenance": {
+        "source": "Original reserved assessment candidate; independent novelty and mapping review required"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1869 @@
+{
+  "schema": 1,
+  "source_blob": "4caedcc42da5cdadc73688cf0c44af31b31b2073",
+  "source_batch": 232,
+  "family": "parametric:java-overload-widening",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-param-java-overload-widening-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "10",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type byte; the int parameter is the more specific applicable primitive overload. It returns 10.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "10"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "11",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type short; the int parameter is the more specific applicable primitive overload. It returns 11.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "11"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type char; the int parameter is the more specific applicable primitive overload. It returns 12.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "13",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type int; the long parameter is the more specific applicable primitive overload. It returns 13.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "long"
+              },
+              {
+                "label": "Result",
+                "value": "13"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "14",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type long; the float parameter is the more specific applicable primitive overload. It returns 14.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "14"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "15",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type float; the float parameter is the more specific applicable primitive overload. It returns 15.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "15"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "16",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type byte; the int parameter is the more specific applicable primitive overload. It returns 16.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "16"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "17",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type short; the int parameter is the more specific applicable primitive overload. It returns 17.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "17"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "18",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type char; the int parameter is the more specific applicable primitive overload. It returns 18.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "18"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "19",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type int; the long parameter is the more specific applicable primitive overload. It returns 19.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "long"
+              },
+              {
+                "label": "Result",
+                "value": "19"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type long; the float parameter is the more specific applicable primitive overload. It returns 20.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type float; the float parameter is the more specific applicable primitive overload. It returns 21.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type byte; the int parameter is the more specific applicable primitive overload. It returns 22.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type short; the int parameter is the more specific applicable primitive overload. It returns 23.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type char; the int parameter is the more specific applicable primitive overload. It returns 24.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type int; the long parameter is the more specific applicable primitive overload. It returns 25.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "long"
+              },
+              {
+                "label": "Result",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type long; the float parameter is the more specific applicable primitive overload. It returns 26.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type float; the float parameter is the more specific applicable primitive overload. It returns 27.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type byte; the int parameter is the more specific applicable primitive overload. It returns 28.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type short; the int parameter is the more specific applicable primitive overload. It returns 29.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-021",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type char; the int parameter is the more specific applicable primitive overload. It returns 30.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-022",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type int; the long parameter is the more specific applicable primitive overload. It returns 31.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "long"
+              },
+              {
+                "label": "Result",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-023",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type long; the float parameter is the more specific applicable primitive overload. It returns 32.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-024",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type float; the float parameter is the more specific applicable primitive overload. It returns 33.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-025",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "byte"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type byte; the int parameter is the more specific applicable primitive overload. It returns 34.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-026",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "short"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type short; the int parameter is the more specific applicable primitive overload. It returns 35.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-027",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "char"
+              },
+              {
+                "label": "Overload A",
+                "value": "int"
+              },
+              {
+                "label": "Overload B",
+                "value": "long"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type char; the int parameter is the more specific applicable primitive overload. It returns 36.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "int"
+              },
+              {
+                "label": "Result",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-028",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "int"
+              },
+              {
+                "label": "Overload A",
+                "value": "long"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type int; the long parameter is the more specific applicable primitive overload. It returns 37.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "long"
+              },
+              {
+                "label": "Result",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-029",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "long"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type long; the float parameter is the more specific applicable primitive overload. It returns 38.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-param-java-overload-widening-030",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Java overload selection",
+        "answer": "39",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Given state",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Compare applicable primitive widening conversions and select the more specific overload.",
+            "cells": [
+              {
+                "label": "Argument type",
+                "value": "float"
+              },
+              {
+                "label": "Overload A",
+                "value": "float"
+              },
+              {
+                "label": "Overload B",
+                "value": "double"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "The argument has type float; the float parameter is the more specific applicable primitive overload. It returns 39.",
+            "cells": [
+              {
+                "label": "Selected parameter",
+                "value": "float"
+              },
+              {
+                "label": "Result",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}

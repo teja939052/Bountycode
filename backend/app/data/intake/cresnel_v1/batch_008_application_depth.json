@@ -1,0 +1,643 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.dsa.heap.ops.01.v1",
+      "base_lesson_id": "dsa.heap.ops.01",
+      "base_content_version": 1,
+      "base_blob_sha": "7a1bb6209f24d30b9d6f056a55632ef5f5859f95",
+      "skill_id": "dsa.foundations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Keep the smallest at the root",
+      "objective": "Trace min-heap removal while preserving duplicates.",
+      "example": {
+        "language": "conceptual",
+        "expected": "2, 2",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A queue of jobs is ordered by priority, with smaller numbers served first."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A min-heap keeps every parent's value no greater than its children; it need not be fully sorted."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Insert priorities 4, 2, 2, 7. What are the first two extracted values?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Remove the first 2; the remaining multiset is 2, 4, 7. Remove the next 2."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Do not assume the heap array is sorted or that extracting a value removes all duplicates."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "concept",
+          "narration": "Insert 9, 1, 3 and extract once."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "A min-heap has its minimum at the root. Insertion and removal restore the parent-child invariant."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Insert priorities 4, 2, 2, 7. What are the first two extracted values?",
+        "options": [
+          "2, 2",
+          "2, 4",
+          "4, 7"
+        ],
+        "correct_index": 0,
+        "explanation": "Each extraction removes one item. The second 2 remains after the first extraction.",
+        "hints": [
+          "Keep equal-priority items separate."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "concept_boundary",
+          "trigger": "Do not assume the heap array is sorted or that extracting a value removes all duplicates.",
+          "repair": "Keep equal-priority items separate."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Insert 9, 1, 3 and extract once.",
+        "expected": "1",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.dsa.linked_list.reversal.01.v1",
+      "base_lesson_id": "dsa.linked_list.reversal.01",
+      "base_content_version": 1,
+      "base_blob_sha": "394abab852d810108ae8bf3ddb3fff2ae80097fe",
+      "skill_id": "dsa.linked_list",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Reverse the arrows, not the values",
+      "objective": "Trace pointer rewiring without losing the unvisited suffix.",
+      "example": {
+        "language": "conceptual",
+        "expected": "B",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Three stations A, B, C are joined by one-way links."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Keep prev, current and saved next. Save next before changing current.next."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "For A → B → C, which node must be saved before changing A.next?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Save B, set A.next to null, move prev to A and current to B. Repeat until current is null."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Changing a link before saving its old target can lose access to the remaining nodes."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "concept",
+          "narration": "Reverse 7 → 9."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "The old head becomes the tail; prev becomes the new head after the loop."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "For A → B → C, which node must be saved before changing A.next?",
+        "options": [
+          "A",
+          "C",
+          "B"
+        ],
+        "correct_index": 2,
+        "explanation": "B is the unprocessed suffix's head.",
+        "hints": [
+          "Read the old next link before overwriting it."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "concept_boundary",
+          "trigger": "Changing a link before saving its old target can lose access to the remaining nodes.",
+          "repair": "Read the old next link before overwriting it."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Reverse 7 → 9.",
+        "expected": "9 → 7",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.pseudocode.nested.01.v1",
+      "base_lesson_id": "pseudocode.nested.01",
+      "base_content_version": 1,
+      "base_blob_sha": "4399565b8119e1035bb04010b6ae03b822d8e29e",
+      "skill_id": "pseudocode.nested_iteration",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Count the inner work",
+      "objective": "Calculate total iterations when inner bounds depend on the outer counter.",
+      "example": {
+        "language": "conceptual",
+        "expected": "6",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Picture rows of seats: row one has one, row two has two, row three has three."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "For j=1 to n, the inner loop k=1 to j performs j increments each outer iteration."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "For n=3 with inclusive bounds, how many times is count incremented?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Start at zero. After j=1 count=1, after j=2 count=3, after j=3 count=6."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Multiplying n by n only works for a full rectangular loop here."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "concept",
+          "narration": "Use n=4 with the same bounds."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Dependent bounds require summing the actual inner counts."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "For n=3 with inclusive bounds, how many times is count incremented?",
+        "options": [
+          "3",
+          "6",
+          "9"
+        ],
+        "correct_index": 1,
+        "explanation": "The total is 1+2+3=6.",
+        "hints": [
+          "Write the inner iteration count for each row."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "concept_boundary",
+          "trigger": "Multiplying n by n only works for a full rectangular loop here.",
+          "repair": "Write the inner iteration count for each row."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Use n=4 with the same bounds.",
+        "expected": "10",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.sql.group_by_having.01.v1",
+      "base_lesson_id": "sql.group_by_having.01",
+      "base_content_version": 2,
+      "base_blob_sha": "9aebcb6ba8ba73aee25e7ac98d96e3341b157e4d",
+      "skill_id": "sql.group_by_aggregation",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Filter the groups after counting",
+      "objective": "Distinguish grouping and group-level predicates.",
+      "example": {
+        "language": "conceptual",
+        "expected": "2",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A teacher wants departments with enough submissions, not just individual submissions."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "GROUP BY creates groups; HAVING checks group-level conditions after aggregation."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "A has 2 rows, B has 4, C has 3. HAVING COUNT(*) >= 3 retains how many groups?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Count A=2, B=4, C=3. Discard A; retain B and C."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Do not use a row-level WHERE predicate as if it were a group count."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "concept",
+          "narration": "A=5, B=1; retain groups with count greater than 1."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "WHERE filters input rows; HAVING filters aggregate groups."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "A has 2 rows, B has 4, C has 3. HAVING COUNT(*) >= 3 retains how many groups?",
+        "options": [
+          "2",
+          "3",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "B and C each satisfy the inclusive threshold.",
+        "hints": [
+          "Count each group before comparing its count."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "concept_boundary",
+          "trigger": "Do not use a row-level WHERE predicate as if it were a group count.",
+          "repair": "Count each group before comparing its count."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "A=5, B=1; retain groups with count greater than 1.",
+        "expected": "A only",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.sql.null_three_valued.01.v1",
+      "base_lesson_id": "sql.null_three_valued.01",
+      "base_content_version": 2,
+      "base_blob_sha": "9dfccdad3972e2348cc38f317036b89e52641a16",
+      "skill_id": "sql.where_filtering",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Unknown is not false equality",
+      "objective": "Trace SQL comparisons with NULL and WHERE filtering.",
+      "example": {
+        "language": "conceptual",
+        "expected": "7",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A missing mark means its value is unknown, not zero."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Ordinary equality or inequality comparisons involving NULL evaluate to UNKNOWN; WHERE retains TRUE only."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Values are 4, NULL, 7. WHERE k <> 4 keeps which values?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Compare 4 with 4: false for inequality. Compare NULL: unknown. Compare 7: true."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Do not rewrite NULL as zero or assume UNKNOWN is TRUE."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "concept",
+          "narration": "For the same data, WHERE k IS NULL."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Use IS NULL to test missing values explicitly."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Values are 4, NULL, 7. WHERE k <> 4 keeps which values?",
+        "options": [
+          "NULL and 7",
+          "4 and 7",
+          "7"
+        ],
+        "correct_index": 2,
+        "explanation": "4 gives FALSE, NULL gives UNKNOWN, 7 gives TRUE.",
+        "hints": [
+          "Evaluate each row separately using three-valued logic."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "concept_boundary",
+          "trigger": "Do not rewrite NULL as zero or assume UNKNOWN is TRUE.",
+          "repair": "Evaluate each row separately using three-valued logic."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "For the same data, WHERE k IS NULL.",
+        "expected": "NULL only",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.mixtures.01.v1",
+      "base_lesson_id": "aptitude.mixtures.01",
+      "base_content_version": 1,
+      "base_blob_sha": "6e36d80b52f59aed74a0976c959f34b8c5b78894",
+      "skill_id": "aptitude.foundations",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Balance the amounts, not the percentages",
+      "objective": "Find mixture concentration by summing constituent amounts.",
+      "example": {
+        "language": "conceptual",
+        "expected": "32%",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Mix two cups of solutions with different strengths."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Multiply each volume by its concentration to obtain the amount of solute. Divide total solute by total volume, assuming additive volumes."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Mix 2 L of 20% solution and 3 L of 40% solution. What is the resulting concentration?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The two contributions are 0.4 L and 1.2 L. Total 1.6 L divided by 5 L is 0.32."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A simple average is valid only for equal amounts in this model."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "concept",
+          "narration": "Mix 1 L at 10% and 1 L at 30%."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Weighted means use amounts as weights; keep units consistent."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Mix 2 L of 20% solution and 3 L of 40% solution. What is the resulting concentration?",
+        "options": [
+          "60%",
+          "32%",
+          "30%"
+        ],
+        "correct_index": 1,
+        "explanation": "Solute is 0.4+1.2=1.6 L out of 5 L, or 32%.",
+        "hints": [
+          "Calculate each solute amount first."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "concept_boundary",
+          "trigger": "A simple average is valid only for equal amounts in this model.",
+          "repair": "Calculate each solute amount first."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Mix 1 L at 10% and 1 L at 30%.",
+        "expected": "20%",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.interview.problem_solving.01.v1",
+      "base_lesson_id": "interview.problem_solving.01",
+      "base_content_version": 1,
+      "base_blob_sha": "6c5a4af38d1a1d3ede5d69a8e677c4401b508de4",
+      "skill_id": "technical_interviews",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Explain before optimizing",
+      "objective": "Practice a structured technical interview response.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Input constraints and expected output",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A teammate asks you to solve a problem but the input constraints are unclear."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Clarify requirements, give a baseline approach, improve it under stated assumptions, then test boundaries."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What should you establish before choosing an algorithm?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "For finding duplicates, ask whether order matters and whether extra memory is allowed. Compare sorting and hashing under those constraints."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Do not claim a solution is optimal without explaining the model and tradeoffs."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "concept",
+          "narration": "Explain how you would handle an empty input before coding."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Clear reasoning is a skill; this guided example is not an interview grade."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What should you establish before choosing an algorithm?",
+        "options": [
+          "Input constraints and expected output",
+          "A claimed optimal complexity without assumptions",
+          "The longest possible code"
+        ],
+        "correct_index": 0,
+        "explanation": "Requirements determine correctness and feasible complexity.",
+        "hints": [
+          "Ask what valid inputs look like."
+        ],
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "concept_boundary",
+          "trigger": "Do not claim a solution is optimal without explaining the model and tradeoffs.",
+          "repair": "Ask what valid inputs look like."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Explain how you would handle an empty input before coding.",
+        "expected": "State the contract, then test the boundary case.",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}
