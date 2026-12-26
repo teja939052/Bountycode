@@ -1,0 +1,1334 @@
+{
+  "questions": [
+    {
+      "id": "bc-g20-001",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "jvm_architecture",
+      "difficulty": "easy",
+      "title": "class artifact",
+      "question": "Which command normally produces a .class file from Hello.java?",
+      "options": [
+        "javac Hello.java",
+        "java Hello",
+        "jar tf Hello.java"
+      ],
+      "correct_index": 0,
+      "explanation": "The javac compiler translates Java source to class-file bytecode.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-class-artifact",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "java.jvm_architecture",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "java.jvm.architecture.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-class-artifact",
+        "component": "java.jvm_architecture.class_artifact"
+      },
+      "skill_id": "java.jvm_architecture",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-002",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "jvm_architecture",
+      "difficulty": "easy",
+      "title": "runtime dependency",
+      "question": "A compiled Java class targets a newer class-file version than the installed JVM supports. What is a suitable fix?",
+      "options": [
+        "Rename the file to .java",
+        "Use a compatible newer JVM or rebuild targeting the supported version",
+        "Change the terminal font"
+      ],
+      "correct_index": 1,
+      "explanation": "Class-file compatibility matters; a JVM cannot necessarily load a class targeting a newer version.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-runtime-dependency",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "java.jvm_architecture",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "java.jvm.architecture.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-runtime-dependency",
+        "component": "java.jvm_architecture.runtime_dependency"
+      },
+      "skill_id": "java.jvm_architecture",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-003",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "classes_objects_java",
+      "difficulty": "easy",
+      "title": "primitive parameter",
+      "question": "A Java method void change(int n) sets n=20. The caller passes a local int x=7. After the call what is x?",
+      "options": [
+        "20",
+        "7",
+        "27"
+      ],
+      "correct_index": 1,
+      "explanation": "Java passes the primitive value by value; assigning the parameter does not change the caller's variable.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-primitive-parameter",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "java.classes_objects_java",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "java.types_objects.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-primitive-parameter",
+        "component": "java.classes_objects_java.primitive_parameter"
+      },
+      "skill_id": "java.classes_objects_java",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-004",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "classes_objects_java",
+      "difficulty": "easy",
+      "title": "array reference",
+      "question": "Java: int[] a={1,2}; int[] b=a; b[1]=5; What is a[1]?",
+      "options": [
+        "2",
+        "1",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "Both references designate the same array; writing its element is visible through both.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-array-reference",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "java.classes_objects_java",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "java.types_objects.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-array-reference",
+        "component": "java.classes_objects_java.array_reference"
+      },
+      "skill_id": "java.classes_objects_java",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-005",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "classes_objects_java",
+      "difficulty": "easy",
+      "title": "method result use",
+      "question": "A static int inc(int n) returns n+1. Given int x=3; inc(x); what is x afterwards?",
+      "options": [
+        "3",
+        "4",
+        "0"
+      ],
+      "correct_index": 0,
+      "explanation": "The returned value is discarded and the caller's primitive x is unchanged.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-method-result-use",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "java.classes_objects_java",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "java.methods.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-method-result-use",
+        "component": "java.classes_objects_java.method_result_use"
+      },
+      "skill_id": "java.classes_objects_java",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-006",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "classes_objects_java",
+      "difficulty": "easy",
+      "title": "method composition",
+      "question": "If static int twice(int x) returns 2*x, what is twice(twice(3))?",
+      "options": [
+        "6",
+        "12",
+        "9"
+      ],
+      "correct_index": 1,
+      "explanation": "The inner call returns 6, then the outer call returns 12.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-method-composition",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "java.classes_objects_java",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "java.methods.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-method-composition",
+        "component": "java.classes_objects_java.method_composition"
+      },
+      "skill_id": "java.classes_objects_java",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-007",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "arrays",
+      "difficulty": "easy",
+      "title": "array write",
+      "question": "Java: int[] a={3,6,9}; a[0]=a[2]; What is a[0]?",
+      "options": [
+        "3",
+        "0",
+        "9"
+      ],
+      "correct_index": 2,
+      "explanation": "The right side reads index 2 (9); the assignment writes index 0.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-array-write",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.arrays",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "java.arrays.declaration.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-array-write",
+        "component": "coding.arrays.array_write"
+      },
+      "skill_id": "coding.arrays",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-008",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "arrays",
+      "difficulty": "easy",
+      "title": "array boundary",
+      "question": "A Java int array a has length 6. Which loop visits every valid index exactly once?",
+      "options": [
+        "for(int i=0;i<=a.length;i++)",
+        "for(int i=0;i<a.length;i++)",
+        "for(int i=1;i<a.length;i++)"
+      ],
+      "correct_index": 1,
+      "explanation": "Valid nonnegative indices are 0 to 5; the exclusive upper bound visits all six.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-array-boundary",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.arrays",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "java.arrays.declaration.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-array-boundary",
+        "component": "coding.arrays.array_boundary"
+      },
+      "skill_id": "coding.arrays",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-009",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "difficulty": "easy",
+      "title": "pointer rebind",
+      "question": "C: int a=1,b=4; int *p=&a; p=&b; *p=8; What are a and b?",
+      "options": [
+        "1,8",
+        "8,4",
+        "8,8"
+      ],
+      "correct_index": 0,
+      "explanation": "Reassigning p changes the target; dereferencing then writes only b.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-pointer-rebind",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-pointer-rebind",
+        "component": "c.pointers.pointer_rebind"
+      },
+      "skill_id": "c.pointers",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-010",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "pointers",
+      "difficulty": "easy",
+      "title": "pointer read",
+      "question": "C: int x=3; int *p=&x; x=11; What is *p?",
+      "options": [
+        "3",
+        "11",
+        "An address"
+      ],
+      "correct_index": 1,
+      "explanation": "The pointer continues to designate x; dereferencing reads its current value.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-pointer-read",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "c.pointers.dereference.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-pointer-read",
+        "component": "c.pointers.pointer_read"
+      },
+      "skill_id": "c.pointers",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-011",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "for_loops",
+      "difficulty": "easy",
+      "title": "zero visits",
+      "question": "C: for(int i=4;i<4;i++) puts(\"X\"); How many X lines are printed?",
+      "options": [
+        "1",
+        "4",
+        "0"
+      ],
+      "correct_index": 2,
+      "explanation": "The condition is false before the first body execution.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-zero-visits",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.for_loops",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "c.loops.for.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-zero-visits",
+        "component": "coding.for_loops.zero_visits"
+      },
+      "skill_id": "coding.for_loops",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-012",
+      "type": "mcq",
+      "topic": "coding",
+      "sub_topic": "for_loops",
+      "difficulty": "easy",
+      "title": "stride sum",
+      "question": "C: int s=0; for(int i=1;i<8;i+=3) s+=i; What is s?",
+      "options": [
+        "12",
+        "15",
+        "7"
+      ],
+      "correct_index": 0,
+      "explanation": "The visited values are 1, 4 and 7; their sum is 12.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-stride-sum",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.for_loops",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "c.loops.for.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-stride-sum",
+        "component": "coding.for_loops.stride_sum"
+      },
+      "skill_id": "coding.for_loops",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-013",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "difficulty": "easy",
+      "title": "reference parameter",
+      "question": "C++: void add(int& n){n+=2;} A caller sets int x=6 and calls add(x). What is x?",
+      "options": [
+        "6",
+        "8",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "The reference parameter aliases x, so incrementing n modifies x.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-reference-parameter",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "cpp.references.intro.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-reference-parameter",
+        "component": "cpp.classes_objects.reference_parameter"
+      },
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-014",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "classes_objects",
+      "difficulty": "easy",
+      "title": "reference assignment",
+      "question": "C++: int x=2,y=9; int& r=x; r=y; y=4; What is x?",
+      "options": [
+        "2",
+        "4",
+        "9"
+      ],
+      "correct_index": 2,
+      "explanation": "r=y assigns y's current value into x; it does not bind r to y.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-reference-assignment",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "cpp.references.intro.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-reference-assignment",
+        "component": "cpp.classes_objects.reference_assignment"
+      },
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-015",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "difficulty": "easy",
+      "title": "vector remove",
+      "question": "A C++ std::vector<int> contains {5,7,9}. After pop_back(), which pair gives size and back()?",
+      "options": [
+        "2,7",
+        "3,7",
+        "2,9"
+      ],
+      "correct_index": 0,
+      "explanation": "pop_back removes the final element; two remain and 7 is last.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-vector-remove",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "cpp.stl.vector.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-vector-remove",
+        "component": "cpp.stl_containers.vector_remove"
+      },
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-016",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "stl_containers",
+      "difficulty": "easy",
+      "title": "checked vector access",
+      "question": "A nonempty std::vector<int> v has size 4. What does v.at(4) do?",
+      "options": [
+        "Returns the last element",
+        "Throws std::out_of_range",
+        "Appends an element"
+      ],
+      "correct_index": 1,
+      "explanation": "at checks bounds; valid indices are 0 through 3.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-checked-vector-access",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "cpp.stl.vector.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-checked-vector-access",
+        "component": "cpp.stl_containers.checked_vector_access"
+      },
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-017",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "difficulty": "easy",
+      "title": "alias rebind",
+      "question": "Python: a=[3]; b=a; b=[8]; print(a[0]). What prints?",
+      "options": [
+        "8",
+        "3",
+        "An error"
+      ],
+      "correct_index": 1,
+      "explanation": "Assigning a new list to b rebinds b without mutating the original list.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-alias-rebind",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "python.aliasing.mutation.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-alias-rebind",
+        "component": "python.object_references.alias_rebind"
+      },
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-018",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "object_references",
+      "difficulty": "easy",
+      "title": "nested shallow copy",
+      "question": "Python: a=[[1]]; b=a.copy(); b[0].append(2); What is a?",
+      "options": [
+        "[[1]]",
+        "[1,2]",
+        "[[1,2]]"
+      ],
+      "correct_index": 2,
+      "explanation": "A shallow outer copy shares the nested list; appending mutates that nested object.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-nested-shallow-copy",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "python.aliasing.mutation.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-nested-shallow-copy",
+        "component": "python.object_references.nested_shallow_copy"
+      },
+      "skill_id": "python.object_references",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-019",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "for_loops",
+      "difficulty": "easy",
+      "title": "descending range",
+      "question": "Which sequence is produced by range(9,2,-3)?",
+      "options": [
+        "9,6,3",
+        "9,6,3,2",
+        "9,12,15"
+      ],
+      "correct_index": 0,
+      "explanation": "A negative step decreases the value, and the stop remains excluded.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-descending-range",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "python.for_loops",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "python.loops.for_range.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-descending-range",
+        "component": "python.for_loops.descending_range"
+      },
+      "skill_id": "python.for_loops",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-020",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "for_loops",
+      "difficulty": "easy",
+      "title": "range empty direction",
+      "question": "What is len(range(2,7,-1)) in Python 3?",
+      "options": [
+        "5",
+        "0",
+        "6"
+      ],
+      "correct_index": 1,
+      "explanation": "A negative step requires a start greater than stop for a nonempty range.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-range-empty-direction",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "python.for_loops",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "python.loops.for_range.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-range-empty-direction",
+        "component": "python.for_loops.range_empty_direction"
+      },
+      "skill_id": "python.for_loops",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-021",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "binary_search",
+      "difficulty": "easy",
+      "title": "failed termination",
+      "question": "An inclusive binary search has lo=5 and hi=4 after an update. What should happen next?",
+      "options": [
+        "Inspect index 4",
+        "Inspect index 5",
+        "Stop and report not found"
+      ],
+      "correct_index": 2,
+      "explanation": "The interval is empty when lo>hi; another access is invalid.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-failed-termination",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "dsa.binary_search.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-failed-termination",
+        "component": "dsa.binary_search.failed_termination"
+      },
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-022",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "binary_search",
+      "difficulty": "easy",
+      "title": "right elimination",
+      "question": "A sorted array has mid value 18 and target 21, mid index 3. Which update preserves every possible target position?",
+      "options": [
+        "lo=4",
+        "hi=2",
+        "lo=3"
+      ],
+      "correct_index": 0,
+      "explanation": "All values at or before mid are smaller than the target; the next lower bound is mid+1.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-right-elimination",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "dsa.binary_search.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-right-elimination",
+        "component": "dsa.binary_search.right_elimination"
+      },
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-023",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "title": "negative initialization",
+      "question": "For [-8,-3,-6] and fixed window length 2, what is the largest window sum?",
+      "options": [
+        "0",
+        "-9",
+        "-11"
+      ],
+      "correct_index": 1,
+      "explanation": "The two actual sums are -11 and -9; initializing the maximum to zero would be incorrect.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-negative-initialization",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-negative-initialization",
+        "component": "dsa.fixed_sliding_window.negative_initialization"
+      },
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-024",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "fixed_sliding_window",
+      "difficulty": "easy",
+      "title": "rolling transition",
+      "question": "A window's current sum is 14. The outgoing element is 6 and the incoming one is -2. What is the new sum?",
+      "options": [
+        "10",
+        "22",
+        "6"
+      ],
+      "correct_index": 2,
+      "explanation": "The update is 14−6+(−2)=6.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-rolling-transition",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "dsa.sliding_window.max_sum.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-rolling-transition",
+        "component": "dsa.fixed_sliding_window.rolling_transition"
+      },
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-025",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "inner_join",
+      "difficulty": "easy",
+      "title": "both sides duplicates",
+      "question": "Table A has two rows with key 7 and B has three rows with key 7. How many pairs match in an equality inner join, ignoring other rows?",
+      "options": [
+        "6",
+        "5",
+        "3"
+      ],
+      "correct_index": 0,
+      "explanation": "Every left row matches every right row with key 7, giving 2×3 pairs.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-both-sides-duplicates",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.inner_join",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "sql.join.inner.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-both-sides-duplicates",
+        "component": "sql.inner_join.both_sides_duplicates"
+      },
+      "skill_id": "sql.inner_join",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-026",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "inner_join",
+      "difficulty": "easy",
+      "title": "unmatched null",
+      "question": "In standard SQL, A.k and B.k are both NULL in their only rows. How many rows does INNER JOIN ... ON A.k=B.k return?",
+      "options": [
+        "1",
+        "0",
+        "2"
+      ],
+      "correct_index": 1,
+      "explanation": "NULL=NULL evaluates to UNKNOWN, not TRUE; the equality join does not match these rows.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-unmatched-null",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.inner_join",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "sql.join.inner.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-unmatched-null",
+        "component": "sql.inner_join.unmatched_null"
+      },
+      "skill_id": "sql.inner_join",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-027",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "cpu_scheduling_algorithms",
+      "difficulty": "easy",
+      "title": "queue rotation",
+      "question": "With initial ready queue A,B,C, A uses its full quantum and still has work remaining. Assuming no new arrivals, what is the queue immediately after A is requeued?",
+      "options": [
+        "A,B,C",
+        "C,A,B",
+        "B,C,A"
+      ],
+      "correct_index": 2,
+      "explanation": "An unfinished process is appended to the tail; B is next.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-queue-rotation",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "os.cpu_scheduling_round_robin.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-queue-rotation",
+        "component": "os.cpu_scheduling_algorithms.queue_rotation"
+      },
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-028",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "cpu_scheduling_algorithms",
+      "difficulty": "easy",
+      "title": "completion time",
+      "question": "All jobs arrive at time 0 in queue A(3), B(2), with quantum 1 and zero overhead. At what time does B finish?",
+      "options": [
+        "4",
+        "2",
+        "5"
+      ],
+      "correct_index": 0,
+      "explanation": "The order is A,B,A,B,A with one unit each; B finishes at time 4.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-completion-time",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "os.cpu_scheduling_round_robin.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-completion-time",
+        "component": "os.cpu_scheduling_algorithms.completion_time"
+      },
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-029",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "dns",
+      "difficulty": "easy",
+      "title": "cache expiry",
+      "question": "A recursive DNS resolver's cached address record has expired. What should it normally do when it needs a fresh answer?",
+      "options": [
+        "Treat the expired record as permanently authoritative",
+        "Resolve the name again using DNS",
+        "Send an HTTP POST to the old address to renew DNS"
+      ],
+      "correct_index": 1,
+      "explanation": "An expired record requires fresh resolution under ordinary caching behavior; stale-serving policies are a separate exception.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-cache-expiry",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "networking.dns.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-cache-expiry",
+        "component": "networking.dns.cache_expiry"
+      },
+      "skill_id": "networking.dns",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-030",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "dns",
+      "difficulty": "easy",
+      "title": "authoritative role",
+      "question": "Which DNS server role holds the authoritative zone data for a delegated domain?",
+      "options": [
+        "Browser rendering engine",
+        "HTTP proxy",
+        "Authoritative nameserver"
+      ],
+      "correct_index": 2,
+      "explanation": "An authoritative nameserver serves records for its zone; a recursive resolver queries or caches them.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-authoritative-role",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "networking.dns.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-authoritative-role",
+        "component": "networking.dns.authoritative_role"
+      },
+      "skill_id": "networking.dns",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-031",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "successive_percentage",
+      "difficulty": "easy",
+      "title": "successive discounts",
+      "question": "A ₹1,000 product receives successive discounts of 30% and 10%. What is the final price?",
+      "options": [
+        "₹630",
+        "₹600",
+        "₹700"
+      ],
+      "correct_index": 0,
+      "explanation": "1000×0.70×0.90=630; discounts apply to the current price.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-successive-discounts",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.successive_percentage",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "aptitude.percentage.successive.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-successive-discounts",
+        "component": "aptitude.successive_percentage.successive_discounts"
+      },
+      "skill_id": "aptitude.successive_percentage",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-032",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "successive_percentage",
+      "difficulty": "easy",
+      "title": "reverse percentage",
+      "question": "A quantity falls by 25%. By what percentage must its reduced value increase to restore the original?",
+      "options": [
+        "25%",
+        "33⅓%",
+        "30%"
+      ],
+      "correct_index": 1,
+      "explanation": "After a reduction to 75, recovery requires 25/75=1/3, or 33⅓%.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-reverse-percentage",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.successive_percentage",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "aptitude.percentage.successive.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-reverse-percentage",
+        "component": "aptitude.successive_percentage.reverse_percentage"
+      },
+      "skill_id": "aptitude.successive_percentage",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-033",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "quantitative",
+      "difficulty": "easy",
+      "title": "ratio difference",
+      "question": "Two positive amounts are in ratio 4:7 and differ by 90. What is their sum?",
+      "options": [
+        "270",
+        "330",
+        "990"
+      ],
+      "correct_index": 1,
+      "explanation": "Three ratio units equal 90, so each is 30; eleven units total 330.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-ratio-difference",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.quantitative",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "aptitude.ratios.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-ratio-difference",
+        "component": "aptitude.quantitative.ratio_difference"
+      },
+      "skill_id": "aptitude.quantitative",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-034",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "quantitative",
+      "difficulty": "easy",
+      "title": "ratio combine",
+      "question": "A:B=2:3 and B:C=6:5. What is A:C?",
+      "options": [
+        "2:5",
+        "3:5",
+        "4:5"
+      ],
+      "correct_index": 2,
+      "explanation": "Scale the first ratio to A:B=4:6, then combine with B:C=6:5.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-ratio-combine",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.quantitative",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "aptitude.ratios.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-ratio-combine",
+        "component": "aptitude.quantitative.ratio_combine"
+      },
+      "skill_id": "aptitude.quantitative",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-035",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "syllogisms",
+      "difficulty": "easy",
+      "title": "existential transfer",
+      "question": "Some poets are teachers. All teachers are readers. Which conclusion necessarily follows?",
+      "options": [
+        "Some poets are readers",
+        "All poets are readers",
+        "No readers are poets"
+      ],
+      "correct_index": 0,
+      "explanation": "The existing poet who is a teacher must also be a reader.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-existential-transfer",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "reasoning.syllogisms",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "reasoning.syllogisms.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-existential-transfer",
+        "component": "reasoning.syllogisms.existential_transfer"
+      },
+      "skill_id": "reasoning.syllogisms",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-036",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "syllogisms",
+      "difficulty": "easy",
+      "title": "reverse inclusion",
+      "question": "All roses are plants. Some plants are trees. Which statement is guaranteed by the premises?",
+      "options": [
+        "Some roses are trees",
+        "All roses are plants",
+        "All plants are roses"
+      ],
+      "correct_index": 1,
+      "explanation": "Only the stated inclusion is guaranteed; the other conclusions need additional information.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-reverse-inclusion",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "reasoning.syllogisms",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "reasoning.syllogisms.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-reverse-inclusion",
+        "component": "reasoning.syllogisms.reverse_inclusion"
+      },
+      "skill_id": "reasoning.syllogisms",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-037",
+      "type": "mcq",
+      "topic": "verbal",
+      "sub_topic": "vocabulary",
+      "difficulty": "easy",
+      "title": "contrast clue",
+      "question": "The route was circuitous rather than direct, taking us through three extra streets. What does circuitous mean here?",
+      "options": [
+        "Very short",
+        "Dangerous",
+        "Indirect"
+      ],
+      "correct_index": 2,
+      "explanation": "The contrast with direct and the extra streets support indirect.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-contrast-clue",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "verbal.vocabulary",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "verbal.vocabulary_context.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-contrast-clue",
+        "component": "verbal.vocabulary.contrast_clue"
+      },
+      "skill_id": "verbal.vocabulary",
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bc-g20-038",
+      "type": "mcq",
+      "topic": "verbal",
+      "sub_topic": "vocabulary",
+      "difficulty": "easy",
+      "title": "definition clue",
+      "question": "The instructions were ambiguous: two readers interpreted them in different ways. What does ambiguous mean?",
+      "options": [
+        "Open to more than one interpretation",
+        "Written very loudly",
+        "Completely accurate"
+      ],
+      "correct_index": 0,
+      "explanation": "The explanation after the colon shows that multiple interpretations are possible.",
+      "assessment_only": true,
+      "review_state": "unverified",
+      "family": "g20-definition-clue",
+      "source_provenance": {
+        "source": "Original AI-assisted intake candidate; no employer attribution; independent human review required"
+      },
+      "candidate_binding": {
+        "skill_id": "verbal.vocabulary",
+        "version": "g20-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_lesson_id": "verbal.vocabulary_context.01",
+      "proposed_mapping": {
+        "review_status": "UNREVIEWED",
+        "family": "g20-definition-clue",
+        "component": "verbal.vocabulary.definition_clue"
+      },
+      "skill_id": "verbal.vocabulary",
+      "estimated_minutes": 5
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { requestWithRetry } from "./request.ts";
+import {publicContent} from "../../utils/publicContent.mjs";
 
 export type Lesson = {
   id: string;
@@ -57,6 +58,9 @@ export type LessonLearningContext = {
 };
 
 export const lessonsApi = {
+  // Read-only public presentation, never used for graded lesson sessions.
+  getPublic: (id:string) => publicContent.get("lesson",id),
+  prefetchPublic: (id:string) => publicContent.prefetch("lesson",id),
   learningContext: (lessonId:string) =>
     requestWithRetry<LessonLearningContext>(
       `/api/v1/lessons/${encodeURIComponent(lessonId)}/learning-context`, {cache:"no-store"}
