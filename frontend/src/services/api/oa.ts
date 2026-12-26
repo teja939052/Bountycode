@@ -48,6 +48,17 @@ export interface OASession {
   blueprint_version?: string;
 }
 
+export interface OATemplate {
+  id: string;
+  name: string;
+  full_name?: string;
+  duration_minutes: number;
+  role: string;
+  hiring_tracks?: string[];
+  provenance_status?: string;
+  last_verified_at?: string | null;
+}
+
 export interface OAResult {
   session_id: string;
   score: number;
@@ -74,6 +85,10 @@ export interface CompleteOAMetadata {
 }
 
 export const oaApi = {
+  async getTemplates(): Promise<{ templates: OATemplate[] }> {
+    return request("/api/v1/oa/templates", { cache: "no-store" });
+  },
+
   async start(req: StartOARequest): Promise<OASession> {
     return request(`/api/v1/oa/${encodeURIComponent(req.company)}/start`, {
       method: "POST",
