@@ -149,7 +149,10 @@ async def test_evidence_uses_owned_canonical_records(monkeypatch):
         {"id": "database-id", "skill_id": "database-id", "name": "python.loops", "domain": "old"},
         {"name": "legacy-unmapped"},
     ])
-    independent = AsyncMock(return_value=[object(), object()])
+    independent = AsyncMock(return_value=[
+        SimpleNamespace(attempt_metadata={"server_graded": True, "trust_status": "TRUSTED"}, evidence_type="independent", encounter_id="e1", assessment_session_id="s1", attempt_number=1, question_id="q1", passed=True),
+        SimpleNamespace(attempt_metadata={"server_graded": True, "trust_status": "TRUSTED"}, evidence_type="independent", encounter_id="e2", assessment_session_id="s2", attempt_number=1, question_id="q2", passed=False),
+    ])
     due = AsyncMock(return_value=3)
     monkeypatch.setattr(skill_assessment, "get_user_skills", fetch)
     monkeypatch.setattr(skill_taxonomy, "is_canonical", lambda name: name == "python.loops")
