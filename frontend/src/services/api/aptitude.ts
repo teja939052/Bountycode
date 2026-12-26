@@ -2,8 +2,15 @@ import { requestWithRetry as request } from "./request.ts";
 import type { AptitudeCategory, TestSession, TestResult } from "./types.ts";
 
 export const aptitudeApi = {
-  getCategories(): Promise<{ categories: AptitudeCategory[] }> {
-    return request("/api/v1/aptitude/categories");
+  async getCategories(): Promise<{ categories: AptitudeCategory[] }> {
+    const data = await request<any>("/api/v1/aptitude-tests/categories");
+    return {
+      categories: Object.entries(data.categories || {}).map(([id, category]: [string, any]) => ({
+        id,
+        name: category.name || id,
+        description: category.description || "",
+      })),
+    };
   },
 
   startTest(

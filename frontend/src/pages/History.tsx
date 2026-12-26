@@ -28,14 +28,20 @@ export default function History() {
         const [interviews, resumes, aptitude, coding, systemDesign] = await Promise.all([
           api.interview.getInterviewHistory().catch(() => []),
           api.get("/api/v1/resume/history").catch(() => ({ resumes: [] })),
-          api.get("/api/v1/aptitude/history").catch(() => ({ tests: [] })),
+          api.get("/api/v1/aptitude-tests/history").catch(() => ({ tests: [] })),
           api.get("/api/v1/coding/history").catch(() => ({ challenges: [] })),
           api.get("/api/v1/system-design/history").catch(() => ({ sessions: [] })),
         ]);
         setData({
           interviews: interviews || [],
           resumes: resumes.resumes || [],
-          tests: aptitude.tests || [],
+          tests: (aptitude.tests || []).map((test) => ({
+            ...test,
+            created_at: test.created_at || test.started_at,
+            percentage: Number(test.percentage ?? test.score ?? 0),
+            correct: Number(test.correct ?? test.correct_answers ?? 0),
+            total: Number(test.total ?? test.total_questions ?? 0),
+          })),
           challenges: coding.challenges || [],
           sessions: systemDesign.sessions || [],
         });
