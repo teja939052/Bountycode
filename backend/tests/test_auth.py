@@ -10,6 +10,7 @@ from uuid import uuid4
 
 import asyncpg
 import pytest
+import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 
 from app.database import _build_database_url
@@ -29,6 +30,30 @@ async def client():
         yield value
 
 
+@pytest_asyncio.fixture(scope="module", autouse=True)
+async def cleanup_auth_users_after_module():
+    """Remove the module's disposable users only after all requests finish.
+
+    FastAPI may finish the response body before the dependency's session
+    cleanup has returned its connection to the pool.  Deleting after every
+    test can therefore race the next request and poison a pooled asyncpg
+    connection.  The database itself is disposable in CI, so one independent
+    cleanup after the module gives isolation without creating that race.
+    """
+    yield
+    database_url = _build_database_url().replace(
+        "postgresql+asyncpg://", "postgresql://", 1
+    )
+    connection = await asyncpg.connect(database_url)
+    try:
+        await connection.execute(
+            "DELETE FROM users WHERE email LIKE $1",
+            "auth-p0e-%@example.com",
+        )
+    finally:
+        await connection.close()
+
+
 @pytest.fixture
 async def email_for_test():
     marker = f"auth-p0e-{uuid4().hex}"
@@ -37,22 +62,6 @@ async def email_for_test():
         return f"{marker}-{suffix}@example.com"
 
     yield make
-    clear_login_attempts(make("user"))
-    # Use an independent connection for teardown.  The application routes own
-    # their SQLAlchemy sessions; reusing the shared session factory here can
-    # race a request's final asyncpg operation and surface
-    # ``another operation is in progress`` instead of the route result.
-    database_url = _build_database_url().replace(
-        "postgresql+asyncpg://", "postgresql://", 1
-    )
-    connection = await asyncpg.connect(database_url)
-    try:
-        await connection.execute(
-            "DELETE FROM users WHERE email LIKE $1",
-            f"{marker}-%",
-        )
-    finally:
-        await connection.close()
 
 
 async def register(client: AsyncClient, email: str, name: str = "Test User"):
