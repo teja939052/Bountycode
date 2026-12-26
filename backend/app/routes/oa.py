@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 from typing import Dict, List, Optional, Any
 from dataclasses import asdict
 from uuid import UUID
+import asyncio
 import logging
 
 from app.middleware.auth import get_current_user
@@ -39,10 +40,12 @@ except Exception:
 from app.services.readiness_report import generate_readiness_pdf
 from app.services.readiness_engine import compute_readiness
 from app.services.observability import record_event
+from app.services.structured_logging import get_logger, log_context, request_id_var
 from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/api/v1/oa", tags=["oa"])
 settings = get_settings()
+logger = get_logger(__name__)
 
 # ---------------------------------------------------------------------------
 # Blueprint Engine — company/role/exam-style → question-type distribution
@@ -630,7 +633,12 @@ _VERIFIED_TYPE_FOR_SECTION = {
 }
 
 
-def _verified_questions_for(section: str, count: int, company: str = None) -> list:
+async def _verified_questions_for(
+    section: str,
+    count: int,
+    company: str = None,
+    session: AsyncSession | None = None,
+) -> list:
     """Pull `count` exclusively verified questions for a section from the
     canonical verified bank. Returns [] if none/none enough. Never returns
     legacy content. When `company` is given, company-tagged verified items
@@ -646,22 +654,27 @@ def _verified_questions_for(section: str, count: int, company: str = None) -> li
     try:
         picked: list = []
         seen = set()
+        queries = []
         if company:
-            bank = qs.company_verified_bank(company)
-            for q in bank["items"]:
-                if q.get("type") == qtype and q.get("id") not in seen:
-                    picked.append(dict(q))
-                    seen.add(q.get("id"))
+            queries.append({"type": qtype, "company": company})
+        queries.append({"type": qtype})
+        for query in queries:
+            public_rows = await qs.find(query, session=session)
+            for public in public_rows:
+                question_id = public.get("id")
+                if not question_id or question_id in seen:
+                    continue
+                # Rehydrate the private, server-only payload so correct answers
+                # and hidden tests never depend on a public projection.
+                q = await qs.get_grading_question(question_id, session=session)
+                if q is None or q.get("type") != qtype:
+                    continue
+                picked.append(dict(q))
+                seen.add(question_id)
                 if len(picked) >= count:
                     break
-        if len(picked) < count:
-            rows = qs.find({"type": qtype}).only_verified().to_list(count * 2)
-            for q in rows:
-                if q.get("id") not in seen:
-                    picked.append(dict(q))
-                    seen.add(q.get("id"))
-                if len(picked) >= count:
-                    break
+            if len(picked) >= count:
+                break
         return picked[:count]
     except Exception:
         return []
@@ -758,7 +771,13 @@ def _fn_name_from_code(code: str) -> str:
     return m.group(1) if m else ""
 
 
-async def _build_questions(dist: Dict[str, int], verified_only: bool = True, company: str = None, section_durations: Dict[str, int] = None) -> List[dict]:
+async def _build_questions(
+    dist: Dict[str, int],
+    verified_only: bool = True,
+    company: str = None,
+    section_durations: Dict[str, int] = None,
+    session: AsyncSession | None = None,
+) -> List[dict]:
     section_durations = section_durations or {}
     out: List[dict] = []
     for sec, count in dist.items():
@@ -770,7 +789,7 @@ async def _build_questions(dist: Dict[str, int], verified_only: bool = True, com
             per_q = meta["minutes"] * 60
         if meta["kind"] == "mcq":
             if verified_only:
-                v = _verified_questions_for(sec, count, company=company)
+                v = await _verified_questions_for(sec, count, company=company, session=session)
                 if len(v) < count:
                     continue
                 for idx, q in enumerate(v[:count]):
@@ -797,7 +816,7 @@ async def _build_questions(dist: Dict[str, int], verified_only: bool = True, com
                 })
         elif meta["kind"] == "code":
             if verified_only:
-                v = _verified_questions_for(sec, count, company=company)
+                v = await _verified_questions_for(sec, count, company=company, session=session)
                 if len(v) < count:
                     continue
                 for idx, q in enumerate(v[:count]):
@@ -805,46 +824,18 @@ async def _build_questions(dist: Dict[str, int], verified_only: bool = True, com
                 continue
             items = []
             try:
-                items = question_store.find({"type": "coding"}).to_list(count)
+                from app.services import question_store
+                public_items = await question_store.find({"type": "coding"}, session=session)
+                for public in public_items[:count]:
+                    private = await question_store.get_grading_question(public["id"], session=session)
+                    if private is not None:
+                        items.append(private)
             except Exception:
                 items = []
-            for idx in range(count):
-                if idx < len(items):
-                     c = items[idx]
-                     out.append({
-                         "question_uid": f"{sec}-{idx}",
-                         "section": sec,
-                         "section_label": meta["label"],
-                         "kind": "code",
-                         "question": c.get("title", c.get("question", "Solve the coding problem")),
-                         "description": c.get("description", c.get("prompt", "")),
-                         "starter_code": c.get("starter_code", {}),
-                         "language": c.get("language", "python"),
-                         "test_cases": c.get("test_cases", []),
-                         "time_limit": per_q,
-                         "difficulty": c.get("difficulty", "medium"),
-                         "topic": c.get("topic", "arrays"),
-                         "stage": meta.get("stage", ""),
-                     })
-                else:
-                    out.append({
-                        "question_uid": f"{sec}-{idx}",
-                        "section": sec,
-                        "section_label": meta["label"],
-                        "kind": "code",
-                        "question": "Two Sum: return indices of two numbers that add up to target.",
-                        "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.",
-                        "starter_code": {"python": "def two_sum(nums, target):\n    # your code here\n    pass"},
-                        "language": "python",
-                        "test_cases": [
-                            {"input": "[2,7,11,15] 9", "expected": "[0,1]"},
-                            {"input": "[3,2,4] 6", "expected": "[1,2]", "is_hidden": True},
-                        ],
-                        "time_limit": per_q,
-                        "difficulty": "easy",
-                        "topic": "arrays",
-                        "stage": meta.get("stage", ""),
-                    })
+            for idx, c in enumerate(items[:count]):
+                item = _to_oa_code(c, sec, meta, idx)
+                item["time_limit"] = per_q
+                out.append(item)
         else:
             if verified_only:
                 continue
@@ -944,7 +935,13 @@ def _score_mcq(item: SubmitOAItem, qdef: dict, scheme: dict = None) -> float:
     return float(scheme["correct"]) if _user_position(raw, qdef) == correct else float(scheme["wrong"])
 
 
-async def _run_diagnosis_and_repair(user_id: str, sess: dict, section_avg: dict, scorecard: list) -> dict:
+async def _run_diagnosis_and_repair(
+    user_id: str,
+    sess: dict,
+    section_avg: dict,
+    scorecard: list,
+    session: AsyncSession | None = None,
+) -> dict:
     """Feed the verified OA scorecard into the EXISTING diagnosis + repair
     loop (study_engine.diagnose_mock_oa + repair_service.create_repair_mission).
     Hardened to produce skill-level evidence (topic/sub_topic), time-tier,
@@ -1025,7 +1022,7 @@ async def _run_diagnosis_and_repair(user_id: str, sess: dict, section_avg: dict,
                 from app.services import question_store as qs
                 # best-effort: pull 3 verified for this skill topic
                 topic = weakness.split("/")[0]
-                rows = qs.find({"topic": topic}).only_verified().to_list(3)
+                rows = await qs.find({"topic": topic}, session=session)
                 retest_ids = [r.get("id") for r in rows]
             except Exception:
                 pass
@@ -1249,15 +1246,20 @@ async def start_oa(
         dist = _distribute(req.total_questions, blueprint)
     track_key = (req.track or "").strip().lower()
     dist = _scope_distribution(dist, track_key, req.total_questions)
-    questions = await _build_questions(dist, verified_only=req.verified_only, company=company, section_durations=section_durations)
+    questions = await _build_questions(
+        dist,
+        verified_only=req.verified_only,
+        company=company,
+        section_durations=section_durations,
+        session=session,
+    )
 
-    if req.verified_only and not questions:
+    if not questions:
         raise HTTPException(
             status_code=422,
             detail=(
-                "No independently verified questions available for this blueprint's "
-                "sections. Verified-only assessments require sufficient verified "
-                "stock in every demanded section."
+                "No released questions are available for this blueprint's sections. "
+                "The assessment was not started and no fallback content was served."
             ),
         )
 
@@ -1727,7 +1729,7 @@ async def complete_oa(
         "tab_switch_count": sess.get("tab_switch_count", 0),
         "fullscreen_exits": sess.get("fullscreen_exits", 0),
         "scorecard": per_question,
-        "next_missions": _next_missions(weak, topic_times),
+        "next_missions": await _next_missions(weak, topic_times, session=session),
         "review_metadata": review_metadata,
     }
 
@@ -1764,7 +1766,9 @@ async def complete_oa(
 
     # Diagnosis -> persisted repair missions (existing loop, best-effort)
     try:
-        diagnosis = await _run_diagnosis_and_repair(user["id"], sess, section_avg, per_question)
+        diagnosis = await _run_diagnosis_and_repair(
+            user["id"], sess, section_avg, per_question, session=session
+        )
         if diagnosis:
             result["diagnosis"] = diagnosis.get("diagnosis", {})
             result["repair_missions"] = diagnosis.get("repair_missions", [])
@@ -2006,7 +2010,11 @@ def _section_to_route(section: str, topic: str = "") -> str:
     return base
 
 
-def _trusted_count(topic: str = "", qtype: str = "") -> int:
+async def _trusted_count(
+    topic: str = "",
+    qtype: str = "",
+    session: AsyncSession | None = None,
+) -> int:
     try:
         from app.services import question_store
         query: Dict[str, Any] = {}
@@ -2014,17 +2022,21 @@ def _trusted_count(topic: str = "", qtype: str = "") -> int:
             query["topic"] = topic
         if qtype:
             query["type"] = qtype
-        return len(question_store.find(query).only_verified().limit(50).to_list())
+        return min(50, len(await question_store.find(query, session=session)))
     except Exception:
         return 0
 
 
-def _next_missions(weak: List[tuple], topic_times: Dict[str, List[int]]):
+async def _next_missions(
+    weak: List[tuple],
+    topic_times: Dict[str, List[int]],
+    session: AsyncSession | None = None,
+):
     missions = []
     for sec, _ in weak:
         label = SECTION_META.get(sec, {}).get("label", sec)
         route = _section_to_route(sec, sec)
-        if _trusted_count(qtype=sec) >= 10:
+        if await _trusted_count(qtype=sec, session=session) >= 10:
             missions.append({
                 "title": f"Practice {label} (target 75%+)",
                 "to": route,
@@ -2032,7 +2044,7 @@ def _next_missions(weak: List[tuple], topic_times: Dict[str, List[int]]):
             })
     if topic_times:
         slow = max(topic_times, key=lambda k: sum(topic_times[k]) / max(len(topic_times[k]), 1))
-        if _trusted_count(topic=slow) >= 10:
+        if await _trusted_count(topic=slow, session=session) >= 10:
             missions.append({
                 "title": f"Drill {slow} timed sets — you lose the most time here",
                 "to": f"/question-bank?topic={slow}",
