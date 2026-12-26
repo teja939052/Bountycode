@@ -2,9 +2,13 @@ import { requestWithRetry } from "./request.ts";
 
 export const metricsApi = {
   track(feature, event, value) {
-    return requestWithRetry("/api/v1/metrics/event", {
+    return requestWithRetry("/api/v1/analytics/track", {
       method: "POST",
-      body: JSON.stringify({ feature, event, value }),
+      body: JSON.stringify({
+        event: event || feature || "feature_used",
+        properties: { feature, value },
+        timestamp: new Date().toISOString(),
+      }),
     }).catch(() => null);
   },
 

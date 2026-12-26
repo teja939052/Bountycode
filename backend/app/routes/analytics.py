@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
-from app.services.founder_analytics import clean_page, record_page
+from app.services.founder_analytics import clean_page, record_event, record_page
 from app.database import get_session
 from app.middleware.auth import optional_get_current_user
 from app.middleware.auth import get_current_user
@@ -44,8 +44,10 @@ async def insights(user=Depends(get_current_user)):
 
 
 class PageViewEvent(BaseModel):
-    event: str = "page_view"
-    path: str = Field(min_length=1, max_length=255)
+    event: str = Field(default="page_view", min_length=1, max_length=100)
+    path: str = Field(default="", max_length=255)
+    properties: dict = Field(default_factory=dict)
+    timestamp: str | None = None
 
 
 @router.post("/track", status_code=202)
@@ -58,14 +60,16 @@ async def track_page_view(
     """Count privacy-minimal page views; never trust user identity from event JSON."""
     if request.headers.get("Sec-GPC") == "1" or request.headers.get("DNT") == "1":
         return {"accepted": False}
-    if body.event != "page_view":
-        raise HTTPException(422, "Unsupported event")
-    normalized_path = clean_page(body.path)
-    if normalized_path is None:
-        return {"accepted": False}
-    await record_page(
-        session, path=normalized_path,
-        user_id=UUID(user["id"]) if user else None,
-        device="unknown", source="unknown", country="",
-    )
+    user_id = UUID(user["id"]) if user else None
+    properties = dict(body.properties or {})
+    if body.event == "page_view":
+        normalized_path = clean_page(body.path)
+        if normalized_path is None:
+            return {"accepted": False}
+        await record_page(session, path=normalized_path, user_id=user_id,
+                          device="unknown", source="unknown", country="")
+    else:
+        properties.pop("code", None)
+        properties["path"] = body.path or properties.get("path", "")
+        await record_event(session, event=body.event, properties=properties, user_id=user_id)
     return {"accepted": True}

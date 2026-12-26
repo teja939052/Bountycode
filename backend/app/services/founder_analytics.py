@@ -63,6 +63,31 @@ async def record_page(db: AsyncSession, *, path: str, user_id: UUID | None,
     await db.execute(text(sql), values)
 
 
+async def record_event(db: AsyncSession, *, event: str, properties: dict,
+                       user_id: UUID | None) -> None:
+    """Persist a privacy-minimal allowlisted product event in either schema."""
+    import json
+
+    now = datetime.now(timezone.utc)
+    safe_event = event.strip()[:100]
+    safe_properties = {
+        str(key)[:80]: value for key, value in (properties or {}).items()
+        if isinstance(key, str) and isinstance(value, (str, int, float, bool, type(None)))
+    }
+    safe_properties["path"] = clean_page(str(safe_properties.get("path", "/"))) or ""
+    values = {"event": safe_event, "uid": user_id,
+              "props": json.dumps(safe_properties), "now": now,
+              "date": now.date().isoformat(), "hour": now.hour,
+              "path": safe_properties["path"]}
+    if await event_layout(db) == "legacy":
+        sql = """insert into analytics_events (event,path,user_id,meta,timestamp,date,hour)
+                 values (:event,:path,:uid,cast(:props as jsonb),:now,:date,:hour)"""
+    else:
+        sql = """insert into analytics_events (event_type,user_id,properties,created_at)
+                 values (:event,:uid,cast(:props as jsonb),:now)"""
+    await db.execute(text(sql), values)
+
+
 async def founder_overview(db: AsyncSession, days: int) -> dict:
     now = datetime.now(timezone.utc)
     today = now.replace(hour=0, minute=0, second=0, microsecond=0)
