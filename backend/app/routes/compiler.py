@@ -81,7 +81,7 @@ async def record_compiler_telemetry(
     session: AsyncSession = Depends(get_session),
     user=Depends(optional_get_current_user),
 ):
-    """Record Quick/Full split without storing student code or input."""
+    """Record compiler path and timing without storing source, stdin or output."""
     try:
         user_id = UUID(str(user["id"])) if user and user.get("id") else None
         session.add(AnalyticsEvent(
