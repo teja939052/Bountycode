@@ -108,6 +108,11 @@ export interface InterviewResult {
   difficulty_progression?: string[];
   strength_areas?: string[];
   improvement_areas?: string[];
+  transcript?: Array<{
+    role: "assistant" | "user";
+    content: string;
+    at?: string;
+  }>;
   readiness_score?: number;
   communication_score?: number;
   total_questions?: number;

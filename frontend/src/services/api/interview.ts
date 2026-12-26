@@ -9,10 +9,7 @@ import type {
 
 export const interviewApi = {
   startInterview(jobRole: string): Promise<InterviewStartResponse> {
-    return request("/api/v1/interview/start", {
-      method: "POST",
-      body: JSON.stringify({ job_role: jobRole }),
-    });
+    return this.startInterviewV2(jobRole);
   },
 
   startInterviewV2(
@@ -21,15 +18,25 @@ export const interviewApi = {
     interviewType = "mixed",
     difficulty = "medium",
   ): Promise<InterviewStartResponse> {
-    return request("/api/v1/interview/start", {
+    const roundType = interviewType === "technical" ? "product" : "service";
+    return request("/api/v1/interview-chat/start", {
       method: "POST",
       body: JSON.stringify({
         job_role: jobRole,
-        company,
-        interview_type: interviewType,
+        company_target: company,
+        round_type: roundType,
         difficulty,
       }),
-    });
+    }).then((data) => ({
+      interview_id: data.session_id,
+      question: data.opener,
+      question_type: interviewType,
+      difficulty,
+      company,
+      company_style: data.briefing,
+      tips: data.briefing,
+      total_questions: data.max_turns,
+    }));
   },
 
   submitAnswer(
@@ -38,24 +45,53 @@ export const interviewApi = {
     answer: string,
   ): Promise<{
     question: string;
-    score: number;
+    score?: number;
     feedback: string;
     is_follow_up?: boolean;
     next_question?: string;
     finished?: boolean;
   }> {
-    return request("/api/v1/interview/answer", {
+    return request(`/api/v1/interview-chat/${interviewId}/turn`, {
       method: "POST",
-      body: JSON.stringify({ interview_id: interviewId, question, answer }),
-    });
+      body: JSON.stringify({ message: answer }),
+    }).then((data) => ({
+      question: data.reply,
+      feedback: "Answer recorded. Finish the interview to receive the evaluation.",
+      finished: false,
+    }));
   },
 
-  getInterviewResult(interviewId: string): Promise<InterviewResult> {
-    return request(`/api/v1/interview/${interviewId}/result`);
+  async getInterviewResult(interviewId: string): Promise<InterviewResult> {
+    const data = await request(`/api/v1/interview-chat/${interviewId}`);
+    const session = data.session;
+    const report = session.report || {};
+    const finalScore = Number(session.final_score || 0);
+    return {
+      interview_id: session.id,
+      job_role: session.job_role,
+      company: session.company_target,
+      overall_score: Math.round((finalScore / 10) * 10) / 10,
+      score_breakdown: Object.fromEntries(
+        Object.entries(report.breakdown || {}).map(([key, value]) => [
+          key,
+          Math.round((Number(value) / 10) * 10) / 10,
+        ]),
+      ),
+      strength_areas: report.strengths || [],
+      improvement_areas: report.improvements || [],
+      transcript: session.messages || [],
+      questions: [],
+    };
   },
 
-  getInterviewHistory(): Promise<InterviewHistoryItem[]> {
-    return request("/api/v1/interview/history");
+  async getInterviewHistory(): Promise<InterviewHistoryItem[]> {
+    const rows = await request("/api/v1/interview-chat/history");
+    return rows.map((row) => ({
+      ...row,
+      interview_id: row.id,
+      interview_type: row.round_type,
+      overall_score: row.score == null ? undefined : Math.round((Number(row.score) / 10) * 10) / 10,
+    }));
   },
 };
 

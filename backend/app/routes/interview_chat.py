@@ -17,7 +17,6 @@ from app.services.postgres_assessments import PostgresAssessmentService
 from app.services.postgres_gamification import record_practice as pg_record_practice
 from app.services.structured_logging import get_logger, log_context, request_id_var
 from sqlalchemy import update
-from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/api/v1/interview-chat", tags=["interview-chat"])
 
@@ -87,6 +86,11 @@ def _system_prompt(round_type: str, job_role: str, company_target: str, difficul
     return _service_round_prompt(job_role, company_target, difficulty)
 
 
+def _round_type(interview_type: str) -> str:
+    """Normalize persisted labels before selecting the interview prompt."""
+    return "product" if interview_type.startswith("product") else "service"
+
+
 @router.post("/start")
 async def start_chat_interview(
     req: StartChatInterview,
@@ -106,13 +110,14 @@ async def start_chat_interview(
         "company": req.company_target,
         "role": req.job_role,
         "difficulty": req.difficulty,
-        "status": "active",
-        "messages": [],
-        "turn_count": 0,
-        "started_at": now.isoformat(),
-        "completed_at": None,
-        "final_score": None,
-        "report": None,
+        "status": "in_progress",
+        "started_at": now,
+        "attempt_metadata": {
+            "round_type": req.round_type,
+            "messages": [],
+            "turn_count": 0,
+            "started_at": now.isoformat(),
+        },
     })
     session_id = str(chat_session.id)
     rid = request_id_var.get("")
@@ -186,6 +191,32 @@ async def _load_own_session(
     return chat_session, chat_session.attempt_metadata or {}
 
 
+@router.get("/history")
+async def list_history(
+    limit: int = 20,
+    user=Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """List the learner's own durable interview sessions."""
+    limit = max(1, min(limit, 50))
+    assessment_service = PostgresAssessmentService(session)
+    rows = await assessment_service.interview_repo.list_by_user(UUID(user["id"]), limit=limit)
+    return [
+        {
+            "id": str(row.id),
+            "job_role": row.role,
+            "company": row.company,
+            "round_type": _round_type(row.interview_type),
+            "difficulty": row.difficulty,
+            "status": row.status,
+            "score": row.score,
+            "started_at": row.started_at.isoformat() if row.started_at else None,
+            "completed_at": row.completed_at.isoformat() if row.completed_at else None,
+        }
+        for row in rows
+    ]
+
+
 @router.get("/{session_id}")
 async def get_session(
     session_id: str,
@@ -204,7 +235,7 @@ async def get_session(
             "user_id": str(chat_session.user_id),
             "job_role": chat_session.role,
             "company_target": chat_session.company,
-            "round_type": chat_session.interview_type,
+            "round_type": _round_type(chat_session.interview_type),
             "difficulty": chat_session.difficulty,
             "status": chat_session.status,
             "messages": messages,
@@ -230,7 +261,7 @@ async def submit_turn(
         assessment_service, session_id, user["id"]
     )
 
-    if chat_session.status != "active":
+    if chat_session.status != "in_progress":
         raise HTTPException(status_code=400, detail="This session has already ended")
     if metadata.get("turn_count", 0) >= MAX_TURNS:
         raise HTTPException(status_code=400, detail="Turn limit reached — end the interview")
@@ -251,7 +282,7 @@ async def submit_turn(
             {
                 "role": "system",
                 "content": _system_prompt(
-                    chat_session.interview_type,
+                    _round_type(chat_session.interview_type),
                     chat_session.role,
                     chat_session.company,
                     chat_session.difficulty,
@@ -279,7 +310,7 @@ async def submit_turn(
         .values(attempt_metadata=metadata)
     )
 
-    turns_left = MAX_TURNS - (metadata["turn_count"] + 1)
+    turns_left = MAX_TURNS - metadata["turn_count"]
     return {
         "reply": reply,
         "turn_count": metadata["turn_count"],
@@ -303,6 +334,7 @@ async def end_session(
         return {
             "report": metadata.get("report"),
             "final_score": metadata.get("final_score"),
+            "transcript": metadata.get("messages", []),
             "xp_gained": 0,
             "message": "Session already evaluated",
         }
@@ -366,28 +398,10 @@ Product-round bias: reward depth, trade-off articulation, complexity analysis.""
         .values(
             status="completed",
             score=score,
+            completed_at=now,
             attempt_metadata=metadata,
         )
     )
-
-    # Feed the standard interviews collection so readiness/predictor pick it up.
-    # (best-effort; the session itself is the source of truth)
-    try:
-        await assessment_service.interview_repo.create({
-            "user_id": UUID(user["id"]),
-            "interview_type": f"{chat_session.interview_type}_chat",
-            "company": chat_session.company or "general",
-            "role": chat_session.role,
-            "difficulty": chat_session.difficulty,
-            "status": "completed",
-            "score": score,
-            "questions": [{"question": m.get("content", ""), "score": score} for m in messages if m.get("role") == "user"],
-            "source": "interview_chat",
-            "started_at": metadata.get("started_at", now.isoformat()),
-            "completed_at": now.isoformat(),
-        })
-    except Exception:
-        pass  # readiness feed is best-effort; the session itself is the source of truth
 
     gamification_result = {"xp_gained": 0}
     try:
@@ -398,6 +412,7 @@ Product-round bias: reward depth, trade-off articulation, complexity analysis.""
     return {
         "report": report,
         "final_score": score,
+        "transcript": messages,
         "xp_gained": gamification_result.get("xp_gained", 0),
         "level": gamification_result.get("level"),
         "new_badges": gamification_result.get("new_badges", []),

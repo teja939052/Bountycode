@@ -234,7 +234,26 @@ export default function InterviewSelect() {
               </Button>
               <Button
                 variant="primary"
-                onClick={() => startInterview({ jobRole: role, company: selectedCompany, interviewType: selectedType, difficulty })}
+                onClick={() => {
+                  setError("");
+                  startInterview(
+                    { jobRole: role, company: selectedCompany, interviewType: selectedType, difficulty },
+                    {
+                      onSuccess: (data) => navigate(`/interview/${data.interview_id}`, {
+                        state: {
+                          question: data.question,
+                          jobRole: role,
+                          company: selectedCompany,
+                          companyStyle: data.company_style,
+                          difficulty,
+                          questionType: selectedType,
+                          totalQuestions: data.total_questions ?? 30,
+                        },
+                      }),
+                      onError: (err) => setError(err.message || "Could not start the interview."),
+                    },
+                  );
+                }}
                 disabled={startLoading}
                 className="flex-1 text-sm font-bold shadow-primary"
               >

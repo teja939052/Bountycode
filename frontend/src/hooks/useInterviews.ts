@@ -28,7 +28,7 @@ export interface SubmitAnswerResponse {
     reaction?: string;
     breakdown?: Record<string, number>;
   };
-  current_score: number;
+  current_score?: number;
   next_question?: string;
   next_tips?: string;
   next_difficulty?: string;
@@ -116,14 +116,14 @@ export function useSubmitAnswer() {
       isFollowUp,
       questionType,
     }) =>
-      api.post("/api/v1/interview/answer", {
-        interview_id: interviewId,
-        question,
-        answer,
+      api.post(`/api/v1/interview-chat/${interviewId}/turn`, {
+        message: answer,
         time_taken: timeTaken,
-        is_follow_up: isFollowUp,
-        question_type: questionType,
-      }),
+      }).then((data) => ({
+        next_question: data.reply,
+        questions_answered: data.turn_count,
+        finished: false,
+      })),
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
         queryKey: ["interview", "result", variables.interviewId],

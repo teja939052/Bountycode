@@ -160,9 +160,13 @@ class InterviewSession(Base):
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     interview_type: Mapped[str] = mapped_column(String(50), nullable=False)  # behavioral, technical, mixed
     company: Mapped[Optional[str]] = mapped_column(String(100), nullable=True, index=True)
+    role: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     difficulty: Mapped[str] = mapped_column(String(50), default="medium", nullable=False)
     status: Mapped[str] = mapped_column(String(50), default="in_progress", nullable=False)  # in_progress, completed, abandoned
     score: Mapped[Optional[float]] = mapped_column(Integer, nullable=True)  # 0-100
+    attempt_metadata: Mapped[dict] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb"), nullable=False
+    )
     idempotency_key: Mapped[Optional[str]] = mapped_column(String(255), nullable=True, index=True)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)

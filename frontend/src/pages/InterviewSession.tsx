@@ -39,6 +39,32 @@ const COMPANY_COLORS = {
   general: "from-gray-500 to-slate-100",
 };
 
+function normalizeChatResult(session: any, completion: any = {}) {
+  const report = completion.report || session?.report || {};
+  const finalScore = Number(completion.final_score ?? session?.final_score ?? 0);
+  const breakdown = report.breakdown && typeof report.breakdown === "object"
+    ? Object.fromEntries(
+        Object.entries(report.breakdown).map(([key, value]) => [
+          key,
+          Math.round((Number(value) / 10) * 10) / 10,
+        ]),
+      )
+    : {};
+
+  return {
+    interview_id: session?.id || session?.interview_id,
+    job_role: session?.job_role || "Software Engineer",
+    company: session?.company_target || session?.company || "general",
+    overall_score: Math.round((finalScore / 10) * 10) / 10,
+    score_breakdown: breakdown,
+    strength_areas: Array.isArray(report.strengths) ? report.strengths : [],
+    improvement_areas: Array.isArray(report.improvements) ? report.improvements : [],
+    feedback: report.verdict || "",
+    transcript: completion.transcript || session?.messages || [],
+    questions: [],
+  };
+}
+
 export default function InterviewSession() {
   const { interviewId } = useParams();
   const location = useLocation();
@@ -47,11 +73,12 @@ export default function InterviewSession() {
 
   const initialState = location.state || {};
   const [question, setQuestion] = useState(initialState.question || "");
+  const [jobRole, setJobRole] = useState(initialState.jobRole || "Software Engineer");
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState(null);
   const [score, setScore] = useState(0);
   const [questionCount, setQuestionCount] = useState(1);
-  const [totalQuestions] = useState(initialState.totalQuestions || 20);
+  const [totalQuestions, setTotalQuestions] = useState(initialState.totalQuestions || 30);
   const [loading, setLoading] = useState(false);
   const [finished, setFinished] = useState(false);
   const [result, setResult] = useState(null);
@@ -87,15 +114,22 @@ export default function InterviewSession() {
     if (!initialState.question && interviewId) {
       const loadInterview = async () => {
         try {
-          const data = await api.get(`/api/v1/interview/${interviewId}/result`);
-          if (data.questions?.length > 0 && (data.total_questions >= 20 || data.questions.length >= 20)) {
-            setResult(data);
+          const data = await api.get(`/api/v1/interview-chat/${interviewId}`);
+          const session = data.session;
+          setJobRole(session.job_role || "Software Engineer");
+          setCompany(session.company_target || "general");
+          setDifficulty(session.difficulty || "medium");
+          setTotalQuestions(session.max_turns || 30);
+          if (session.status === "completed") {
+            setResult(normalizeChatResult(session));
             setFinished(true);
-          } else if (data.questions?.length > 0 && data.questions.length < 20) {
+          } else {
             setIsActiveInterview(true);
-            setQuestion(data.questions[data.questions.length - 1].question);
-            setScore(data.overall_score || 0);
-            setQuestionCount(data.questions.length);
+            const latestQuestion = [...(session.messages || [])]
+              .reverse()
+              .find((message) => message.role === "assistant");
+            setQuestion(latestQuestion?.content || "");
+            setQuestionCount((session.turn_count || 0) + 1);
           }
           setInitialized(true);
         } catch {
@@ -125,55 +159,47 @@ export default function InterviewSession() {
     answerStartTime.current = Date.now();
 
     try {
-      const data = await api.post("/api/v1/interview/answer", {
-        interview_id: interviewId, question, answer, time_taken: timeTaken, is_follow_up: isFollowUp, question_type: questionType,
+      const data = await api.post(`/api/v1/interview-chat/${interviewId}/turn`, {
+        message: answer,
+        time_taken: timeTaken,
       });
 
-      setFeedback(data.feedback);
-      if (data.eval_pending) {
-        // Grading hiccup: answer is saved server-side, score stays as-is.
-        // Same question is re-asked so the student can retry grading.
-        setError("Grading hiccup — your answer is saved. Tap submit to retry grading.");
-        setQuestion(data.next_question);
-        setAnswer(answer);
-        setLoading(false);
-        return;
-      }
-      setScore(data.current_score);
+      setQuestion(data.reply);
+      setQuestionCount((data.turn_count || 0) + 1);
+      setAnswer("");
+      setFeedback(null);
       setReaction(null);
-      triggerReaction(data.reaction);
-
-      if (data.current_score >= 7) {
-        setGlowBurst(b => b + 1);
-      }
-
-      if (data.finished) {
-        const resultData = await api.get(`/api/v1/interview/${interviewId}/result`);
-        setResult(resultData);
-        setFinished(true);
-        clearInterval(timerRef.current);
-        // Reward display belongs to the canonical server ledger.
-        if (data.current_score >= 7) {
-          setShowCelebration(true);
-          setTimeout(() => setShowCelebration(false), 3000);
-        }
-      } else {
-        setQuestion(data.next_question);
-        setTips(data.next_tips || "");
-        setDifficulty(data.next_difficulty || difficulty);
-        setIsFollowUp(data.is_follow_up || false);
-        setQuestionType(data.next_question_type || questionType);
-        setQuestionCount(data.questions_answered + 1);
-        setAnswer("");
-        setFeedback(null);
-        setReaction(null);
-      }
+      setTips("");
+      setIsFollowUp(false);
     } catch (err) {
       setError(err.message || "Failed to submit answer.");
     } finally {
       setLoading(false);
     }
   }, [answer, loading, interviewId, question, isFollowUp, difficulty, triggerReaction]);
+
+  const finishInterview = useCallback(async () => {
+    if (loading || questionCount <= 1) return;
+    setLoading(true);
+    setError("");
+    try {
+      const data = await api.post(`/api/v1/interview-chat/${interviewId}/end`, {});
+      setResult(normalizeChatResult({
+        id: interviewId,
+        job_role: jobRole,
+        company_target: company,
+        messages: data.transcript || [],
+      }, data));
+      setFinished(true);
+      clearInterval(timerRef.current);
+      setShowCelebration(true);
+      setTimeout(() => setShowCelebration(false), 3000);
+    } catch (err) {
+      setError(err.message || "Could not finish the interview.");
+    } finally {
+      setLoading(false);
+    }
+  }, [loading, questionCount, interviewId, jobRole, company]);
 
   const handleKeyDown = useCallback((e) => {
     if (e.key === "Enter" && e.ctrlKey) submitAnswer();
@@ -328,6 +354,27 @@ export default function InterviewSession() {
                </motion.div>
              ))}
            </div>
+
+           {result.transcript?.length > 0 && (
+             <div className="space-y-3 mb-8">
+               <h3 className="font-display font-bold text-text-primary text-sm">Interview transcript</h3>
+               {result.transcript.map((message, i) => (
+                 <div
+                   key={`${message.at || i}-${i}`}
+                   className={`rounded-lg border p-4 text-xs font-mono ${
+                     message.role === "user"
+                       ? "ml-6 border-cyber-blue/20 bg-cyber-blue/5"
+                       : "mr-6 border-space-border bg-space-panel"
+                   }`}
+                 >
+                   <p className="mb-1 text-[10px] uppercase tracking-wider text-brand-dim">
+                     {message.role === "user" ? "Your answer" : "Captain Byte"}
+                   </p>
+                   <p className="whitespace-pre-wrap text-brand-secondary">{message.content}</p>
+                 </div>
+               ))}
+             </div>
+           )}
 
            <RepairPanel />
 
@@ -503,6 +550,14 @@ export default function InterviewSession() {
           ) : (
             <>Transmit Answer <ArrowRight size={16} /></>
           )}
+        </button>
+
+        <button
+          onClick={finishInterview}
+          disabled={loading || questionCount <= 1}
+          className="w-full mt-3 btn-secondary text-center flex items-center justify-center gap-2"
+        >
+          {loading ? "Saving interview…" : "Finish and review"}
         </button>
 
         <p className="text-[10px] font-mono text-gray-600 text-center mt-3">Ctrl+Enter to submit</p>
