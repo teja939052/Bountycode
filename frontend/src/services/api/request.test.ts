@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { requestWithRetry, httpError } from "./request";
+import { requestWithRetry, httpError, setAuthToken } from "./request";
 
 /**
  * Regression tests for the generic "Request failed" bug.
@@ -134,4 +134,24 @@ describe("session boundaries",()=>{
   vi.stubGlobal("fetch",vi.fn().mockImplementation(()=>new Promise(resolve=>{complete=resolve})));
   try{const pending=requestWithRetry("/api/v1/test",{method:"POST"});const result=expect(pending).rejects.toThrow("Session changed");invalidateApiSession();complete(jsonResponse(200,{value:1}));await result}finally{vi.unstubAllGlobals()}
  });
+});
+
+it("coalesces concurrent unauthenticated GETs without caching the response",async()=>{
+ setAuthToken(null);
+ let resolve!: (response:Response)=>void;
+ const fetchMock=vi.fn().mockImplementation(()=>new Promise<Response>(r=>{resolve=r}));
+ vi.stubGlobal("fetch",fetchMock);
+ try{
+  const first=requestWithRetry<{value:number}>("/api/v1/public/measure",{timeoutMs:5000});
+  const second=requestWithRetry<{value:number}>("/api/v1/public/measure",{timeoutMs:5000});
+  await Promise.resolve();
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  resolve(jsonResponse(200,{value:7}));
+  await expect(first).resolves.toEqual({value:7});
+  await expect(second).resolves.toEqual({value:7});
+  const third=requestWithRetry<{value:number}>("/api/v1/public/measure",{timeoutMs:5000});
+  resolve(jsonResponse(200,{value:7}));
+  await expect(third).resolves.toEqual({value:7});
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+ }finally{vi.unstubAllGlobals();setAuthToken(null);}
 });

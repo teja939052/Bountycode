@@ -16,6 +16,7 @@ describe("public content loader",()=>{
   const f=await fixture(),loader=createContentLoader({fetcher:f.fetcher,hash});
   const values=await Promise.all([loader.get("lesson","demo.01"),loader.get("lesson","demo.01")]);
   expect(values).toEqual([f.payload,f.payload]);expect(f.calls).toHaveLength(3);
+  expect(f.calls[0].opts.cache).toBe("no-cache");
   expect(f.calls.every(c=>c.opts.credentials==="omit")).toBe(true);
   values[0].version="mutated";
   expect(await loader.get("lesson","demo.01")).toEqual(f.payload);

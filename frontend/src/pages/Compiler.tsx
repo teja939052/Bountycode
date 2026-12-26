@@ -194,6 +194,8 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
     return getDefaultCode(langs[0].id, isProblemMode);
   });
   const [stdin, setStdin] = useState("");
+  const codeRef = useRef(code);
+  codeRef.current = code;
   const [testCases, setTestCases] = useState([{ id: 1, input: "", expected: "", isHidden: false }]);
   const [results, setResults] = useState<ExecutionData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -303,6 +305,18 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
     const t = setTimeout(autoSaveCode, 3000);
     return () => clearTimeout(t);
   }, [code, autoSaveCode]);
+
+  // Account-owned drafts are persisted in IndexedDB as the primary durable
+  // browser store. Keep the synchronous localStorage/memory path for the
+  // first paint, then hydrate only if it did not already have a draft.
+  useEffect(() => {
+    let active = true;
+    const initial = getDefaultCode(language, isProblemMode) || getDefaultCode(langs[0].id, isProblemMode);
+    void CodeCache.hydrate(problemId, language).then((cached) => {
+      if (active && cached && codeRef.current === initial) setCode(cached);
+    });
+    return () => { active = false; };
+  }, [CodeCache, problemId, language, isProblemMode, langs[0].id]);
 
   // Load cached code on language change
   useEffect(() => {

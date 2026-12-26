@@ -32,3 +32,17 @@ test("expiry, future timestamps, quota errors and oversized drafts fail safely",
  const broken=createCodeCache({owner:"a",storage:{getItem(){throw Error("blocked")},setItem(){throw Error("quota")},removeItem(){throw Error("blocked")}}});
  assert.equal(broken.save("p","c","x"),false);assert.equal(broken.load("p","c"),null);broken.remove("p","c");
 });
+test("account-owned drafts hydrate from IndexedDB without crossing identities",async()=>{
+ const rows=new Map(),idb={get:async key=>rows.get(key)||null,put:async row=>rows.set(row.key,row),remove:async key=>rows.delete(key)};
+ const a=createCodeCache({owner:"a",idb});
+ const key=a.getKey("p","python");rows.set(key,{key,owner:"a",code:"from idb",ts:Date.now()});
+ assert.equal(await a.hydrate("p","python"),"from idb");
+ const b=createCodeCache({owner:"b",idb});assert.equal(await b.hydrate("p","python"),null);
+});
+test("saving a draft writes the account-scoped IndexedDB record",async()=>{
+ const rows=new Map(),idb={get:async key=>rows.get(key)||null,put:async row=>rows.set(row.key,row),remove:async key=>rows.delete(key)};
+ const cache=createCodeCache({owner:"student",idb});assert.equal(cache.save("p","java","draft"),true);
+ await new Promise(resolve=>setTimeout(resolve,0));
+ assert.equal(rows.get(cache.getKey("p","java"))?.owner,"student");
+ assert.equal(rows.get(cache.getKey("p","java"))?.code,"draft");
+});

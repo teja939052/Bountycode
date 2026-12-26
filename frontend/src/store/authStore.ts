@@ -17,6 +17,10 @@ export interface AuthState {
 
 let pendingLoad:Promise<void>|null=null;
 let authEpoch=0;
+function isOfflineFailure(error:unknown){
+  const status=(error as {status?:number})?.status;
+  return status===0||(typeof navigator!=="undefined"&&navigator.onLine===false)||/offline|cannot reach|service unavailable/i.test(error instanceof Error?error.message:"");
+}
 const useAuthStore = create<AuthState>((set) => ({
   user: null,
   loading: true,
@@ -48,8 +52,9 @@ const useAuthStore = create<AuthState>((set) => ({
         try{
           const {user,token}=await syncAppProfile(true);
           if(current()){setAuthToken(token);set({user,loading:false});}
-        }catch{
-          if(current()){queryClient.clear();setAuthToken(null);set({user:null,loading:false});}
+        }catch(error){
+          if(current()&&!isOfflineFailure(error)){queryClient.clear();setAuthToken(null);set({user:null,loading:false});}
+          else if(current())set({loading:false});
         }
         return;
       }
@@ -58,6 +63,10 @@ const useAuthStore = create<AuthState>((set) => ({
         if(current())set({user:user as AuthUser,loading:false});
       }catch(err){
         if(!current())return;
+        // A transient network outage must not turn an already authenticated
+        // student into a signed-out student. The online listener below
+        // rehydrates the canonical profile when connectivity returns.
+        if(isOfflineFailure(err)){set({loading:false});return;}
         if((err as Error).message==="Session expired"){
           try{
             await useAuthStore.getState().refreshToken();
@@ -94,12 +103,16 @@ const useAuthStore = create<AuthState>((set) => ({
       const data = await res.json();
       if(!current())throw Error("Session changed");
       setAuthToken(typeof data.token === "string" ? data.token : null);
-    } catch {
-      if(current()){setAuthToken(null);set({ user: null, loading: false });}
+    } catch (error) {
+      if(current()&&!isOfflineFailure(error)){setAuthToken(null);set({ user: null, loading: false });}
       throw new Error("Session expired");
     }
   },
 }));
+
+if(typeof window!=="undefined")window.addEventListener("online",()=>{
+  void useAuthStore.getState().loadUser();
+});
 
 export default useAuthStore;
 export { useAuthStore };
