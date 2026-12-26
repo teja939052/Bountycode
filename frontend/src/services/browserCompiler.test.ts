@@ -119,6 +119,18 @@ describe("browser compiler trust boundary", () => {
     for (const lang of ["c","cpp","java","python"]) expect(supportsBrowserLanguage(lang)).toBe(true);
     expect(supportsBrowserLanguage("javascript")).toBe(false);
   });
+  it("recognizes real standalone samples for all four curriculum languages", () => {
+    const samples = {
+      c: "#include <stdio.h>\nint main(void){ puts(\"c\"); }",
+      cpp: "#include <iostream>\nint main(){ std::cout << \"cpp\"; }",
+      java: "public class Main { public static void main(String[] args){ System.out.print(\"java\"); } }",
+      python: "print(\"python\")",
+    } as const;
+    for (const [language, source] of Object.entries(samples)) {
+      expect(supportsBrowserLanguage(language), language).toBe(true);
+      expect(isStandaloneProgram(language, source), language).toBe(true);
+    }
+  });
   it("keeps function-only templates out of standalone local execution", () => {
     expect(isStandaloneProgram("cpp", "class Solution {};")).toBe(false);
     expect(isStandaloneProgram("cpp", "int main() {}")).toBe(true);

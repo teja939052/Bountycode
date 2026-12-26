@@ -15,6 +15,8 @@ def validate_lab(raw):
     if not isinstance(scenarios,list) or not 2 <= len(scenarios) <= 4:
         return None
     labels=set()
+    from app.services.visual_rubric import assess_frame_sequence
+
     for s in scenarios:
         if not isinstance(s,dict) or set(s)!={"label","setup","steps"} or not text(s["label"],80) or not text(s["setup"],500) or s["label"] in labels:
             return None
@@ -43,5 +45,9 @@ def validate_lab(raw):
             if not text(step["prompt"],500) or not text(step["explanation"],600):
                 return None
         if any(a["next_state"]!=b["state"] for a,b in zip(steps,steps[1:])):
+            return None
+        frames = [{"caption": s["setup"], "cells": steps[0]["state"]}]
+        frames.extend({"caption": step["explanation"], "cells": step["next_state"]} for step in steps)
+        if not assess_frame_sequence(frames)["ok"]:
             return None
     return raw
