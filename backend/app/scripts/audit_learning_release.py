@@ -12,10 +12,16 @@ import re
 
 from app.content.curriculum.kinetic_intake import INTAKE, DRAFT_FILES
 from app.content.curriculum.registry import LESSON_SLUGS, get_lesson_dict
+from app.content.curriculum_manifest import (
+    INSTRUCTIONAL_INTENT,
+    SIMULATION_ENGINE_TYPES,
+    WIDGET_TYPES,
+)
 from app.content.lesson_access import lesson_available
+from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content, _PRIVATE_KEYS
-from app.services.skill_taxonomy import is_canonical
+from app.services.skill_taxonomy import all_canonical_ids, is_canonical
 
 
 def text_key(value):
@@ -25,6 +31,141 @@ def text_key(value):
 def digest(row):
     return hashlib.sha256(json.dumps(row, sort_keys=True, ensure_ascii=False,
                                       separators=(",", ":")).encode()).hexdigest()
+
+
+PACKAGE_DIR = Path(__file__).resolve().parents[1] / "content" / "lesson_packages"
+REVIEWED_STATES = {"HUMAN_REVIEWED", "TRUSTED", "APPROVED"}
+PUBLISHED_STATES = {"PUBLISHED", "RELEASE_ELIGIBLE", "DEPLOYED"}
+
+
+def inspect_versioned_package(path: Path, *, skill_ids=None):
+    """Audit one versioned lesson package without opening its release gate.
+
+    The package schema is the authoring contract, but schema validity is not
+    content approval. This function deliberately returns separate structural,
+    review, and release signals so callers cannot mistake a parsed package for
+    a trusted lesson.
+    """
+    skill_ids = set(skill_ids or all_canonical_ids())
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    item = {
+        "package_file": path.name,
+        "lesson_id": raw.get("lesson_id") if isinstance(raw, dict) else None,
+        "source_sha256": digest(raw),
+        "schema_valid": False,
+        "canonical_contract_valid": False,
+        "automated_checks_clear": False,
+        "reviewed": False,
+        "release_eligible": False,
+        "review_status": raw.get("review_status") or raw.get("review_state") if isinstance(raw, dict) else None,
+        "release_status": raw.get("release_status") or raw.get("publication_status") if isinstance(raw, dict) else None,
+        "blockers": [],
+        "findings": [],
+    }
+    if not isinstance(raw, dict):
+        item["blockers"].append("package_not_an_object")
+        return item
+    if raw.get("lesson_id") != path.stem:
+        item["blockers"].append("filename_id_mismatch")
+
+    try:
+        package = LessonPackage.model_validate(raw)
+    except Exception as exc:  # Pydantic exposes multiple validation error types.
+        item["blockers"].append("schema_validation_failed")
+        item["schema_error"] = str(exc).splitlines()[0]
+        return item
+
+    item["schema_valid"] = True
+    validation_errors = validate_lesson_package(
+        package,
+        skill_ids=skill_ids,
+        widget_ids=set(WIDGET_TYPES),
+        engine_ids=set(SIMULATION_ENGINE_TYPES),
+        intent_ids=set(INSTRUCTIONAL_INTENT),
+        prerequisite_skills=skill_ids,
+    )
+    item["validation_errors"] = [error.model_dump() for error in validation_errors]
+    item["canonical_contract_valid"] = not validation_errors
+    if validation_errors:
+        item["blockers"].append("canonical_contract_invalid")
+
+    scored = [activity for activity in package.activities if activity.scored]
+    teaching = [activity for activity in package.activities if not activity.scored]
+    intents = {activity.intent for activity in package.activities}
+    if not scored:
+        item["blockers"].append("independent_assessment_missing")
+    if "transfer" not in intents and not package.personalization_metadata.get("transfer_suitable"):
+        item["blockers"].append("transfer_evidence_contract_missing")
+    if any(len(activity.hints) < 2 for activity in teaching):
+        item["findings"].append("progressive_hints_missing")
+    if not package.personalization_metadata.get("canonical_skill"):
+        item["findings"].append("canonical_skill_not_repeated_in_metadata")
+
+    missing_metadata = [
+        key for key in ("source_provenance", "review_status", "release_status")
+        if not raw.get(key)
+    ]
+    if missing_metadata:
+        item["blockers"].append("release_metadata_missing")
+        item["missing_release_metadata"] = missing_metadata
+
+    item["automated_checks_clear"] = item["schema_valid"] and item["canonical_contract_valid"]
+    item["reviewed"] = item["review_status"] in REVIEWED_STATES
+    item["release_eligible"] = (
+        item["automated_checks_clear"]
+        and item["reviewed"]
+        and item["release_status"] in PUBLISHED_STATES
+        and not item["blockers"]
+    )
+    return item
+
+
+def audit_versioned_packages(package_dir: Path = PACKAGE_DIR):
+    """Return an evidence report for versioned lesson-package files."""
+    skill_ids = set(all_canonical_ids())
+    items = []
+    by_id = defaultdict(list)
+    paths = sorted(package_dir.glob("*.json"))
+    for path in paths:
+        try:
+            item = inspect_versioned_package(path, skill_ids=skill_ids)
+        except (OSError, json.JSONDecodeError) as exc:
+            item = {
+                "package_file": path.name,
+                "lesson_id": None,
+                "source_sha256": None,
+                "schema_valid": False,
+                "canonical_contract_valid": False,
+                "automated_checks_clear": False,
+                "reviewed": False,
+                "release_eligible": False,
+                "blockers": ["package_read_failed"],
+                "findings": [],
+                "error": str(exc),
+            }
+        items.append(item)
+        if item.get("lesson_id"):
+            by_id[item["lesson_id"]].append(item)
+
+    for lesson_id, records in by_id.items():
+        if len(records) > 1:
+            for record in records:
+                record["blockers"] = sorted(set(record["blockers"] + ["duplicate_lesson_id"]))
+                record["release_eligible"] = False
+
+    return {
+        "scope": "Versioned lesson packages under backend/app/content/lesson_packages; no publication or trust promotion",
+        "package_files": len(paths),
+        "unique_lesson_ids": len(by_id),
+        "schema_valid": sum(bool(item["schema_valid"]) for item in items),
+        "canonical_contract_valid": sum(bool(item["canonical_contract_valid"]) for item in items),
+        "automated_checks_clear": sum(bool(item["automated_checks_clear"]) for item in items),
+        "human_reviewed": sum(bool(item["reviewed"]) for item in items),
+        "release_eligible": sum(bool(item["release_eligible"]) for item in items),
+        "blockers": dict(Counter(blocker for item in items for blocker in item["blockers"])),
+        "findings": dict(Counter(finding for item in items for finding in item["findings"])),
+        "packages": items,
+    }
 
 
 def private_paths(value, path="$"):
@@ -159,6 +300,7 @@ def build_report():
     for item in entries:
         if item["lesson_id"] in duplicate_ids:
             item["findings"] = sorted(set(item["findings"] + ["cross_lesson_exact_prompt_reuse"]))
+    package_report = audit_versioned_packages()
     return {
         "scope": "Canonical lesson registry/world slugs and consolidated Kinetic staged lesson JSON; not the entire question bank.",
         "registered_slugs": len(registered),
@@ -172,6 +314,7 @@ def build_report():
         "release_candidates_certified": 0,
         "blockers": dict(Counter(b for x in entries for b in x["blockers"])),
         "findings": dict(Counter(b for x in entries for b in x["findings"])),
+        "versioned_lesson_packages": package_report,
         "lessons": entries,
     }
 
@@ -183,7 +326,11 @@ def main():
     report = build_report()
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8")
-    print(json.dumps({k: v for k, v in report.items() if k != "lessons"}, indent=2))
+    summary = {k: v for k, v in report.items() if k not in {"lessons", "versioned_lesson_packages"}}
+    summary["versioned_lesson_packages"] = {
+        k: v for k, v in report["versioned_lesson_packages"].items() if k != "packages"
+    }
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
