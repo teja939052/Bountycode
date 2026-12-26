@@ -1,98 +1,105 @@
-"""Trust-state regression tests for file-based question loading."""
+"""Trust-boundary regressions for the current file + PostgreSQL release path."""
 from __future__ import annotations
 
-import pytest
+import json
 
 from app.services import content_loader
+from app.services.question_release import digest, resolve_release
 
 
-@pytest.fixture(autouse=True)
-def reset_seen_ids():
-    content_loader._SEEN_IDS.clear()
-    yield
-    content_loader._SEEN_IDS.clear()
-
-
-def load_one(monkeypatch, record):
-    captured = []
-    monkeypatch.setattr(content_loader, "_load_file", lambda _path: record)
-    monkeypatch.setattr(content_loader, "insert_question", lambda item: captured.append(item))
-    result = content_loader.load_content_file("candidate.json")
-    assert result["inserted"] == 1
-    assert captured
-    return captured[0], result
-
-
-def test_metadata_only_human_reviewed_label_is_not_trusted(monkeypatch):
-    doc, result = load_one(monkeypatch, {
+def _question(**overrides):
+    raw = {
+        "id": "trust-test-1",
+        "question": "Which value is returned?",
+        "type": "mcq",
         "topic": "percentages",
+        "difficulty": "easy",
+        "options": ["0", "1"],
+        "correct_index": 1,
         "trust_status": "human_reviewed",
-        "source": "bountycode_original",
-        "questions": [{"id": "trust-test-1", "question": "Original item"}],
-    })
-
-    assert doc["trust_status"] == "unverified"
-    assert result["untrusted"] == 1
+        "serving_status": "UNPUBLISHED",
+    }
+    raw.update(overrides)
+    return raw
 
 
-def test_reviewed_requires_human_reviewer_and_approved_decision(monkeypatch):
-    doc, result = load_one(monkeypatch, {
-        "topic": "reasoning",
-        "trust_status": "human_reviewed",
-        "review_evidence": {
-            "reviewer": "human:content-reviewer",
-            "reviewed_at": "2026-11-10T10:00:00Z",
-            "decision": "approved",
-        },
-        "questions": [{"id": "trust-test-2", "question": "Reviewed item"}],
-    })
-
-    assert doc["trust_status"] == "reviewed"
-    assert result["untrusted"] == 0
-
-
-def test_verified_requires_both_human_review_and_independent_validation(monkeypatch):
-    doc, result = load_one(monkeypatch, {
-        "topic": "coding",
-        "trust_status": "verified",
-        "review_evidence": {
-            "reviewer": "human:content-reviewer",
-            "reviewed_at": "2026-11-10T10:00:00Z",
-            "decision": "approved",
-        },
-        "verification_evidence": {
-            "status": "passed",
-            "method": "independent_expected_output_and_edge_case_review",
-            "checked_at": "2026-11-10T11:00:00Z",
-            "evidence_id": "review-run-001",
-        },
-        "questions": [{"id": "trust-test-3", "question": "Verified item"}],
-    })
-
-    assert doc["trust_status"] == "verified"
-    assert result["untrusted"] == 0
+def _metadata(raw, **overrides):
+    metadata = {
+        "question_id": raw["id"],
+        "trust_status": "TRUSTED",
+        "serving_status": "PUBLISHED",
+        "is_active": True,
+        "content_version": "fixture-v1",
+        "content_hash": digest(raw),
+        "canonical_skill_id": "dsa.arrays",
+        "estimated_minutes": 5,
+    }
+    metadata.update(overrides)
+    return metadata
 
 
-def test_verified_label_without_validation_is_quarantined(monkeypatch):
-    doc, _ = load_one(monkeypatch, {
-        "topic": "coding",
-        "trust_status": "verified",
-        "review_evidence": {
-            "reviewer": "human:content-reviewer",
-            "reviewed_at": "2026-11-10T10:00:00Z",
-            "decision": "approved",
-        },
-        "questions": [{"id": "trust-test-4", "question": "Not independently validated"}],
-    })
-
-    assert doc["trust_status"] == "unverified"
+def load_one(monkeypatch, tmp_path, record):
+    path = tmp_path / "candidate.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    monkeypatch.setattr(content_loader, "_CONTENT_ROOT", str(tmp_path))
+    loaded = content_loader.load_question(record["id"])
+    assert loaded == record
+    return loaded
 
 
-def test_missing_provenance_is_not_fabricated(monkeypatch):
-    doc, _ = load_one(monkeypatch, {
-        "topic": "verbal",
-        "questions": [{"id": "trust-test-5", "question": "Item without source label"}],
-    })
+def test_file_loader_does_not_promote_source_label(monkeypatch, tmp_path):
+    raw = load_one(
+        monkeypatch,
+        tmp_path,
+        _question(trust_status="human_reviewed", serving_status="UNPUBLISHED"),
+    )
 
-    assert doc["source"] == "unspecified"
-    assert doc["trust_status"] == "unverified"
+    assert resolve_release(raw, _metadata(raw, trust_status="HUMAN_REVIEWED", serving_status="UNPUBLISHED")) is None
+
+
+def test_reviewed_source_label_is_not_release_authority(monkeypatch, tmp_path):
+    raw = load_one(
+        monkeypatch,
+        tmp_path,
+        _question(
+            review_evidence={
+                "reviewer": "human:content-reviewer",
+                "reviewed_at": "2026-11-10T10:00:00Z",
+                "decision": "approved",
+            }
+        ),
+    )
+
+    assert resolve_release(raw, _metadata(raw, trust_status="HUMAN_REVIEWED")) is None
+    assert resolve_release(raw, _metadata(raw)) is not None
+
+
+def test_release_requires_independent_content_binding(monkeypatch, tmp_path):
+    raw = load_one(
+        monkeypatch,
+        tmp_path,
+        _question(trust_status="verified", serving_status="PUBLISHED"),
+    )
+
+    assert resolve_release(raw, _metadata(raw, content_hash="0" * 64)) is None
+    assert resolve_release(raw, _metadata(raw)) is not None
+
+
+def test_verified_source_label_without_database_release_is_quarantined(monkeypatch, tmp_path):
+    raw = load_one(
+        monkeypatch,
+        tmp_path,
+        _question(trust_status="verified", serving_status="PUBLISHED"),
+    )
+
+    assert resolve_release(raw, _metadata(raw, serving_status="QUARANTINED")) is None
+
+
+def test_missing_provenance_is_not_fabricated(monkeypatch, tmp_path):
+    raw = _question()
+    raw.pop("trust_status")
+    raw.pop("serving_status")
+    loaded = load_one(monkeypatch, tmp_path, raw)
+
+    assert "source" not in loaded
+    assert resolve_release(loaded, _metadata(loaded, content_hash=digest(loaded))) is not None
