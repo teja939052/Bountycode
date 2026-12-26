@@ -8,7 +8,12 @@ export type FounderOverview = {
     active_learners?: number;
   };
   launch_metrics?: {
-    retention?: { d7_rate?: number | null; d7?: number; signup_cohort?: number };
+    retention?: {
+      d7_rate?: number | null;
+      d7?: number;
+      signup_cohort?: number;
+      definition?: string;
+    };
     independent_mastery?: { mastery_pairs?: number; attempts?: number; passes?: number };
     repair_effectiveness?: { resolved_rate?: number | null; retests?: number; resolved_retests?: number };
     content_approval?: {
