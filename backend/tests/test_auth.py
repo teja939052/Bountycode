@@ -9,6 +9,7 @@ import os
 from uuid import uuid4
 
 import pytest
+import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 
 from app.main import app
@@ -27,20 +28,20 @@ pytestmark = [
 ]
 
 
-@pytest.fixture
+@pytest_asyncio.fixture(scope="module", loop_scope="module")
 async def client():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as value:
         yield value
 
 
-@pytest.fixture
-async def email_for_test():
+@pytest.fixture(scope="module")
+def email_for_test():
     marker = f"auth-p0e-{uuid4().hex}"
 
     def make(suffix: str = "user") -> str:
         return f"{marker}-{suffix}@example.com"
 
-    yield make
+    return make
 
 
 async def register(client: AsyncClient, email: str, name: str = "Test User"):
