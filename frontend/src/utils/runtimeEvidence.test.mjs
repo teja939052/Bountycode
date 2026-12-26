@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,diagnoseObservation,MAX_OUTPUT} from "./runtimeEvidence.mjs";
+import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,isCurrentEvidenceRequest,diagnoseObservation,MAX_OUTPUT} from "./runtimeEvidence.mjs";
 import {normalizeTrace} from "./tracePresentation.mjs";
 const sample={success:true,stdout:"42",stderr:"",exit_code:0,execution_time:.1};
 test("bounds output and strips untrusted verdicts",()=>{
@@ -17,6 +17,12 @@ test("sanitizes phase/profile and exact run identity",()=>{
  for(const message of [{language:"java",phases:{}},{language:"c",phases:{ms:-1}},{language:"c",phases:{ms:Infinity}},{language:"c",phases:[]}])assert.equal(runtimeProfile(message,"c"),null);
  assert.notEqual(runIdentity("c","x",""),runIdentity("c","x"," "));
  assert.notEqual(runIdentity("c","x","",[{expected:"1"}]),runIdentity("c","x","",[{expected:"2"}]));
+});
+test("invalidates a trace response as soon as the editor identity changes",()=>{
+ const request=runIdentity("python","print(1)","");
+ assert.equal(isCurrentEvidenceRequest(request,request),true);
+ assert.equal(isCurrentEvidenceRequest(request,runIdentity("python","print(2)","")),false);
+ assert.equal(isCurrentEvidenceRequest(request,runIdentity("java","print(1)","")),false);
 });
 test("does not confuse a header or arbitrary error text with the student source",()=>{
  const fail={...sample,success:false,exit_code:1,compile_error:"lib.h:2:1: error\nmain.c:3:1: error"};

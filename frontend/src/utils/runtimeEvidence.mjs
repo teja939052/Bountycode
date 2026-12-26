@@ -14,6 +14,12 @@ export function runtimeProfile(message,language){
 export function runIdentity(language,code,stdin,cases=null){
  return JSON.stringify([language,code,stdin,cases]);
 }
+// Async trace and execution responses are only usable for the exact editor
+// snapshot that created them. Callers update their current identity during
+// render so this guard also covers the interval before a cleanup effect runs.
+export function isCurrentEvidenceRequest(requestIdentity,currentIdentity){
+ return typeof requestIdentity==="string"&&requestIdentity===currentIdentity;
+}
 export function normalizeBrowserObservation(value){
  if(!value||typeof value!=="object"||Array.isArray(value))throw Error("Invalid compiler response");
  const r=value;

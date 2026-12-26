@@ -4,7 +4,7 @@ import {createCodeCache} from "../utils/codeDraftCache.mjs";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../services/api";
 import {compilerApi} from "../services/api/coding";
-import {runIdentity,diagnoseObservation} from "../utils/runtimeEvidence.mjs";
+import {runIdentity,isCurrentEvidenceRequest,diagnoseObservation} from "../utils/runtimeEvidence.mjs";
 import Editor from "@monaco-editor/react";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import AlgorithmVisualizer from "../components/AlgorithmVisualizer";
@@ -225,6 +225,9 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
   const practiceIdentity=runIdentity(language,code,stdin,testCases);
   const currentPractice=useRef(practiceIdentity);
   currentPractice.current=practiceIdentity;
+  const traceIdentity=runIdentity(language,code,stdin);
+  const currentTrace=useRef(traceIdentity);
+  currentTrace.current=traceIdentity;
   useEffect(()=>{
     practiceEpoch.current++;
     localRunRef.current?.abort();
@@ -485,11 +488,12 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
   const handleTraceCode = async () => {
     if (traceLoading || !code.trim()) return;
     const epoch = ++traceEpoch.current;
+    const identity = traceIdentity;
     setTraceLoading(true);
     setError(null);
     try {
       const data = await compilerApi.analyzeSource({code,language}) as TraceData;
-      if (epoch !== traceEpoch.current) return;
+      if (epoch !== traceEpoch.current || !isCurrentEvidenceRequest(identity, currentTrace.current)) return;
       const normalized = normalizeTrace(data, code.split("\n").length);
       // The common review component handles syntax errors and static structure.
       if (normalized.steps.length || normalized.diagnostic) {
@@ -503,11 +507,11 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
         setActiveTab("console");
       }
     } catch (err) {
-      if (epoch !== traceEpoch.current) return;
+      if (epoch !== traceEpoch.current || !isCurrentEvidenceRequest(identity, currentTrace.current)) return;
       setError({message: err instanceof Error ? err.message : "Analysis unavailable", type: "network"});
       setActiveTab("console");
     } finally {
-      if (epoch === traceEpoch.current) setTraceLoading(false);
+      if (epoch === traceEpoch.current && isCurrentEvidenceRequest(identity, currentTrace.current)) setTraceLoading(false);
     }
   };
 
